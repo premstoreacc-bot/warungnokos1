@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Laporan Keuangan · WarungNokos</title>
+    <link rel="icon" href="https://files.catbox.moe/281krs.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=JetBrains+Mono:wght@700;900&display=swap');
+
+        /* NEO-BRUTALISM COLOR PALETTE & VARIABLES */
+        :root { 
+            --bg-color: #F6F5F2; 
+            --card-bg: #FFFFFF; 
+            --text-main: #000000; 
+            --text-muted: #333333;
+            --primary: #FFDE59; 
+            --secondary: #3B82F6; 
+            --success: #00E676; 
+            --error: #FF3B30; 
+            --warning: #FF9F0A; 
+            --border-color: #000000;
+            --border-width: 3px;
+            --brutal-shadow: 4px 4px 0px #000000;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; width: 100vw; min-height: 100vh; overflow-x: hidden; }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); border-left: var(--border-width) solid var(--border-color); }
+        ::-webkit-scrollbar-thumb { background: var(--text-main); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; background: var(--card-bg); border-right: var(--border-width) solid var(--border-color); height: 100vh; position: fixed; top: 0; left: 0; z-index: 100; transition: var(--transition); display: flex; flex-direction: column;}
+        .sb-header { padding: 25px 20px; border-bottom: var(--border-width) solid var(--border-color); display: flex; align-items: center; gap: 12px; background: var(--primary);}
+        .sb-header img { width: 40px; height: 40px; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px var(--border-color); object-fit: cover;}
+        .sb-header div { font-weight: 900; font-size: 1.2rem; color: var(--text-main); line-height: 1.2; text-transform: uppercase;}
+        .sb-header div span { display: block; font-size: 0.75rem; color: var(--text-main); font-weight: 700;}
+        
+        .sidebar-menu { padding: 20px 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; list-style: none;}
+        .sidebar-menu li { width: 100%; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-main); text-decoration: none; font-weight: 700; font-size: 0.95rem; border-radius: 8px; border: 2px solid transparent; transition: var(--transition);}
+        .sidebar-menu a:hover { background: var(--primary); border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a.active { background: var(--secondary); color: white; border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a i { font-size: 1.2rem; width: 22px; text-align: center; }
+
+        /* MOBILE HEADER */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--primary); border-bottom: var(--border-width) solid var(--border-color); z-index: 90; align-items: center; justify-content: space-between; padding: 0 20px;}
+        .menu-btn { background: var(--card-bg); border: 2px solid var(--border-color); padding: 8px 12px; box-shadow: 2px 2px 0px var(--border-color); font-size: 1.2rem; color: var(--text-main); cursor: pointer; border-radius: 6px; font-weight: 900;}
+        .menu-btn:active { box-shadow: 0px 0px 0px var(--border-color); transform: translate(2px, 2px); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99; opacity: 0; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: 280px; flex: 1; padding: 30px 40px; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; background: var(--bg-color);}
+        
+        .header-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 15px;}
+        .header-title h2 { font-size: 2.5rem; font-weight: 900; color: var(--text-main); letter-spacing: -1px; text-transform: uppercase; text-shadow: 2px 2px 0px var(--primary);}
+        
+        .btn-refresh { background: var(--secondary); color: white; border: var(--border-width) solid var(--border-color); padding: 12px 25px; border-radius: 8px; font-weight: 900; font-size: 1rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 10px; box-shadow: var(--brutal-shadow); text-transform: uppercase;}
+        .btn-refresh:hover { background: #2563eb; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--border-color); }
+        .btn-refresh:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--border-color); }
+
+        /* LAPORAN WRAPPER & GRID */
+        .report-wrapper { display: flex; flex-direction: column; gap: 40px; }
+        
+        .period-section { width: 100%; }
+        .period-badge { background: var(--primary); border: var(--border-width) solid var(--border-color); padding: 10px 20px; border-radius: 8px; font-weight: 900; font-size: 1rem; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px; box-shadow: 2px 2px 0px var(--border-color); color: var(--text-main);}
+        
+        .data-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .data-card { border: var(--border-width) solid var(--border-color); border-radius: 12px; padding: 25px; box-shadow: var(--brutal-shadow); transition: var(--transition); display: flex; flex-direction: column; justify-content: center; }
+        .data-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--border-color); }
+        
+        /* Tema Warna Card */
+        .card-omset { background: #E0BBE4; color: var(--text-main); }
+        .card-profit { background: var(--success); color: var(--text-main); }
+        .card-margin { background: var(--secondary); color: white; }
+
+        .data-label { font-size: 0.9rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; border-bottom: 2px solid rgba(0,0,0,0.1); padding-bottom: 5px;}
+        .card-margin .data-label { border-bottom: 2px solid rgba(255,255,255,0.3); }
+        
+        .data-value { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; line-height: 1.2; word-break: break-word;}
+        .data-sub { font-size: 0.85rem; font-weight: 700; background: rgba(0,0,0,0.05); padding: 4px 8px; border-radius: 4px; display: inline-block; border: 1px solid rgba(0,0,0,0.1);}
+        .card-margin .data-sub { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); }
+
+        /* FOOTER GLOBAL TRANSAKSI */
+        .total-global { background: var(--card-bg); border: var(--border-width) solid var(--border-color); padding: 20px 30px; border-radius: 12px; box-shadow: var(--brutal-shadow); display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+        .total-global-title { font-weight: 900; font-size: 1.2rem; text-transform: uppercase; color: var(--text-main);}
+        .total-global-value { background: var(--primary); border: 2px solid var(--border-color); padding: 10px 20px; border-radius: 8px; font-weight: 900; font-size: 1.4rem; box-shadow: 2px 2px 0px var(--border-color); color: var(--text-main);}
+
+        /* --- TOAST COSTUM NEO-BRUTALISM --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-150px); background: var(--card-bg); padding: 15px 25px; border-radius: 8px; box-shadow: 6px 6px 0px var(--border-color); display: flex; align-items: center; gap: 15px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); min-width: 300px; justify-content: center; border: var(--border-width) solid var(--border-color);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.8rem; }
+        .toast-message { font-weight: 900; font-size: 1rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
+
+        /* LOADER BRUTAL */
+        .loader-container { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 80px 0; gap: 15px; width: 100%;}
+        .loader { width: 50px; height: 50px; border: 5px solid var(--border-color); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; box-shadow: 2px 2px 0px var(--border-color);}
+        .loader-text { font-weight: 900; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px;}
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .data-value { font-size: 1.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { left: -300px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .mobile-overlay.active { display: block; visibility: visible; }
+            .main-content { margin-left: 0; padding: 100px 20px 30px 20px;}
+            
+            .header-title h2 { font-size: 2rem; }
+            .btn-refresh { width: 100%; justify-content: center; }
+            
+            .data-grid { grid-template-columns: 1fr; gap: 15px; }
+            .data-card { padding: 20px; }
+            .data-value { font-size: 2rem; }
+            .total-global { flex-direction: column; gap: 15px; text-align: center; padding: 25px 20px;}
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message">Pesan</span>
+    </div>
+
+    <header class="mobile-header">
+        <div style="font-weight:900; font-size:1.3rem; color:var(--text-main); text-transform:uppercase; letter-spacing:1px;"><i class="fas fa-chart-bar"></i> Laporan Keuangan</div>
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-header">
+            <img src="https://files.catbox.moe/281krs.jpg" alt="Logo">
+            <div>WarungNokos<span>Panel Master</span></div>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li><a href="/admin/index.html"><i class="fas fa-chart-pie"></i> Dashboard Utama</a></li>
+            <li><a href="/admin/ppob"><i class="fas fa-bolt"></i> Transaksi PPOB</a></li>
+            <li><a href="/admin/laporan" class="active"><i class="fas fa-chart-bar"></i> Laporan Profit</a></li>
+            <li><a href="/admin/adminnotif"><i class="fas fa-bullhorn"></i> Pengumuman Web</a></li>
+            <li><a href="/admin/notifemail.html"><i class="fas fa-envelope-open-text"></i> Broadcast Email</a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i> Kelola Pengguna</a></li>
+            <li><a href="/admin/addadmin.html"><i class="fas fa-user-plus"></i> Kelola Admin Ke-2</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="header-title">
+            <h2>Statistik Pendapatan</h2>
+            <button class="btn-refresh" onclick="fetchReportData()">
+                <i class="fas fa-sync-alt" id="syncIcon"></i> <span>Perbarui Laporan</span>
+            </button>
+        </div>
+
+        <div class="report-wrapper" id="reportWrapper">
+            <div id="loader" class="loader-container">
+                <div class="loader"></div>
+                <div class="loader-text">Menghitung Data...</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const token = localStorage.getItem('admin_wn_token') || localStorage.getItem('wn_token');
+        if (!token) window.location.href = '/admin/login.html';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchReportData();
+        });
+
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('mobileOverlay').classList.toggle('active'); 
+        }
+
+        function showToast(msg, type) {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            
+            if(type === 'success' || type === 'info') {
+                toast.style.background = 'var(--primary)';
+                toast.style.color = 'var(--text-main)';
+                icon.innerHTML = '<i class="fas fa-check-square"></i>';
+            } else {
+                toast.style.background = 'var(--error)';
+                toast.style.color = 'white';
+                icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+            }
+            
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => { toast.style.background = 'var(--card-bg)'; toast.style.color = 'var(--text-main)';}, 500);
+            }, 3000);
+        }
+
+        const formatRp = (num) => "Rp " + num.toLocaleString('id-ID');
+
+        async function fetchReportData() {
+            const syncIcon = document.getElementById('syncIcon');
+            const wrapper = document.getElementById('reportWrapper');
+            
+            syncIcon.classList.add('fa-spin');
+            
+            try {
+                const res = await fetch('/api/admin/revenue-report', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await res.json();
+
+                if (result.success) {
+                    renderReport(result.data);
+                    showToast('Laporan berhasil diperbarui!', 'success');
+                } else {
+                    showToast(result.message || 'Gagal memuat data', 'error');
+                }
+            } catch (err) {
+                showToast('Kesalahan koneksi ke server', 'error');
+                wrapper.innerHTML = `<div class="loader-container" style="color:var(--error);"><i class="fas fa-times-square" style="font-size:3rem; margin-bottom:10px;"></i><div class="loader-text">Gagal Memuat Laporan</div></div>`;
+            }
+            
+            setTimeout(() => syncIcon.classList.remove('fa-spin'), 500);
+        }
+
+        function renderReport(data) {
+            const wrapper = document.getElementById('reportWrapper');
+            
+            const periods = [
+                { key: 'today', icon: 'fa-calendar-day' },
+                { key: 'yesterday', icon: 'fa-calendar-minus' },
+                { key: 'thisWeek', icon: 'fa-calendar-week' },
+                { key: 'thisMonth', icon: 'fa-calendar-alt' },
+                { key: 'lastMonth', icon: 'fa-calendar' },
+                { key: 'thisYear', icon: 'fa-calendar-check' },
+                { key: 'lastYear', icon: 'fa-history' },
+                { key: 'allTime', icon: 'fa-trophy' }
+            ];
+
+            let html = '';
+
+            periods.forEach(p => {
+                const d = data[p.key];
+                
+                // PERBAIKAN LOGIKA JS DI SINI! 
+                // Sekarang 'thisWeek' (Minggu Ini) dan 'thisMonth' (Bulan Ini) selalu ditambahkan di safe list agar tidak disembunyikan.
+                if (d.count === 0 && !['today', 'yesterday', 'thisWeek', 'thisMonth', 'allTime'].includes(p.key)) return;
+
+                html += `
+                <div class="period-section">
+                    <div class="period-badge"><i class="fas ${p.icon}"></i> ${d.name}</div>
+                    
+                    <div class="data-grid">
+                        <div class="data-card card-omset">
+                            <div class="data-label">Total Omset</div>
+                            <div class="data-value">${formatRp(d.omset)}</div>
+                            <div><span class="data-sub">${d.count} Transaksi Sukses</span></div>
+                        </div>
+                        
+                        <div class="data-card card-profit">
+                            <div class="data-label">Keuntungan Murni</div>
+                            <div class="data-value">${formatRp(d.profit)}</div>
+                            <div><span class="data-sub">Margin Bersih</span></div>
+                        </div>
+                        
+                        <div class="data-card card-margin">
+                            <div class="data-label">Persentase Margin</div>
+                            <div class="data-value">${d.margin}%</div>
+                            <div><span class="data-sub">Rasio Profit Margin</span></div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+
+            // Footer Global Total
+            html += `
+            <div class="total-global">
+                <div class="total-global-title">Total Seluruh Transaksi (Sepanjang Waktu)</div>
+                <div class="total-global-value">${data.allTime.count} TRX</div>
+            </div>
+            `;
+
+            wrapper.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

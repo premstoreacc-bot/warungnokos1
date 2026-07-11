@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Database User - Admin WarungNokos</title>
+    <link rel="icon" href="https://upload-image-ten.vercel.app/1c0cce.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+        /* --- CSS VARIABLES & TEMA ADMIN (BIRU & PUTIH) --- */
+        :root { 
+            --admin-primary: #1e293b; 
+            --admin-accent: #2563eb; 
+            --admin-accent-light: #eff6ff;
+            --bg-color: #f1f5f9; 
+            --card-bg: #ffffff; 
+            --text-main: #0f172a; 
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --glass-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--text-main); padding-top: 90px; overflow-x: hidden; }
+        
+        /* --- HEADER --- */
+        header { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 75px; 
+            background: var(--card-bg); 
+            display: flex; align-items: center; justify-content: space-between; 
+            padding: 0 25px; z-index: 1000; border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .menu-btn { background: var(--bg-color); border: 1px solid var(--border-color); width: 40px; height: 40px; border-radius: 12px; font-size: 1.2rem; color: var(--admin-primary); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center;}
+        .menu-btn:hover { background: var(--admin-accent); color: white; border-color: var(--admin-accent); }
+        
+        .logo-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.2rem; letter-spacing: -0.5px; color: var(--admin-primary);}
+        .badge-admin { background: linear-gradient(135deg, var(--danger-color), #b91c1c); color: white; font-size: 0.65rem; padding: 4px 8px; border-radius: 8px; font-weight: 900; letter-spacing: 1px;}
+        
+        /* --- SIDEBAR --- */
+        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1000; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        
+        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background: var(--admin-primary); color: white; transition: var(--transition); z-index: 1001; display: flex; flex-direction: column;}
+        .sidebar.active { left: 0; }
+        .sidebar-header { padding: 25px 20px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-menu { list-style: none; padding: 20px 15px; flex: 1; display: flex; flex-direction: column; gap: 5px;}
+        .sidebar-menu a { display: flex; align-items: center; gap: 15px; padding: 15px 20px; font-weight: 600; color: #cbd5e1; text-decoration: none; transition: var(--transition); border-radius: 16px;}
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: rgba(255,255,255,0.1); color: white; }
+        .sidebar-menu a i { width: 24px; text-align: center; font-size: 1.2rem; }
+
+        /* --- MAIN CONTENT & LAYOUT --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px 40px; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        
+        .db-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; background: var(--card-bg); padding: 20px 25px; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--glass-shadow);}
+        .db-title { font-size: 1.3rem; font-weight: 900; color: var(--admin-primary); display: flex; align-items: center; gap: 10px;}
+        
+        .search-container { position: relative; flex: 1; min-width: 250px; max-width: 350px; }
+        .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1rem;}
+        .search-input { width: 100%; padding: 12px 20px 12px 40px; border: 1px solid var(--border-color); border-radius: 12px; font-size: 0.95rem; outline: none; transition: var(--transition); background: var(--bg-color); font-weight: 500; color: var(--text-main);}
+        .search-input:focus { border-color: var(--admin-accent); background: white; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);}
+        
+        .btn-refresh { background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 700; padding: 12px 20px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: var(--transition); font-size: 0.9rem;}
+        .btn-refresh:hover { background: var(--admin-accent); color: white; border-color: var(--admin-accent); }
+
+        /* --- TABLE USER MODERN --- */
+        .table-container { background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--glass-shadow); overflow: hidden; }
+        
+        /* Header Table Desktop */
+        .table-header-row { display: grid; grid-template-columns: 0.8fr 2.5fr 1.5fr 1.5fr 1fr; gap: 15px; padding: 15px 25px; border-bottom: 2px solid var(--bg-color); background: var(--card-bg); color: var(--text-muted); font-weight: 800; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px;}
+        
+        .user-list { display: flex; flex-direction: column; }
+        
+        /* Row User */
+        .user-row { display: grid; grid-template-columns: 0.8fr 2.5fr 1.5fr 1.5fr 1fr; gap: 15px; padding: 20px 25px; border-bottom: 1px solid var(--bg-color); align-items: center; transition: var(--transition); animation: fadeUp 0.5s ease backwards;}
+        .user-row:hover { background: var(--admin-accent-light); }
+        .user-row:last-child { border-bottom: none; }
+
+        /* Kolom 1: Status */
+        .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;}
+        .status-badge.active { background: rgba(16, 185, 129, 0.1); color: var(--success-color); border: 1px solid rgba(16, 185, 129, 0.2);}
+        .status-badge.blocked { background: rgba(239, 68, 68, 0.1); color: var(--danger-color); border: 1px solid rgba(239, 68, 68, 0.2);}
+
+        /* Kolom 2: Info (Nama, Gmail, Tgl, IP) */
+        .info-col { display: flex; flex-direction: column; gap: 3px; }
+        .u-name { font-weight: 900; font-size: 1.1rem; color: var(--text-main); letter-spacing: -0.3px;}
+        .u-detail { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; display: flex; align-items: center; gap: 6px;}
+        .u-detail i { width: 14px; text-align: center; color: #94a3b8;}
+        .u-ip { font-family: monospace; background: rgba(37, 99, 235, 0.1); color: var(--admin-accent); padding: 3px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-top: 3px;}
+
+        /* Kolom 3: Saldo */
+        .saldo-col { font-weight: 900; font-size: 1.15rem; color: var(--success-color); }
+
+        /* Kolom 4: Statistik */
+        .stats-col { display: flex; flex-direction: column; gap: 2px; font-size: 0.85rem; font-weight: 700;}
+        .s-trx { color: var(--text-main); }
+        .s-otp { color: var(--admin-accent); }
+        .s-depo { color: var(--warning-color); }
+
+        /* Kolom 5: Aksi (Buttons) */
+        .action-col { display: flex; gap: 8px; justify-content: flex-end;}
+        .btn-act { width: 38px; height: 38px; border-radius: 10px; display: flex; justify-content: center; align-items: center; border: none; cursor: pointer; transition: var(--transition); font-size: 1rem;}
+        .btn-wallet { background: rgba(37, 99, 235, 0.1); color: var(--admin-accent); }
+        .btn-wallet:hover { background: var(--admin-accent); color: white; transform: translateY(-2px);}
+        
+        .btn-ban { background: rgba(245, 158, 11, 0.1); color: var(--warning-color); }
+        .btn-ban:hover { background: var(--warning-color); color: white; transform: translateY(-2px);}
+        .btn-ban.is-banned { background: rgba(16, 185, 129, 0.1); color: var(--success-color); } /* Hijau kalau sudah diban, sebagai tombol buka blokir */
+        .btn-ban.is-banned:hover { background: var(--success-color); color: white;}
+
+        .btn-delete { background: rgba(239, 68, 68, 0.1); color: var(--danger-color); }
+        .btn-delete:hover { background: var(--danger-color); color: white; transform: translateY(-2px);}
+
+        /* --- MODAL (Kelola Saldo & Konfirmasi) --- */
+        .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); padding: 20px;}
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content { background: var(--card-bg); width: 100%; max-width: 420px; border-radius: 28px; padding: 30px; box-shadow: 0 25px 50px rgba(0,0,0,0.25); transform: translateY(30px) scale(0.95); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid var(--border-color);}
+        .modal.active .modal-content { transform: translateY(0) scale(1); }
+        
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .modal-header h3 { color: var(--admin-primary); font-weight: 900; font-size: 1.3rem; letter-spacing: -0.5px;}
+        .close-modal { background: var(--bg-color); border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); transition: var(--transition);}
+        .close-modal:hover { background: var(--danger-color); color: white; transform: rotate(90deg);}
+
+        /* Form Saldo */
+        .modal-info-box { background: var(--bg-color); padding: 15px 20px; border-radius: 16px; margin-bottom: 25px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 8px;}
+        .modal-info-row { display: flex; justify-content: space-between; align-items: center; }
+        .modal-info-val.money { color: var(--admin-accent); font-size: 1.3rem; font-weight: 900;}
+
+        .form-group { margin-bottom: 25px;}
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 800; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase;}
+        .form-group input { width: 100%; padding: 15px; border: 2px solid var(--border-color); border-radius: 14px; font-size: 1.1rem; font-weight: bold; outline: none; transition: var(--transition); background: white; color: var(--admin-primary);}
+        .form-group input:focus { border-color: var(--admin-accent); box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);}
+        
+        .action-btns { display: flex; gap: 15px; }
+        .btn-add { flex: 1; background: var(--success-color); color: white; border: none; padding: 15px; border-radius: 14px; font-weight: 800; cursor: pointer; transition: var(--transition); box-shadow: 0 8px 20px rgba(16,185,129,0.25); display: flex; justify-content: center; align-items: center; gap: 8px;}
+        .btn-add:hover { background: #059669; transform: translateY(-3px); }
+        .btn-sub { flex: 1; background: var(--danger-color); color: white; border: none; padding: 15px; border-radius: 14px; font-weight: 800; cursor: pointer; transition: var(--transition); box-shadow: 0 8px 20px rgba(239,68,68,0.25); display: flex; justify-content: center; align-items: center; gap: 8px;}
+        .btn-sub:hover { background: #dc2626; transform: translateY(-3px); }
+
+        /* Konfirmasi Modal (Hapus/Blokir) */
+        .confirm-icon { width: 70px; height: 70px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 2.5rem; margin: 0 auto 20px; }
+        .icon-red { background: rgba(239, 68, 68, 0.1); color: var(--danger-color); }
+        .icon-orange { background: rgba(245, 158, 11, 0.1); color: var(--warning-color); }
+        .icon-green { background: rgba(16, 185, 129, 0.1); color: var(--success-color); }
+        
+        .confirm-text { text-align: center; color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 25px; font-weight: 500;}
+        .confirm-text strong { color: var(--admin-primary); font-weight: 900;}
+        
+        .btn-solid-red { width: 100%; background: var(--danger-color); color: white; padding: 16px; border-radius: 16px; font-weight: 800; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3); transition: var(--transition); font-size: 1rem;}
+        .btn-solid-red:hover { background: #dc2626; transform: translateY(-2px); }
+        
+        .btn-solid-orange { width: 100%; background: var(--warning-color); color: white; padding: 16px; border-radius: 16px; font-weight: 800; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3); transition: var(--transition); font-size: 1rem;}
+        .btn-solid-orange:hover { background: #d97706; transform: translateY(-2px); }
+        
+        .btn-solid-green { width: 100%; background: var(--success-color); color: white; padding: 16px; border-radius: 16px; font-weight: 800; border: none; cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3); transition: var(--transition); font-size: 1rem;}
+        .btn-solid-green:hover { background: #059669; transform: translateY(-2px); }
+
+        /* Loader & Toast */
+        .loader-container { display: flex; justify-content: center; padding: 50px 0; }
+        .loader { width: 40px; height: 40px; border: 4px solid var(--border-color); border-top: 4px solid var(--admin-accent); border-radius: 50%; animation: spin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+        
+        .toast-container { position: fixed; top: 25px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--admin-primary); padding: 12px 20px; border-radius: 100px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; z-index: 4000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; min-width: max-content; border: 1px solid rgba(255,255,255,0.1);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.1rem; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; color: white;}
+        .toast-icon.success { background: var(--success-color); }
+        .toast-icon.error { background: var(--danger-color); }
+        .toast-message { font-weight: 600; font-size: 0.9rem; color: white; padding-right: 5px;}
+
+        /* Animasi */
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* RESPONSIVE MOBILE (Ubah Tabel jadi Card Bersusun) */
+        @media (max-width: 900px) { 
+            .logo-center span { display: none; } 
+            .table-header-row { display: none; } /* Sembunyikan header tabel di HP */
+            
+            .user-row { 
+                display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+                padding: 20px; border-bottom: 5px solid var(--bg-color); position: relative;
+            }
+            .user-row:last-child { border-bottom: none; }
+            
+            /* Status Pindah ke Kanan Atas */
+            .col-status { position: absolute; top: 20px; right: 20px; }
+            
+            .info-col { width: 100%; margin-bottom: 5px; padding-right: 80px;} /* Beri ruang untuk status */
+            
+            /* Grid untuk Saldo & Stats agar sejajar di HP */
+            .mobile-data-wrap { display: flex; justify-content: space-between; width: 100%; align-items: center; background: var(--bg-color); padding: 12px; border-radius: 12px; border: 1px solid var(--border-color);}
+            .stats-col { flex-direction: row; gap: 15px; font-size: 0.8rem;}
+            
+            /* Aksi tombol sejajar penuh di bawah */
+            .action-col { width: 100%; justify-content: center; margin-top: 5px;}
+            .btn-act { flex: 1; height: 42px; }
+            
+            .db-header { flex-direction: column; align-items: stretch; }
+            .search-container { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message"></span>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="logo-center">
+            <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" style="width:28px; border-radius:6px;" alt="Logo">
+            WarungNokos <span class="badge-admin">ADMIN</span>
+        </div>
+        <div style="width: 40px;"></div> 
+    </header>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div style="display:flex; align-items:center; gap:12px; font-weight:900; font-size:1.2rem; letter-spacing:1px;">
+                <i class="fas fa-shield-alt" style="color:var(--admin-accent)"></i> ADMIN PANEL
+            </div>
+            <button class="menu-btn" onclick="toggleSidebar()" style="background:transparent; border:none; color:#cbd5e1;"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/admin/index.html"><i class="fas fa-chart-pie"></i> Dashboard Utama</a></li>
+            <li><a href="/admin/ppob"><i class="fas fa-bolt"></i> Transaksi PPOB</a></li>
+            <li><a href="/admin/laporan"><i class="fas fa-chart-bar"></i> Laporan Profit</a></li>
+            <li><a href="/admin/adminnotif"><i class="fas fa-bullhorn"></i> Pengumuman Web</a></li>
+            <li><a href="/admin/notifemail.html"><i class="fas fa-envelope-open-text"></i> Broadcast Email</a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i> Kelola Pengguna</a></li>
+            <li><a href="/admin/addadmin.html" class="active"><i class="fas fa-user-plus"></i> Kelola Admin Ke-2</a></li>
+        </ul>
+    </aside>
+
+    <main class="container">
+        
+        <div class="db-header">
+            <div class="db-title">
+                <i class="fas fa-user-shield" style="color:var(--success-color)"></i> Database Mitra Terdaftar
+            </div>
+            <div style="display:flex; gap:10px; flex:1; justify-content:flex-end;">
+                <div class="search-container">
+                    <input type="text" class="search-input" id="searchInput" placeholder="Cari Username/Email..." onkeyup="filterUsers()">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <button class="btn-refresh" onclick="fetchUsersData()"><i class="fas fa-sync-alt" id="refreshIcon"></i> <span class="mobile-hide">Segarkan</span></button>
+            </div>
+        </div>
+        
+        <div id="loader" class="loader-container"><div class="loader"></div></div>
+        
+        <div class="table-container" id="tableContainer" style="display: none;">
+            <div class="table-header-row">
+                <div>Status</div>
+                <div>Informasi Mitra</div>
+                <div>Saldo (Rp)</div>
+                <div>Total TRX</div>
+                <div style="text-align:right;">Aksi</div>
+            </div>
+            <div class="user-list" id="userGrid"></div>
+        </div>
+        
+        <div id="noResult" style="display:none; text-align:center; padding:50px 20px; background:var(--card-bg); border-radius:24px; border:1px dashed var(--border-color); box-shadow:var(--glass-shadow); margin-top:20px;">
+            <i class="fas fa-search-minus" style="font-size:3rem; color:var(--text-muted); margin-bottom:15px; opacity:0.5;"></i>
+            <h3 style="color:var(--admin-primary); font-weight:800;">Tidak ada mitra ditemukan</h3>
+            <p style="color:var(--text-muted);">Database kosong atau kata pencarian salah.</p>
+        </div>
+
+    </main>
+
+    <div class="modal" id="balanceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-wallet" style="color:var(--admin-accent); margin-right:8px;"></i> Kelola Saldo</h3>
+                <button class="close-modal" onclick="closeModal('balanceModal')"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="modal-info-box">
+                <div class="modal-info-row">
+                    <span class="modal-info-label">Target Mitra</span>
+                    <strong class="modal-info-val" id="modalUsername">Username</strong>
+                </div>
+                <div class="modal-info-row" style="margin-top:5px; border-top:1px dashed var(--border-color); padding-top:10px;">
+                    <span class="modal-info-label">Saldo Saat Ini</span>
+                    <span class="modal-info-val money" id="modalCurrentBalance">Rp 0</span>
+                </div>
+            </div>
+
+            <input type="hidden" id="modalUserId">
+
+            <div class="form-group">
+                <label>Nominal (Rp)</label>
+                <input type="number" id="balanceAmount" placeholder="Contoh: 15000" min="1">
+            </div>
+
+            <div class="action-btns">
+                <button class="btn-add" id="btnAdd" onclick="processBalance('add')"><i class="fas fa-plus"></i> Tambah</button>
+                <button class="btn-sub" id="btnSub" onclick="processBalance('subtract')"><i class="fas fa-minus"></i> Kurangi</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteModal">
+        <div class="modal-content" style="max-width: 360px;">
+            <div class="confirm-icon icon-red"><i class="fas fa-trash-alt"></i></div>
+            <h3 style="text-align:center; font-weight:900; font-size:1.4rem; color:var(--text-main); margin-bottom:10px;">Hapus Permanen?</h3>
+            <p class="confirm-text">Anda yakin ingin menghapus akun <strong id="delUsername"></strong> dari database? Tindakan ini <b>tidak dapat dibatalkan</b>.</p>
+            <input type="hidden" id="delUserId">
+            
+            <div class="action-btns">
+                <button class="btn-refresh" style="flex:1; justify-content:center;" onclick="closeModal('deleteModal')">Batal</button>
+                <button class="btn-solid-red" style="flex:1;" id="btnConfirmDelete" onclick="executeDelete()">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="blockModal">
+        <div class="modal-content" style="max-width: 360px;">
+            <div class="confirm-icon" id="blockModalIcon"><i class="fas fa-ban"></i></div>
+            <h3 style="text-align:center; font-weight:900; font-size:1.4rem; color:var(--text-main); margin-bottom:10px;" id="blockTitle">Blokir Akses IP?</h3>
+            <p class="confirm-text" id="blockDesc">User <strong id="blockUsername"></strong> (IP: <span id="blockIp" class="u-ip"></span>) tidak akan bisa membuka website ini lagi.</p>
+            
+            <input type="hidden" id="blockUserId">
+            <input type="hidden" id="blockActionType"> <div class="action-btns">
+                <button class="btn-refresh" style="flex:1; justify-content:center;" onclick="closeModal('blockModal')">Batal</button>
+                <button class="btn-solid-orange" style="flex:1;" id="btnConfirmBlock" onclick="executeBlockIp()">Eksekusi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('admin_wn_token');
+        if (!token) window.location.href = '/admin/login.html';
+
+        let allUsersData = []; 
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchUsersData();
+        });
+
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('overlay').classList.toggle('active'); 
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('admin_wn_token');
+            window.location.href = '/admin/login.html';
+        }
+
+        // --- FUNGSI TOAST MELAYANG ---
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toast.className = 'toast-container';
+            toastIcon.className = 'toast-icon';
+            
+            if (type === 'success') {
+                toastIcon.classList.add('success');
+                toastIcon.innerHTML = '<i class="fas fa-check" style="font-size:0.7rem;"></i>';
+            } else if (type === 'info') {
+                toastIcon.classList.add('info');
+                toastIcon.innerHTML = '<i class="fas fa-info" style="font-size:0.7rem;"></i>';
+            } else {
+                toastIcon.classList.add('error');
+                toastIcon.innerHTML = '<i class="fas fa-times" style="font-size:0.7rem;"></i>';
+            }
+
+            toastMessage.innerText = message;
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        // --- 1. FETCH & RENDER USERS ---
+        async function fetchUsersData() {
+            const loader = document.getElementById('loader');
+            const grid = document.getElementById('userGrid');
+            const tableCont = document.getElementById('tableContainer');
+            const refIcon = document.getElementById('refreshIcon');
+            
+            loader.style.display = 'flex';
+            tableCont.style.display = 'none';
+            grid.innerHTML = '';
+            if(refIcon) refIcon.classList.add('fa-spin');
+
+            try {
+                const res = await fetch('/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } });
+                const result = await res.json();
+                
+                if (result.success) {
+                    // URUTKAN DARI TERBARU KE TERLAMA (Menggunakan JoinDate)
+                    allUsersData = result.data.sort((a, b) => new Date(b.joinDate) - new Date(a.joinDate));
+                    renderUsers(allUsersData);
+                } else {
+                    if(result.message.includes('Akses Ditolak') || result.message.includes('kedaluwarsa')) {
+                        showToast("Sesi berakhir. Mengalihkan...", "error"); 
+                        setTimeout(logoutAdmin, 1500);
+                    } else {
+                        grid.innerHTML = `<div style="text-align:center; padding:30px; color:var(--danger-color); font-weight:bold;">Gagal memuat data: ${result.message}</div>`;
+                        tableCont.style.display = 'block';
+                    }
+                }
+            } catch (err) {
+                grid.innerHTML = `<div style="text-align:center; padding:30px; color:var(--danger-color); font-weight:bold;">Terjadi kesalahan koneksi server.</div>`;
+                tableCont.style.display = 'block';
+            }
+            
+            loader.style.display = 'none';
+            if(refIcon) setTimeout(() => refIcon.classList.remove('fa-spin'), 500);
+        }
+
+        function renderUsers(users) {
+            const grid = document.getElementById('userGrid');
+            const tableCont = document.getElementById('tableContainer');
+            grid.innerHTML = '';
+
+            if (users.length === 0) {
+                document.getElementById('noResult').style.display = 'block';
+                tableCont.style.display = 'none';
+                return;
+            } else {
+                document.getElementById('noResult').style.display = 'none';
+                tableCont.style.display = 'block';
+            }
+
+            users.forEach((u, index) => {
+                // Formatting Date
+                const dateObj = new Date(u.joinDate);
+                const joinDate = `${String(dateObj.getDate()).padStart(2,'0')} ${dateObj.toLocaleString('id-ID', { month: 'short' })} ${dateObj.getFullYear()}, ${String(dateObj.getHours()).padStart(2,'0')}:${String(dateObj.getMinutes()).padStart(2,'0')}`;
+                
+                // Tampilkan IP asli secara utuh dan jelas (fallback jika undefined)
+                const ipAddress = u.ipAddress && u.ipAddress !== "" ? u.ipAddress : 'Unknown IP'; 
+                const isBlocked = u.isIpBlocked === true;
+                
+                const statusBadge = isBlocked 
+                    ? `<span class="status-badge blocked" id="badge-status-${u._id}"><i class="fas fa-ban"></i> Blocked</span>` 
+                    : `<span class="status-badge active" id="badge-status-${u._id}"><i class="fas fa-check-circle"></i> Active</span>`;
+
+                const btnBlockClass = isBlocked ? "btn-ban is-banned" : "btn-ban";
+                const btnBlockIcon = isBlocked ? "fa-unlock" : "fa-ban";
+                const btnBlockTitle = isBlocked ? "Buka Blokir IP" : "Blokir IP";
+
+                const row = document.createElement('div');
+                row.className = 'user-row';
+                row.style.animationDelay = `${index * 0.05}s`; 
+                
+                row.innerHTML = `
+                    <div class="col-status">${statusBadge}</div>
+                    
+                    <div class="info-col">
+                        <div class="u-name">${u.username}</div>
+                        <div class="u-detail"><i class="far fa-envelope"></i> ${u.email}</div>
+                        <div class="u-detail"><i class="far fa-clock"></i> ${joinDate}</div>
+                        <div class="u-detail" style="margin-top:2px;"><i class="fas fa-network-wired"></i> <span class="u-ip">${ipAddress}</span></div>
+                    </div>
+                    
+                    <div class="mobile-data-wrap">
+                        <div class="saldo-col">Rp ${u.balance.toLocaleString('id-ID')}</div>
+                        <div class="stats-col">
+                            <span class="s-trx">${u.stats.totalTrx} All Trx</span>
+                            <span class="s-otp">${u.stats.totalOtp} OTP OK</span>
+                            <span class="s-depo">${u.stats.totalDepo} Depo OK</span>
+                        </div>
+                    </div>
+
+                    <div class="action-col">
+                        <button class="btn-act btn-wallet" onclick="openBalanceModal('${u._id}', '${u.username}', ${u.balance})" title="Kelola Saldo"><i class="fas fa-wallet"></i></button>
+                        <button class="btn-act ${btnBlockClass}" id="btn-block-ui-${u._id}" data-isblocked="${isBlocked}" onclick="openBlockModal('${u._id}', '${u.username}', '${ipAddress}')" title="${btnBlockTitle}"><i class="fas ${btnBlockIcon}"></i></button>
+                        <button class="btn-act btn-delete" onclick="openDeleteModal('${u._id}', '${u.username}')" title="Hapus User"><i class="fas fa-trash-alt"></i></button>
+                    </div>
+                `;
+                grid.appendChild(row);
+            });
+        }
+
+        function filterUsers() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = allUsersData.filter(u => 
+                u.username.toLowerCase().includes(query) || 
+                u.email.toLowerCase().includes(query)
+            );
+            renderUsers(filtered);
+        }
+
+        // --- MANAJEMEN MODAL UMUM ---
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // --- FITUR KELOLA SALDO ---
+        function openBalanceModal(id, username, currentBalance) {
+            document.getElementById('modalUserId').value = id;
+            document.getElementById('modalUsername').innerText = username;
+            document.getElementById('modalCurrentBalance').innerText = `Rp ${currentBalance.toLocaleString('id-ID')}`;
+            document.getElementById('balanceAmount').value = '';
+            document.getElementById('balanceModal').classList.add('active');
+        }
+
+        async function processBalance(action) {
+            const userId = document.getElementById('modalUserId').value;
+            const amountInput = document.getElementById('balanceAmount').value;
+            const btnAdd = document.getElementById('btnAdd');
+            const btnSub = document.getElementById('btnSub');
+
+            if (!amountInput || amountInput <= 0) return showToast("Nominal tidak valid", "error");
+
+            if(action === 'add') { btnAdd.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; btnAdd.disabled = true; btnSub.disabled = true; }
+            else { btnSub.innerHTML = '<i class="fas fa-spinner fa-spin"></i>'; btnSub.disabled = true; btnAdd.disabled = true; }
+
+            try {
+                const res = await fetch('/api/admin/users/balance', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ targetUserId: userId, action: action, amount: amountInput })
+                });
+                const result = await res.json();
+
+                if (result.success) {
+                    showToast(result.message, "success");
+                    closeModal('balanceModal');
+                    fetchUsersData(); // Refresh Data
+                } else {
+                    showToast(result.message, "error");
+                }
+            } catch (err) {
+                showToast("Koneksi gagal", "error");
+            }
+
+            btnAdd.innerHTML = '<i class="fas fa-plus"></i> Tambah'; btnAdd.disabled = false;
+            btnSub.innerHTML = '<i class="fas fa-minus"></i> Kurangi'; btnSub.disabled = false;
+        }
+
+        // --- FITUR DELETE USER ---
+        function openDeleteModal(id, username) {
+            document.getElementById('delUserId').value = id;
+            document.getElementById('delUsername').innerText = username;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        async function executeDelete() {
+            const id = document.getElementById('delUserId').value;
+            const btn = document.getElementById('btnConfirmDelete');
+            
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Menghapus...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`/api/admin/users/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await res.json();
+
+                if(result.success) {
+                    showToast("Akun user berhasil dihapus permanen!", "success");
+                    closeModal('deleteModal');
+                    fetchUsersData(); // Refresh list secara realtime
+                } else {
+                    showToast(result.message, "error");
+                }
+            } catch(e) {
+                showToast("Terjadi kesalahan server.", "error");
+            }
+            
+            btn.innerHTML = 'Ya, Hapus';
+            btn.disabled = false;
+        }
+
+        // --- FITUR BLOKIR IP (DDoS Effect) ---
+        function openBlockModal(id, username, ip) {
+            // Ambil status block saat ini dari attribute data
+            const btnElement = document.getElementById(`btn-block-ui-${id}`);
+            const isBlocked = btnElement.getAttribute('data-isblocked') === 'true';
+
+            document.getElementById('blockUserId').value = id;
+            document.getElementById('blockUsername').innerText = username;
+            document.getElementById('blockIp').innerText = ip;
+            
+            // Simpan aksi tujuan ke hidden input
+            document.getElementById('blockActionType').value = isBlocked ? "false" : "true";
+
+            const title = document.getElementById('blockTitle');
+            const desc = document.getElementById('blockDesc');
+            const btn = document.getElementById('btnConfirmBlock');
+            const iconModal = document.getElementById('blockModalIcon');
+
+            if (isBlocked) {
+                iconModal.className = "confirm-icon icon-green";
+                iconModal.innerHTML = `<i class="fas fa-unlock"></i>`;
+                title.innerText = "Buka Blokir IP?";
+                desc.innerHTML = `User <strong id="blockUsername">${username}</strong> akan diizinkan kembali mengakses website.`;
+                btn.innerText = "Ya, Buka Akses";
+                btn.className = "btn-solid-green";
+            } else {
+                iconModal.className = "confirm-icon icon-orange";
+                iconModal.innerHTML = `<i class="fas fa-ban"></i>`;
+                title.innerText = "Blokir Akses IP?";
+                desc.innerHTML = `User <strong id="blockUsername">${username}</strong> (IP: <span class="u-ip">${ip}</span>) akan diblokir dari website ini dengan efek Anti-DDoS.`;
+                btn.innerText = "Ya, Blokir IP";
+                btn.className = "btn-solid-orange";
+            }
+
+            document.getElementById('blockModal').classList.add('active');
+        }
+
+        async function executeBlockIp() {
+            const id = document.getElementById('blockUserId').value;
+            const actionIsBlocked = document.getElementById('blockActionType').value === "true";
+            const btn = document.getElementById('btnConfirmBlock');
+            
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Memproses...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`/api/admin/users/block-ip`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ userId: id, isBlocked: actionIsBlocked })
+                });
+                const result = await res.json();
+
+                if(result.success) {
+                    showToast(result.message, "success");
+                    closeModal('blockModal');
+                    
+                    // Update UI Real-time tanpa refresh page penuh
+                    updateUserBlockUI(id, actionIsBlocked);
+                    
+                    // Update dataset lokal
+                    const userIndex = allUsersData.findIndex(u => u._id === id);
+                    if(userIndex > -1) {
+                        allUsersData[userIndex].isIpBlocked = actionIsBlocked;
+                    }
+                } else {
+                    showToast(result.message, "error");
+                }
+            } catch(e) {
+                showToast("Terjadi kesalahan koneksi.", "error");
+            }
+            
+            btn.disabled = false;
+        }
+
+        // Fungsi khusus untuk update status button di tabel secara realtime setelah diklik
+        function updateUserBlockUI(userId, isBlockedNow) {
+            const badge = document.getElementById(`badge-status-${userId}`);
+            const btn = document.getElementById(`btn-block-ui-${userId}`);
+            
+            if(badge && btn) {
+                // Update atribut data
+                btn.setAttribute('data-isblocked', isBlockedNow ? "true" : "false");
+
+                if(isBlockedNow) {
+                    badge.className = "status-badge blocked";
+                    badge.innerHTML = `<i class="fas fa-ban"></i> Blocked`;
+                    
+                    btn.className = "btn-act btn-ban is-banned";
+                    btn.innerHTML = `<i class="fas fa-unlock"></i>`;
+                    btn.title = "Buka Blokir IP";
+                } else {
+                    badge.className = "status-badge active";
+                    badge.innerHTML = `<i class="fas fa-check-circle"></i> Active`;
+                    
+                    btn.className = "btn-act btn-ban";
+                    btn.innerHTML = `<i class="fas fa-ban"></i>`;
+                    btn.title = "Blokir IP";
+                }
+            }
+        }
+
+    </script>
+</body>
+</html>

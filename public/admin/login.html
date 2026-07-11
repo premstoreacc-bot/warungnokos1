@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Admin Area - WarungNokos</title>
+    <link rel="icon" href="https://upload-image-ten.vercel.app/1c0cce.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+        /* --- CSS VARIABLES & THEME --- */
+        :root { 
+            --admin-dark: #0f172a;
+            --admin-darker: #020617;
+            --admin-accent: #3b82f6; 
+            --admin-glass: rgba(15, 23, 42, 0.7);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); 
+            --error-color: #ef4444;
+            --success-color: #10b981;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; -webkit-tap-highlight-color: transparent;}
+        
+        /* Tema Background Gelap Eksklusif untuk Admin */
+        body { 
+            background: linear-gradient(135deg, var(--admin-darker) 0%, #1e293b 100%);
+            color: var(--text-light); 
+            display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh; padding: 20px; overflow-x: hidden; 
+            position: relative;
+        }
+
+        /* Ornamen Background */
+        body::before {
+            content: ''; position: absolute; top: -10%; left: -10%; width: 50vw; height: 50vh;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+        body::after {
+            content: ''; position: absolute; bottom: -10%; right: -10%; width: 40vw; height: 40vh;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%; pointer-events: none;
+        }
+
+        /* --- AUTH CONTAINER (GLASSMORPHISM) --- */
+        .auth-container { 
+            background: var(--admin-glass); 
+            width: 100%; 
+            max-width: 420px; 
+            padding: 45px 35px; 
+            border-radius: 30px; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4); 
+            text-align: center; 
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Pita Kuning/Merah Penanda Admin */
+        .admin-badge {
+            position: absolute; top: 18px; right: -35px; background: linear-gradient(90deg, #f59e0b, #eab308);
+            color: #000; padding: 6px 40px; font-size: 0.7rem; font-weight: 900; letter-spacing: 2px;
+            transform: rotate(45deg); box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase;
+        }
+
+        .logo-box { width: 75px; height: 75px; margin: 0 auto 20px; background: rgba(255,255,255,0.05); padding: 12px; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: inset 0 0 20px rgba(255,255,255,0.02); }
+        /* Logo dipertahankan sesuai permintaan */
+        .logo-box img { width: 100%; height: 100%; object-fit: contain; }
+        
+        .auth-container h2 { color: var(--text-light); margin-bottom: 5px; font-weight: 800; font-size: 1.8rem; letter-spacing: -0.5px; }
+        .auth-container p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 35px; font-weight: 400; }
+        
+        /* --- FORM ELEMENTS --- */
+        .form-group { margin-bottom: 20px; position: relative; width: 100%; text-align: left;}
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;}
+        
+        .input-wrapper { position: relative; }
+        .input-wrapper i.icon-left { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 1.1rem; transition: var(--transition);}
+        
+        .form-group input { 
+            width: 100%; padding: 16px 45px 16px 48px; border: 1px solid rgba(255,255,255,0.15); 
+            border-radius: 16px; outline: none; transition: var(--transition); font-size: 1.05rem; 
+            background: rgba(0,0,0,0.2); font-weight: 500; color: var(--text-light); letter-spacing: 0.5px;
+        }
+        .form-group input::placeholder { color: #475569; font-weight: 400; }
+        
+        /* Efek Focus yang Elegan */
+        .form-group input:focus { border-color: var(--admin-accent); background: rgba(0,0,0,0.4); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+        .form-group input:focus + i.icon-left, .form-group input:not(:placeholder-shown) + i.icon-left { color: var(--admin-accent); }
+        
+        .icon-right { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 1.1rem; cursor: pointer; transition: var(--transition); padding: 5px;}
+        .icon-right:hover { color: var(--text-light); }
+        
+        /* --- SUBMIT BUTTON --- */
+        .btn-submit { 
+            width: 100%; padding: 18px; background: linear-gradient(135deg, var(--admin-accent), #2563eb); 
+            color: white; border: none; border-radius: 16px; font-size: 1.1rem; font-weight: 800; 
+            cursor: pointer; transition: var(--transition); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-submit:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4); background: linear-gradient(135deg, #4f46e5, var(--admin-accent)); }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .security-note { margin-top: 25px; font-size: 0.75rem; color: #475569; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;}
+
+        /* --- TOAST NOTIFICATION KAPSUL --- */
+        .toast-container { position: fixed; top: 25px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #ffffff; padding: 12px 20px; border-radius: 100px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); display: flex; align-items: center; gap: 10px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; min-width: max-content; }
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.1rem; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; color: white;}
+        .toast-icon.success { background: var(--success-color); }
+        .toast-icon.error { background: var(--error-color); }
+        .toast-message { font-weight: 700; font-size: 0.9rem; color: #0f172a; padding-right: 5px;}
+
+        /* Animasi */
+        .spinner { width: 22px; height: 22px; border: 3px solid rgba(255,255,255,0.2); border-top: 3px solid white; border-radius: 50%; animation: spin 0.8s cubic-bezier(0.5, 0, 0.5, 1) infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Responsif */
+        @media (max-width: 400px) {
+            .auth-container { padding: 35px 25px; border-radius: 24px; }
+            .auth-container h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message"></span>
+    </div>
+
+    <div class="auth-container">
+        <div class="admin-badge">RESTRICTED</div>
+        
+        <div class="logo-box">
+            <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" alt="Logo">
+        </div>
+        
+        <h2>Admin Area</h2>
+        <p>Akses khusus sistem manajemen</p>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Username Akses</label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" required placeholder="Ketik ID Admin Anda">
+                    <i class="fas fa-shield-alt icon-left"></i>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Security Key</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" required placeholder="••••••••••••">
+                    <i class="fas fa-key icon-left"></i>
+                    <i class="far fa-eye-slash icon-right" id="togglePassword" onclick="togglePass()"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnLogin">
+                <div id="btnContent" style="display:flex; align-items:center; gap:10px;">
+                    Otorisasi <i class="fas fa-fingerprint"></i>
+                </div>
+            </button>
+        </form>
+        
+        <div class="security-note">
+            <i class="fas fa-lock" style="color:var(--admin-accent)"></i> End-to-end encrypted session
+        </div>
+    </div>
+
+    <script>
+        // --- FUNGSI TOAST MELAYANG ELEGAN ---
+        function showToast(message, type) {
+            const toast = document.getElementById('toastNotification');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toast.className = 'toast-container';
+            toastIcon.className = 'toast-icon';
+            
+            if (type === 'success') {
+                toastIcon.classList.add('success');
+                toastIcon.innerHTML = '<i class="fas fa-check" style="font-size:0.6rem;"></i>';
+            } else {
+                toastIcon.classList.add('error');
+                toastIcon.innerHTML = '<i class="fas fa-times" style="font-size:0.6rem;"></i>';
+            }
+
+            toastMessage.innerText = message;
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        // --- TOGGLE SHOW/HIDE PASSWORD ---
+        function togglePass() {
+            const passInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('togglePassword');
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+                eyeIcon.style.color = 'var(--admin-accent)';
+            } else {
+                passInput.type = "password";
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+                eyeIcon.style.color = '#64748b';
+            }
+        }
+
+        // --- LOGIKA LOGIN ADMIN ---
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('btnLogin');
+            const btnContent = document.getElementById('btnContent');
+            
+            btn.disabled = true;
+            btnContent.innerHTML = `<div class="spinner"></div> Mengenkripsi...`;
+
+            const data = {
+                username: document.getElementById('username').value,
+                password: document.getElementById('password').value
+            };
+
+            fetch('/api/admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(res => {
+                if(res.success) {
+                    showToast('Otorisasi berhasil. Membuka panel...', 'success');
+                    
+                    // Simpan token admin ke localStorage
+                    localStorage.setItem('admin_wn_token', res.token);
+                    
+                    setTimeout(() => { 
+                        window.location.href = '/admin/index.html'; 
+                    }, 1200);
+                } else {
+                    showToast(res.message || 'Kredensial ditolak', 'error');
+                    btn.disabled = false;
+                    btnContent.innerHTML = `Otorisasi <i class="fas fa-fingerprint"></i>`;
+                }
+            })
+            .catch(err => {
+                showToast('Koneksi server gagal', 'error');
+                btn.disabled = false;
+                btnContent.innerHTML = `Otorisasi <i class="fas fa-fingerprint"></i>`;
+            });
+        });
+    </script>
+</body>
+</html>

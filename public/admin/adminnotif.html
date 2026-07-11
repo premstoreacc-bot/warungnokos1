@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kelola Notifikasi · Admin WarungNokos</title>
+    <link rel="icon" href="https://files.catbox.moe/281krs.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=JetBrains+Mono:wght@700;900&display=swap');
+
+        /* NEO-BRUTALISM COLOR PALETTE & VARIABLES */
+        :root { 
+            --bg-color: #F6F5F2; 
+            --card-bg: #FFFFFF; 
+            --text-main: #000000; 
+            --text-muted: #333333;
+            --primary: #FFDE59; 
+            --secondary: #3B82F6; 
+            --success: #00E676; 
+            --error: #FF3B30; 
+            --warning: #FF9F0A; 
+            --border-color: #000000;
+            --border-width: 3px;
+            --brutal-shadow: 4px 4px 0px #000000;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; width: 100vw; min-height: 100vh; overflow-x: hidden; }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); border-left: var(--border-width) solid var(--border-color); }
+        ::-webkit-scrollbar-thumb { background: var(--text-main); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; background: var(--card-bg); border-right: var(--border-width) solid var(--border-color); height: 100vh; position: fixed; top: 0; left: 0; z-index: 100; transition: var(--transition); display: flex; flex-direction: column;}
+        .sb-header { padding: 25px 20px; border-bottom: var(--border-width) solid var(--border-color); display: flex; align-items: center; gap: 12px; background: var(--primary);}
+        .sb-header img { width: 40px; height: 40px; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px var(--border-color); object-fit: cover;}
+        .sb-header div { font-weight: 900; font-size: 1.2rem; color: var(--text-main); line-height: 1.2; text-transform: uppercase;}
+        .sb-header div span { display: block; font-size: 0.75rem; color: var(--text-main); font-weight: 700;}
+        
+        .sidebar-menu { padding: 20px 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; list-style: none;}
+        .sidebar-menu li { width: 100%; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-main); text-decoration: none; font-weight: 700; font-size: 0.95rem; border-radius: 8px; border: 2px solid transparent; transition: var(--transition);}
+        .sidebar-menu a:hover { background: var(--primary); border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a.active { background: var(--secondary); color: white; border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a i { font-size: 1.2rem; width: 22px; text-align: center; }
+
+        /* MOBILE HEADER */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--primary); border-bottom: var(--border-width) solid var(--border-color); z-index: 90; align-items: center; justify-content: space-between; padding: 0 20px;}
+        .menu-btn { background: var(--card-bg); border: 2px solid var(--border-color); padding: 8px 12px; box-shadow: 2px 2px 0px var(--border-color); font-size: 1.2rem; color: var(--text-main); cursor: pointer; border-radius: 6px; font-weight: 900;}
+        .menu-btn:active { box-shadow: 0px 0px 0px var(--border-color); transform: translate(2px, 2px); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99; opacity: 0; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: 280px; flex: 1; padding: 30px 40px; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; background: var(--bg-color);}
+        .page-title { font-size: 2.5rem; font-weight: 900; color: var(--text-main); letter-spacing: -1px; margin-bottom: 30px; text-transform: uppercase; text-shadow: 2px 2px 0px var(--primary);}
+
+        /* GRID LAYOUT FOR NOTIFICATIONS */
+        .notif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+        
+        /* CARD STYLES */
+        .brutal-card { background: var(--card-bg); border: var(--border-width) solid var(--border-color); border-radius: 12px; padding: 25px; box-shadow: var(--brutal-shadow); }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px dashed var(--border-color); padding-bottom: 15px;}
+        .card-title { font-size: 1.2rem; font-weight: 900; text-transform: uppercase; display: flex; align-items: center; gap: 10px;}
+        
+        /* FORM INPUTS */
+        .form-group { margin-bottom: 20px; }
+        .form-input { width: 100%; padding: 15px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 0.95rem; font-weight: 700; background: var(--bg-color); color: var(--text-main); transition: var(--transition); outline: none; box-shadow: 2px 2px 0px var(--border-color);}
+        .form-input:focus { background: #fff; transform: translate(-2px, -2px); box-shadow: 4px 4px 0px var(--border-color); }
+        textarea.form-input { resize: vertical; min-height: 120px; font-weight: 500;}
+
+        /* BUTTON */
+        .btn-submit { width: 100%; background: var(--secondary); color: white; border: 2px solid var(--border-color); padding: 15px; border-radius: 8px; font-weight: 900; font-size: 1.1rem; cursor: pointer; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 4px 4px 0px var(--border-color); text-transform: uppercase;}
+        .btn-submit:hover { background: #2563eb; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--border-color); }
+        .btn-submit:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px var(--border-color); }
+
+        /* LIST NOTIFIKASI */
+        .notif-count { background: var(--primary); padding: 4px 10px; border-radius: 6px; border: 2px solid var(--border-color); font-weight: 900; font-size: 0.9rem; }
+        .notif-list { display: flex; flex-direction: column; gap: 15px; max-height: 500px; overflow-y: auto; padding-right: 5px;}
+        
+        .notif-item { background: var(--bg-color); border: 2px solid var(--border-color); padding: 15px; border-radius: 8px; box-shadow: 2px 2px 0px var(--border-color); display: flex; justify-content: space-between; align-items: flex-start; transition: var(--transition); gap: 15px;}
+        .notif-item:hover { background: #fff; transform: translate(-2px, -2px); box-shadow: 4px 4px 0px var(--border-color); }
+        
+        .notif-content { flex: 1; overflow: hidden;}
+        .notif-title { font-size: 0.85rem; font-weight: 900; color: var(--secondary); text-transform: uppercase; margin-bottom: 5px; display: block;}
+        .notif-text { font-size: 0.95rem; font-weight: 500; color: var(--text-main); word-wrap: break-word;}
+        
+        .btn-delete { background: var(--error); color: white; border: 2px solid var(--border-color); width: 35px; height: 35px; border-radius: 6px; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: var(--transition); box-shadow: 2px 2px 0px var(--border-color); flex-shrink: 0;}
+        .btn-delete:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px var(--border-color); }
+
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-main); font-weight: 900; text-transform: uppercase; border: 2px dashed var(--border-color); border-radius: 8px; background: var(--bg-color);}
+
+        /* --- TOAST COSTUM NEO-BRUTALISM --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-150px); background: var(--card-bg); padding: 15px 25px; border-radius: 8px; box-shadow: 6px 6px 0px var(--border-color); display: flex; align-items: center; gap: 15px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); min-width: 300px; justify-content: center; border: var(--border-width) solid var(--border-color);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.8rem; }
+        .toast-message { font-weight: 900; font-size: 1rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
+
+        @media (max-width: 1024px) {
+            .notif-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { left: -300px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .mobile-overlay.active { display: block; visibility: visible; }
+            .main-content { margin-left: 0; padding: 100px 20px 30px 20px;}
+            .page-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message">Pesan</span>
+    </div>
+
+    <header class="mobile-header">
+        <div style="font-weight:900; font-size:1.3rem; color:var(--text-main); text-transform:uppercase; letter-spacing:1px;"><i class="fas fa-bullhorn"></i> Broadcast Pusat</div>
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-header">
+            <img src="https://files.catbox.moe/281krs.jpg" alt="Logo">
+            <div>WarungNokos<span>Panel Master</span></div>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li><a href="/admin/index.html"><i class="fas fa-chart-pie"></i> Dashboard Utama</a></li>
+            <li><a href="/admin/ppob"><i class="fas fa-bolt"></i> Transaksi PPOB</a></li>
+            <li><a href="/admin/laporan"><i class="fas fa-chart-bar"></i> Laporan Profit</a></li>
+            <li><a href="/admin/adminnotif.html" class="active"><i class="fas fa-bullhorn"></i> Pengumuman Web</a></li>
+            <li><a href="/admin/notifemail.html"><i class="fas fa-envelope-open-text"></i> Broadcast Email</a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i> Kelola Pengguna</a></li>
+            <li><a href="/admin/addadmin.html"><i class="fas fa-user-plus"></i> Kelola Admin Ke-2</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="page-title">Broadcast Sistem</h1>
+
+        <div class="notif-grid">
+            
+            <!-- FORM TAMBAH PENGUMUMAN TEKS -->
+            <div class="brutal-card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-comment-dots" style="color: var(--secondary);"></i> Kirim Pesan Baru</div>
+                </div>
+                
+                <div class="form-group">
+                    <input type="text" id="textTitle" class="form-input" placeholder="Judul Pengumuman (Misal: Info Server)">
+                </div>
+                
+                <div class="form-group">
+                    <textarea id="textMsg" class="form-input" placeholder="Tulis isi pesan atau pemberitahuan untuk pengguna di sini..."></textarea>
+                </div>
+                
+                <button onclick="addTextNotif()" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Publikasikan
+                </button>
+            </div>
+
+            <!-- RIWAYAT PENGUMUMAN TEKS -->
+            <div class="brutal-card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-list-ul" style="color: var(--warning);"></i> Riwayat Pesan</div>
+                    <div class="notif-count" id="textCount">0</div>
+                </div>
+                
+                <div id="textList" class="notif-list">
+                    <div class="empty-state"><i class="fas fa-spinner fa-spin" style="font-size:2rem; margin-bottom:10px;"></i><br>Memuat Data...</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const token = localStorage.getItem('admin_wn_token') || localStorage.getItem('wn_token');
+        if (!token) window.location.href = '/admin/login';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadNotifs();
+        });
+
+        // --- UI UTILS ---
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('mobileOverlay').classList.toggle('active'); 
+        }
+
+        function showToast(msg, type) {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            
+            if(type === 'success' || type === 'info') {
+                toast.style.background = 'var(--primary)';
+                toast.style.color = 'var(--text-main)';
+                icon.innerHTML = '<i class="fas fa-check-square"></i>';
+            } else if (type === 'warning') {
+                toast.style.background = 'var(--warning)';
+                toast.style.color = 'var(--text-main)';
+                icon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+            } else {
+                toast.style.background = 'var(--error)';
+                toast.style.color = 'white';
+                icon.innerHTML = '<i class="fas fa-times-circle"></i>';
+            }
+            
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => { toast.style.background = 'var(--card-bg)'; toast.style.color = 'var(--text-main)';}, 500);
+            }, 3000);
+        }
+
+        // --- FETCH DATA NOTIFIKASI TEKS SAJA ---
+        async function loadNotifs() {
+            const textList = document.getElementById('textList');
+            
+            try {
+                const res = await fetch('/api/admin/notifications', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                const data = json.data || [];
+                
+                textList.innerHTML = '';
+                let tCount = 0;
+
+                // Mem-filter dan hanya menampilkan pengumuman teks (mengabaikan URL gambar jika masih ada sisa di database)
+                data.forEach(n => {
+                    const isImage = /\.(jpeg|jpg|gif|png|webp)$/i.test(n.message);
+                    if (!isImage) {
+                        tCount++;
+                        textList.innerHTML += `
+                            <div class="notif-item">
+                                <div class="notif-content">
+                                    <span class="notif-title">${n.title || 'Informasi'}</span>
+                                    <p class="notif-text">${n.message}</p>
+                                </div>
+                                <button onclick="hapus('${n._id}')" class="btn-delete" title="Hapus Notifikasi">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        `;
+                    }
+                });
+
+                document.getElementById('textCount').innerText = tCount;
+
+                if(tCount === 0) {
+                    textList.innerHTML = '<div class="empty-state"><i class="fas fa-box-open" style="font-size:2.5rem; margin-bottom:10px;"></i><br>Belum ada pengumuman teks</div>';
+                }
+            } catch(e) { 
+                textList.innerHTML = '<div class="empty-state" style="color:var(--error); border-color:var(--error);"><i class="fas fa-exclamation-triangle" style="font-size:2rem; margin-bottom:10px;"></i><br>Gagal memuat data</div>';
+            }
+        }
+
+        // --- TAMBAH NOTIFIKASI TEKS ---
+        async function addTextNotif() {
+            const title = document.getElementById('textTitle').value.trim() || 'Info Server';
+            const msg = document.getElementById('textMsg').value.trim();
+            
+            if(!msg) return showToast('Pesan teks wajib diisi!', 'warning');
+            
+            const isImage = /\.(jpeg|jpg|gif|png|webp)$/i.test(msg);
+            if(isImage) return showToast('Tolong masukkan teks biasa, bukan link gambar!', 'warning');
+            
+            try {
+                const res = await fetch('/api/admin/notifications', {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}` 
+                    },
+                    body: JSON.stringify({ title: title, message: msg, category: 'info', icon: '📢' })
+                });
+                
+                const json = await res.json();
+                
+                if (res.ok || json.success) {
+                    document.getElementById('textTitle').value = '';
+                    document.getElementById('textMsg').value = '';
+                    showToast('Pengumuman berhasil disiarkan!', 'success');
+                    loadNotifs();
+                } else {
+                    showToast('Gagal mengirim pesan', 'error');
+                }
+            } catch (e) {
+                showToast('Error koneksi ke server', 'error');
+            }
+        }
+
+        // --- HAPUS NOTIFIKASI ---
+        async function hapus(id) {
+            const konfirmasi = confirm("Yakin ingin menghapus pengumuman ini secara permanen?");
+            if (!konfirmasi) return;
+
+            try {
+                const res = await fetch('/api/admin/notifications/' + id, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                
+                if (res.ok) {
+                    showToast('Pengumuman terhapus!', 'success');
+                    loadNotifs();
+                } else {
+                    showToast('Gagal menghapus data', 'error');
+                }
+            } catch (e) {
+                showToast('Error koneksi ke server', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

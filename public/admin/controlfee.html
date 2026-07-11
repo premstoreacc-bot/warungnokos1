@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Control Fee & Markup · Admin WarungNokos</title>
+    <link rel="icon" href="https://upload-image-ten.vercel.app/1c0cce.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root { 
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; width: 100vw; min-height: 100vh; overflow-x: hidden; }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* --- SIDEBAR --- */
+        .sidebar { width: 280px; background: var(--card-bg); border-right: 1px solid var(--border-color); height: 100vh; position: fixed; top: 0; left: 0; z-index: 100; transition: var(--transition); display: flex; flex-direction: column;}
+        .sb-header { padding: 25px 20px; border-bottom: 1px dashed var(--border-color); display: flex; align-items: center; gap: 12px; }
+        .sb-header img { width: 35px; border-radius: 10px; }
+        .sb-header div { font-weight: 900; font-size: 1.2rem; color: var(--primary); line-height: 1.2;}
+        .sb-header div span { display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600;}
+        
+        .sb-menu { padding: 20px 15px; display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto;}
+        .sb-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; border-radius: 12px; transition: var(--transition);}
+        .sb-menu a:hover { color: var(--primary); background: rgba(59,130,246,0.05); }
+        .sb-menu a.active { background: rgba(59,130,246,0.1); color: var(--primary); font-weight: 800;}
+        .sb-menu a i { font-size: 1.1rem; width: 22px; text-align: center; }
+
+        /* --- MOBILE HEADER --- */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--card-bg); border-bottom: 1px solid var(--border-color); z-index: 90; align-items: center; justify-content: space-between; padding: 0 20px;}
+        .menu-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-main); cursor: pointer; }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(2px); z-index: 99; opacity: 0; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* --- MAIN CONTENT --- */
+        .main-content { margin-left: 280px; flex: 1; padding: 40px; display: flex; flex-direction: column; align-items: center; overflow-y: auto; height: 100vh;}
+        .page-header { width: 100%; max-width: 600px; margin-bottom: 30px; text-align: center;}
+        .page-title { font-size: 2rem; font-weight: 900; color: var(--text-main); letter-spacing: -0.5px;}
+        .page-desc { color: var(--text-muted); font-weight: 500; font-size: 1rem; margin-top: 5px;}
+
+        .grid-container { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 600px; padding-bottom: 50px;}
+
+        .admin-card { background: var(--card-bg); width: 100%; border-radius: 24px; box-shadow: var(--glass-shadow); border: 1px solid var(--border-color); padding: 35px 30px; transition: var(--transition); position: relative; overflow: hidden;}
+        .card-label { font-size: 1.2rem; font-weight: 900; color: var(--text-main); display: flex; align-items: center; gap: 10px; margin-bottom: 25px; border-bottom: 2px dashed var(--border-color); padding-bottom: 15px;}
+        .card-label i { color: var(--primary); background: rgba(59, 130, 246, 0.1); padding: 8px; border-radius: 10px; font-size: 1.1rem;}
+
+        /* FORM INPUT FEE */
+        .form-section { display: none; }
+        .input-group { position: relative; margin-bottom: 25px; }
+        .input-group label { display: block; font-weight: 800; font-size: 0.95rem; margin-bottom: 10px; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
+        .input-wrapper { display: flex; align-items: center; position: relative; }
+        .input-wrapper input { width: 100%; padding: 18px 60px 18px 20px; font-size: 2rem; font-weight: 900; color: var(--primary); border: 2px dashed var(--border-color); border-radius: 18px; outline: none; transition: var(--transition); text-align: center; background: var(--bg-color);}
+        .input-wrapper input:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);}
+        
+        /* Modifikasi Posisi Suffix & Prefix agar Rapi */
+        .suffix-percent { position: absolute; right: 25px; font-size: 2rem; font-weight: 900; color: var(--text-muted); }
+        .prefix-rp { position: absolute; left: 25px; font-size: 1.5rem; font-weight: 900; color: var(--text-muted); }
+        
+        /* PREVIEW BOX */
+        .preview-box { background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 25px; }
+        .preview-title { font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;}
+        .preview-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.95rem; font-weight: 600; color: var(--text-main);}
+        .preview-row.result { border-top: 2px dashed var(--border-color); padding-top: 15px; margin-top: 5px; font-size: 1.1rem; color: var(--primary); font-weight: 900;}
+
+        /* BUTTONS */
+        .btn-save { width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 16px; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: var(--transition); box-shadow: 0 8px 20px rgba(59,130,246,0.25); display: flex; justify-content: center; align-items: center; gap: 10px;}
+        .btn-save:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* ACTIVE FEE LIST */
+        .active-section { display: none; }
+        .fee-item { background: linear-gradient(135deg, rgba(59,130,246,0.05), rgba(59,130,246,0.15)); border: 2px solid var(--primary); border-radius: 20px; padding: 25px; display: flex; justify-content: space-between; align-items: center; position: relative; overflow: hidden; margin-bottom: 15px;}
+        .fee-item::before { content: '\f023'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: -20px; bottom: -20px; font-size: 8rem; color: rgba(59,130,246,0.05); transform: rotate(-15deg); pointer-events: none;}
+        .fee-info h3 { font-size: 0.9rem; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 5px;}
+        .fee-info .fee-value { font-size: 3rem; font-weight: 900; color: var(--text-main); line-height: 1;}
+        
+        .btn-delete { background: var(--card-bg); color: var(--error); border: 2px solid rgba(239,68,68,0.2); width: 55px; height: 55px; border-radius: 16px; font-size: 1.4rem; cursor: pointer; transition: var(--transition); display: flex; justify-content: center; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); z-index: 2;}
+        .btn-delete:hover { background: var(--error); color: white; border-color: var(--error); transform: scale(1.05) rotate(5deg);}
+
+        .info-box { padding: 15px; background: rgba(245,158,11,0.1); border-left: 4px solid var(--warning); border-radius: 12px; font-size: 0.85rem; font-weight: 600; color: var(--text-main); line-height: 1.5; margin-top: 15px;}
+
+        /* --- MODAL (POP UP TENGAH) --- */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content { background: var(--card-bg); width: 90%; max-width: 360px; border-radius: 24px; padding: 35px 30px; text-align: center; transform: scale(0.9); transition: var(--transition); box-shadow: 0 20px 40px rgba(0,0,0,0.2);}
+        .modal.active .modal-content { transform: scale(1); }
+        .modal-icon { font-size: 3.5rem; color: var(--error); margin-bottom: 15px; }
+        .modal-title { font-size: 1.4rem; font-weight: 900; color: var(--text-main); margin-bottom: 10px; }
+        .modal-desc { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 30px; font-weight: 500; line-height: 1.5; }
+        .modal-actions { display: flex; gap: 12px; }
+        .btn-modal-cancel { flex: 1; padding: 14px; border-radius: 14px; font-weight: 800; cursor: pointer; background: var(--bg-color); border: 2px solid var(--border-color); color: var(--text-main); transition: var(--transition); }
+        .btn-modal-cancel:hover { border-color: var(--text-muted); }
+        .btn-modal-confirm { flex: 1; padding: 14px; border-radius: 14px; font-weight: 800; cursor: pointer; background: var(--error); border: none; color: white; transition: var(--transition); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); }
+        .btn-modal-confirm:hover { background: #dc2626; transform: translateY(-2px); }
+
+        /* --- TOAST NOTIFIKASI --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--card-bg); padding: 15px 25px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); min-width: 300px; justify-content: center; border: 1px solid var(--border-color);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.5rem; }
+        .toast-message { font-weight: 800; font-size: 0.95rem; color: var(--text-main); }
+
+        @media (max-width: 768px) {
+            .sidebar { left: -300px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .mobile-overlay.active { display: block; visibility: visible; }
+            .main-content { margin-left: 0; padding: 100px 20px 40px 20px; height: auto;}
+            .page-title { font-size: 1.6rem; }
+            .input-wrapper input { padding: 18px 40px 18px 20px;}
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message">Pesan</span>
+    </div>
+
+    <header class="mobile-header">
+        <div style="font-weight:900; font-size:1.2rem; color:var(--primary);"><i class="fas fa-percent"></i> Control Fee</div>
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-header">
+            <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" alt="Logo">
+            <div>WarungNokos<span>Panel Master</span></div>
+        </div>
+        <div class="sb-menu">
+            <a href="/admin/utama"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <a href="/admin/users"><i class="fas fa-users"></i> Kelola Users</a>
+            <a href="/admin/ppob"><i class="fas fa-store"></i> PPOB Saldo</a>
+            <a href="/admin/laporan"><i class="fas fa-file-invoice-dollar"></i> Laporan Keuangan</a>
+            <a href="/admin/controlfee" class="active"><i class="fas fa-percent"></i> Control Fee</a>
+            <a href="/admin/adminnotif"><i class="fas fa-bullhorn"></i> Buat Pengumuman</a>
+            <a href="/admin/activities"><i class="fas fa-history"></i> Log Aktivitas</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-header">
+            <h1 class="page-title">Sistem Markup & Fee</h1>
+            <p class="page-desc">Atur biaya admin layanan secara terpusat. OTP menggunakan Persen (%), Deposit menggunakan Rupiah (Rp).</p>
+        </div>
+
+        <div class="grid-container">
+            
+            <div class="admin-card">
+                <div class="card-label"><i class="fas fa-comment-sms"></i> Keuntungan Layanan OTP</div>
+                
+                <div id="formSectionOtp" class="form-section">
+                    <div class="input-group">
+                        <label>Persentase Profit (%)</label>
+                        <div class="input-wrapper">
+                            <input type="number" id="inputFeeOtp" placeholder="0" min="0" max="1000" oninput="updatePreviewOtp()">
+                            <span class="suffix-percent">%</span>
+                        </div>
+                        <p style="font-size:0.8rem; color:var(--text-muted); font-weight:600; margin-top:8px; text-align:center;"><i class="fas fa-info-circle"></i> Harga modal provider akan dikalikan persenan ini.</p>
+                    </div>
+
+                    <div class="preview-box">
+                        <div class="preview-title"><i class="fas fa-calculator"></i> Simulasi (Contoh Modal Rp 3.000)</div>
+                        <div class="preview-row">
+                            <span>Markup Profit Admin (<span id="prevPercentOtp">0</span>%):</span>
+                            <span id="prevProfitOtp" style="color:var(--success);">+ Rp 0</span>
+                        </div>
+                        <div class="preview-row result">
+                            <span>Harga Tampil di User:</span>
+                            <span id="prevTotalOtp">Rp 3.000</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-save" onclick="saveFee('otp')" id="btnSaveOtp">
+                        <i class="fas fa-save"></i> Simpan Markup OTP
+                    </button>
+                </div>
+
+                <div id="activeSectionOtp" class="active-section">
+                    <div class="fee-item">
+                        <div class="fee-info">
+                            <h3>Markup OTP Aktif</h3>
+                            <div class="fee-value"><span id="activeFeeValueOtp">0</span>%</div>
+                        </div>
+                        <button class="btn-delete" onclick="openModal('otp')" title="Hapus & Ganti">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                    <div class="info-box"><i class="fas fa-exclamation-triangle"></i> Hapus terlebih dahulu untuk mengganti persentase baru.</div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <div class="card-label"><i class="fas fa-wallet" style="color: #a855f7; background: rgba(168,85,247,0.1);"></i> Biaya Admin Deposit</div>
+                
+                <div id="formSectionDepo" class="form-section">
+                    <div class="input-group">
+                        <label>Nominal Rupiah (Rp)</label>
+                        <div class="input-wrapper">
+                            <span class="prefix-rp">Rp</span>
+                            <input type="number" id="inputFeeDepo" placeholder="0" min="0" oninput="updatePreviewDepo()" style="padding-left:65px; padding-right:20px;">
+                        </div>
+                        <p style="font-size:0.8rem; color:var(--text-muted); font-weight:600; margin-top:8px; text-align:center;"><i class="fas fa-info-circle"></i> Tambahan biaya flat per transaksi deposit.</p>
+                    </div>
+
+                    <div class="preview-box">
+                        <div class="preview-title"><i class="fas fa-calculator"></i> Simulasi (Contoh Top Up Rp 50.000)</div>
+                        <div class="preview-row">
+                            <span>Biaya Layanan/Profit Admin:</span>
+                            <span id="prevProfitDepo" style="color:var(--success);">+ Rp 0</span>
+                        </div>
+                        <div class="preview-row result">
+                            <span>Total Bayar QRIS/USDT:</span>
+                            <span id="prevTotalDepo">Rp 50.000</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-save" onclick="saveFee('deposit')" id="btnSaveDepo" style="background:var(--success);">
+                        <i class="fas fa-save"></i> Simpan Biaya Deposit
+                    </button>
+                </div>
+
+                <div id="activeSectionDepo" class="active-section">
+                    <div class="fee-item" style="border-color:var(--success); background:linear-gradient(135deg, rgba(16,185,129,0.05), rgba(16,185,129,0.15));">
+                        <div class="fee-info">
+                            <h3 style="color:var(--success);">Fee Deposit Aktif</h3>
+                            <div class="fee-value" style="font-size:2.5rem;">Rp <span id="activeFeeValueDepo">0</span></div>
+                        </div>
+                        <button class="btn-delete" onclick="openModal('deposit')" title="Hapus & Ganti">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                    <div class="info-box"><i class="fas fa-exclamation-triangle"></i> Hapus terlebih dahulu untuk mengganti nominal baru.</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-icon"><i class="fas fa-exclamation-circle"></i></div>
+            <div class="modal-title">Hapus Fee Aktif?</div>
+            <div class="modal-desc">Nilai akan di-reset ke 0. Anda bisa memasukkan fee yang baru setelahnya.</div>
+            <div class="modal-actions">
+                <button class="btn-modal-cancel" onclick="closeModal()">Batal</button>
+                <button class="btn-modal-confirm" onclick="deleteFee()" id="btnConfirmDelete">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('admin_wn_token'); 
+        if (!token) window.location.href = '/admin/login';
+
+        let deleteTarget = ''; // Menyimpan tipe mana yang mau dihapus (otp / deposit)
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadCurrentFee();
+        });
+
+        // --- UI UTILS ---
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('mobileOverlay').classList.toggle('active'); 
+        }
+
+        function showToast(msg, type) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            
+            if(type === 'success') {
+                toast.style.borderBottom = '4px solid var(--success)';
+                icon.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success);"></i>';
+            } else {
+                toast.style.borderBottom = '4px solid var(--error)';
+                icon.innerHTML = '<i class="fas fa-times-circle" style="color:var(--error);"></i>';
+            }
+            
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function openModal(type) { 
+            deleteTarget = type;
+            document.getElementById('deleteModal').classList.add('active'); 
+        }
+        function closeModal() { document.getElementById('deleteModal').classList.remove('active'); }
+
+        // --- CORE LOGIC ---
+        async function loadCurrentFee() {
+            try {
+                const res = await fetch('/api/admin/fee-settings', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+
+                if (json.success) {
+                    const otpFee = json.data.otp_markup_percent || 0;
+                    const depoFee = json.data.deposit_admin_fee || 0;
+                    
+                    // Render OTP Section
+                    if (otpFee > 0) {
+                        document.getElementById('formSectionOtp').style.display = 'none';
+                        document.getElementById('activeSectionOtp').style.display = 'block';
+                        document.getElementById('activeFeeValueOtp').innerText = otpFee;
+                    } else {
+                        document.getElementById('activeSectionOtp').style.display = 'none';
+                        document.getElementById('formSectionOtp').style.display = 'block';
+                        document.getElementById('inputFeeOtp').value = '';
+                        updatePreviewOtp(); 
+                    }
+
+                    // Render Deposit Section
+                    if (depoFee > 0) {
+                        document.getElementById('formSectionDepo').style.display = 'none';
+                        document.getElementById('activeSectionDepo').style.display = 'block';
+                        document.getElementById('activeFeeValueDepo').innerText = depoFee.toLocaleString('id-ID');
+                    } else {
+                        document.getElementById('activeSectionDepo').style.display = 'none';
+                        document.getElementById('formSectionDepo').style.display = 'block';
+                        document.getElementById('inputFeeDepo').value = '';
+                        updatePreviewDepo(); 
+                    }
+                } else {
+                    showToast(json.message || "Gagal memuat data", "error");
+                }
+            } catch (err) {
+                showToast("Sesi kedaluwarsa. Silakan login ulang.", "error");
+            }
+        }
+
+        function updatePreviewOtp() {
+            let val = parseInt(document.getElementById('inputFeeOtp').value) || 0;
+            if (val < 0) val = 0;
+
+            const modalSample = 3000;
+            const profit = Math.ceil(modalSample * (val / 100));
+            const finalPrice = modalSample + profit;
+
+            document.getElementById('prevPercentOtp').innerText = val;
+            document.getElementById('prevProfitOtp').innerText = `+ Rp ${profit.toLocaleString('id-ID')}`;
+            document.getElementById('prevTotalOtp').innerText = `Rp ${finalPrice.toLocaleString('id-ID')}`;
+        }
+
+        function updatePreviewDepo() {
+            let val = parseInt(document.getElementById('inputFeeDepo').value) || 0;
+            if (val < 0) val = 0;
+
+            const modalSample = 50000;
+            const finalPrice = modalSample + val;
+
+            document.getElementById('prevProfitDepo').innerText = `+ Rp ${val.toLocaleString('id-ID')}`;
+            document.getElementById('prevTotalDepo').innerText = `Rp ${finalPrice.toLocaleString('id-ID')}`;
+        }
+
+        async function saveFee(type) {
+            let payload = {};
+            let btnId = '';
+
+            if (type === 'otp') {
+                const inputVal = parseInt(document.getElementById('inputFeeOtp').value);
+                if (isNaN(inputVal) || inputVal <= 0) { showToast("Masukkan persenan valid!", "error"); return; }
+                payload = { otp_markup_percent: inputVal };
+                btnId = 'btnSaveOtp';
+            } else if (type === 'deposit') {
+                const inputVal = parseInt(document.getElementById('inputFeeDepo').value);
+                if (isNaN(inputVal) || inputVal <= 0) { showToast("Masukkan nominal valid!", "error"); return; }
+                payload = { deposit_admin_fee: inputVal };
+                btnId = 'btnSaveDepo';
+            }
+
+            const btn = document.getElementById(btnId);
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Menyimpan...`;
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/admin/fee-settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+
+                if (json.success) {
+                    showToast("Berhasil diterapkan!", "success");
+                    setTimeout(() => {
+                        loadCurrentFee(); 
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                    }, 500);
+                } else {
+                    showToast(json.message, "error");
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                showToast("Terjadi kesalahan sistem", "error");
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function deleteFee() {
+            const btn = document.getElementById('btnConfirmDelete');
+            btn.innerHTML = `Menghapus...`;
+            btn.disabled = true;
+
+            let payload = {};
+            if (deleteTarget === 'otp') payload = { otp_markup_percent: 0 };
+            else if (deleteTarget === 'deposit') payload = { deposit_admin_fee: 0 };
+
+            try {
+                const res = await fetch('/api/admin/fee-settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+
+                if (json.success) {
+                    showToast("Fee berhasil dihapus!", "success");
+                    closeModal();
+                    setTimeout(() => {
+                        loadCurrentFee(); 
+                        btn.innerHTML = `Ya, Hapus`;
+                        btn.disabled = false;
+                    }, 500);
+                } else {
+                    showToast(json.message, "error");
+                    btn.innerHTML = `Ya, Hapus`;
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                showToast("Terjadi kesalahan sistem", "error");
+                btn.innerHTML = `Ya, Hapus`;
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>

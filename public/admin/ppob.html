@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PPOB Admin · WarungNokos</title>
+    <link rel="icon" href="https://files.catbox.moe/281krs.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=JetBrains+Mono:wght@700&display=swap');
+
+        /* NEO-BRUTALISM COLOR PALETTE & VARIABLES */
+        :root { 
+            --bg-color: #F6F5F2; 
+            --card-bg: #FFFFFF; 
+            --text-main: #000000; 
+            --text-muted: #333333;
+            --primary: #FFDE59; 
+            --secondary: #3B82F6; 
+            --success: #00E676; 
+            --error: #FF3B30; 
+            --warning: #FF9F0A; 
+            --border-color: #000000;
+            --border-width: 3px;
+            --brutal-shadow: 4px 4px 0px #000000;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; width: 100vw; min-height: 100vh; overflow-x: hidden; }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); border-left: var(--border-width) solid var(--border-color); }
+        ::-webkit-scrollbar-thumb { background: var(--text-main); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; background: var(--card-bg); border-right: var(--border-width) solid var(--border-color); height: 100vh; position: fixed; top: 0; left: 0; z-index: 100; transition: var(--transition); display: flex; flex-direction: column;}
+        .sb-header { padding: 25px 20px; border-bottom: var(--border-width) solid var(--border-color); display: flex; align-items: center; gap: 12px; background: var(--primary);}
+        .sb-header img { width: 40px; height: 40px; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px var(--border-color); object-fit: cover;}
+        .sb-header div { font-weight: 900; font-size: 1.2rem; color: var(--text-main); line-height: 1.2; text-transform: uppercase;}
+        .sb-header div span { display: block; font-size: 0.75rem; color: var(--text-main); font-weight: 700;}
+        
+        .sidebar-menu { padding: 20px 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; list-style: none;}
+        .sidebar-menu li { width: 100%; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-main); text-decoration: none; font-weight: 700; font-size: 0.95rem; border-radius: 8px; border: 2px solid transparent; transition: var(--transition);}
+        .sidebar-menu a:hover { background: var(--primary); border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a.active { background: var(--secondary); color: white; border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a i { font-size: 1.2rem; width: 22px; text-align: center; }
+
+        /* MOBILE HEADER */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--primary); border-bottom: var(--border-width) solid var(--border-color); z-index: 90; align-items: center; justify-content: space-between; padding: 0 20px;}
+        .menu-btn { background: var(--card-bg); border: 2px solid var(--border-color); padding: 8px 12px; box-shadow: 2px 2px 0px var(--border-color); font-size: 1.2rem; color: var(--text-main); cursor: pointer; border-radius: 6px; font-weight: 900;}
+        .menu-btn:active { box-shadow: 0px 0px 0px var(--border-color); transform: translate(2px, 2px); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99; opacity: 0; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: 280px; flex: 1; padding: 30px 40px; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; background: var(--bg-color);}
+        .page-title { font-size: 2.5rem; font-weight: 900; color: var(--text-main); letter-spacing: -1px; margin-bottom: 30px; text-transform: uppercase; text-shadow: 2px 2px 0px var(--primary);}
+
+        /* PROVIDER CARD - BRUTALISM */
+        .provider-wrapper { max-width: 800px; width: 100%; margin: 0 auto; }
+        .provider-card { background: var(--secondary); border: var(--border-width) solid var(--border-color); border-radius: 12px; padding: 30px; color: white; box-shadow: var(--brutal-shadow); position: relative;}
+        
+        .prov-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: var(--border-width) dashed var(--border-color); padding-bottom: 20px;}
+        .prov-title { font-size: 1.5rem; font-weight: 900; display: flex; align-items: center; gap: 10px; text-transform: uppercase; color: white; text-shadow: 2px 2px 0px var(--text-main);}
+        
+        .btn-refresh { background: var(--primary); border: 2px solid var(--border-color); color: var(--text-main); width: 45px; height: 45px; border-radius: 8px; cursor: pointer; font-size: 1.2rem; font-weight: 900; box-shadow: 2px 2px 0px var(--border-color); display: flex; justify-content: center; align-items: center; transition: var(--transition);}
+        .btn-refresh:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--border-color); }
+        .btn-refresh:hover { background: #fff; }
+
+        .prov-balance-box { background: var(--card-bg); border: var(--border-width) solid var(--border-color); padding: 25px; border-radius: 12px; box-shadow: var(--brutal-shadow); margin-bottom: 30px; color: var(--text-main); text-align: center;}
+        .prov-balance-label { font-size: 1rem; font-weight: 900; text-transform: uppercase; margin-bottom: 5px; }
+        .prov-balance { font-size: 3rem; font-weight: 900; letter-spacing: -1px; color: var(--success); text-shadow: 1px 1px 0px var(--border-color);}
+
+        .prov-details { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .prov-item { background: var(--bg-color); padding: 15px 20px; border-radius: 8px; border: 2px solid var(--border-color); color: var(--text-main); box-shadow: 2px 2px 0px var(--border-color);}
+        .prov-item span { display: block; font-size: 0.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 5px; color: var(--text-muted); }
+        .prov-item strong { font-size: 1.1rem; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+        
+        .api-key-box { grid-column: span 2; background: var(--primary); display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 4px 4px 0px var(--border-color); cursor: pointer; transition: var(--transition); color: var(--text-main);}
+        .api-key-box:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--border-color); }
+        .api-key-box:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--border-color); }
+        .api-key-box .lbl { font-weight: 900; text-transform: uppercase; font-size: 0.9rem; }
+        .api-key-box strong { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 900;}
+
+        /* --- TOAST COSTUM NEO-BRUTALISM --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-150px); background: var(--card-bg); padding: 15px 25px; border-radius: 8px; box-shadow: 6px 6px 0px var(--border-color); display: flex; align-items: center; gap: 15px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); min-width: 300px; justify-content: center; border: var(--border-width) solid var(--border-color);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.8rem; }
+        .toast-message { font-weight: 900; font-size: 1rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
+
+        /* ANIMASI */
+        .loader-spin { animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar { left: -300px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .mobile-overlay.active { display: block; visibility: visible; }
+            .main-content { margin-left: 0; padding: 100px 20px 30px 20px; height: 100vh;}
+            
+            .prov-balance { font-size: 2.2rem; }
+            .prov-details { grid-template-columns: 1fr; }
+            .api-key-box { grid-column: span 1; flex-direction: column; align-items: flex-start; gap: 10px; }
+            .api-key-box i { align-self: flex-end; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message">Pesan</span>
+    </div>
+
+    <header class="mobile-header">
+        <div style="font-weight:900; font-size:1.3rem; color:var(--text-main); text-transform:uppercase; letter-spacing:1px;"><i class="fas fa-bolt"></i> PPOB Server</div>
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-header">
+            <img src="https://files.catbox.moe/281krs.jpg" alt="Logo">
+            <div>WarungNokos<span>Panel Master</span></div>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li><a href="/admin/index.html"><i class="fas fa-chart-pie"></i> Dashboard Utama</a></li>
+            <li><a href="/admin/ppob" class="active"><i class="fas fa-bolt"></i> Transaksi PPOB</a></li>
+            <li><a href="/admin/laporan"><i class="fas fa-chart-bar"></i> Laporan Profit</a></li>
+            <li><a href="/admin/adminnotif"><i class="fas fa-bullhorn"></i> Pengumuman Web</a></li>
+            <li><a href="/admin/notifemail.html"><i class="fas fa-envelope-open-text"></i> Broadcast Email</a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i> Kelola Pengguna</a></li>
+            <li><a href="/admin/addadmin.html"><i class="fas fa-user-plus"></i> Kelola Admin Ke-2</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <div class="provider-wrapper">
+            <h1 class="page-title">Monitor Server</h1>
+
+            <div class="provider-card">
+                <div class="prov-header">
+                    <div class="prov-title"><i class="fas fa-server"></i> RumahOTP Center</div>
+                    <button class="btn-refresh" onclick="fetchProviderProfile()" title="Refresh Data"><i class="fas fa-sync-alt" id="refreshProvIcon"></i></button>
+                </div>
+                
+                <div class="prov-balance-box">
+                    <div class="prov-balance-label">Saldo Aktif Provider</div>
+                    <div class="prov-balance" id="provBalance">Rp 0</div>
+                </div>
+
+                <div class="prov-details">
+                    <div class="prov-item">
+                        <span>Username API</span>
+                        <strong id="provUser">-</strong>
+                    </div>
+                    <div class="prov-item">
+                        <span>Nama Akun</span>
+                        <strong id="provName">-</strong>
+                    </div>
+                    <div class="prov-item">
+                        <span>Email Terdaftar</span>
+                        <strong id="provEmail">-</strong>
+                    </div>
+                    <div class="prov-item">
+                        <span>Kontak Telegram</span>
+                        <strong id="provTele">-</strong>
+                    </div>
+                    <div class="api-key-box" onclick="copyApiKey()" title="Klik untuk Copy">
+                        <div class="lbl">KUNCI API (SECRET)</div>
+                        <strong id="provApiKey">Memuat...</strong>
+                        <i class="fas fa-copy" style="font-size: 1.2rem;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const token = localStorage.getItem('admin_wn_token') || localStorage.getItem('wn_token');
+        if (!token) window.location.href = '/admin/login.html';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchProviderProfile();
+        });
+
+        // --- UI UTILS ---
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('mobileOverlay').classList.toggle('active'); 
+        }
+
+        function showToast(msg, type) {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            
+            if(type === 'success' || type === 'info') {
+                toast.style.background = 'var(--primary)';
+                toast.style.color = 'var(--text-main)';
+                icon.innerHTML = '<i class="fas fa-check-square"></i>';
+            } else {
+                toast.style.background = 'var(--error)';
+                toast.style.color = 'white';
+                icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+            }
+            
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => { toast.style.background = 'var(--card-bg)'; toast.style.color = 'var(--text-main)';}, 500);
+            }, 3000);
+        }
+
+        // --- AMBIL PROFIL RUMAHOTP (FUNGSI TETAP DIPERTAHANKAN) ---
+        async function fetchProviderProfile() {
+            const icon = document.getElementById('refreshProvIcon');
+            icon.classList.add('loader-spin');
+            
+            try {
+                const res = await fetch('/api/admin/provider-profile', { headers: { 'Authorization': `Bearer ${token}` } });
+                const result = await res.json();
+                
+                if (result.success) {
+                    const d = result.data;
+                    document.getElementById('provBalance').innerText = d.formated;
+                    document.getElementById('provUser').innerText = d.username;
+                    document.getElementById('provName').innerText = `${d.first_name} ${d.last_name}`;
+                    document.getElementById('provEmail').innerText = d.email;
+                    document.getElementById('provTele').innerText = d.telegram || '-';
+                    
+                    // Samarkan API Key
+                    const apiKey = d.apikey;
+                    const maskedKey = apiKey.substring(0, 8) + '********' + apiKey.substring(apiKey.length - 4);
+                    document.getElementById('provApiKey').innerText = maskedKey;
+                    document.getElementById('provApiKey').setAttribute('data-full', apiKey);
+                } else {
+                    showToast('Gagal sinkronisasi data server', 'error');
+                }
+            } catch (e) {
+                showToast('Error koneksi ke server.', 'error');
+            }
+            setTimeout(() => icon.classList.remove('loader-spin'), 500);
+        }
+
+        function copyApiKey() {
+            const fullKey = document.getElementById('provApiKey').getAttribute('data-full');
+            if(fullKey) {
+                navigator.clipboard.writeText(fullKey);
+                showToast('API Key Berhasil Disalin!', 'info');
+            }
+        }
+    </script>
+</body>
+</html>

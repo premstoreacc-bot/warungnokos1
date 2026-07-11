@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kelola Partner (Admin Kedua) · WarungNokos</title>
+    <link rel="icon" href="https://upload-image-ten.vercel.app/1c0cce.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --blue-50: #eff6ff; --blue-100: #dbeafe; --blue-500: #3b82f6; --blue-600: #2563eb; --blue-800: #1e40af; --blue-900: #1e3a8a;
+            --bg-page: #f8fafc; --card-white: #ffffff; --border-soft: #e2e8f0;
+            --text-dark: #0f172a; --text-medium: #334155; --text-soft: #64748b;
+            --success: #10b981; --danger: #ef4444; --warning: #f59e0b;
+            --shadow-elegant: 0 10px 25px -5px rgba(0,0,0,0.05);
+            --transition-snap: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg-page); color: var(--text-dark); padding-top: 90px; min-height: 100vh; overflow-x: hidden;}
+
+        /* --- HEADER & SIDEBAR --- */
+        header { position: fixed; top: 0; left: 0; width: 100%; height: 75px; background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 100; }
+        .menu-btn { background: white; border: 1px solid var(--border-soft); width: 42px; height: 42px; border-radius: 12px; font-size: 1.2rem; color: var(--text-medium); cursor: pointer; transition: var(--transition-snap); display: flex; align-items: center; justify-content: center; }
+        .page-indicator { font-weight: 700; color: var(--blue-800); background: var(--blue-50); padding: 8px 18px; border-radius: 30px; font-size: 0.9rem; margin-left:15px; border: 1px solid var(--blue-100); }
+        
+        .overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.5); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: 0.3s; z-index: 200; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background: white; transition: 0.4s cubic-bezier(0.2, 0.9, 0.3, 1); z-index: 201; box-shadow: 20px 0 40px rgba(0,0,0,0.1); overflow-y: auto;}
+        .sidebar.active { left: 0; }
+        .sidebar-header { padding: 30px 20px; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: space-between; }
+        .sidebar-menu { list-style: none; padding: 20px 15px; display: flex; flex-direction: column; gap: 8px; }
+        .sidebar-menu li a { display: flex; align-items: center; gap: 15px; padding: 14px 20px; font-weight: 600; color: var(--text-medium); text-decoration: none; border-radius: 14px; font-size: 0.95rem; transition: 0.3s;}
+        .sidebar-menu li a:hover { background: var(--bg-page); color: var(--blue-700); transform: translateX(5px); }
+        .sidebar-menu li a.active { background: var(--blue-50); color: var(--blue-700); }
+
+        /* --- KONTEN UTAMA --- */
+        .container { max-width: 900px; margin: 0 auto; padding: 0 20px 40px; animation: slideUp 0.5s ease-out; }
+        
+        .card { background: white; border-radius: 24px; padding: 35px 40px; border: 1px solid var(--border-soft); box-shadow: var(--shadow-elegant); margin-bottom: 25px;}
+        .card-header { margin-bottom: 25px; border-bottom: 2px dashed var(--border-soft); padding-bottom: 20px; display: flex; align-items: center; gap: 15px;}
+        .card-icon { width: 50px; height: 50px; background: var(--blue-50); color: var(--blue-600); border-radius: 16px; display: flex; justify-content: center; align-items: center; font-size: 1.4rem; flex-shrink: 0;}
+        .card-header h2 { color: var(--blue-900); font-weight: 800; font-size: 1.4rem; margin-bottom: 4px; letter-spacing: -0.5px;}
+        .card-header p { color: var(--text-soft); font-size: 0.9rem; font-weight: 500; line-height: 1.5;}
+
+        /* --- FORM --- */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-size: 0.85rem; font-weight: 800; color: var(--text-medium); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;}
+        .form-input { width: 100%; padding: 16px 20px; border: 2px solid var(--border-soft); border-radius: 16px; font-size: 1rem; font-family: inherit; transition: 0.3s; background: var(--bg-page); color: var(--text-dark); outline: none; font-weight: 600;}
+        .form-input:focus { border-color: var(--blue-500); background: white; box-shadow: 0 0 0 4px var(--blue-100); }
+        
+        .btn-submit { width: 100%; padding: 18px; background: var(--blue-600); color: white; border: none; border-radius: 16px; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 8px 20px rgba(37,99,235,0.25); margin-top: 10px;}
+        .btn-submit:hover:not(:disabled) { background: var(--blue-800); transform: translateY(-3px); box-shadow: 0 12px 25px rgba(37,99,235,0.35); }
+        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none;}
+
+        /* --- TABEL --- */
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; min-width: 700px; }
+        th { background: var(--bg-page); color: var(--text-soft); padding: 16px; text-align: left; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid var(--border-soft);}
+        td { padding: 18px 16px; border-bottom: 1px dashed var(--border-soft); font-weight: 600; color: var(--dark); vertical-align: middle;}
+        
+        .admin-info { display: flex; align-items: center; gap: 12px; }
+        .admin-avatar { width: 40px; height: 40px; background: var(--blue-100); color: var(--blue-600); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-weight: bold; font-size: 1.2rem;}
+        .admin-name { display: block; font-weight: 800; color: var(--text-dark); }
+        .admin-email { display: block; font-size: 0.8rem; color: var(--text-soft); font-weight: 500; }
+
+        .badge-komisi { background: #dcfce7; color: #047857; padding: 6px 12px; border-radius: 20px; font-size: 0.9rem; font-weight: 800; display: inline-block;}
+        
+        .btn-delete { background: #fee2e2; color: var(--danger); border: none; padding: 10px 15px; border-radius: 12px; cursor: pointer; transition: 0.3s; font-weight: 700; display: flex; align-items: center; gap: 8px; font-size: 0.9rem;}
+        .btn-delete:hover { background: var(--danger); color: white; transform: scale(1.05); }
+
+        /* --- TOAST --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--text-dark); color: white; padding: 12px 24px; border-radius: 50px; display: flex; align-items: center; gap: 12px; z-index: 5000; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); font-weight: 600; font-size: 0.9rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        /* ANIMASI */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .loader-spin { animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            .container { padding: 0 15px 30px; }
+            .card { padding: 25px 20px; }
+            .form-grid { grid-template-columns: 1fr; gap: 0; }
+            .card-header { flex-direction: column; text-align: center; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" style="background:rgba(255,255,255,0.2); width:24px; height:24px; border-radius:50%; display:flex; justify-content:center; align-items:center;"><i class="fas fa-info"></i></span>
+        <span id="toastMessage">Pesan</span>
+    </div>
+
+    <header>
+        <div style="display:flex; align-items:center;">
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <span class="page-indicator"><i class="fas fa-user-shield" style="margin-right:6px;"></i> Partner (Admin 2)</span>
+        </div>
+    </header>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-shield-check" style="color:var(--blue-600);"></i> Admin Panel</h3>
+            <button class="menu-btn" onclick="toggleSidebar()" style="border:none; box-shadow:none;"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/admin/index.html"><i class="fas fa-chart-pie"></i> Dashboard Utama</a></li>
+            <li><a href="/admin/ppob.html"><i class="fas fa-bolt"></i> Transaksi PPOB</a></li>
+            <li><a href="/admin/laporan.html"><i class="fas fa-chart-bar"></i> Laporan Profit</a></li>
+            <li><a href="/admin/adminnotif.html"><i class="fas fa-bullhorn"></i> Pengumuman Web</a></li>
+            <li><a href="/admin/notifemail.html"><i class="fas fa-envelope-open-text"></i> Broadcast Email</a></li>
+            <li><a href="/admin/users.html"><i class="fas fa-users"></i> Kelola Pengguna</a></li>
+            <li><a href="/admin/addadmin.html" class="active"><i class="fas fa-user-plus"></i> Kelola Admin Ke-2</a></li>
+        </ul>
+    </aside>
+
+    <main class="container">
+        
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon"><i class="fas fa-user-plus"></i></div>
+                <div>
+                    <h2>Buat Akun Partner Baru</h2>
+                    <p>Sistem akan membagi profit 50:50 dengan Partner. Kredensial akan dikirim otomatis via email.</p>
+                </div>
+            </div>
+
+            <form id="addAdminForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Username Partner</label>
+                        <input type="text" id="username" class="form-input" placeholder="Tanpa spasi" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Valid</label>
+                        <input type="email" id="email" class="form-input" placeholder="contoh@gmail.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Kata Sandi Akses</label>
+                    <input type="text" id="password" class="form-input" placeholder="Buat kata sandi yang kuat" required>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnSubmit">
+                    <i class="fas fa-paper-plane" id="submitIcon"></i> Buat Akun & Kirim Akses
+                </button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="border-bottom:none; margin-bottom:10px;">
+                <div class="card-icon" style="background:#fef3c7; color:#d97706;"><i class="fas fa-users-cog"></i></div>
+                <div>
+                    <h2>Daftar Partner Aktif</h2>
+                    <p>Kelola semua akses Admin Kedua dan pantau saldo komisi mereka.</p>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Profil Partner</th>
+                            <th>Total Komisi (Belum Ditarik)</th>
+                            <th style="text-align:right;">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTable">
+                        <tr><td colspan="3" style="text-align:center; padding: 30px;"><i class="fas fa-circle-notch loader-spin"></i> Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        const token = localStorage.getItem('admin_wn_token');
+        if (!token) window.location.href = '/admin/login.html';
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            let bgColor = '#0f172a';
+            if (type === 'success') bgColor = '#10b981';
+            else if (type === 'error') bgColor = '#ef4444';
+            
+            toast.style.background = bgColor;
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // --- FUNGSI LOAD TABLE ADMIN ---
+        async function loadAdmins() {
+            try {
+                const res = await fetch('/api/admin/subadmins', { headers: { 'Authorization': `Bearer ${token}` } });
+                const result = await res.json();
+                
+                if(result.success) {
+                    if (result.data.length === 0) {
+                        document.getElementById('adminTable').innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--text-soft); padding:30px;">Belum ada Partner/Admin Kedua.</td></tr>';
+                        return;
+                    }
+
+                    document.getElementById('adminTable').innerHTML = result.data.map(a => `
+                        <tr>
+                            <td>
+                                <div class="admin-info">
+                                    <div class="admin-avatar">${a.username.charAt(0).toUpperCase()}</div>
+                                    <div>
+                                        <span class="admin-name">${a.username}</span>
+                                        <span class="admin-email">${a.email}</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge-komisi">Rp ${a.balance.toLocaleString('id-ID')}</span></td>
+                            <td style="text-align:right;">
+                                <button class="btn-delete" onclick="deleteAdmin('${a._id}', '${a.username}')">
+                                    <i class="fas fa-trash-alt"></i> Hapus
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            } catch (err) {
+                showToast('Gagal memuat data dari server.', 'error');
+            }
+        }
+        
+        loadAdmins();
+
+        // --- FUNGSI TAMBAH ADMIN ---
+        document.getElementById('addAdminForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmit');
+            const icon = document.getElementById('submitIcon');
+            
+            btn.disabled = true;
+            icon.className = 'fas fa-circle-notch loader-spin';
+            btn.innerHTML = `<i class="fas fa-circle-notch loader-spin"></i> Memproses & Mengirim Email...`;
+
+            try {
+                const res = await fetch('/api/admin/subadmins', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({
+                        username: document.getElementById('username').value.replace(/\s+/g, '').toLowerCase(),
+                        email: document.getElementById('email').value,
+                        password: document.getElementById('password').value
+                    })
+                });
+                const result = await res.json();
+                
+                if(result.success) { 
+                    showToast(result.message, 'success');
+                    document.getElementById('addAdminForm').reset(); 
+                    loadAdmins(); 
+                } else {
+                    showToast(result.message, 'error');
+                }
+            } catch (err) {
+                showToast('Terjadi kesalahan jaringan.', 'error');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = `<i class="fas fa-paper-plane" id="submitIcon"></i> Buat Akun & Kirim Akses`;
+        });
+
+        // --- FUNGSI HAPUS ADMIN ---
+        async function deleteAdmin(id, username) {
+            const confirmDelete = confirm(`PERINGATAN!\n\nApakah Anda yakin ingin menghapus akses Partner "${username}" secara permanen? Mereka tidak akan bisa login lagi.`);
+            if (!confirmDelete) return;
+
+            showToast('Menghapus data...', 'success');
+
+            try {
+                const res = await fetch(`/api/admin/subadmins/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await res.json();
+
+                if (result.success) {
+                    showToast(result.message, 'success');
+                    loadAdmins();
+                } else {
+                    showToast(result.message, 'error');
+                }
+            } catch (err) {
+                showToast('Gagal terhubung ke server saat menghapus.', 'error');
+            }
+        }
+    </script>
+</body>
+</html>

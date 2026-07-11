@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Top Performers · WarungNokos Admin</title>
+    <link rel="icon" href="https://upload-image-ten.vercel.app/1c0cce.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root { 
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; width: 100vw; min-height: 100vh; overflow-x: hidden; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; background: var(--card-bg); border-right: 1px solid var(--border-color); height: 100vh; position: fixed; top: 0; left: 0; z-index: 100; transition: var(--transition); display: flex; flex-direction: column;}
+        .sb-header { padding: 25px 20px; border-bottom: 1px dashed var(--border-color); display: flex; align-items: center; gap: 12px; }
+        .sb-header img { width: 35px; border-radius: 10px; }
+        .sb-header div { font-weight: 900; font-size: 1.2rem; color: var(--primary); line-height: 1.2;}
+        .sb-header div span { display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600;}
+        
+        .sb-menu { padding: 20px 15px; display: flex; flex-direction: column; gap: 5px; flex: 1; overflow-y: auto;}
+        .sb-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; border-radius: 12px; transition: var(--transition);}
+        .sb-menu a:hover { color: var(--primary); background: rgba(59,130,246,0.05); }
+        .sb-menu a.active { background: rgba(59,130,246,0.1); color: var(--primary); font-weight: 800;}
+        .sb-menu a i { font-size: 1.1rem; width: 22px; text-align: center; }
+
+        /* MOBILE HEADER */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--card-bg); border-bottom: 1px solid var(--border-color); z-index: 90; align-items: center; justify-content: space-between; padding: 0 20px;}
+        .menu-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-main); cursor: pointer; }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(2px); z-index: 99; opacity: 0; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: 280px; flex: 1; padding: 40px; display: flex; flex-direction: column; align-items: center; overflow-y: auto; height: 100vh;}
+        .page-header { width: 100%; max-width: 1000px; margin-bottom: 30px; text-align: center;}
+        .page-title { font-size: 2rem; font-weight: 900; color: var(--text-main); letter-spacing: -0.5px;}
+        .page-desc { color: var(--text-muted); font-weight: 500; font-size: 1rem; margin-top: 5px;}
+
+        /* STATS CARDS */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 100%; max-width: 1000px; margin-bottom: 30px; }
+        .stat-card { background: var(--card-bg); border-radius: 20px; padding: 20px; box-shadow: var(--glass-shadow); border: 1px solid var(--border-color); transition: var(--transition); }
+        .stat-card:hover { transform: translateY(-3px); box-shadow: 0 15px 35px -15px rgba(0,0,0,0.15); }
+        .stat-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; margin-bottom: 10px; }
+        .stat-value { font-size: 1.8rem; font-weight: 900; color: var(--text-main); }
+        .stat-sub { font-size: 0.7rem; color: var(--success); margin-top: 8px; display: flex; align-items: center; gap: 5px; }
+
+        /* TABLE SECTION */
+        .section { width: 100%; max-width: 1000px; background: var(--card-bg); border-radius: 24px; box-shadow: var(--glass-shadow); border: 1px solid var(--border-color); overflow: hidden; margin-bottom: 30px; }
+        .section-header { padding: 22px 28px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .section-header h2 { font-size: 1.2rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        .badge-live { background: rgba(239, 68, 68, 0.1); padding: 6px 14px; border-radius: 40px; font-size: 0.7rem; font-weight: 800; color: var(--error); display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .pulse { animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; padding: 16px 20px; color: var(--text-muted); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid var(--border-color); }
+        td { padding: 16px 20px; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; font-weight: 500; }
+        tr:last-child td { border-bottom: none; }
+
+        .rank-cell { font-weight: 900; font-size: 1.2rem; width: 60px; }
+        .rank-1 { color: #fbbf24; }
+        .rank-2 { color: #94a3b8; }
+        .rank-3 { color: #cd7f32; }
+        
+        .user-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), #8b5cf6); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: white; }
+        .username-cell { font-weight: 800; color: var(--text-main); }
+        .trx-count { font-weight: 800; font-size: 1.1rem; color: var(--primary); }
+        
+        .fee-control { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .fee-input { background: var(--bg-color); border: 2px solid var(--border-color); border-radius: 12px; padding: 8px 12px; width: 70px; font-weight: 700; text-align: center; outline: none; transition: var(--transition); }
+        .fee-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+        .save-fee-btn { background: rgba(59,130,246,0.1); border: none; color: var(--primary); padding: 8px 12px; border-radius: 10px; cursor: pointer; transition: var(--transition); font-weight: 700; }
+        .save-fee-btn:hover { background: var(--primary); color: white; transform: scale(1.02); }
+        
+        .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 800; background: rgba(16,185,129,0.1); color: var(--success); }
+        
+        .fee-info-panel { background: var(--bg-color); border-radius: 16px; padding: 20px; margin: 20px; }
+        .fee-info-title { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--text-muted); margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .fee-info-grid { display: flex; gap: 20px; flex-wrap: wrap; }
+        .fee-info-item { background: white; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .fee-info-label { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 5px; }
+        .fee-info-value { font-size: 1.2rem; font-weight: 900; color: var(--text-main); }
+
+        /* TOAST */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--card-bg); padding: 15px 25px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); min-width: 300px; justify-content: center; border: 1px solid var(--border-color);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.5rem; }
+        .toast-message { font-weight: 800; font-size: 0.9rem; color: var(--text-main); }
+
+        /* LOADING */
+        .loading-row td { text-align: center; padding: 60px; color: var(--text-muted); }
+        .fa-spinner { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) {
+            .sidebar { left: -300px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .mobile-overlay.active { display: block; visibility: visible; }
+            .main-content { margin-left: 0; padding: 100px 15px 40px 15px; height: auto;}
+            .page-title { font-size: 1.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            th, td { padding: 12px 12px; font-size: 0.8rem; }
+            .fee-control { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="toast" class="toast-container">
+    <span id="toastIcon" class="toast-icon"></span>
+    <span id="toastMessage" class="toast-message">Pesan</span>
+</div>
+
+<header class="mobile-header">
+    <div style="font-weight:900; font-size:1.2rem; color:var(--primary);"><i class="fas fa-trophy"></i> Top Performers</div>
+    <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+</header>
+<div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sb-header">
+        <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" alt="Logo">
+        <div>WarungNokos<span>Panel Master</span></div>
+    </div>
+    <div class="sb-menu">
+        <a href="/admin/utama"><i class="fas fa-chart-pie"></i> Dashboard</a>
+        <a href="/admin/users"><i class="fas fa-users"></i> Kelola Users</a>
+        <a href="/admin/ppob"><i class="fas fa-store"></i> PPOB Saldo</a>
+        <a href="/admin/laporan"><i class="fas fa-file-invoice-dollar"></i> Laporan Keuangan</a>
+        <a href="/admin/controlfee"><i class="fas fa-percent"></i> Control Fee</a>
+        <a href="/admin/top-users" class="active"><i class="fas fa-trophy"></i> Top Performers</a>
+        <a href="/admin/adminnotif"><i class="fas fa-bullhorn"></i> Buat Pengumuman</a>
+        <a href="/admin/activities"><i class="fas fa-history"></i> Log Aktivitas</a>
+    </div>
+</aside>
+
+<main class="main-content">
+    <div class="page-header">
+        <h1 class="page-title"><i class="fas fa-trophy"></i> Top Performers</h1>
+        <p class="page-desc">10 pengguna dengan transaksi OTP terbanyak & kontrol fee khusus</p>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+            <div class="stat-title">Total Transaksi (30 Hari)</div>
+            <div class="stat-value" id="totalTransaksi">0</div>
+            <div class="stat-sub"><i class="fas fa-sync-alt fa-fw"></i> Live Update</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">Total Omset (30 Hari)</div>
+            <div class="stat-value" id="totalOmset">Rp 0</div>
+            <div class="stat-sub"><i class="fas fa-chart-line"></i> Dari Top 10</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">Markup Global Saat Ini</div>
+            <div class="stat-value" id="globalMarkup">0%</div>
+            <div class="stat-sub"><i class="fas fa-percent"></i> Default Fee</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-title">Terakhir Update</div>
+            <div class="stat-value" id="lastUpdate" style="font-size: 1rem;">--:--:--</div>
+            <div class="stat-sub"><i class="fas fa-clock"></i> Real-time 1 detik</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-ranking-star"></i> Leaderboard Transaksi Terbanyak</h2>
+            <div class="badge-live">
+                <i class="fas fa-circle pulse"></i>
+                <span id="liveStatusText">LIVE AUTO REFRESH (1s)</span>
+            </div>
+        </div>
+        <div class="table-wrapper">
+            <table id="topUsersTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Pengguna</th>
+                        <th>Total Transaksi</th>
+                        <th>Total Omset</th>
+                        <th>Fee Kustom</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="topUsersBody">
+                    <tr class="loading-row">
+                        <td colspan="6"><i class="fas fa-spinner fa-spin"></i> Memuat data leaderboard...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-chart-line"></i> Informasi Fee Kustom</h2>
+        </div>
+        <div class="fee-info-panel">
+            <div class="fee-info-title"><i class="fas fa-percent"></i> Setting Fee Khusus Top Users</div>
+            <div class="fee-info-grid" id="feeInfoGrid">
+                <div class="fee-info-item">
+                    <div class="fee-info-label">Top 1 Fee Kustom</div>
+                    <div class="fee-info-value" id="top1FeeInfo">Belum diatur</div>
+                </div>
+                <div class="fee-info-item">
+                    <div class="fee-info-label">Top 2 Fee Kustom</div>
+                    <div class="fee-info-value" id="top2FeeInfo">Belum diatur</div>
+                </div>
+                <div class="fee-info-item">
+                    <div class="fee-info-label">Top 3 Fee Kustom</div>
+                    <div class="fee-info-value" id="top3FeeInfo">Belum diatur</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // ============================================
+    // SESSION MANAGEMENT
+    // ============================================
+    const token = localStorage.getItem('admin_wn_token');
+    if (!token) window.location.href = '/admin/login';
+
+    let refreshInterval = null;
+    let currentTopUsers = [];
+    let customFees = { top1: null, top2: null, top3: null };
+    let globalMarkupPercent = 10;
+    
+    // VARIABEL PENTING: Mencegah refresh jika input sedang diisi
+    window.isEditingInput = false;
+
+    // ============================================
+    // TOAST NOTIFICATION
+    // ============================================
+    function showToast(msg, type) {
+        const toast = document.getElementById('toast');
+        const icon = document.getElementById('toastIcon');
+        
+        if(type === 'success') {
+            toast.style.borderBottom = '4px solid var(--success)';
+            icon.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success);"></i>';
+        } else if(type === 'error') {
+            toast.style.borderBottom = '4px solid var(--error)';
+            icon.innerHTML = '<i class="fas fa-times-circle" style="color:var(--error);"></i>';
+        } else {
+            toast.style.borderBottom = '4px solid var(--primary)';
+            icon.innerHTML = '<i class="fas fa-info-circle" style="color:var(--primary);"></i>';
+        }
+        
+        document.getElementById('toastMessage').innerText = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ============================================
+    // TOGGLE SIDEBAR
+    // ============================================
+    function toggleSidebar() { 
+        document.getElementById('sidebar').classList.toggle('active'); 
+        document.getElementById('mobileOverlay').classList.toggle('active'); 
+    }
+
+    // ============================================
+    // API CALLS
+    // ============================================
+    async function apiCall(endpoint, options = {}) {
+        const defaultOptions = {
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            }
+        };
+        const response = await fetch(endpoint, { ...defaultOptions, ...options });
+        const data = await response.json();
+        if (!data.success) {
+            if (response.status === 401) {
+                showToast("Sesi kedaluwarsa. Silakan login ulang.", "error");
+                setTimeout(() => { window.location.href = '/admin/login'; }, 1500);
+            }
+            throw new Error(data.message || 'Request failed');
+        }
+        return data;
+    }
+
+    // Load custom fees dari server
+    async function loadCustomFees() {
+        try {
+            const data = await apiCall('/api/admin/top-users-fees');
+            if (data.data) {
+                customFees = data.data;
+                
+                // Update display info
+                document.getElementById('top1FeeInfo').innerHTML = customFees.top1 !== null && customFees.top1 !== undefined ? 
+                    `<span style="color:var(--primary);">${customFees.top1}%</span>` : '<span style="color:var(--text-muted);">Default (Ikut Global)</span>';
+                document.getElementById('top2FeeInfo').innerHTML = customFees.top2 !== null && customFees.top2 !== undefined ? 
+                    `<span style="color:var(--primary);">${customFees.top2}%</span>` : '<span style="color:var(--text-muted);">Default (Ikut Global)</span>';
+                document.getElementById('top3FeeInfo').innerHTML = customFees.top3 !== null && customFees.top3 !== undefined ? 
+                    `<span style="color:var(--primary);">${customFees.top3}%</span>` : '<span style="color:var(--text-muted);">Default (Ikut Global)</span>';
+            }
+        } catch (err) {
+            console.error('Load custom fees error:', err);
+        }
+    }
+
+    // Save custom fee untuk user tertentu
+    async function saveCustomFee(rank, percent) {
+        if (percent === null || percent === undefined || percent === '') {
+            showToast(`Masukkan persentase yang valid untuk Top ${rank}`, "error");
+            return;
+        }
+        
+        const finalPercent = parseFloat(percent);
+        if (isNaN(finalPercent) || finalPercent < 0 || finalPercent > 100) {
+            showToast(`Persentase harus antara 0-100 untuk Top ${rank}`, "error");
+            return;
+        }
+        
+        try {
+            await apiCall('/api/admin/top-users-fees', {
+                method: 'POST',
+                body: JSON.stringify({ rank, percent: finalPercent })
+            });
+            
+            customFees[`top${rank}`] = finalPercent;
+            showToast(`Berhasil! Fee untuk Top ${rank} diupdate ke ${finalPercent}%`, "success");
+            
+            window.isEditingInput = false; // Lepas jeda refresh setelah save
+            await loadCustomFees();
+            fetchTopUsers(); // Force update
+        } catch (err) {
+            showToast(err.message || "Gagal menyimpan fee", "error");
+        }
+    }
+
+    // Load global markup
+    async function loadGlobalMarkup() {
+        try {
+            const data = await apiCall('/api/public/fee-settings');
+            globalMarkupPercent = data.otp_markup_percent || 10;
+            document.getElementById('globalMarkup').innerText = globalMarkupPercent + '%';
+        } catch (err) {
+            console.error('Load global markup error:', err);
+        }
+    }
+
+    // Fetch top users data
+    async function fetchTopUsers() {
+        try {
+            const data = await apiCall('/api/admin/top-users');
+            currentTopUsers = data.data || [];
+            renderTable();
+            updateStats();
+            document.getElementById('lastUpdate').innerText = new Date().toLocaleTimeString('id-ID');
+        } catch (err) {
+            console.error('Fetch top users error:', err);
+            if (!window.isEditingInput) {
+                const tbody = document.getElementById('topUsersBody');
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:60px; color:var(--error);"><i class="fas fa-exclamation-circle"></i> Gagal memuat data: ${err.message}</td></tr>`;
+            }
+        }
+    }
+
+    // Render tabel
+    function renderTable() {
+        const tbody = document.getElementById('topUsersBody');
+        
+        if (!currentTopUsers.length) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:60px; color:var(--text-muted);"><i class="fas fa-inbox"></i> Belum ada data transaksi OTP dalam 30 hari terakhir</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = currentTopUsers.map((user, idx) => {
+            const rank = idx + 1;
+            let rankHtml = '';
+            let rankClass = '';
+            
+            if (rank === 1) {
+                rankClass = 'rank-1';
+                rankHtml = '<i class="fas fa-crown"></i> 1';
+            } else if (rank === 2) {
+                rankClass = 'rank-2';
+                rankHtml = '<i class="fas fa-medal"></i> 2';
+            } else if (rank === 3) {
+                rankClass = 'rank-3';
+                rankHtml = '<i class="fas fa-medal"></i> 3';
+            } else {
+                rankHtml = `#${rank}`;
+            }
+            
+            const customFeePercent = rank === 1 ? customFees.top1 : (rank === 2 ? customFees.top2 : (rank === 3 ? customFees.top3 : null));
+            const isSpecialRank = rank <= 3;
+            const displayFee = (customFeePercent !== null && customFeePercent !== undefined) ? `${customFeePercent}%` : `${globalMarkupPercent}% (Global)`;
+            
+            // PERBAIKAN: Menambahkan onfocus dan onblur agar refresh terjeda saat mengetik
+            return `
+                <tr>
+                    <td class="rank-cell ${rankClass}">${rankHtml}</td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="user-avatar">${(user.username || 'U')[0].toUpperCase()}</div>
+                            <div>
+                                <div class="username-cell">${escapeHtml(user.username || 'Unknown')}</div>
+                                <div style="font-size: 0.7rem; color: var(--text-muted);">${escapeHtml(user.email || '-')}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="trx-count">${(user.totalTransactions || 0).toLocaleString('id-ID')}</td>
+                    <td style="font-weight: 700;">Rp ${(user.totalAmount || 0).toLocaleString('id-ID')}</td>
+                    <td>
+                        ${isSpecialRank ? `
+                            <div class="fee-control">
+                                <input type="number" id="feeInput_${rank}" class="fee-input" 
+                                    value="${customFeePercent !== null && customFeePercent !== undefined ? customFeePercent : ''}" 
+                                    placeholder="Auto" step="0.5" min="0" max="100"
+                                    onfocus="window.isEditingInput = true; document.getElementById('liveStatusText').innerText='PAUSED (EDITING)'; document.querySelector('.badge-live').style.background='rgba(245, 158, 11, 0.1)'; document.querySelector('.badge-live').style.color='var(--warning)';" 
+                                    onblur="setTimeout(() => { window.isEditingInput = false; document.getElementById('liveStatusText').innerText='LIVE AUTO REFRESH (1s)'; document.querySelector('.badge-live').style.background='rgba(239, 68, 68, 0.1)'; document.querySelector('.badge-live').style.color='var(--error)'; }, 500);">
+                                <button class="save-fee-btn" onclick="saveCustomFee(${rank}, document.getElementById('feeInput_${rank}').value)">
+                                    <i class="fas fa-save"></i>
+                                </button>
+                            </div>
+                            <div style="font-size: 0.65rem; margin-top: 5px; color: var(--text-muted);">Aktif: ${displayFee}</div>
+                        ` : `
+                            <span style="color:var(--text-muted); font-size: 0.8rem;">${displayFee}</span>
+                        `}
+                    </td>
+                    <td>
+                        <span class="status-badge">
+                            <i class="fas fa-check-circle"></i> Aktif
+                        </span>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+    
+    // Escape HTML untuk keamanan
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Update statistik
+    function updateStats() {
+        const totalTrx = currentTopUsers.reduce((sum, u) => sum + (u.totalTransactions || 0), 0);
+        const totalOmset = currentTopUsers.reduce((sum, u) => sum + (u.totalAmount || 0), 0);
+        
+        document.getElementById('totalTransaksi').innerText = totalTrx.toLocaleString('id-ID');
+        document.getElementById('totalOmset').innerHTML = `Rp ${totalOmset.toLocaleString('id-ID')}`;
+    }
+
+    // ============================================
+    // AUTO REFRESH DENGAN PENCEGAH BUG KEYBOARD
+    // ============================================
+    function startAutoRefresh() {
+        if (refreshInterval) clearInterval(refreshInterval);
+        refreshInterval = setInterval(() => {
+            // Hanya fetch data jika admin TIDAK sedang mengisi form (fokus di input)
+            if (!window.isEditingInput) {
+                fetchTopUsers();
+            }
+        }, 1000);
+    }
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    async function init() {
+        await loadGlobalMarkup();
+        await loadCustomFees();
+        await fetchTopUsers();
+        startAutoRefresh();
+        
+        // Keyboard shortcut: Ctrl+Shift+R untuk refresh manual
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'R') {
+                e.preventDefault();
+                fetchTopUsers();
+                loadCustomFees();
+                showToast("Refresh manual berhasil", "success");
+            }
+        });
+    }
+    
+    init();
+</script>
+</body>
+</html>

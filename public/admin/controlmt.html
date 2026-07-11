@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Maintenance · Admin</title>
+    <link rel="icon" href="https://upload-image-ten.vercel.app/1c0cce.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap');
+        
+        :root { 
+            --primary: #3b82f6; 
+            --bg: #f8fafc; 
+            --text: #0f172a; 
+            --border: #e2e8f0; 
+            --danger: #ef4444; 
+            --success: #10b981;
+            --card-bg: #ffffff;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding: 40px 20px; line-height: 1.5; }
+
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; background: var(--card-bg); padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--border); }
+        .header i { font-size: 2.2rem; color: var(--primary); }
+        .header h1 { font-weight: 900; font-size: 1.8rem; letter-spacing: -0.5px; }
+
+        /* GRID MONITOR KARTU */
+        .monitor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+
+        .mt-card { background: var(--card-bg); border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--border); position: relative; overflow: hidden; }
+        
+        /* Status Badge */
+        .status-badge { position: absolute; top: 25px; right: 25px; padding: 6px 14px; border-radius: 50px; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 6px; }
+        .status-on { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+        .status-off { background: rgba(16, 185, 129, 0.1); color: var(--success); }
+        .pulse-dot { width: 8px; height: 8px; border-radius: 50%; animation: pulse 1.5s infinite; }
+        .status-on .pulse-dot { background: var(--danger); box-shadow: 0 0 10px var(--danger); }
+        .status-off .pulse-dot { background: var(--success); box-shadow: 0 0 10px var(--success); }
+
+        .card-title { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; }
+        .card-title i { font-size: 2rem; color: var(--primary); background: rgba(59, 130, 246, 0.1); padding: 15px; border-radius: 16px; }
+        .card-title h2 { font-size: 1.5rem; font-weight: 900; }
+
+        /* Live Timer Display */
+        .live-timer { background: var(--bg); border: 2px dashed var(--border); border-radius: 16px; padding: 20px; text-align: center; margin-bottom: 25px; }
+        .live-timer h3 { font-size: 0.9rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .live-timer .time { font-size: 2.2rem; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+        .live-timer.active { border-color: var(--danger); background: rgba(239, 68, 68, 0.03); }
+        .live-timer.active .time { color: var(--danger); }
+
+        /* Form Controls */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-weight: 800; margin-bottom: 8px; color: var(--text); font-size: 0.85rem; text-transform: uppercase; }
+        .form-control { width: 100%; padding: 12px; border-radius: 12px; border: 2px solid var(--border); font-size: 0.95rem; font-weight: 600; outline: none; transition: 0.3s; background: white; color: var(--text); }
+        .form-control:focus { border-color: var(--primary); }
+
+        /* Action Buttons */
+        .action-row { display: flex; gap: 10px; margin-top: 20px; }
+        .btn { flex: 1; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 0.95rem; border: none; cursor: pointer; transition: 0.3s; color: white; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .btn-primary { background: var(--primary); box-shadow: 0 4px 15px rgba(59,130,246,0.3); }
+        .btn-danger { background: var(--danger); box-shadow: 0 4px 15px rgba(239,68,68,0.3); }
+        .btn-outline { background: white; color: var(--text); border: 2px solid var(--border); box-shadow: none; flex: unset; padding: 12px 15px; }
+        
+        .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.05); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        /* Toast / Pop-Up Notifikasi Dinamis */
+        .toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); color: white; padding: 15px 30px; border-radius: 50px; font-weight: 700; transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 9999; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-size: 0.95rem; }
+        .toast.show { top: 30px; }
+
+        @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0,0,0,0.5); } 70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0,0,0,0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
+
+        @media(max-width:768px) { 
+            .monitor-grid { grid-template-columns: 1fr; } 
+            .action-row { flex-wrap: wrap; }
+            .btn-outline { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toast"><i id="toastIcon" class="fas fa-check-circle"></i> <span id="toastMsg">Sukses</span></div>
+
+    <div class="container">
+        <div class="header">
+            <i class="fas fa-satellite-dish"></i>
+            <div>
+                <h1>Live Monitor Maintenance</h1>
+                <p style="color:#64748b; font-weight:600;">Pantau dan kontrol MT untuk setiap layanan secara real-time.</p>
+            </div>
+        </div>
+
+        <div class="monitor-grid">
+            
+            <div class="mt-card" id="card-deposit">
+                <div class="status-badge status-off" id="status-deposit"><div class="pulse-dot"></div> <span id="txt-status-deposit">Normal</span></div>
+                
+                <div class="card-title">
+                    <i class="fas fa-wallet"></i>
+                    <h2>MT Deposit</h2>
+                </div>
+
+                <div class="live-timer" id="timerBox-deposit">
+                    <h3>Sisa Waktu MT:</h3>
+                    <div class="time" id="time-deposit">--:--:--</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Set Selesai (Pilih Tgl & Jam WIB)</label>
+                    <input type="datetime-local" id="date-deposit" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label>Banner URL (Opsional)</label>
+                    <input type="text" id="img-deposit" class="form-control" value="https://upload-image-ten.vercel.app/1c0cce.jpg">
+                </div>
+
+                <div class="action-row">
+                    <button class="btn btn-primary" onclick="setMT('deposit', true)" id="btnOn-deposit"><i class="fas fa-play"></i> Mulai MT</button>
+                    <button class="btn btn-danger" onclick="setMT('deposit', false)" id="btnOff-deposit" style="display:none;"><i class="fas fa-stop"></i> Matikan</button>
+                </div>
+                
+                <div class="action-row" id="quickAction-deposit" style="display:none;">
+                    <button class="btn btn-outline" onclick="addTime('deposit', 30)"><i class="fas fa-plus"></i> 30 Min</button>
+                    <button class="btn btn-outline" onclick="addTime('deposit', 60)"><i class="fas fa-plus"></i> 1 Jam</button>
+                </div>
+            </div>
+
+            <div class="mt-card" id="card-otp">
+                <div class="status-badge status-off" id="status-otp"><div class="pulse-dot"></div> <span id="txt-status-otp">Normal</span></div>
+                
+                <div class="card-title">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h2>MT Order OTP</h2>
+                </div>
+
+                <div class="live-timer" id="timerBox-otp">
+                    <h3>Sisa Waktu MT:</h3>
+                    <div class="time" id="time-otp">--:--:--</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Set Selesai (Pilih Tgl & Jam WIB)</label>
+                    <input type="datetime-local" id="date-otp" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label>Banner URL (Opsional)</label>
+                    <input type="text" id="img-otp" class="form-control" value="https://upload-image-ten.vercel.app/1c0cce.jpg">
+                </div>
+
+                <div class="action-row">
+                    <button class="btn btn-primary" onclick="setMT('otp', true)" id="btnOn-otp"><i class="fas fa-play"></i> Mulai MT</button>
+                    <button class="btn btn-danger" onclick="setMT('otp', false)" id="btnOff-otp" style="display:none;"><i class="fas fa-stop"></i> Matikan</button>
+                </div>
+                
+                <div class="action-row" id="quickAction-otp" style="display:none;">
+                    <button class="btn btn-outline" onclick="addTime('otp', 30)"><i class="fas fa-plus"></i> 30 Min</button>
+                    <button class="btn btn-outline" onclick="addTime('otp', 60)"><i class="fas fa-plus"></i> 1 Jam</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('admin_wn_token'); // Pastikan ini token Admin Anda
+        if (!token) { window.location.href = '/admin/login.html'; }
+
+        // Interval untuk Hitung Mundur Lokal Admin
+        let intervals = { deposit: null, otp: null };
+        let endTimes = { deposit: 0, otp: 0 };
+
+        function showToast(msg, isError = false) { 
+            const t = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg; 
+            
+            if (isError) {
+                t.style.background = 'var(--danger)';
+                document.getElementById('toastIcon').className = 'fas fa-exclamation-triangle';
+            } else {
+                t.style.background = 'var(--success)';
+                document.getElementById('toastIcon').className = 'fas fa-check-circle';
+            }
+            
+            t.classList.add('show'); 
+            setTimeout(() => t.classList.remove('show'), 3500); 
+        }
+
+        // 1. FUNGSI SINKRONISASI DATA DARI SERVER (Saat Halaman Dibuka)
+        async function fetchStatusData() {
+            try {
+                const res = await fetch('/api/maintenance/status');
+                const json = await res.json();
+                if (json.success && json.data) {
+                    updateMonitorUI('deposit', json.data.deposit);
+                    updateMonitorUI('otp', json.data.otp);
+                }
+            } catch(e) { console.log("Gagal sinkron data"); }
+        }
+
+        // 2. FUNGSI MERUBAH UI KARTU (Berjalan / Berhenti)
+        function updateMonitorUI(target, data) {
+            const statusBadge = document.getElementById(`status-${target}`);
+            const statusTxt = document.getElementById(`txt-status-${target}`);
+            const timerBox = document.getElementById(`timerBox-${target}`);
+            const timeDisplay = document.getElementById(`time-${target}`);
+            
+            const btnOn = document.getElementById(`btnOn-${target}`);
+            const btnOff = document.getElementById(`btnOff-${target}`);
+            const quickAct = document.getElementById(`quickAction-${target}`);
+
+            clearInterval(intervals[target]);
+
+            if (data.active && data.endTime > new Date().getTime()) {
+                // MT SEDANG AKTIF
+                statusBadge.className = 'status-badge status-on';
+                statusTxt.innerText = 'MT AKTIF';
+                timerBox.classList.add('active');
+                
+                btnOn.style.display = 'none';
+                btnOff.style.display = 'flex';
+                quickAct.style.display = 'flex';
+                
+                endTimes[target] = data.endTime;
+                startAdminCountdown(target);
+            } else {
+                // MT NORMAL / MATI
+                statusBadge.className = 'status-badge status-off';
+                statusTxt.innerText = 'NORMAL';
+                timerBox.classList.remove('active');
+                timeDisplay.innerText = '--:--:--';
+                
+                btnOn.style.display = 'flex';
+                btnOff.style.display = 'none';
+                quickAct.style.display = 'none';
+            }
+        }
+
+        // 3. FUNGSI HITUNG MUNDUR DI LAYAR ADMIN
+        function startAdminCountdown(target) {
+            intervals[target] = setInterval(() => {
+                const distance = endTimes[target] - new Date().getTime();
+                if (distance <= 0) {
+                    clearInterval(intervals[target]);
+                    document.getElementById(`time-${target}`).innerText = '00:00:00';
+                    fetchStatusData(); // Cek lagi ke server kalau waktu habis
+                    return;
+                }
+                const h = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                const m = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                const s = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+                
+                document.getElementById(`time-${target}`).innerText = `${h}:${m}:${s}`;
+            }, 1000);
+        }
+
+        // 4. FUNGSI EKSEKUSI API: MULAI / MATIKAN
+        async function setMT(target, isActive) {
+            const dateInput = document.getElementById(`date-${target}`).value;
+            const imgInput = document.getElementById(`img-${target}`).value;
+            
+            if (isActive && !dateInput) return showToast("Harap pilih tanggal & jam selesai!", true);
+            
+            const btn = event.currentTarget;
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Proses...';
+            btn.disabled = true;
+
+            try {
+                const endTimeMs = isActive ? new Date(dateInput).getTime() : 0;
+                const res = await fetch('/api/admin/maintenance/update', {
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ target: target, active: isActive, endTime: endTimeMs, image: imgInput })
+                });
+                
+                const result = await res.json();
+                if (result.success) {
+                    showToast(isActive ? `MT ${target.toUpperCase()} Diaktifkan!` : `MT Dimatikan!`);
+                    fetchStatusData(); // Tarik data baru agar UI terupdate
+                } else {
+                    showToast(result.message, true);
+                }
+            } catch (err) { showToast("Server gagal merespon!", true); }
+            
+            btn.innerHTML = originalHtml;
+            btn.disabled = false;
+        }
+
+        // 5. FUNGSI EKSEKUSI API: TAMBAH WAKTU CEPAT
+        async function addTime(target, mins) {
+            try {
+                const newEnd = endTimes[target] + (mins * 60 * 1000);
+                const res = await fetch('/api/admin/maintenance/update', {
+                    method: 'POST', 
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ target: target, active: true, endTime: newEnd })
+                });
+                
+                const result = await res.json();
+                if (result.success) {
+                    showToast(`Waktu MT ditambah ${mins} Menit!`);
+                    fetchStatusData(); // Tarik data baru
+                } else {
+                    showToast("Gagal menambah waktu!", true);
+                }
+            } catch(e) { showToast("Gagal terhubung ke server.", true); }
+        }
+
+        // Jalankan saat pertama dibuka
+        fetchStatusData();
+        // Cek berkala agar hitung mundur admin tidak meleset
+        setInterval(fetchStatusData, 15000);
+    </script>
+</body>
+</html>
