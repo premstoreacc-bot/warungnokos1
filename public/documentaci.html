@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Developer API Docs · WarungNokos</title>
+    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        /* --- CSS VARIABLES & THEME (SINKRON DENGAN DEPOSIT) --- */
+        :root { 
+            --bg-color: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #eff6ff;
+            --border-color: rgba(226, 232, 240, 0.8);
+            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+
+            /* Warna Tema Code Editor (Mac Style) */
+            --mac-bg: #0f172a; 
+            --mac-header: #1e293b; 
+            --mac-line: #1e293b;
+            --mac-text: #e2e8f0; 
+            --mac-border: rgba(255,255,255,0.1);
+        }
+
+        .dark-mode { 
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #60a5fa;
+            --primary-dark: #3b82f6;
+            --primary-light: rgba(59, 130, 246, 0.15);
+            --border-color: rgba(51, 65, 85, 0.8);
+            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --mac-bg: #020617;
+            --mac-header: #0f172a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Outfit', sans-serif; overflow-x: hidden; display: flex; width: 100vw; max-width: 100%; min-height: 100vh; transition: var(--transition);}
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* --- SIDEBAR NAV --- */
+        .sidebar { width: 280px; height: 100vh; background: var(--card-bg); border-right: 1px solid var(--border-color); position: fixed; top: 0; left: 0; overflow-y: auto; z-index: 100; transition: var(--transition); display: flex; flex-direction: column; backdrop-filter: blur(15px);}
+        .sidebar-header { padding: 25px 20px; display: flex; flex-direction: column; gap: 5px; position: sticky; top: 0; background: var(--card-bg); z-index: 2; border-bottom: 1px solid var(--border-color);}
+        .sidebar-header .title-brand { font-weight: 900; font-size: 1.3rem; color: var(--primary); display: flex; align-items: center; gap: 10px;}
+        .sidebar-header .title-brand img { width: 35px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid var(--border-color);}
+        .sidebar-header .subtitle { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-left: 45px;}
+
+        .nav-group { padding: 15px 15px 5px 15px; border-bottom: 1px dashed var(--border-color); }
+        .nav-group:last-child { border-bottom: none; }
+        .nav-title { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; padding-left: 10px;}
+        .nav-links { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.95rem; padding: 12px 15px; border-radius: 14px; transition: var(--transition); cursor: pointer; display: flex; align-items: center; gap: 12px;}
+        .nav-links a:hover { color: var(--primary); background: rgba(59,130,246,0.05); }
+        .nav-links a.active { background: rgba(59,130,246,0.1); color: var(--primary); font-weight: 800;}
+        .nav-links a i { font-size: 1.1rem; width: 22px; text-align: center; }
+
+        /* --- MOBILE HEADER --- */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 75px; background: var(--card-bg); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border-color); z-index: 90; align-items: center; padding: 0 20px; justify-content: space-between; box-shadow: 0 4px 10px rgba(0,0,0,0.02);}
+        .menu-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; transition: var(--transition);}
+        .menu-btn:hover { color: var(--primary); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 99; opacity: 0; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* --- MAIN CONTENT & SPA SECTION LOGIC --- */
+        .main-wrapper { flex: 1; margin-left: 280px; display: flex; flex-direction: column; width: calc(100% - 280px); background: var(--bg-color); position: relative;}
+
+        .doc-section { display: none; padding: 50px 60px; max-width: 1000px; width: 100%; margin: 0 auto; animation: fadeIn 0.4s ease-out; }
+        .doc-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Typography */
+        .doc-title { font-size: 2.2rem; font-weight: 900; color: var(--text-main); margin-bottom: 10px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 15px;}
+        .doc-title i { color: var(--primary); background: rgba(59, 130, 246, 0.1); padding: 12px; border-radius: 16px; font-size: 1.8rem;}
+        .doc-desc { font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 35px; font-weight: 500;}
+        .section-label { font-weight: 800; font-size: 1.05rem; margin-bottom: 15px; color: var(--text-main); margin-top: 35px; display: flex; align-items: center; gap: 8px;}
+        .section-label::before { content: ''; width: 6px; height: 18px; background: var(--primary); border-radius: 10px; display: inline-block; }
+
+        /* Table Styles */
+        .table-responsive { width: 100%; overflow-x: auto; margin-bottom: 35px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--glass-shadow); }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; text-align: left;}
+        th { background: rgba(59,130,246,0.05); padding: 18px 20px; font-size: 0.9rem; font-weight: 800; color: var(--text-main); border-bottom: 2px solid var(--border-color); text-transform: uppercase; letter-spacing: 0.5px;}
+        td { padding: 18px 20px; font-size: 0.95rem; font-weight: 500; color: var(--text-muted); border-bottom: 1px solid var(--border-color);}
+        tr:last-child td { border-bottom: none; }
+        .badge-ya { background: rgba(16, 185, 129, 0.1); color: var(--success-color); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; border: 1px solid rgba(16, 185, 129, 0.2);}
+        .badge-optional { background: rgba(245, 158, 11, 0.1); color: var(--warning-color); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; border: 1px solid rgba(245, 158, 11, 0.2);}
+        code { font-family: 'JetBrains Mono', monospace; background: rgba(59, 130, 246, 0.1); color: var(--primary); padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;}
+
+        /* --- MAC-STYLE CODE BLOCK --- */
+        .mac-window { background: var(--mac-bg); border-radius: 16px; overflow: hidden; margin-bottom: 35px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 1px solid var(--mac-border); }
+        .mac-header { background: var(--mac-header); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--mac-border);}
+
+        .mac-dots { display: flex; gap: 8px; align-items: center; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background: #ef4444; }
+        .dot.yellow { background: #f59e0b; }
+        .dot.green { background: #10b981; }
+
+        .mac-title-wrap { flex: 1; display: flex; align-items: center; margin-left: 15px; gap: 15px;}
+        .mac-title-wrap::before { content: ''; height: 16px; width: 1px; background: rgba(255,255,255,0.2); }
+        .mac-filename { color: #e2e8f0; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px;}
+
+        .btn-copy { background: transparent; color: #94a3b8; border: none; font-size: 1.2rem; cursor: pointer; transition: 0.2s;}
+        .btn-copy:hover { color: white; transform: scale(1.1); }
+
+        .mac-body { display: flex; position: relative;}
+
+        /* Auto Line Numbers */
+        .mac-code { flex: 1; padding: 15px 0; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; color: var(--mac-text); counter-reset: line; }
+        .mac-code div { display: block; padding-right: 20px; white-space: pre; }
+        .mac-code div::before { 
+            counter-increment: line; 
+            content: counter(line); 
+            display: inline-block; 
+            width: 40px; 
+            text-align: center; 
+            margin-right: 15px; 
+            color: #475569; 
+            background: var(--mac-line);
+            border-right: 1px solid rgba(255,255,255,0.05);
+            padding: 0 10px;
+        }
+
+        /* Syntax Colors (Premium Editor Style) */
+        .str { color: #a5d6ff; } /* Light Blue strings */
+        .key { color: #7ee787; } /* Green keys */
+        .num { color: #fca5a5; } /* Pink/Red numbers */
+        .bool { color: #d2a8ff; } /* Purple booleans */
+        .kw { color: #ff7b72; } /* Red Keyword */
+        .var { color: #e2e8f0; } /* Variables */
+        .url-val { color: #79c0ff; text-decoration: underline; text-underline-offset: 3px;} 
+
+        /* Footer */
+        .doc-footer { margin-top: auto; padding: 30px 60px; text-align: center; font-size: 0.95rem; color: var(--text-muted); font-weight: 600; border-top: 1px dashed var(--border-color); background: var(--bg-color);}
+
+        /* --- TOAST --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: white; color: var(--text-main); padding: 15px 25px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; z-index: 9999; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); font-weight: 800; font-size: 0.95rem; border-bottom: 4px solid var(--primary);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { color: var(--primary); font-size: 1.3rem;}
+
+        @media (max-width: 1024px) {
+            .doc-section { padding: 40px; }
+            .doc-footer { padding: 25px 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { left: -300px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .mobile-overlay { display: block; visibility: hidden; }
+            .mobile-overlay.active { visibility: visible; }
+
+            .main-wrapper { margin-left: 0; width: 100%; padding-top: 75px;}
+            .doc-section { padding: 30px 20px; }
+            .doc-footer { padding: 20px; text-align: center;}
+
+            .doc-title { font-size: 1.6rem; }
+            .doc-title i { padding: 10px; font-size: 1.4rem; }
+            .mac-code { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"><i class="fas fa-check-circle"></i></span>
+        <span id="toastMessage">Tersalin ke clipboard!</span>
+    </div>
+
+    <header class="mobile-header">
+        <div style="display:flex; align-items:center; gap:12px; font-weight:900; font-size:1.2rem; color:var(--primary);">
+            <img src="https://uploader.june.biz.id/d69ed7.jpg" style="width:35px; border-radius:10px;"> API Docs
+        </div>
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="title-brand"><img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo"> WarungNokos</div>
+            <div class="subtitle">Developer API Docs</div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-title">Mulai Di Sini</div>
+            <ul class="nav-links">
+                <li><a onclick="showDoc('intro', this)" class="active"><i class="fas fa-book-open"></i> Pengantar API</a></li>
+                <li><a onclick="showDoc('get-profile', this)"><i class="fas fa-user-circle"></i> Cek Profil & Saldo</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-title">Layanan OTP (H2H)</div>
+            <ul class="nav-links">
+                <li><a onclick="showDoc('get-services', this)"><i class="fas fa-list-ul"></i> Daftar Layanan</a></li>
+                <li><a onclick="showDoc('get-countries', this)"><i class="fas fa-globe-asia"></i> Daftar Negara</a></li>
+                <li><a onclick="showDoc('get-operators', this)"><i class="fas fa-signal"></i> Daftar Operator</a></li>
+                <li><a onclick="showDoc('order-otp', this)"><i class="fas fa-shopping-cart"></i> Order OTP Baru</a></li>
+                <li><a onclick="showDoc('status-otp', this)"><i class="fas fa-search"></i> Cek Status OTP</a></li>
+                <li><a onclick="showDoc('cancel-otp', this)"><i class="fas fa-times-circle"></i> Batal / Resend OTP</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-title">Keuangan</div>
+            <ul class="nav-links">
+                <li><a onclick="showDoc('create-deposit', this)"><i class="fas fa-qrcode"></i> Buat Tagihan Deposit</a></li>
+                <li><a onclick="showDoc('status-deposit', this)"><i class="fas fa-search-dollar"></i> Cek Status Deposit</a></li>
+                <li><a onclick="showDoc('cancel-deposit', this)"><i class="fas fa-ban"></i> Batalkan Deposit</a></li>
+            </ul>
+        </div>
+        
+        <div style="padding: 20px;">
+            <button onclick="window.location.href='/dashboard'" style="width: 100%; padding: 12px; background: rgba(59, 130, 246, 0.1); color: var(--primary); border: 2px dashed var(--primary); border-radius: 12px; font-weight: 800; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                <i class="fas fa-arrow-left"></i> Ke Dashboard
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+
+        <section id="intro" class="doc-section active">
+            <h1 class="doc-title"><i class="fas fa-book-open"></i> Dokumentasi API Terpadu</h1>
+            <p class="doc-desc">Selamat datang di Pusat Developer WarungNokos. Gunakan API Host-to-Host (H2H) ini untuk mengintegrasikan layanan Nomor Virtual, OTP otomatis, dan Sistem Saldo ke dalam website atau bot WhatsApp Anda secara White-Label (Tanpa identitas pihak ketiga).</p>
+
+            <div class="section-label">Base URL API Endpoint</div>
+            <div class="mac-window" style="margin-bottom: 40px; box-shadow:none;">
+                <div class="mac-body">
+                    <div class="mac-code" style="padding: 15px 0;">
+                        <div><span class="url-val">https://warungnokos.web.id/api</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label" style="color: var(--error);">Autentikasi (WAJIB!)</div>
+            <p class="doc-desc" style="margin-top: -5px;">Seluruh endpoint API membutuhkan otorisasi. Anda WAJIB menggunakan API Key yang didapat dari halaman Profil Anda. Masukkan API Key tersebut ke dalam Header request.</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>x-api-key</td>
+                            <td>string</td>
+                            <td>headers</td>
+                            <td><span class="badge-ya">Ya</span></td>
+                            <td>Kunci API autentikasi (Contoh: <code>wn-123xyz...</code>)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="get-profile" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-user-circle"></i> Users Profile & Balance</h1>
+            <p class="doc-desc">Mengambil informasi detail tentang profil akun WarungNokos Anda dan saldo terkini yang dapat digunakan untuk transaksi H2H.</p>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">profile.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-prof')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-prof">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'GET'</span>,</div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/user/profile'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Accept'</span>: <span class="str">'application/json'</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">profile.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-prof-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-prof-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"data"</span>: {</div>
+                        <div>        <span class="key">"username"</span>: <span class="str">"developer_pro"</span>,</div>
+                        <div>        <span class="key">"email"</span>: <span class="str">"dev@mail.com"</span>,</div>
+                        <div>        <span class="key">"balance"</span>: <span class="num">150000</span>,</div>
+                        <div>        <span class="key">"referralCode"</span>: <span class="str">"A1B2C3"</span></div>
+                        <div>    }</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="get-services" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-list-ul"></i> Services Available</h1>
+            <p class="doc-desc">Daftar lengkap layanan aplikasi (WhatsApp, Telegram, dll) yang tersedia di server kami untuk keperluan OTP.</p>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">services.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-serv')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-serv">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'GET'</span>,</div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/otp/services'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Accept'</span>: <span class="str">'application/json'</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response (V2 Format):</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">services.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-serv-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-serv-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"data"</span>: [</div>
+                        <div>        {</div>
+                        <div>            <span class="key">"service_code"</span>: <span class="num">14</span>,</div>
+                        <div>            <span class="key">"service_name"</span>: <span class="str">"WhatsApp"</span>,</div>
+                        <div>            <span class="key">"service_img"</span>: <span class="str">"https://link/wa.png"</span></div>
+                        <div>        },</div>
+                        <div>        {</div>
+                        <div>            <span class="key">"service_code"</span>: <span class="num">86</span>,</div>
+                        <div>            <span class="key">"service_name"</span>: <span class="str">"Telegram"</span>,</div>
+                        <div>            <span class="key">"service_img"</span>: <span class="str">"https://link/tg.png"</span></div>
+                        <div>        }</div>
+                        <div>    ]</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="get-countries" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-globe-asia"></i> Countries Available</h1>
+            <p class="doc-desc">Mengambil daftar negara beserta <b>pricelist (harga & stok)</b> yang tersedia secara spesifik berdasarkan ID Layanan yang dipilih.</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>serviceId</td><td>string</td><td>URL Path</td><td><span class="badge-ya">Ya</span></td><td>ID layanan (contoh: 14 untuk WhatsApp)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">countries.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-ctry')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-ctry">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'GET'</span>,</div>
+                        <div>    <span class="text-muted">// Ganti :serviceId dengan ID layanan (Contoh 14)</span></div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/otp/countries/:serviceId'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Accept'</span>: <span class="str">'application/json'</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response (V2 Format):</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">countries.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-ctry-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-ctry-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"data"</span>: [</div>
+                        <div>        {</div>
+                        <div>            <span class="key">"number_id"</span>: <span class="num">340437</span>,</div>
+                        <div>            <span class="key">"name"</span>: <span class="str">"Indonesia"</span>,</div>
+                        <div>            <span class="key">"prefix"</span>: <span class="str">"+62"</span>,</div>
+                        <div>            <span class="key">"stock_total"</span>: <span class="num">103</span>,</div>
+                        <div>            <span class="key">"pricelist"</span>: [</div>
+                        <div>                {</div>
+                        <div>                    <span class="key">"provider_id"</span>: <span class="str">"3837"</span>,</div>
+                        <div>                    <span class="key">"server_id"</span>: <span class="num">3</span>,</div>
+                        <div>                    <span class="key">"stock"</span>: <span class="num">103</span>,</div>
+                        <div>                    <span class="key">"rate"</span>: <span class="num">81.6</span>,</div>
+                        <div>                    <span class="key">"price"</span>: <span class="num">1100</span></div>
+                        <div>                }</div>
+                        <div>            ]</div>
+                        <div>        }</div>
+                        <div>    ]</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="get-operators" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-signal"></i> List Operator</h1>
+            <p class="doc-desc">Daftar lengkap operator seluler berdasarkan negara dan provider_id yang dipilih.</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>country</td><td>string</td><td>URL Path</td><td><span class="badge-ya">Ya</span></td><td>Nama Negara (contoh: "indonesia")</td></tr>
+                        <tr><td>providerId</td><td>string</td><td>URL Path</td><td><span class="badge-ya">Ya</span></td><td>Provider ID dari list pricelist (contoh: "3837")</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">operators.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-opr')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-opr">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'GET'</span>,</div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/otp/operators/:country/:providerId'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Accept'</span>: <span class="str">'application/json'</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response (V2 Format):</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">operators.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-opr-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-opr-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"data"</span>: [</div>
+                        <div>        {</div>
+                        <div>            <span class="key">"id"</span>: <span class="str">"any"</span>,</div>
+                        <div>            <span class="key">"name"</span>: <span class="str">"any"</span>,</div>
+                        <div>            <span class="key">"image"</span>: <span class="url-val">"https://link/any.ico"</span></div>
+                        <div>        },</div>
+                        <div>        {</div>
+                        <div>            <span class="key">"id"</span>: <span class="str">"telkomsel"</span>,</div>
+                        <div>            <span class="key">"name"</span>: <span class="str">"telkomsel"</span>,</div>
+                        <div>            <span class="key">"image"</span>: <span class="url-val">"https://link/telkomsel.jpg"</span></div>
+                        <div>        }</div>
+                        <div>    ]</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="order-otp" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-shopping-cart"></i> Create Order OTP</h1>
+            <p class="doc-desc">Endpoint untuk membeli nomor virtual. Saldo akan otomatis terpotong. <b>(Sistem V2: Atomic & White-Label)</b></p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>number_id</td><td>string</td><td>body</td><td><span class="badge-ya">Ya</span></td><td>number_id dari list negara</td></tr>
+                        <tr><td>provider_id</td><td>string</td><td>body</td><td><span class="badge-ya">Ya</span></td><td>provider_id dari pricelist server</td></tr>
+                        <tr><td>operator_id</td><td>string</td><td>body</td><td><span class="badge-ya">Ya</span></td><td>id dari list operator (contoh: "any")</td></tr>
+                        <tr><td>price_jual</td><td>number</td><td>body</td><td><span class="badge-ya">Ya</span></td><td>Harga modal + markup Anda</td></tr>
+                        <tr><td>service_name</td><td>string</td><td>body</td><td><span class="badge-optional">Opsional</span></td><td>Nama layanan untuk label (Contoh: "WhatsApp")</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">orders.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-order')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-order">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'POST'</span>,</div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/otp/order'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span></div>
+                        <div>    },</div>
+                        <div>    <span class="key">data</span>: {</div>
+                        <div>        <span class="key">"number_id"</span>: <span class="str">"340437"</span>,</div>
+                        <div>        <span class="key">"provider_id"</span>: <span class="str">"3837"</span>,</div>
+                        <div>        <span class="key">"operator_id"</span>: <span class="str">"any"</span>,</div>
+                        <div>        <span class="key">"price_jual"</span>: <span class="num">3500</span>,</div>
+                        <div>        <span class="key">"service_name"</span>: <span class="str">"WhatsApp"</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response (White-Label):</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">orders.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-order-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-order-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"data"</span>: {</div>
+                        <div>        <span class="key">"trxId"</span>: <span class="str">"WN0000000125"</span>,</div>
+                        <div>        <span class="key">"serviceName"</span>: <span class="str">"WhatsApp"</span>,</div>
+                        <div>        <span class="key">"phoneNumber"</span>: <span class="str">"+62 812 3456 7890"</span>,</div>
+                        <div>        <span class="key">"amount"</span>: <span class="num">3500</span>,</div>
+                        <div>        <span class="key">"status"</span>: <span class="str">"waiting"</span>,</div>
+                        <div>        <span class="key">"createdAt"</span>: <span class="str">"2026-04-02T12:00:00.000Z"</span></div>
+                        <div>    }</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="status-otp" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-search"></i> Check Order Status</h1>
+            <p class="doc-desc">Periksa status pesanan nomor Anda (apakah SMS sudah masuk). Lakukan <i>polling</i> setiap 4-5 detik pada endpoint ini. <b>(Sistem Race-Condition Safe)</b></p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>orderId</td><td>string</td><td>URL Path</td><td><span class="badge-ya">Ya</span></td><td>ID Trx Lokal (contoh: "WN0000000125")</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">get-status.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-st')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-st">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'GET'</span>,</div>
+                        <div>    <span class="text-muted">// Masukkan trxId WN... di URL</span></div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/otp/status/WN0000000125'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Accept'</span>: <span class="str">'application/json'</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response (Saat SMS Masuk):</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">get-status.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-st-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-st-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"status"</span>: <span class="str">"completed"</span>, <span class="text-muted">// waiting, completed, canceled</span></div>
+                        <div>    <span class="key">"otp_code"</span>: <span class="str">"949708"</span></div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cancel-otp" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-times-circle"></i> Set Order Status</h1>
+            <p class="doc-desc">Ubah status pesanan secara manual (contoh: batalkan OTP jika kelamaan). Saldo akan dikembalikan jika dibatalkan.</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>trxId</td><td>string</td><td>body</td><td><span class="badge-ya">Ya</span></td><td>ID Trx Lokal (contoh: "WN0000000125")</td></tr>
+                        <tr><td>action_status</td><td>string</td><td>body</td><td><span class="badge-ya">Ya</span></td><td>Aksi: <code>cancel</code>, <code>done</code>, <code>resend</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">set-status.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-act')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-act">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'POST'</span>,</div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/otp/set_status'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span></div>
+                        <div>    },</div>
+                        <div>    <span class="key">data</span>: {</div>
+                        <div>        <span class="key">"trxId"</span>: <span class="str">"WN0000000125"</span>,</div>
+                        <div>        <span class="key">"action_status"</span>: <span class="str">"cancel"</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">set-status.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-act-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-act-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"message"</span>: <span class="str">"Status berhasil diubah menjadi cancel"</span></div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="create-deposit" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-qrcode"></i> Create Deposit (V2)</h1>
+            <p class="doc-desc">Buat kode tagihan pembayaran untuk top-up saldo user. Mendukung metode <b>QRIS</b> dan <b>Crypto USDT</b>. Maksimal 3 transaksi pending.</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>amount</td><td>number</td><td>body</td><td><span class="badge-ya">Ya</span></td><td>Jumlah deposit (Min: 2000)</td></tr>
+                        <tr><td>method</td><td>string</td><td>body</td><td><span class="badge-optional">Opsional</span></td><td>Metode: <code>qris</code>, <code>usdt-trc-20</code>, dll. (Default: qris)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">depo-create.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-dep')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-dep">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'POST'</span>,</div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/deposit/create'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span></div>
+                        <div>    },</div>
+                        <div>    <span class="key">data</span>: {</div>
+                        <div>        <span class="key">"amount"</span>: <span class="num">50000</span>,</div>
+                        <div>        <span class="key">"method"</span>: <span class="str">"qris"</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response (White-Label):</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">depo-create.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-dep-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-dep-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"trxId"</span>: <span class="str">"WN0000000050"</span>,</div>
+                        <div>    <span class="key">"qr_string"</span>: <span class="str">"00020101021126600015..."</span>,</div>
+                        <div>    <span class="key">"qr_image"</span>: <span class="url-val">"https://qris.url/img.png"</span>,</div>
+                        <div>    <span class="key">"total"</span>: <span class="num">50200</span>,</div>
+                        <div>    <span class="key">"expired_at"</span>: <span class="num">1775022865340</span></div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="status-deposit" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-search-dollar"></i> Deposit Status (V2)</h1>
+            <p class="doc-desc">Periksa status pembayaran deposit. Jika berhasil, objek <code>detail</code> akan terisi nama <b>Brand</b> pembayaran (misal DANA, OVO, TRON).</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>trxId</td><td>string</td><td>URL Path</td><td><span class="badge-ya">Ya</span></td><td>ID Deposit (contoh: "WN0000000050")</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">depo-status.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-d-st')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-d-st">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'GET'</span>,</div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/deposit/status/WN0000000050'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Accept'</span>: <span class="str">'application/json'</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response (Lengkap dgn Metadata):</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">depo-status.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-d-st-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-d-st-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"status"</span>: <span class="str">"success"</span>, <span class="text-muted">// pending, success, cancel</span></div>
+                        <div>    <span class="key">"amount"</span>: <span class="num">50000</span>,</div>
+                        <div>    <span class="key">"detail"</span>: {</div>
+                        <div>        <span class="key">"created_at"</span>: <span class="str">"2026-04-02 12:34:25"</span>,</div>
+                        <div>        <span class="key">"total"</span>: <span class="num">50200</span>,</div>
+                        <div>        <span class="key">"fee"</span>: <span class="num">200</span>,</div>
+                        <div>        <span class="key">"diterima"</span>: <span class="num">50000</span>,</div>
+                        <div>        <span class="key">"brand_name"</span>: <span class="str">"DANA"</span>,</div>
+                        <div>        <span class="key">"buyer_reff"</span>: <span class="str">"1js8mUeShBIw"</span></div>
+                        <div>    }</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cancel-deposit" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-ban"></i> Deposit Cancel</h1>
+            <p class="doc-desc">Batalkan status tagihan pembayaran deposit yang masih berstatus tertunda (pending).</p>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>trxId</td><td>string</td><td>body</td><td><span class="badge-ya">Ya</span></td><td>ID Deposit (contoh: "WN0000000050")</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="section-label">Contoh kode Request:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">depo-cancel.js</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-d-can')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-d-can">
+                        <div><span class="kw">const</span> <span class="var">options</span> = {</div>
+                        <div>    <span class="key">method</span>: <span class="str">'POST'</span>,</div>
+                        <div>    <span class="key">url</span>: <span class="url-val">'https://warungnokos.web.id/api/deposit/cancel'</span>,</div>
+                        <div>    <span class="key">headers</span>: {</div>
+                        <div>        <span class="str">'x-api-key'</span>: <span class="str">'YOUR_API_KEY_HERE'</span>,</div>
+                        <div>        <span class="str">'Content-Type'</span>: <span class="str">'application/json'</span></div>
+                        <div>    },</div>
+                        <div>    <span class="key">data</span>: {</div>
+                        <div>        <span class="key">"trxId"</span>: <span class="str">"WN0000000050"</span></div>
+                        <div>    }</div>
+                        <div>};</div>
+                        <div></div>
+                        <div><span class="kw">const</span> <span class="var">response</span> = <span class="kw">await</span> <span class="func">axios</span>(<span class="var">options</span>);</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-title-wrap"><span class="mac-filename">depo-cancel.json</span></div>
+                    <button class="btn-copy" onclick="copyCode('c-d-can-res')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code" id="c-d-can-res">
+                        <div>{</div>
+                        <div>    <span class="key">"success"</span>: <span class="bool">true</span>,</div>
+                        <div>    <span class="key">"message"</span>: <span class="str">"Deposit dibatalkan"</span>,</div>
+                        <div>    <span class="key">"detail"</span>: {</div>
+                        <div>        <span class="key">"created_at"</span>: <span class="str">"2026-04-02 12:34:25"</span>,</div>
+                        <div>        <span class="key">"total"</span>: <span class="num">50200</span>,</div>
+                        <div>        <span class="key">"fee"</span>: <span class="num">200</span>,</div>
+                        <div>        <span class="key">"diterima"</span>: <span class="num">50000</span>,</div>
+                        <div>        <span class="key">"brand_name"</span>: <span class="str">"QRIS"</span>,</div>
+                        <div>        <span class="key">"buyer_reff"</span>: <span class="str">"-"</span></div>
+                        <div>    }</div>
+                        <div>}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="doc-footer">
+            &copy; 2026 • Build on WarungNokos H2H System
+        </footer>
+    </main>
+
+    <script>
+        // Cek Tema Saat Load
+        if (localStorage.getItem('wn_theme') === 'dark') document.body.classList.add('dark-mode');
+
+        // --- SPA LOGIC: Show Section & Hide Others ---
+        function showDoc(sectionId, element) {
+            document.querySelectorAll('.doc-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            if(element) element.classList.add('active');
+
+            closeSidebarMobile();
+            window.scrollTo(0,0);
+        }
+
+        // Script untuk mengekstrak string JS agar mudah di-copy
+        function extractCodeText(containerId) {
+            const container = document.getElementById(containerId);
+            let text = '';
+            container.querySelectorAll('div').forEach(div => {
+                text += div.innerText + '\n';
+            });
+            return text.trim();
+        }
+
+        // --- COPY TO CLIPBOARD ---
+        function showToast() {
+            const toast = document.getElementById('toastNotification');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function copyCode(elementId) {
+            const text = extractCodeText(elementId);
+            navigator.clipboard.writeText(text).then(showToast);
+        }
+
+        // --- MOBILE MENU TOGGLE ---
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('mobileOverlay');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        function closeSidebarMobile() {
+            if(window.innerWidth <= 768) {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

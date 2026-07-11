@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>API Docs2 · WarungNokos</title>
+    <link rel="icon" href="https://upload-image-ten.vercel.app/1c0cce.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+        /* --- CSS VARIABLES & THEME --- */
+        :root { 
+            --bg-color: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-light: #eff6ff;
+            --border-color: rgba(226, 232, 240, 0.8);
+            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+
+            /* Warna Tema Code Editor (Mac Style) */
+            --mac-bg: #0f172a; 
+            --mac-header: #1e293b; 
+            --mac-line: #1e293b;
+            --mac-text: #e2e8f0; 
+            --mac-border: rgba(255,255,255,0.1);
+        }
+
+        .dark-mode { 
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #60a5fa;
+            --primary-dark: #3b82f6;
+            --primary-light: rgba(59, 130, 246, 0.15);
+            --border-color: rgba(51, 65, 85, 0.8);
+            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --mac-bg: #020617;
+            --mac-header: #0f172a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-color); color: var(--text-main); font-family: 'Outfit', sans-serif; overflow-x: hidden; display: flex; width: 100vw; max-width: 100%; min-height: 100vh; transition: var(--transition);}
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* --- SIDEBAR NAV --- */
+        .sidebar { width: 280px; height: 100vh; background: var(--card-bg); border-right: 1px solid var(--border-color); position: fixed; top: 0; left: 0; overflow-y: auto; z-index: 100; transition: var(--transition); display: flex; flex-direction: column; backdrop-filter: blur(15px);}
+        .sidebar-header { padding: 25px 20px; display: flex; flex-direction: column; gap: 5px; position: sticky; top: 0; background: var(--card-bg); z-index: 2; border-bottom: 1px solid var(--border-color);}
+        .sidebar-header .title-brand { font-weight: 900; font-size: 1.3rem; color: var(--primary); display: flex; align-items: center; gap: 10px;}
+        .sidebar-header .title-brand img { width: 35px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid var(--border-color);}
+        .sidebar-header .subtitle { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; margin-left: 45px;}
+
+        .nav-group { padding: 15px 15px 5px 15px; border-bottom: 1px dashed var(--border-color); }
+        .nav-group:last-child { border-bottom: none; }
+        .nav-title { font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; padding-left: 10px;}
+        .nav-links { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.95rem; padding: 12px 15px; border-radius: 14px; transition: var(--transition); cursor: pointer; display: flex; align-items: center; gap: 12px;}
+        .nav-links a:hover { color: var(--primary); background: rgba(59,130,246,0.05); }
+        .nav-links a.active { background: rgba(59,130,246,0.1); color: var(--primary); font-weight: 800;}
+        .nav-links a i { font-size: 1.1rem; width: 22px; text-align: center; }
+
+        /* --- MOBILE HEADER --- */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 75px; background: var(--card-bg); backdrop-filter: blur(15px); border-bottom: 1px solid var(--border-color); z-index: 90; align-items: center; padding: 0 20px; justify-content: space-between; box-shadow: 0 4px 10px rgba(0,0,0,0.02);}
+        .menu-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; transition: var(--transition);}
+        .menu-btn:hover { color: var(--primary); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 99; opacity: 0; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* --- MAIN CONTENT & SPA SECTION LOGIC --- */
+        .main-wrapper { flex: 1; margin-left: 280px; display: flex; flex-direction: column; width: calc(100% - 280px); background: var(--bg-color); position: relative;}
+
+        .doc-section { display: none; padding: 50px 60px; max-width: 1000px; width: 100%; margin: 0 auto; animation: fadeIn 0.4s ease-out; }
+        .doc-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Typography */
+        .doc-title { font-size: 2.2rem; font-weight: 900; color: var(--text-main); margin-bottom: 10px; letter-spacing: -0.5px; display: flex; align-items: center; gap: 15px;}
+        .doc-title i { color: var(--primary); background: rgba(59, 130, 246, 0.1); padding: 12px; border-radius: 16px; font-size: 1.8rem;}
+        .doc-desc { font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 25px; font-weight: 500;}
+        .section-label { font-weight: 800; font-size: 1.05rem; margin-bottom: 15px; color: var(--text-main); margin-top: 35px; display: flex; align-items: center; gap: 8px;}
+        .section-label::before { content: ''; width: 6px; height: 18px; background: var(--primary); border-radius: 10px; display: inline-block; }
+
+        .method-badge { font-family: 'JetBrains Mono', monospace; background: var(--primary); color: white; padding: 4px 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 700; margin-right: 10px;}
+        .method-badge.post { background: var(--success-color); }
+        .url-highlight { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; font-weight: 600; color: var(--text-main); word-break: break-all;}
+
+        /* Table Styles */
+        .table-responsive { width: 100%; overflow-x: auto; margin-bottom: 35px; background: var(--card-bg); border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--glass-shadow); }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; text-align: left;}
+        th { background: rgba(59,130,246,0.05); padding: 18px 20px; font-size: 0.9rem; font-weight: 800; color: var(--text-main); border-bottom: 2px solid var(--border-color); text-transform: uppercase; letter-spacing: 0.5px;}
+        td { padding: 18px 20px; font-size: 0.95rem; font-weight: 500; color: var(--text-muted); border-bottom: 1px solid var(--border-color);}
+        tr:last-child td { border-bottom: none; }
+        .badge-ya { background: rgba(16, 185, 129, 0.1); color: var(--success-color); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; border: 1px solid rgba(16, 185, 129, 0.2);}
+        .badge-optional { background: rgba(245, 158, 11, 0.1); color: var(--warning-color); padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; border: 1px solid rgba(245, 158, 11, 0.2);}
+        code { font-family: 'JetBrains Mono', monospace; background: rgba(59, 130, 246, 0.1); color: var(--primary); padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;}
+
+        /* --- TRY ENDPOINT UI --- */
+        .btn-try { background: var(--bg-color); color: var(--primary); border: 2px dashed var(--primary); padding: 12px 25px; border-radius: 12px; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; margin-bottom: 25px;}
+        .btn-try:hover { background: var(--primary-light); transform: translateY(-2px); }
+        
+        .try-container { display: none; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 25px; box-shadow: var(--glass-shadow); margin-bottom: 35px; animation: fadeIn 0.3s ease-out;}
+        .try-header { font-weight: 800; font-size: 1.1rem; color: var(--text-main); margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; display: flex; align-items: center; gap: 8px;}
+        .try-group { margin-bottom: 15px; }
+        .try-group label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;}
+        .try-input { width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 12px; font-size: 0.95rem; background: var(--bg-color); color: var(--text-main); outline: none; transition: var(--transition); font-family: 'JetBrains Mono', monospace;}
+        .try-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+        
+        .btn-execute { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 8px; margin-top: 10px;}
+        .btn-execute:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(59,130,246,0.3);}
+        
+        .try-result-box { margin-top: 20px; background: var(--mac-bg); border-radius: 12px; padding: 15px; display: none;}
+        .try-status { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; display: inline-block; font-weight: 600;}
+        .try-json { margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #e2e8f0; white-space: pre-wrap; word-break: break-all;}
+
+        /* --- MAC-STYLE CODE BLOCK --- */
+        .mac-window { background: var(--mac-bg); border-radius: 16px; overflow: hidden; margin-bottom: 35px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); border: 1px solid var(--mac-border); }
+        .mac-header { background: var(--mac-header); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--mac-border);}
+
+        .mac-dots { display: flex; gap: 8px; align-items: center; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot.red { background: #ef4444; }
+        .dot.yellow { background: #f59e0b; }
+        .dot.green { background: #10b981; }
+
+        .mac-tabs { flex: 1; display: flex; align-items: center; margin-left: 20px; gap: 10px; overflow-x: auto;}
+        .mac-tabs::-webkit-scrollbar { display: none;}
+        .mac-tab-btn { background: transparent; color: #64748b; border: none; font-size: 0.85rem; font-weight: 700; cursor: pointer; padding: 6px 12px; border-radius: 8px; transition: var(--transition);}
+        .mac-tab-btn.active { background: rgba(255,255,255,0.1); color: #e2e8f0; }
+        .mac-tab-btn:hover:not(.active) { color: white; }
+
+        .btn-copy { background: transparent; color: #94a3b8; border: none; font-size: 1.2rem; cursor: pointer; transition: 0.2s;}
+        .btn-copy:hover { color: white; transform: scale(1.1); }
+
+        .mac-body { position: relative;}
+        .mac-code { padding: 20px; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; color: var(--mac-text); }
+        .mac-code pre { margin: 0; }
+
+        /* Footer */
+        .doc-footer { margin-top: auto; padding: 30px 60px; text-align: center; font-size: 0.95rem; color: var(--text-muted); font-weight: 600; border-top: 1px dashed var(--border-color); background: var(--bg-color);}
+
+        /* --- TOAST --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: white; color: var(--text-main); padding: 15px 25px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; z-index: 9999; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); font-weight: 800; font-size: 0.95rem; border-bottom: 4px solid var(--primary);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { color: var(--primary); font-size: 1.3rem;}
+
+        @media (max-width: 1024px) {
+            .doc-section { padding: 40px; }
+            .doc-footer { padding: 25px 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { left: -300px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .mobile-overlay { display: block; visibility: hidden; }
+            .mobile-overlay.active { visibility: visible; }
+
+            .main-wrapper { margin-left: 0; width: 100%; padding-top: 75px;}
+            .doc-section { padding: 30px 20px; }
+            .doc-footer { padding: 20px; text-align: center;}
+
+            .doc-title { font-size: 1.6rem; }
+            .doc-title i { padding: 10px; font-size: 1.4rem; }
+            .mac-code { font-size: 0.8rem; }
+            
+            .ep-url-box { flex-direction: column; align-items: flex-start; gap: 8px;}
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"><i class="fas fa-check-circle"></i></span>
+        <span id="toastMessage">Tersalin ke clipboard!</span>
+    </div>
+
+    <header class="mobile-header">
+        <div style="display:flex; align-items:center; gap:12px; font-weight:900; font-size:1.2rem; color:var(--primary);">
+            <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" style="width:35px; border-radius:10px;"> API Server2
+        </div>
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="title-brand"><img src="https://upload-image-ten.vercel.app/1c0cce.jpg" alt="Logo"> WarungNokos</div>
+            <div class="subtitle">API Docs Server2</div>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-title">Mulai Di Sini</div>
+            <ul class="nav-links">
+                <li><a onclick="showDoc('intro', this)" class="active"><i class="fas fa-book-open"></i> Pengantar API</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-group">
+            <div class="nav-title">Layanan Server2</div>
+            <ul class="nav-links">
+                <li><a onclick="showDoc('get-services', this)"><i class="fas fa-layer-group"></i> 1. Daftar Layanan</a></li>
+                <li><a onclick="showDoc('get-countries', this)"><i class="fas fa-globe-asia"></i> 2. Daftar Negara</a></li>
+                <li><a onclick="showDoc('get-products', this)"><i class="fas fa-server"></i> 3. Server & Harga</a></li>
+                <li><a onclick="showDoc('order-otp', this)"><i class="fas fa-shopping-cart"></i> 4. Order OTP</a></li>
+                <li><a onclick="showDoc('status-otp', this)"><i class="fas fa-sync-alt"></i> 5. Status OTP</a></li>
+                <li><a onclick="showDoc('cancel-otp', this)"><i class="fas fa-times-circle"></i> 6. Batalkan Order</a></li>
+            </ul>
+        </div>
+        
+        <div style="padding: 20px; margin-top: auto;">
+            <button onclick="window.location.href='/dashboard'" style="width: 100%; padding: 12px; background: rgba(59, 130, 246, 0.1); color: var(--primary); border: 2px dashed var(--primary); border-radius: 12px; font-weight: 800; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;">
+                <i class="fas fa-arrow-left"></i> Ke Dashboard
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+
+        <!-- INTRO -->
+        <section id="intro" class="doc-section active">
+            <h1 class="doc-title"><i class="fas fa-book-open"></i> Dokumentasi API Server2</h1>
+            <p class="doc-desc">Dokumentasi ini khusus untuk integrasi API OTP menggunakan sistem <b>Server2</b>. Semua endpoint di sini telah dienkapsulasi dan diotomatisasi. Anda wajib menggunakan <b>API Key</b> yang ada di menu Profil Anda untuk mencoba Cek Harga, Order, maupun Cek Status.</p>
+
+            <div class="section-label">Base URL API Endpoint</div>
+            <div class="mac-window" style="margin-bottom: 30px; box-shadow:none;">
+                <div class="mac-body">
+                    <div class="mac-code">
+                        <pre><code>https://warungnokos.web.id/api/smscode</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-label" style="color: var(--error-color);">Autentikasi (WAJIB!)</div>
+            <p class="doc-desc" style="margin-top: -5px;">Setiap Request API memerlukan otentikasi melalui headers.</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter</th><th>Tipe</th><th>Lokasi</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>x-api-key</td>
+                            <td>string</td>
+                            <td>headers</td>
+                            <td><span class="badge-ya">Ya</span></td>
+                            <td>Kunci API Anda (Contoh: <code>wn-123xyz...</code>)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: 16px; margin-top: 20px;">
+                <h3 style="margin-bottom: 10px; color: var(--primary);"><i class="fas fa-key"></i> Simpan API Key Sementara</h3>
+                <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px;">Simpan API Key Anda di bawah ini agar otomatis terisi ke semua form "Try Endpoint" dan contoh kode di halaman ini.</p>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <input type="text" id="globalApiKey" placeholder="wn-xxxxxxxxx" style="flex:1; padding: 12px 15px; border-radius: 10px; border: 1px solid var(--border-color); background: var(--bg-color); font-family: 'JetBrains Mono', monospace; outline:none; font-size: 1rem;" oninput="updateAllSnippets()">
+                    <button class="btn-execute" style="margin-top: 0; width: auto;" onclick="saveApiKey()"><i class="fas fa-save"></i> Simpan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EP1: GET SERVICES -->
+        <section id="get-services" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-layer-group"></i> 1. Daftar Layanan</h1>
+            <p class="doc-desc">Mengambil daftar seluruh layanan aplikasi (seperti WhatsApp, Telegram, Instagram) yang didukung dan sedang aktif.</p>
+
+            <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                <span class="method-badge method-get">GET</span>
+                <span class="url-highlight">/api/smscode/services</span>
+            </div>
+
+            <button class="btn-try" onclick="toggleTryBox('try-ep1')"><i class="fas fa-vial"></i> Coba Endpoint Ini</button>
+
+            <!-- TRY BOX -->
+            <div class="try-container" id="try-ep1">
+                <div class="try-header"><i class="fas fa-terminal"></i> API Tester</div>
+                <div class="try-group">
+                    <label>API Key (Header)</label>
+                    <input type="text" id="api-key-ep1" class="try-input" placeholder="wn-xxx...">
+                </div>
+                <button class="btn-execute" onclick="executeTry('ep1', 'GET', '/api/smscode/services')"><i class="fas fa-paper-plane"></i> Kirim Request</button>
+                <div class="try-result-box" id="res-box-ep1">
+                    <div class="try-status" id="stat-ep1"></div>
+                    <pre class="try-json" id="json-ep1"></pre>
+                </div>
+            </div>
+
+            <div class="section-label">Contoh Kode Integrasi:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-tabs">
+                        <button class="mac-tab-btn active" onclick="switchCodeTab('ep1', 'node', this)">Node.js</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep1', 'php', this)">PHP</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep1', 'curl', this)">cURL</button>
+                    </div>
+                    <button class="btn-copy" onclick="copyCode('code-ep1')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="code-ep1"></code></pre></div>
+                </div>
+            </div>
+
+            <div class="section-label">Contoh Response (Success):</div>
+            <div class="mac-window">
+                <div class="mac-header" style="background:#020617; border-bottom:1px dashed #334155;">
+                    <div style="font-size:0.85rem; color:#10b981; font-weight:700;">Status: 200 OK</div>
+                    <button class="btn-copy" onclick="copyCode('res-ep1-example')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="res-ep1-example">{
+  "success": true,
+  "data": [
+    {
+      "id": 3,
+      "code": "wa",
+      "name": "WhatsApp",
+      "active": true
+    }
+  ]
+}</code></pre></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EP2: GET COUNTRIES -->
+        <section id="get-countries" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-globe-asia"></i> 2. Daftar Negara</h1>
+            <p class="doc-desc">Mengambil daftar lengkap negara beserta ID dan Emoji benderanya.</p>
+
+            <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                <span class="method-badge method-get">GET</span>
+                <span class="url-highlight">/api/smscode/countries</span>
+            </div>
+
+            <button class="btn-try" onclick="toggleTryBox('try-ep2')"><i class="fas fa-vial"></i> Coba Endpoint Ini</button>
+
+            <!-- TRY BOX -->
+            <div class="try-container" id="try-ep2">
+                <div class="try-header"><i class="fas fa-terminal"></i> API Tester</div>
+                <div class="try-group">
+                    <label>API Key (Header)</label>
+                    <input type="text" id="api-key-ep2" class="try-input" placeholder="wn-xxx...">
+                </div>
+                <button class="btn-execute" onclick="executeTry('ep2', 'GET', '/api/smscode/countries')"><i class="fas fa-paper-plane"></i> Kirim Request</button>
+                <div class="try-result-box" id="res-box-ep2">
+                    <div class="try-status" id="stat-ep2"></div>
+                    <pre class="try-json" id="json-ep2"></pre>
+                </div>
+            </div>
+
+            <div class="section-label">Contoh Kode Integrasi:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-tabs">
+                        <button class="mac-tab-btn active" onclick="switchCodeTab('ep2', 'node', this)">Node.js</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep2', 'php', this)">PHP</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep2', 'curl', this)">cURL</button>
+                    </div>
+                    <button class="btn-copy" onclick="copyCode('code-ep2')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="code-ep2"></code></pre></div>
+                </div>
+            </div>
+
+            <div class="section-label">Contoh Response (Success):</div>
+            <div class="mac-window">
+                <div class="mac-header" style="background:#020617; border-bottom:1px dashed #334155;">
+                    <div style="font-size:0.85rem; color:#10b981; font-weight:700;">Status: 200 OK</div>
+                    <button class="btn-copy" onclick="copyCode('res-ep2-example')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="res-ep2-example">{
+  "success": true,
+  "data": [
+    {
+      "id": 6,
+      "name": "Indonesia",
+      "emoji": "🇮🇩",
+      "active": true
+    }
+  ]
+}</code></pre></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EP3: GET PRODUCTS -->
+        <section id="get-products" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-server"></i> 3. Server & Harga</h1>
+            <p class="doc-desc">Mendapatkan daftar server (beserta ketersediaan stok & harga) berdasarkan ID Layanan dan ID Negara.</p>
+
+            <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                <span class="method-badge method-get">GET</span>
+                <span class="url-highlight">/api/smscode/products</span>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter Query</th><th>Tipe</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>platform_id</td><td>number</td><td><span class="badge-ya">Ya</span></td><td>ID Layanan (Cth: 3 untuk WhatsApp)</td></tr>
+                        <tr><td>country_id</td><td>number</td><td><span class="badge-optional">Opsional</span></td><td>ID Negara (Cth: 6 untuk Indonesia)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn-try" onclick="toggleTryBox('try-ep3')"><i class="fas fa-vial"></i> Coba Endpoint Ini</button>
+
+            <!-- TRY BOX -->
+            <div class="try-container" id="try-ep3">
+                <div class="try-header"><i class="fas fa-terminal"></i> API Tester</div>
+                <div class="try-group">
+                    <label>API Key (Header)</label>
+                    <input type="text" id="api-key-ep3" class="try-input" placeholder="wn-xxx...">
+                </div>
+                <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                    <div class="try-group" style="flex:1;">
+                        <label>platform_id (App ID)</label>
+                        <input type="number" id="inp-ep3-app" class="try-input" value="3">
+                    </div>
+                    <div class="try-group" style="flex:1;">
+                        <label>country_id (Opsional)</label>
+                        <input type="number" id="inp-ep3-cty" class="try-input" placeholder="Kosongkan u/ semua negara">
+                    </div>
+                </div>
+                <button class="btn-execute" onclick="runTryEp3()"><i class="fas fa-paper-plane"></i> Kirim Request</button>
+                <div class="try-result-box" id="res-box-ep3">
+                    <div class="try-status" id="stat-ep3"></div>
+                    <pre class="try-json" id="json-ep3"></pre>
+                </div>
+            </div>
+
+            <div class="section-label">Contoh Kode Integrasi:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-tabs">
+                        <button class="mac-tab-btn active" onclick="switchCodeTab('ep3', 'node', this)">Node.js</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep3', 'php', this)">PHP</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep3', 'curl', this)">cURL</button>
+                    </div>
+                    <button class="btn-copy" onclick="copyCode('code-ep3')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="code-ep3"></code></pre></div>
+                </div>
+            </div>
+
+            <div class="section-label">Contoh Response (Success):</div>
+            <div class="mac-window">
+                <div class="mac-header" style="background:#020617; border-bottom:1px dashed #334155;">
+                    <div style="font-size:0.85rem; color:#10b981; font-weight:700;">Status: 200 OK</div>
+                    <button class="btn-copy" onclick="copyCode('res-ep3-example')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="res-ep3-example">{
+  "success": true,
+  "data": [
+    {
+      "id": 142,
+      "name": "WhatsApp Indonesia (S1)",
+      "country_id": 6,
+      "platform_id": 3,
+      "available": 42,
+      "price": 1500,
+      "active": true
+    }
+  ]
+}</code></pre></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EP4: ORDER OTP -->
+        <section id="order-otp" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-shopping-cart"></i> 4. Order OTP Baru</h1>
+            <p class="doc-desc">Endpoint untuk mengeksekusi pembelian nomor virtual. Saldo akan otomatis terpotong dari akun Anda.</p>
+
+            <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                <span class="method-badge post">POST</span>
+                <span class="url-highlight">/api/smscode/order</span>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Body JSON</th><th>Tipe</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>product_id</td><td>number</td><td><span class="badge-ya">Ya</span></td><td>ID Server/Product (Contoh: 142)</td></tr>
+                        <tr><td>app_id</td><td>number</td><td><span class="badge-ya">Ya</span></td><td>ID Layanan/Aplikasi (Contoh: 3)</td></tr>
+                        <tr><td>country_id</td><td>number</td><td><span class="badge-ya">Ya</span></td><td>ID Negara (Contoh: 6)</td></tr>
+                        <tr><td>service_name</td><td>string</td><td><span class="badge-optional">Opsional</span></td><td>Label manual (Contoh: "WhatsApp Indo")</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn-try" onclick="toggleTryBox('try-ep4')"><i class="fas fa-vial"></i> Coba Endpoint Ini</button>
+
+            <!-- TRY BOX -->
+            <div class="try-container" id="try-ep4">
+                <div class="try-header"><i class="fas fa-terminal"></i> API Tester</div>
+                <div class="try-group">
+                    <label>API Key (Header)</label>
+                    <input type="text" id="api-key-ep4" class="try-input" placeholder="wn-xxx...">
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <div class="try-group">
+                        <label>product_id</label>
+                        <input type="number" id="inp-ep4-prod" class="try-input" value="142">
+                    </div>
+                    <div class="try-group">
+                        <label>app_id</label>
+                        <input type="number" id="inp-ep4-app" class="try-input" value="3">
+                    </div>
+                    <div class="try-group">
+                        <label>country_id</label>
+                        <input type="number" id="inp-ep4-cty" class="try-input" value="6">
+                    </div>
+                    <div class="try-group">
+                        <label>service_name</label>
+                        <input type="text" id="inp-ep4-name" class="try-input" value="WA API">
+                    </div>
+                </div>
+                <button class="btn-execute" onclick="runTryEp4()"><i class="fas fa-paper-plane"></i> Kirim Request</button>
+                <div class="try-result-box" id="res-box-ep4">
+                    <div class="try-status" id="stat-ep4"></div>
+                    <pre class="try-json" id="json-ep4"></pre>
+                </div>
+            </div>
+
+            <div class="section-label">Contoh Kode Integrasi:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-tabs">
+                        <button class="mac-tab-btn active" onclick="switchCodeTab('ep4', 'node', this)">Node.js</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep4', 'php', this)">PHP</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep4', 'curl', this)">cURL</button>
+                    </div>
+                    <button class="btn-copy" onclick="copyCode('code-ep4')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="code-ep4"></code></pre></div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response:</div>
+            <div class="mac-window">
+                <div class="mac-header" style="background:#020617; border-bottom:1px dashed #334155;">
+                    <div style="font-size:0.85rem; color:#10b981; font-weight:700;">Status: 200 OK</div>
+                    <button class="btn-copy" onclick="copyCode('res-ep4-example')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="res-ep4-example">{
+  "success": true,
+  "data": {
+    "trxId": "WN0000000001",
+    "serviceName": "WhatsApp (Indonesia)",
+    "phoneNumber": "628123456789",
+    "amount": 1500,
+    "status": "waiting",
+    "createdAt": "2026-05-12T10:00:00.000Z"
+  }
+}</code></pre></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EP5: GET STATUS -->
+        <section id="status-otp" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-search"></i> 5. Cek Status OTP</h1>
+            <p class="doc-desc">Mengecek status dan kode OTP. Gunakan <code>trxId</code> yang didapat dari balasan saat Order OTP.</p>
+
+            <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                <span class="method-badge method-get">GET</span>
+                <span class="url-highlight">/api/smscode/status/:trxId</span>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Parameter Path</th><th>Tipe</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>trxId</td><td>string</td><td><span class="badge-ya">Ya</span></td><td>ID Trx Lokal (Cth: WN0000000001)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn-try" onclick="toggleTryBox('try-ep5')"><i class="fas fa-vial"></i> Coba Endpoint Ini</button>
+
+            <!-- TRY BOX -->
+            <div class="try-container" id="try-ep5">
+                <div class="try-header"><i class="fas fa-terminal"></i> API Tester</div>
+                <div class="try-group">
+                    <label>API Key (Header)</label>
+                    <input type="text" id="api-key-ep5" class="try-input" placeholder="wn-xxx...">
+                </div>
+                <div class="try-group">
+                    <label>trxId</label>
+                    <input type="text" id="inp-ep5-id" class="try-input" placeholder="Contoh: WN0000000001">
+                </div>
+                <button class="btn-execute" onclick="runTryEp5()"><i class="fas fa-paper-plane"></i> Kirim Request</button>
+                <div class="try-result-box" id="res-box-ep5">
+                    <div class="try-status" id="stat-ep5"></div>
+                    <pre class="try-json" id="json-ep5"></pre>
+                </div>
+            </div>
+
+            <div class="section-label">Contoh Kode Integrasi:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-tabs">
+                        <button class="mac-tab-btn active" onclick="switchCodeTab('ep5', 'node', this)">Node.js</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep5', 'php', this)">PHP</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep5', 'curl', this)">cURL</button>
+                    </div>
+                    <button class="btn-copy" onclick="copyCode('code-ep5')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="code-ep5"></code></pre></div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response (Saat SMS Masuk):</div>
+            <div class="mac-window">
+                <div class="mac-header" style="background:#020617; border-bottom:1px dashed #334155;">
+                    <div style="font-size:0.85rem; color:#10b981; font-weight:700;">Status: 200 OK</div>
+                    <button class="btn-copy" onclick="copyCode('res-ep5-example')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="res-ep5-example">{
+  "success": true,
+  "status": "completed",
+  "otp_code": "123456"
+}</code></pre></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EP6: CANCEL -->
+        <section id="cancel-otp" class="doc-section">
+            <h1 class="doc-title"><i class="fas fa-times-circle"></i> 6. Batalkan Order</h1>
+            <p class="doc-desc">Membatalkan pesanan yang sedang aktif. Jika berhasil (atau jika dari pusat memang sudah batal/expired), sistem akan otomatis melakukan <b>Refund</b> saldo Anda.</p>
+
+            <div style="margin-bottom: 25px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                <span class="method-badge post">POST</span>
+                <span class="url-highlight">/api/smscode/cancel</span>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr><th>Body JSON</th><th>Tipe</th><th>Diperlukan</th><th>Deskripsi</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>trxId</td><td>string</td><td><span class="badge-ya">Ya</span></td><td>ID Trx Lokal (Cth: WN0000000001)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn-try" onclick="toggleTryBox('try-ep6')"><i class="fas fa-vial"></i> Coba Endpoint Ini</button>
+
+            <!-- TRY BOX -->
+            <div class="try-container" id="try-ep6">
+                <div class="try-header"><i class="fas fa-terminal"></i> API Tester</div>
+                <div class="try-group">
+                    <label>API Key (Header)</label>
+                    <input type="text" id="api-key-ep6" class="try-input" placeholder="wn-xxx...">
+                </div>
+                <div class="try-group">
+                    <label>trxId</label>
+                    <input type="text" id="inp-ep6-id" class="try-input" placeholder="Contoh: WN0000000001">
+                </div>
+                <button class="btn-execute" onclick="runTryEp6()"><i class="fas fa-paper-plane"></i> Kirim Request</button>
+                <div class="try-result-box" id="res-box-ep6">
+                    <div class="try-status" id="stat-ep6"></div>
+                    <pre class="try-json" id="json-ep6"></pre>
+                </div>
+            </div>
+
+            <div class="section-label">Contoh Kode Integrasi:</div>
+            <div class="mac-window">
+                <div class="mac-header">
+                    <div class="mac-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+                    <div class="mac-tabs">
+                        <button class="mac-tab-btn active" onclick="switchCodeTab('ep6', 'node', this)">Node.js</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep6', 'php', this)">PHP</button>
+                        <button class="mac-tab-btn" onclick="switchCodeTab('ep6', 'curl', this)">cURL</button>
+                    </div>
+                    <button class="btn-copy" onclick="copyCode('code-ep6')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="code-ep6"></code></pre></div>
+                </div>
+            </div>
+
+            <div class="section-label">Success Response:</div>
+            <div class="mac-window">
+                <div class="mac-header" style="background:#020617; border-bottom:1px dashed #334155;">
+                    <div style="font-size:0.85rem; color:#10b981; font-weight:700;">Status: 200 OK</div>
+                    <button class="btn-copy" onclick="copyCode('res-ep6-example')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="mac-body">
+                    <div class="mac-code"><pre><code id="res-ep6-example">{
+  "success": true,
+  "message": "Berhasil dibatalkan"
+}</code></pre></div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="doc-footer">
+            &copy; 2026 • Build on WarungNokos H2H API Developer
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. SPA LOGIC (NAVIGASI) ---
+        function showDoc(sectionId, element) {
+            document.querySelectorAll('.doc-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(sectionId).classList.add('active');
+            if(element) element.classList.add('active');
+
+            if(window.innerWidth <= 768) { toggleSidebar(); }
+            window.scrollTo(0,0);
+        }
+
+        // --- 2. THEME & MOBILE SIDEBAR ---
+        if (localStorage.getItem('wn_theme') === 'dark') document.body.classList.add('dark-mode');
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('mobileOverlay').classList.toggle('active');
+        }
+
+        // --- 3. TOAST & COPY TO CLIPBOARD ---
+        function showToast(msg = "Berhasil Disalin!") {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function copyCode(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => showToast());
+        }
+
+        // --- 4. API KEY MANAGEMENT ---
+        function getApiKey() {
+            return localStorage.getItem('doc_api_key') || 'YOUR_API_KEY_HERE';
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById('globalApiKey').value.trim();
+            if(key) {
+                localStorage.setItem('doc_api_key', key);
+                showToast("API Key Tersimpan untuk Sesi Ini!");
+                updateAllSnippets();
+                syncApiKeyToForms();
+            } else {
+                alert("API Key tidak boleh kosong!");
+            }
+        }
+
+        function syncApiKeyToForms() {
+            const key = getApiKey();
+            if(key !== 'YOUR_API_KEY_HERE') {
+                document.getElementById('globalApiKey').value = key;
+                for(let i=1; i<=6; i++) {
+                    const input = document.getElementById(`api-key-ep${i}`);
+                    if(input) input.value = key;
+                }
+            }
+        }
+
+        // --- 5. CODE SNIPPETS TEMPLATES ---
+        let activeLangs = { ep1: 'node', ep2: 'node', ep3: 'node', ep4: 'node', ep5: 'node', ep6: 'node' };
+
+        const codeDB = {
+            ep1: {
+                node: `const axios = require('axios');\n\nconst options = {\n  method: 'GET',\n  url: 'https://warungnokos.web.id/api/smscode/services',\n  headers: { 'x-api-key': '{KEY}' }\n};\n\naxios(options).then(res => console.log(res.data));`,
+                php: `<?php\n$curl = curl_init();\ncurl_setopt_array($curl, [\n  CURLOPT_URL => "https://warungnokos.web.id/api/smscode/services",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => [\n    "x-api-key: {KEY}"\n  ],\n]);\n\n$response = curl_exec($curl);\necho $response;`,
+                curl: `curl -X GET https://warungnokos.web.id/api/smscode/services \\\n-H "x-api-key: {KEY}"`
+            },
+            ep2: {
+                node: `const axios = require('axios');\n\nconst options = {\n  method: 'GET',\n  url: 'https://warungnokos.web.id/api/smscode/countries',\n  headers: { 'x-api-key': '{KEY}' }\n};\n\naxios(options).then(res => console.log(res.data));`,
+                php: `<?php\n$curl = curl_init();\ncurl_setopt_array($curl, [\n  CURLOPT_URL => "https://warungnokos.web.id/api/smscode/countries",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => [\n    "x-api-key: {KEY}"\n  ],\n]);\n\n$response = curl_exec($curl);\necho $response;`,
+                curl: `curl -X GET https://warungnokos.web.id/api/smscode/countries \\\n-H "x-api-key: {KEY}"`
+            },
+            ep3: {
+                node: `const axios = require('axios');\n\nconst options = {\n  method: 'GET',\n  url: 'https://warungnokos.web.id/api/smscode/products?platform_id=3&country_id=6',\n  headers: { 'x-api-key': '{KEY}' }\n};\n\naxios(options).then(res => console.log(res.data));`,
+                php: `<?php\n$curl = curl_init();\ncurl_setopt_array($curl, [\n  CURLOPT_URL => "https://warungnokos.web.id/api/smscode/products?platform_id=3&country_id=6",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => [\n    "x-api-key: {KEY}"\n  ],\n]);\n\n$response = curl_exec($curl);\necho $response;`,
+                curl: `curl -X GET "https://warungnokos.web.id/api/smscode/products?platform_id=3&country_id=6" \\\n-H "x-api-key: {KEY}"`
+            },
+            ep4: {
+                node: `const axios = require('axios');\n\nconst options = {\n  method: 'POST',\n  url: 'https://warungnokos.web.id/api/smscode/order',\n  headers: { \n    'x-api-key': '{KEY}',\n    'Content-Type': 'application/json'\n  },\n  data: {\n    product_id: 142,\n    app_id: 3,\n    country_id: 6,\n    service_name: "WhatsApp"\n  }\n};\n\naxios(options).then(res => console.log(res.data));`,
+                php: `<?php\n$curl = curl_init();\n$payload = json_encode([\n  "product_id" => 142,\n  "app_id" => 3,\n  "country_id" => 6,\n  "service_name" => "WhatsApp"\n]);\n\ncurl_setopt_array($curl, [\n  CURLOPT_URL => "https://warungnokos.web.id/api/smscode/order",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_POST => true,\n  CURLOPT_POSTFIELDS => $payload,\n  CURLOPT_HTTPHEADER => [\n    "x-api-key: {KEY}",\n    "Content-Type: application/json"\n  ],\n]);\n\n$response = curl_exec($curl);\necho $response;`,
+                curl: `curl -X POST https://warungnokos.web.id/api/smscode/order \\\n-H "x-api-key: {KEY}" \\\n-H "Content-Type: application/json" \\\n-d '{\n  "product_id": 142,\n  "app_id": 3,\n  "country_id": 6,\n  "service_name": "WhatsApp"\n}'`
+            },
+            ep5: {
+                node: `const axios = require('axios');\n\nconst options = {\n  method: 'GET',\n  url: 'https://warungnokos.web.id/api/smscode/status/WN0000000001',\n  headers: { 'x-api-key': '{KEY}' }\n};\n\naxios(options).then(res => console.log(res.data));`,
+                php: `<?php\n$curl = curl_init();\ncurl_setopt_array($curl, [\n  CURLOPT_URL => "https://warungnokos.web.id/api/smscode/status/WN0000000001",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => [\n    "x-api-key: {KEY}"\n  ],\n]);\n\n$response = curl_exec($curl);\necho $response;`,
+                curl: `curl -X GET https://warungnokos.web.id/api/smscode/status/WN0000000001 \\\n-H "x-api-key: {KEY}"`
+            },
+            ep6: {
+                node: `const axios = require('axios');\n\nconst options = {\n  method: 'POST',\n  url: 'https://warungnokos.web.id/api/smscode/cancel',\n  headers: { \n    'x-api-key': '{KEY}',\n    'Content-Type': 'application/json'\n  },\n  data: {\n    trxId: "WN0000000001"\n  }\n};\n\naxios(options).then(res => console.log(res.data));`,
+                php: `<?php\n$curl = curl_init();\n$payload = json_encode([\n  "trxId" => "WN0000000001"\n]);\n\ncurl_setopt_array($curl, [\n  CURLOPT_URL => "https://warungnokos.web.id/api/smscode/cancel",\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_POST => true,\n  CURLOPT_POSTFIELDS => $payload,\n  CURLOPT_HTTPHEADER => [\n    "x-api-key: {KEY}",\n    "Content-Type: application/json"\n  ],\n]);\n\n$response = curl_exec($curl);\necho $response;`,
+                curl: `curl -X POST https://warungnokos.web.id/api/smscode/cancel \\\n-H "x-api-key: {KEY}" \\\n-H "Content-Type: application/json" \\\n-d '{"trxId": "WN0000000001"}'`
+            }
+        };
+
+        // Custom Highlighting Sederhana
+        function syntaxHighlight(codeStr) {
+            codeStr = codeStr.replace(/'([^']*)'/g, '<span class="str">\'$1\'</span>');
+            codeStr = codeStr.replace(/"([^"]*)"/g, '<span class="str">"$1"</span>');
+            codeStr = codeStr.replace(/\b(const|let|var|require|await|true|false|method|url|headers|data)\b/g, '<span class="kw">$1</span>');
+            return codeStr;
+        }
+
+        function updateAllSnippets() {
+            const key = getApiKey();
+            for(let i=1; i<=6; i++) {
+                const epId = `ep${i}`;
+                const lang = activeLangs[epId];
+                let rawCode = codeDB[epId][lang].replace(/\{KEY\}/g, key);
+                document.getElementById(`code-${epId}`).innerHTML = syntaxHighlight(rawCode);
+            }
+        }
+
+        function switchCodeTab(epId, lang, btnElement) {
+            activeLangs[epId] = lang;
+            const buttons = btnElement.parentElement.querySelectorAll('.mac-tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            
+            const key = getApiKey();
+            let rawCode = codeDB[epId][lang].replace(/\{KEY\}/g, key);
+            document.getElementById(`code-${epId}`).innerHTML = syntaxHighlight(rawCode);
+        }
+
+        // --- 6. UJI COBA ENDPOINT LOGIC ---
+        function toggleTryBox(boxId) {
+            const box = document.getElementById(boxId);
+            if(box.style.display === 'block') {
+                box.style.display = 'none';
+            } else {
+                box.style.display = 'block';
+                syncApiKeyToForms(); // Pastikan key terisi jika sudah save
+            }
+        }
+
+        async function executeTry(epId, method, url, body = null) {
+            const key = document.getElementById(`api-key-${epId}`).value.trim();
+            if(!key) { 
+                alert("API Key tidak boleh kosong!"); return; 
+            }
+
+            const resBox = document.getElementById(`res-box-${epId}`);
+            const statEl = document.getElementById(`stat-${epId}`);
+            const jsonEl = document.getElementById(`json-${epId}`);
+            
+            resBox.style.display = 'block';
+            statEl.innerText = "LOADING...";
+            statEl.style.background = "#334155";
+            statEl.style.color = "white";
+            jsonEl.innerText = "Menghubungi server...";
+
+            try {
+                const options = { 
+                    method: method, 
+                    headers: { 'x-api-key': key, 'Content-Type': 'application/json' } 
+                };
+                if (body) options.body = JSON.stringify(body);
+
+                const response = await fetch(url, options);
+                const data = await response.json();
+
+                statEl.innerText = `${response.status} ${response.statusText}`;
+                if(response.ok) { 
+                    statEl.style.background = "rgba(16, 185, 129, 0.2)";
+                    statEl.style.color = "#10b981";
+                } else { 
+                    statEl.style.background = "rgba(239, 68, 68, 0.2)";
+                    statEl.style.color = "#ef4444";
+                }
+
+                jsonEl.innerText = JSON.stringify(data, null, 2);
+            } catch (err) {
+                statEl.innerText = "500 ERROR";
+                statEl.style.background = "rgba(239, 68, 68, 0.2)";
+                statEl.style.color = "#ef4444";
+                jsonEl.innerText = "Kesalahan Jaringan / CORS Ditolak.\n" + err.message;
+            }
+        }
+
+        // Helper Eksekutor per Endpoint
+        function runTryEp3() {
+            const app = document.getElementById('inp-ep3-app').value;
+            const cty = document.getElementById('inp-ep3-cty').value;
+            let url = `/api/smscode/products?platform_id=${app}`;
+            if(cty) url += `&country_id=${cty}`;
+            executeTry('ep3', 'GET', url);
+        }
+
+        function runTryEp4() {
+            const prod = document.getElementById('inp-ep4-prod').value;
+            const app = document.getElementById('inp-ep4-app').value;
+            const cty = document.getElementById('inp-ep4-cty').value;
+            const name = document.getElementById('inp-ep4-name').value;
+            if(!prod || !app || !cty) { alert("Semua parameter angka wajib diisi!"); return; }
+            executeTry('ep4', 'POST', '/api/smscode/order', { product_id: parseInt(prod), app_id: parseInt(app), country_id: parseInt(cty), service_name: name });
+        }
+
+        function runTryEp5() {
+            const id = document.getElementById('inp-ep5-id').value;
+            if(!id) { alert("Parameter trxId Wajib diisi!"); return; }
+            executeTry('ep5', 'GET', `/api/smscode/status/${id}`);
+        }
+
+        function runTryEp6() {
+            const id = document.getElementById('inp-ep6-id').value;
+            if(!id) { alert("Parameter trxId Wajib diisi!"); return; }
+            executeTry('ep6', 'POST', '/api/smscode/cancel', { trxId: id });
+        }
+
+        // Trigger awal untuk load code
+        window.onload = () => {
+            syncApiKeyToForms();
+            updateAllSnippets();
+        }
+    </script>
+</body>
+</html>

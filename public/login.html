@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Masuk - WarungNokos</title>
+    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+        /* --- CSS VARIABLES & THEME --- */
+        :root { 
+            --primary-blue: #3b82f6; 
+            --primary-dark: #2563eb;
+            --primary-light: #eff6ff;
+            --bg-color: #f8fafc; 
+            --dark-text: #0f172a; 
+            --text-muted: #64748b;
+            --card-solid: #ffffff;
+            --border-color: rgba(226, 232, 240, 0.9);
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --glass-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.05);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--dark-text); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; overflow-x: hidden; }
+        a { text-decoration: none; color: var(--primary-blue); font-weight: 700; transition: var(--transition); }
+        a:hover { color: var(--primary-dark); text-decoration: underline; }
+
+        /* --- AUTH CONTAINER --- */
+        .auth-container { 
+            background: #ffffff; 
+            width: 100%; 
+            max-width: 420px; 
+            padding: 40px 30px; 
+            border-radius: 28px; 
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08); 
+            text-align: center; 
+            position: relative;
+        }
+        
+        .logo-box { width: 75px; height: 75px; margin: 0 auto 15px; display: flex; justify-content: center; align-items: center; }
+        .logo-box img { width: 100%; height: 100%; border-radius: 18px; object-fit: cover; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15); }
+        
+        .auth-container h2 { color: var(--dark-text); margin-bottom: 5px; font-weight: 800; font-size: 1.7rem; letter-spacing: -0.5px; }
+        .auth-container p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; font-weight: 500; }
+        
+        /* --- SOCIAL BUTTONS --- */
+        /* Diubah menjadi 1fr agar memanjang rapi karena hanya sisa GitHub */
+        .social-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; position: relative;}
+        .btn-social { 
+            background: #ffffff; border: 1px solid var(--border-color); border-radius: 14px; 
+            padding: 12px; font-weight: 700; font-size: 0.95rem; color: var(--dark-text); 
+            display: flex; justify-content: center; align-items: center; gap: 8px; 
+            cursor: pointer; transition: var(--transition); box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            position: relative; overflow: hidden; height: 48px;
+        }
+        .btn-social:hover { border-color: #cbd5e1; background: #f8fafc; transform: translateY(-2px); }
+
+        /* --- QUICK LOGIN (FROM LOCALSTORAGE) --- */
+        #quickLoginContainer { display: none; margin-bottom: 25px; animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .quick-user-card {
+            background: #ffffff; border: 1.5px solid var(--border-color); padding: 12px 16px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+            transition: var(--transition); position: relative; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+        .quick-user-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.12); border-color: var(--primary-blue); }
+        
+        .quick-info { display: flex; align-items: center; gap: 14px; text-align: left; }
+        
+        .quick-avatar { 
+            width: 44px; height: 44px; border-radius: 50%; object-fit: cover; 
+            background: linear-gradient(135deg, var(--primary-light) 0%, #dbeafe 100%);
+            border: 2px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .quick-name { font-weight: 800; font-size: 1rem; color: var(--dark-text); display: block; letter-spacing: -0.3px;}
+        .quick-email { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; display: block; margin-top: 2px;}
+        .quick-logo-small { width: 28px; height: 28px; border-radius: 6px; object-fit: cover; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+        .divider { display: flex; align-items: center; text-align: center; margin: 25px 0; color: #94a3b8; font-size: 0.85rem; font-weight: 500; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-color); }
+        .divider:not(:empty)::before { margin-right: 15px; }
+        .divider:not(:empty)::after { margin-left: 15px; }
+
+        /* --- FORM ELEMENTS --- */
+        .form-group { margin-bottom: 16px; position: relative; width: 100%; text-align: left;}
+        .form-group i.icon-left { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 1.1rem; }
+        .form-group input { 
+            width: 100%; padding: 15px 45px 15px 45px; border: 1px solid var(--border-color); 
+            border-radius: 14px; outline: none; transition: var(--transition); font-size: 1rem; 
+            background: #f8fafc; font-weight: 500; color: var(--dark-text);
+        }
+        .form-group input::placeholder { color: #94a3b8; font-weight: 400; }
+        .form-group input:focus { border-color: var(--primary-blue); background: white; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+        
+        .icon-right { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 1.1rem; cursor: pointer; transition: var(--transition); padding: 5px;}
+        .icon-right:hover { color: var(--dark-text); }
+        
+        .options-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; margin-top: 5px;}
+        .remember-label { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 500; cursor: pointer; color: var(--text-muted); user-select: none; }
+        .remember-label input { width: 16px; height: 16px; accent-color: var(--primary-blue); border-radius: 4px; cursor: pointer;}
+        
+        .forgot-link { font-size: 0.85rem; font-weight: 600; color: var(--primary-blue); }
+
+        /* --- SUBMIT BUTTON --- */
+        .btn-submit { 
+            width: 100%; padding: 15px; background: var(--primary-blue); 
+            color: white; border: none; border-radius: 14px; font-size: 1.1rem; font-weight: 700; 
+            cursor: pointer; transition: var(--transition); box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .btn-submit:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 12px 25px rgba(59, 130, 246, 0.35); }
+        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* --- LINKS --- */
+        .footer-text { margin-top: 25px; font-size: 0.95rem; color: var(--text-muted); font-weight: 500; }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--dark-text); padding: 12px 20px; border-radius: 100px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; z-index: 3000; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; min-width: 280px; justify-content: center; }
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.1rem; }
+        .toast-message { font-weight: 600; font-size: 0.9rem; color: white; }
+
+        .spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid white; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 400px) {
+            .auth-container { padding: 35px 20px; border-radius: 24px; }
+            .quick-name { font-size: 0.9rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message"></span>
+    </div>
+
+    <div class="auth-container">
+        <div class="logo-box">
+            <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo" class="logo-main">
+        </div>
+        <h2>Welcome back! 👋</h2>
+        <p>Please sign-in to your account</p>
+
+        <div class="social-grid">
+            <div class="btn-social" onclick="handleGitHubLogin()">
+                <i class="fab fa-github" style="font-size: 1.2rem;"></i> Lanjutkan dengan GitHub
+            </div>
+        </div>
+
+        <div id="quickLoginContainer">
+            <div class="quick-user-card" onclick="handleQuickLogin()">
+                <div class="quick-info">
+                    <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=eff6ff" id="quickAvatar" class="quick-avatar" alt="Avatar">
+                    <div>
+                        <span class="quick-name" id="quickName">Masuk sebagai User</span>
+                        <span class="quick-email" id="quickEmail">Klik untuk login instan</span>
+                    </div>
+                </div>
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="quick-logo-small">
+            </div>
+        </div>
+
+        <div class="divider">or continue with email</div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <i class="far fa-user icon-left"></i>
+                <input type="text" id="username" required placeholder="Username or email">
+            </div>
+            
+            <div class="form-group">
+                <i class="fas fa-lock icon-left"></i>
+                <input type="password" id="password" required placeholder="Password">
+                <i class="far fa-eye-slash icon-right" id="togglePassword" onclick="togglePass()"></i>
+            </div>
+
+            <div class="options-row">
+                <label class="remember-label">
+                    <input type="checkbox" id="rememberMe" required> Saya setuju untuk masuk
+                </label>
+                <a href="/forgotpassword.html" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnLogin">
+                <div id="btnContent">Masuk</div>
+            </button>
+        </form>
+        
+        <div class="footer-text">
+            New on our platform? <a href="/register">Create an account</a>
+        </div>
+    </div>
+
+    <script>
+        // --- FUNGSI TOAST ---
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+
+            toast.className = 'toast-container';
+            if (type === 'success') {
+                toast.classList.add('toast-success');
+                toastIcon.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success-color)"></i>';
+            } else if (type === 'info') {
+                toast.classList.add('toast-success');
+                toast.style.borderBottomColor = 'var(--primary-blue)';
+                toastIcon.innerHTML = '<i class="fas fa-info-circle" style="color:var(--primary-blue)"></i>';
+            } else {
+                toast.classList.add('toast-error');
+                toastIcon.innerHTML = '<i class="fas fa-exclamation-circle" style="color:var(--error-color)"></i>';
+            }
+
+            toastMessage.innerText = message;
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => { toast.classList.remove('show'); }, 3500);
+        }
+
+        // --- TOGGLE SHOW/HIDE PASSWORD ---
+        function togglePass() {
+            const passInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('togglePassword');
+            if (passInput.type === "password") {
+                passInput.type = "text";
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+                eyeIcon.style.color = 'var(--primary-blue)';
+            } else {
+                passInput.type = "password";
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+                eyeIcon.style.color = '#94a3b8';
+            }
+        }
+
+        // --- LOGIKA QUICK LOGIN (LOCALSTORAGE) ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedUser = localStorage.getItem('wn_username');
+            const savedToken = localStorage.getItem('wn_token');
+            const savedEmail = localStorage.getItem('wn_email');
+
+            if (savedUser && savedToken) {
+                document.getElementById('quickLoginContainer').style.display = 'block';
+                document.getElementById('quickName').innerText = `Masuk sbg ${savedUser.length > 10 ? savedUser.substring(0,10)+'...' : savedUser}`;
+                
+                // Avatar dinamis
+                document.getElementById('quickAvatar').src = `https://api.dicebear.com/7.x/notionists/svg?seed=${savedUser}&backgroundColor=eff6ff`;
+                
+                if(savedEmail) document.getElementById('quickEmail').innerText = savedEmail.substring(0, 18) + '...';
+            }
+        });
+
+        function handleQuickLogin() {
+            showToast('Mengakses sesi Anda...', 'info');
+            setTimeout(() => { window.location.href = '/dashboard'; }, 800);
+        }
+
+        // --- MENDAPATKAN IP USER VIA IPIFY ---
+        async function fetchClientIp() {
+            try {
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                return data.ip;
+            } catch (err) {
+                console.error("Gagal mendeteksi IP dari client", err);
+                return null;
+            }
+        }
+
+        // --- FUNGSI GITHUB LOGIN ---
+        const GITHUB_CLIENT_ID = "Ov23liyx1WJJHWnM69A1"; 
+        
+        function handleGitHubLogin() {
+            if(GITHUB_CLIENT_ID === "ISI_GITHUB_CLIENT_ID_ANDA_NANTI") {
+                return showToast('Fitur GitHub belum di-setup di backend.', 'error');
+            }
+            showToast('Membuka otorisasi GitHub...', 'info');
+            const redirectUri = window.location.origin + "/api/auth/github/callback";
+            const githubAuthUrl = `https://github.com/login/oauth/authorize?client_id=${GITHUB_CLIENT_ID}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=user:email`;
+            window.location.href = githubAuthUrl;
+        }
+
+        // --- CEK ERROR DARI GITHUB REDIRECT ---
+        const urlParams = new URLSearchParams(window.location.search);
+        const errorParam = urlParams.get('error');
+        if (errorParam) {
+            setTimeout(() => {
+                if (errorParam === 'github_auth_failed') showToast('Otorisasi GitHub dibatalkan atau gagal.', 'error');
+                else if (errorParam === 'github_no_email') showToast('Gagal mendapatkan email dari akun GitHub Anda.', 'error');
+                else showToast('Terjadi kesalahan saat otentikasi GitHub.', 'error');
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }, 500);
+        }
+
+        // --- FORM SUBMIT (LOGIN MANUAL) ---
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validasi Kotak Centang Ekstra (Sebagai Pengaman)
+            if(!document.getElementById('rememberMe').checked) {
+                return showToast('Silakan centang kotak persetujuan terlebih dahulu.', 'error');
+            }
+
+            const btn = document.getElementById('btnLogin');
+            const btnContent = document.getElementById('btnContent');
+            
+            btn.disabled = true;
+            btnContent.innerHTML = `<div class="spinner"></div> Autentikasi...`;
+
+            // 1. Ambil IP dulu
+            const clientIp = await fetchClientIp();
+
+            // 2. Susun Data
+            const data = {
+                username: document.getElementById('username').value,
+                password: document.getElementById('password').value,
+                clientIp: clientIp // Sisipkan IP
+            };
+
+            // 3. Kirim ke Backend
+            fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(res => {
+                if(res.success) {
+                    showToast('Login berhasil! Mengalihkan...', 'success');
+                    localStorage.setItem('wn_token', res.token);
+                    localStorage.setItem('wn_username', res.user.username);
+                    if(res.user.email) localStorage.setItem('wn_email', res.user.email);
+                    
+                    setTimeout(() => { window.location.href = '/dashboard'; }, 1000);
+
+                } else {
+                    showToast(res.message || 'Username atau password salah', 'error');
+                    btn.disabled = false;
+                    btnContent.innerHTML = `Masuk`;
+                }
+            })
+            .catch(err => {
+                showToast('Terjadi kesalahan koneksi sistem.', 'error');
+                btn.disabled = false;
+                btnContent.innerHTML = `Masuk`;
+            });
+        });
+    </script>
+</body>
+</html>

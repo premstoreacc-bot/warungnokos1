@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Profil Saya - WarungNokos</title>
+    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+        /* ========== VARIABLES & RESET ========== */
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --primary-soft: #eff6ff;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --border-light: #f1f5f9;
+            --success: #10b981;
+            --success-soft: #d1fae5;
+            --danger: #ef4444;
+            --danger-soft: #fee2e2;
+            --warning: #f59e0b;
+            --glass-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.08);
+            --card-radius: 28px;
+            --transition: all 0.25s ease;
+        }
+
+        .dark-mode {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border: #334155;
+            --border-light: #1e293b;
+            --primary-soft: #1e293b;
+            --glass-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            transition: var(--transition);
+            padding: 0 0 32px 0;
+            min-height: 100vh;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* ========== NAVBAR ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(var(--surface-rgb, 255,255,255), 0.95);
+        }
+
+        .dark-mode .navbar {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .nav-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 16px;
+            background: var(--border-light);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 1.3rem;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+            transform: scale(0.96);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .profile-trigger {
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .profile-trigger:hover {
+            border-color: var(--primary);
+            transform: scale(1.02);
+        }
+
+        .profile-trigger img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========== SIDEBARS ========== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            z-index: 200;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 280px;
+            background: var(--surface);
+            z-index: 300;
+            padding: 24px 0;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-left {
+            left: -280px;
+        }
+
+        .sidebar-left.active {
+            left: 0;
+        }
+
+        .sidebar-right {
+            right: -300px;
+            width: 300px;
+        }
+
+        .sidebar-right.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-sidebar {
+            background: var(--border-light);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .menu-list {
+            list-style: none;
+            padding: 0 12px;
+            flex: 1;
+        }
+
+        .menu-list a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-weight: 500;
+            margin-bottom: 6px;
+            transition: var(--transition);
+        }
+
+        .menu-list a:hover,
+        .menu-list a.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .menu-list i {
+            width: 28px;
+            font-size: 1.1rem;
+        }
+
+        /* Right Sidebar Profile */
+        .right-profile {
+            text-align: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .right-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 16px;
+            border: 3px solid var(--primary);
+            padding: 3px;
+            background: var(--surface);
+        }
+
+        .right-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .right-email {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .theme-card {
+            background: var(--border-light);
+            margin: 0 20px 20px;
+            padding: 16px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logout-side {
+            margin: auto 20px 20px;
+            background: var(--danger-soft);
+            color: var(--danger);
+            border: none;
+            padding: 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+        .main-container {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ========== HERO CARD (PROFIL UTAMA) ========== */
+        .hero-card {
+            background: var(--surface);
+            border-radius: var(--card-radius);
+            padding: 56px 24px 32px;
+            margin-top: 24px;
+            position: relative;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--border);
+        }
+
+        .hero-avatar {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 100px;
+            background: var(--surface);
+            border-radius: 50%;
+            padding: 6px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .hero-name {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .hero-email {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* Stat Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0 16px;
+        }
+
+        .stat-item {
+            background: var(--border-light);
+            border-radius: 24px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-top: 6px;
+            color: var(--text-primary);
+        }
+
+        .stat-value.ref {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+        }
+
+        .stat-value.balance {
+            color: var(--success);
+        }
+
+        /* ========== API CARD (Modern Dark Glass) ========== */
+        .api-card {
+            background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+            border-radius: 28px;
+            padding: 28px 24px;
+            margin: 24px 0;
+            border: 1px solid #1e293b;
+        }
+
+        .api-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .api-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #334155;
+            border-radius: 34px;
+            transition: 0.3s;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--success);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(22px);
+        }
+
+        .api-desc {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .key-wrapper {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .key-input-group {
+            flex: 1;
+            position: relative;
+        }
+
+        .api-input {
+            width: 100%;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 14px 48px 14px 20px;
+            color: #e2e8f0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .api-input:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-eye {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-copy {
+            background: var(--primary);
+            border: none;
+            width: 48px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-generate {
+            width: 100%;
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 14px;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-generate:hover {
+            background: #334155;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .action-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 18px 22px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .action-btn-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .action-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--border-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .action-btn:hover .action-icon {
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .logout-main {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--danger);
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* ========== MODALS ========== */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 400;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+            padding: 20px;
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background: var(--surface);
+            max-width: 400px;
+            width: 100%;
+            border-radius: 36px;
+            padding: 32px 28px;
+            border: 1px solid var(--border);
+            transform: scale(0.95);
+            transition: 0.2s;
+        }
+
+        .modal.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--border-light);
+            border: none;
+            cursor: pointer;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            color: var(--text-primary);
+            margin-top: 6px;
+        }
+
+        .btn-primary-modal {
+            background: var(--primary);
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--surface);
+            padding: 12px 24px;
+            border-radius: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 500;
+            opacity: 0;
+            transition: 0.3s;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                gap: 12px;
+            }
+            .hero-card {
+                padding: 52px 20px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="toastMsg" class="toast"></div>
+
+<nav class="navbar">
+    <button class="nav-btn" id="menuLeftBtn"><i class="fas fa-bars"></i></button>
+    <div class="logo-area">
+        <img src="https://uploader.june.biz.id/d69ed7.jpg" class="logo-icon" alt="logo">
+        <span>Profil Saya</span>
+    </div>
+    <div class="profile-trigger" id="profileRightBtn">
+        <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="avatar">
+    </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- SIDEBAR KIRI -->
+<aside class="sidebar sidebar-left" id="sidebarLeft">
+    <div class="sidebar-header">
+        <strong style="font-size: 18px;">Menu</strong>
+        <button class="close-sidebar" id="closeLeftSidebar"><i class="fas fa-times"></i></button>
+    </div>
+    <ul class="menu-list">
+        <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP</a></li>
+        <li><a href="/orderotp2"><i class="fas fa-bolt ic-order"></i> Order OTP Kedua</a></li>
+        <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
+        <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
+        <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Transaksi</a></li>
+        <li><a href="/referral"><i class="fas fa-gift"></i> Program Referral</a></li>
+        <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
+        <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
+        <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
+        <li><a href="/documentaci"><i class="fas fa-code ic-api"></i> Docs Server1</a></li>
+        <li><a href="/documentaci2"><i class="fas fa-terminal ic-api2"></i> Docs Server2</a></li>
+    </ul>
+</aside>
+
+<!-- SIDEBAR KANAN (PROFIL) -->
+<aside class="sidebar sidebar-right" id="sidebarRight">
+    <div class="sidebar-header">
+        <strong>Akun Saya</strong>
+        <button class="close-sidebar" id="closeRightSidebar"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="right-profile">
+        <img id="sideAvatar" class="right-avatar" src="https://uploader.june.biz.id/d69ed7.jpg" alt="avatar">
+        <div class="right-name" id="sideName">Memuat..</div>
+        <div class="right-email" id="sideEmail">...</div>
+    </div>
+    <div class="theme-card" id="themeToggleBtn">
+        <span><strong id="themeLabel">Mode Terang</strong><br><small style="color:var(--text-muted)">Ubah tampilan</small></span>
+        <i class="fas fa-sun" id="themeIcon"></i>
+    </div>
+    <button class="logout-side" id="logoutSideBtn"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
+</aside>
+
+<main class="main-container">
+    <div class="hero-card">
+        <div class="hero-avatar">
+            <img id="mainAvatar" src="https://uploader.june.biz.id/d69ed7.jpg" alt="avatar">
+        </div>
+        <div class="hero-name" id="mainUsername">-</div>
+        <div class="hero-email" id="mainEmail">-</div>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-label">Total Saldo</div>
+                <div class="stat-value balance" id="mainBalance">Rp 0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label">Kode Referral</div>
+                <div class="stat-value ref" id="mainRefCode">-</div>
+            </div>
+        </div>
+        <div class="stat-item" style="margin-top: -8px;">
+            <div class="stat-label">Bergabung Sejak</div>
+            <div class="stat-value" id="mainJoinDate" style="font-size: 0.9rem;">-</div>
+        </div>
+    </div>
+
+    <!-- API SECTION MODERN -->
+    <div class="api-card">
+        <div class="api-header">
+            <div class="api-title"><i class="fas fa-code"></i> API Developer</div>
+            <div class="toggle-switch">
+                <input type="checkbox" id="apiToggle">
+                <span class="toggle-slider"></span>
+            </div>
+        </div>
+        <p class="api-desc">Gunakan Secret API Key untuk integrasi H2H. <strong style="color:white;">Jangan bagikan key ini!</strong></p>
+        <div class="key-wrapper">
+            <div class="key-input-group">
+                <input type="text" id="apiKeyInput" class="api-input blur-text" readonly value="Belum ada key" style="padding-right: 45px;">
+                <button class="btn-eye" id="eyeApiBtn"><i class="fas fa-eye"></i></button>
+            </div>
+            <button class="btn-copy" id="copyApiBtn"><i class="far fa-copy"></i></button>
+        </div>
+        <button class="btn-generate" id="generateApiBtn"><i class="fas fa-sync-alt"></i> Hasilkan Ulang API Key</button>
+    </div>
+
+    <div class="action-buttons">
+        <button class="action-btn" id="resetPasswordBtn">
+            <div class="action-btn-left">
+                <div class="action-icon"><i class="fas fa-shield-alt"></i></div>
+                <span>Keamanan Sandi</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <a href="/support" class="action-btn" style="text-decoration: none;">
+            <div class="action-btn-left">
+                <div class="action-icon"><i class="fas fa-headset"></i></div>
+                <span>Bantuan Layanan</span>
+            </div>
+            <i class="fas fa-chevron-right"></i>
+        </a>
+        <button class="action-btn logout-main" id="logoutMainBtn">
+            <i class="fas fa-power-off"></i> Keluar Dari Perangkat Ini
+        </button>
+    </div>
+</main>
+
+<!-- MODAL RESET PASSWORD -->
+<div class="modal" id="resetModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3><i class="fas fa-lock" style="color:var(--primary)"></i> Ubah Sandi</h3>
+            <button class="close-modal" id="closeResetModalBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <p style="font-size:0.85rem; margin-bottom: 20px;">Kode OTP akan dikirim ke <strong id="modalUserEmail">email</strong></p>
+        <div id="step1Reset">
+            <button class="btn-primary-modal" id="sendOtpBtn"><i class="fas fa-paper-plane"></i> Kirim OTP ke Email</button>
+        </div>
+        <div id="step2Reset" style="display: none;">
+            <div class="input-group">
+                <label>Kode OTP</label>
+                <input type="text" id="otpCode" placeholder="6 digit kode">
+            </div>
+            <div class="input-group">
+                <label>Kata Sandi Baru</label>
+                <input type="password" id="newPass" placeholder="Minimal 6 karakter">
+            </div>
+            <button class="btn-primary-modal" id="confirmResetBtn"><i class="fas fa-save"></i> Simpan Sandi Baru</button>
+        </div>
+        <div id="resetLoader" style="display: none; text-align:center; padding:10px;"><i class="fas fa-spinner fa-spin"></i></div>
+    </div>
+</div>
+
+<!-- MODAL LOGOUT -->
+<div class="modal" id="logoutModal">
+    <div class="modal-card" style="text-align: center;">
+        <div style="width: 70px;height:70px;background:var(--danger-soft);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2rem;color:var(--danger);"><i class="fas fa-sign-out-alt"></i></div>
+        <h3 style="margin-bottom: 10px;">Keluar Akun?</h3>
+        <p style="color:var(--text-secondary);margin-bottom: 28px;">Anda harus login kembali untuk mengakses akun.</p>
+        <div style="display: flex; gap: 12px;">
+            <button id="cancelLogoutBtn" style="flex:1;padding:14px;background:var(--border-light);border:none;border-radius:20px;font-weight:600;">Batal</button>
+            <button id="confirmLogoutBtn" style="flex:1;padding:14px;background:var(--danger);border:none;border-radius:20px;color:white;font-weight:600;">Ya, Keluar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---- GLOBAL VARS ----
+    const token = localStorage.getItem('wn_token');
+    if(!token) window.location.href = '/login';
+
+    let userData = null;
+    let realApiKey = "";
+    let isKeyVisible = false;
+
+    // ---- HELPER TOAST ----
+    function showToast(msg, isError = false) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = msg;
+        toast.style.background = isError ? 'var(--danger)' : 'var(--success)';
+        toast.style.color = 'white';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // ---- SIDEBAR LOGIC ----
+    function openSidebar(side) {
+        if(side === 'left') document.getElementById('sidebarLeft').classList.add('active');
+        else document.getElementById('sidebarRight').classList.add('active');
+        document.getElementById('overlay').classList.add('active');
+    }
+    function closeAllSidebars() {
+        document.getElementById('sidebarLeft').classList.remove('active');
+        document.getElementById('sidebarRight').classList.remove('active');
+        document.getElementById('overlay').classList.remove('active');
+    }
+
+    document.getElementById('menuLeftBtn').onclick = () => openSidebar('left');
+    document.getElementById('profileRightBtn').onclick = () => openSidebar('right');
+    document.getElementById('closeLeftSidebar').onclick = closeAllSidebars;
+    document.getElementById('closeRightSidebar').onclick = closeAllSidebars;
+    document.getElementById('overlay').onclick = closeAllSidebars;
+
+    // ---- THEME ----
+    function initTheme() {
+        const isDark = localStorage.getItem('wn_theme') === 'dark';
+        if(isDark) document.body.classList.add('dark-mode');
+        updateThemeUI(isDark);
+    }
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('wn_theme', isDark ? 'dark' : 'light');
+        updateThemeUI(isDark);
+    }
+    function updateThemeUI(isDark) {
+        const label = document.getElementById('themeLabel');
+        const icon = document.getElementById('themeIcon');
+        if(label) label.innerText = isDark ? "Mode Gelap" : "Mode Terang";
+        if(icon) icon.className = isDark ? "fas fa-moon" : "fas fa-sun";
+    }
+    document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
+    initTheme();
+
+    // ---- LOAD PROFILE ----
+    async function loadProfile() {
+        try {
+            const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
+            const result = await res.json();
+            if(result.success) {
+                userData = result.data;
+                const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${userData.username}&backgroundColor=eff6ff`;
+
+                document.getElementById('mainUsername').innerText = userData.username;
+                document.getElementById('mainEmail').innerText = userData.email;
+                document.getElementById('mainBalance').innerHTML = `Rp ${userData.balance.toLocaleString('id-ID')}`;
+                document.getElementById('mainRefCode').innerText = userData.referralCode || "Tidak ada";
+                const joinDate = new Date(userData.joinDate);
+                document.getElementById('mainJoinDate').innerText = joinDate.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+                document.getElementById('mainAvatar').src = avatarUrl;
+                document.getElementById('sideAvatar').src = avatarUrl;
+                document.getElementById('sideName').innerText = userData.username;
+                document.getElementById('sideEmail').innerText = userData.email;
+                document.getElementById('profileRightBtn').innerHTML = `<img src="${avatarUrl}" alt="avatar">`;
+                document.getElementById('modalUserEmail').innerText = userData.email;
+
+                if(userData.apiKey) {
+                    realApiKey = userData.apiKey;
+                    document.getElementById('apiKeyInput').value = realApiKey;
+                    const isActive = userData.isApiActive !== false;
+                    document.getElementById('apiToggle').checked = isActive;
+                    document.getElementById('apiToggle').disabled = false;
+                } else {
+                    document.getElementById('apiKeyInput').value = "Belum ada API Key";
+                    document.getElementById('apiToggle').disabled = true;
+                    document.getElementById('eyeApiBtn').style.display = 'none';
+                }
+            } else {
+                if(result.message.includes('Akses')) processLogout();
+                else showToast(result.message, true);
+            }
+        } catch(e) { showToast("Gagal memuat profil", true); }
+    }
+
+    // ---- API KEY HANDLERS ----
+    function toggleApiVisibility() {
+        if(!realApiKey) return;
+        const input = document.getElementById('apiKeyInput');
+        const icon = document.querySelector('#eyeApiBtn i');
+        isKeyVisible = !isKeyVisible;
+        if(isKeyVisible) {
+            input.classList.remove('blur-text');
+            input.type = "text";
+            icon.className = "fas fa-eye-slash";
+        } else {
+            input.classList.add('blur-text');
+            input.type = "text";
+            icon.className = "fas fa-eye";
+        }
+    }
+    async function copyApiKey() {
+        if(!realApiKey) return showToast("Buat API Key terlebih dahulu!", true);
+        await navigator.clipboard.writeText(realApiKey);
+        showToast("API Key disalin!");
+    }
+    async function generateApiKey() {
+        if(!confirm("PERINGATAN! Membuat ulang key akan menghanguskan key lama, integrasi bot akan berhenti. Lanjutkan?")) return;
+        const btn = document.getElementById('generateApiBtn');
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
+        btn.disabled = true;
+        try {
+            const res = await fetch('/api/user/generate-apikey', { method: 'POST', headers: { 'Authorization': `Bearer ${token}` } });
+            const data = await res.json();
+            if(data.success) {
+                realApiKey = data.apiKey;
+                document.getElementById('apiKeyInput').value = realApiKey;
+                document.getElementById('apiKeyInput').classList.add('blur-text');
+                document.getElementById('apiToggle').disabled = false;
+                document.getElementById('apiToggle').checked = true;
+                document.getElementById('eyeApiBtn').style.display = 'block';
+                isKeyVisible=false;
+                document.querySelector('#eyeApiBtn i').className = "fas fa-eye";
+                showToast("API Key baru berhasil dibuat!");
+            } else showToast(data.message, true);
+        } catch(e) { showToast("Gagal generate", true); }
+        btn.innerHTML = `<i class="fas fa-sync-alt"></i> Hasilkan Ulang API Key`;
+        btn.disabled = false;
+    }
+    async function toggleApiStatus(checkbox) {
+        try {
+            const res = await fetch('/api/user/toggle-apikey', { method: 'POST', headers: { 'Content-Type':'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ isActive: checkbox.checked }) });
+            const data = await res.json();
+            if(!data.success) { checkbox.checked = !checkbox.checked; showToast(data.message, true); }
+            else showToast(checkbox.checked ? "API Aktif" : "API Dimatikan");
+        } catch(e) { checkbox.checked = !checkbox.checked; showToast("Error", true); }
+    }
+
+    document.getElementById('eyeApiBtn')?.addEventListener('click', toggleApiVisibility);
+    document.getElementById('copyApiBtn')?.addEventListener('click', copyApiKey);
+    document.getElementById('generateApiBtn')?.addEventListener('click', generateApiKey);
+    document.getElementById('apiToggle')?.addEventListener('change', function(e) { toggleApiStatus(this); });
+
+    // ---- MODAL LOGOUT ----
+    const logoutModal = document.getElementById('logoutModal');
+    function openLogoutModal() { logoutModal.classList.add('active'); closeAllSidebars(); }
+    function closeLogoutModal() { logoutModal.classList.remove('active'); }
+    function processLogout() { localStorage.clear(); window.location.href = '/login'; }
+    document.getElementById('logoutMainBtn')?.addEventListener('click', openLogoutModal);
+    document.getElementById('logoutSideBtn')?.addEventListener('click', openLogoutModal);
+    document.getElementById('confirmLogoutBtn')?.addEventListener('click', processLogout);
+    document.getElementById('cancelLogoutBtn')?.addEventListener('click', closeLogoutModal);
+
+    // ---- RESET PASSWORD MODAL ----
+    const resetModal = document.getElementById('resetModal');
+    let resetEmail = "";
+    function openResetModal() { 
+        resetModal.classList.add('active'); 
+        document.getElementById('step1Reset').style.display = 'block';
+        document.getElementById('step2Reset').style.display = 'none';
+        resetEmail = userData?.email || "";
+    }
+    function closeResetModal() { resetModal.classList.remove('active'); }
+    document.getElementById('resetPasswordBtn')?.addEventListener('click', openResetModal);
+    document.getElementById('closeResetModalBtn')?.addEventListener('click', closeResetModal);
+
+    async function requestOtpReset() {
+        const btn = document.getElementById('sendOtpBtn');
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Mengirim...`;
+        btn.disabled = true;
+        try {
+            const res = await fetch('/api/auth/forgot-password', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ email: resetEmail }) });
+            const result = await res.json();
+            if(result.success) {
+                showToast("OTP dikirim ke email");
+                document.getElementById('step1Reset').style.display = 'none';
+                document.getElementById('step2Reset').style.display = 'block';
+            } else showToast(result.message, true);
+        } catch(e) { showToast("Gagal kirim OTP", true); }
+        btn.innerHTML = `<i class="fas fa-paper-plane"></i> Kirim OTP ke Email`;
+        btn.disabled = false;
+    }
+    async function verifyReset() {
+        const otp = document.getElementById('otpCode').value;
+        const newPass = document.getElementById('newPass').value;
+        if(!otp || !newPass) return showToast("Lengkapi data", true);
+        if(newPass.length<6) return showToast("Password minimal 6 karakter", true);
+        const btn = document.getElementById('confirmResetBtn');
+        btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
+        btn.disabled = true;
+        try {
+            const res = await fetch('/api/auth/reset-password', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ email: resetEmail, otp, newPassword: newPass }) });
+            const result = await res.json();
+            if(result.success) {
+                showToast("Password berhasil diubah! Silakan login ulang.");
+                setTimeout(()=> processLogout(), 2000);
+            } else showToast(result.message, true);
+        } catch(e) { showToast("Error", true); }
+        btn.innerHTML = `<i class="fas fa-save"></i> Simpan Sandi Baru`;
+        btn.disabled = false;
+    }
+    document.getElementById('sendOtpBtn')?.addEventListener('click', requestOtpReset);
+    document.getElementById('confirmResetBtn')?.addEventListener('click', verifyReset);
+
+    loadProfile();
+</script>
+</body>
+</html>

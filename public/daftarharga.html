@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Harga OTP - WarungNokos</title>
+    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+        /* --- CSS VARIABLES & NEO-BRUTALISM THEME --- */
+        :root { 
+            --primary-blue: #3b82f6; 
+            --primary-dark: #2563eb;
+            --primary-light: #eff6ff;
+            --bg-color: #f8fafc; 
+            --card-solid: #ffffff; 
+            --text-main: #0f172a; 
+            --text-muted: #64748b; 
+            --border-color: #cbd5e1; 
+            --transition: all 0.2s ease-in-out;
+            --success-color: #10b981; 
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+        }
+        
+        .dark-mode { 
+            --primary-blue: #60a5fa; 
+            --primary-dark: #3b82f6;
+            --primary-light: rgba(59, 130, 246, 0.15);
+            --bg-color: #0f172a; 
+            --card-solid: #1e293b; 
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8; 
+            --border-color: #334155; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--text-main); transition: var(--transition); overflow-x: hidden; padding-top: 95px; padding-bottom: 50px; }
+        
+        /* --- HEADER & SIDEBAR NEO-BRUTALISM --- */
+        header { position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--card-solid); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 1000; border-bottom: 2px solid var(--text-main); box-shadow: 0 4px 0px rgba(0,0,0,0.05); }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .menu-btn { background: none; border: none; font-size: 1.5rem; color: var(--text-main); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center;}
+        .menu-btn:hover { color: var(--primary-blue); transform: scale(1.05); }
+        
+        .brutal-header-text { font-weight: 900; font-size: 1.1rem; font-style: italic; color: var(--primary-blue); background: var(--primary-light); border: 2px solid var(--primary-blue); padding: 4px 12px; border-radius: 8px; box-shadow: 3px 3px 0px rgba(59, 130, 246, 0.3); text-transform: uppercase; letter-spacing: 0.5px; transform: skewX(-5deg); }
+        
+        .logo-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.25rem; color: var(--text-main); letter-spacing: 0.5px; }
+        /* Logo WarungNokos Dihapus Sesuai Permintaan */
+        
+        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1000; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        
+        .sidebar-left { position: fixed; top: 0; left: -280px; width: 280px; height: 100vh; background: var(--card-solid); border-right: 2px solid var(--text-main); transition: var(--transition); z-index: 1001; display: flex; flex-direction: column; box-shadow: 5px 0 0px rgba(0,0,0,0.1); }
+        .sidebar-left.active { left: 0; }
+        .sidebar-header { padding: 25px; border-bottom: 2px solid var(--text-main); display: flex; justify-content: space-between; align-items: center; }
+        
+        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 700; color: var(--text-main); text-decoration: none; transition: var(--transition); border-radius: 12px; margin-bottom: 8px; border: 2px solid transparent; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: var(--bg-color); color: var(--primary-blue); transform: translateX(5px); border-color: var(--text-main); box-shadow: 2px 2px 0px var(--text-main); }
+        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.1rem; transition: var(--transition);}
+        
+        .ic-dash { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+        .ic-order { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .ic-depo { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+        .ic-trf { background: rgba(20, 184, 166, 0.15); color: #14b8a6; }
+        .ic-hist { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .ic-ref { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
+        .ic-mutasi { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+        .ic-info { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
+        .ic-faq { background: rgba(100, 116, 139, 0.15); color: #64748b; }
+        .ic-api { background: rgba(30, 41, 59, 0.15); color: #1e293b; }
+        .dark-mode .ic-api { background: rgba(248, 250, 252, 0.15); color: #f8fafc; }
+        
+        .ic-price { background: #0ea5e9; color: white; box-shadow: 2px 2px 0px rgba(14, 165, 233, 0.4); border: 2px solid var(--text-main); }
+
+        /* --- MAIN CONTENT NEO-BRUTALISM --- */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; animation: slideUp 0.5s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .page-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-bottom: 30px; gap: 15px; }
+        
+        /* Brutal Search Bar */
+        .search-wrapper { flex: 1; min-width: 250px; position: relative; }
+        .search-wrapper i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-main); font-size: 1.2rem; }
+        .search-bar { width: 100%; padding: 18px 20px 18px 50px; border-radius: 12px; border: 3px solid var(--text-main); background: var(--card-solid); color: var(--text-main); outline: none; transition: var(--transition); font-size: 1.05rem; font-weight: 800; box-shadow: 5px 5px 0px var(--text-main); }
+        .search-bar:focus { border-color: var(--primary-blue); box-shadow: 7px 7px 0px var(--primary-blue); transform: translate(-2px, -2px); }
+
+        /* Brutal Back Button */
+        .btn-back { background: var(--card-solid); color: var(--text-main); border: 3px solid var(--text-main); padding: 16px 24px; border-radius: 12px; font-weight: 900; cursor: pointer; display: none; transition: var(--transition); align-items: center; gap: 8px; box-shadow: 4px 4px 0px var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
+        .btn-back:hover { background: var(--primary-blue); color: white; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--text-main); }
+        
+        /* --- TAHAP 1: GRID APLIKASI BRUTAL --- */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+        .item-card { 
+            background: var(--card-solid); 
+            border: 3px solid var(--text-main); 
+            border-radius: 14px; 
+            padding: 30px 15px; 
+            text-align: center; 
+            cursor: pointer; 
+            transition: var(--transition); 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            min-height: 150px; 
+            box-shadow: 6px 6px 0px var(--text-main); 
+        }
+        .item-card:hover { 
+            transform: translate(-3px, -3px); 
+            border-color: var(--primary-blue); 
+            box-shadow: 9px 9px 0px var(--primary-blue); 
+        }
+        .item-card i.app-icon { font-size: 3rem; margin-bottom: 18px; color: var(--primary-blue); }
+        .item-title { font-weight: 900; font-size: 1rem; color: var(--text-main); line-height: 1.3; text-transform: uppercase;}
+        
+        /* --- TAHAP 2: LIST NEGARA & HARGA BRUTAL --- */
+        .price-list { display: flex; flex-direction: column; gap: 20px; width: 100%; display: none; }
+        .price-card { 
+            background: var(--card-solid); 
+            border: 3px solid var(--text-main); 
+            border-radius: 16px; 
+            padding: 20px; 
+            box-shadow: 6px 6px 0px var(--text-main); 
+            display: flex; flex-direction: column; gap: 15px; 
+            transition: var(--transition); 
+        }
+        .price-card:hover { box-shadow: 8px 8px 0px var(--primary-blue); border-color: var(--primary-blue); }
+        
+        .srv-info { display: flex; align-items: center; justify-content: space-between; gap: 15px; cursor: pointer; }
+        .srv-details { display: flex; align-items: center; gap: 15px; }
+        .country-emoji { font-size: 2.2rem; background: var(--bg-color); border: 3px solid var(--text-main); border-radius: 12px; width: 60px; height: 60px; display: flex; justify-content: center; align-items: center; box-shadow: 3px 3px 0px var(--text-main); }
+        .srv-name { font-weight: 900; font-size: 1.3rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
+        .stock-tag { font-size: 0.8rem; background: var(--primary-light); color: var(--primary-dark); padding: 6px 12px; border-radius: 8px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; border: 2px solid var(--primary-dark); box-shadow: 2px 2px 0px var(--primary-dark); text-transform: uppercase;}
+
+        .country-arrow { font-size: 1.4rem; color: var(--text-main); transition: var(--transition); width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; background: var(--card-solid); border: 3px solid var(--text-main); border-radius: 12px; box-shadow: 3px 3px 0px var(--text-main); }
+        .price-card.open .country-arrow { transform: rotate(180deg); color: white; background: var(--primary-blue); }
+
+        /* Server Grid Brutal */
+        .server-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; padding-top: 25px; border-top: 3px dashed var(--text-main); display: none; }
+        .price-card.open .server-grid { display: grid; }
+        
+        .server-item { 
+            background: var(--bg-color); 
+            padding: 20px; 
+            border-radius: 12px; 
+            border: 3px solid var(--text-main); 
+            display: flex; justify-content: space-between; align-items: center; 
+            transition: var(--transition); 
+            box-shadow: 4px 4px 0px var(--text-main);
+        }
+        .server-item:hover { 
+            background: var(--primary-blue); 
+            border-color: var(--text-main); 
+            transform: translate(-2px, -2px); 
+            box-shadow: 6px 6px 0px var(--text-main); 
+        }
+        .server-item:hover .server-name-lbl, .server-item:hover .server-stats { color: white; }
+        
+        .server-name-lbl { font-size: 1.1rem; font-weight: 900; color: var(--text-main); margin-bottom: 5px; text-transform: uppercase;}
+        .server-stats { font-size: 0.8rem; color: var(--text-muted); font-weight: 800; }
+        
+        .server-price { font-size: 1.25rem; font-weight: 900; color: var(--primary-blue); text-align: right; background: var(--card-solid); padding: 6px 12px; border: 2px solid var(--text-main); border-radius: 8px; box-shadow: 2px 2px 0px var(--text-main); transition: var(--transition);}
+        .server-item:hover .server-price { color: var(--primary-dark); border-color: var(--text-main); transform: scale(1.05); }
+
+        .loader { display: none; margin: 60px auto; border: 5px solid var(--text-main); border-top: 5px solid var(--primary-blue); border-radius: 50%; width: 55px; height: 55px; animation: spin 1s linear infinite; box-shadow: 4px 4px 0px rgba(0,0,0,0.1); }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- 🚀 FULL OVERLAY MAINTENANCE KACA 🚀 --- */
+        #mtOverlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; min-height: 80vh;
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            z-index: 999;
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transition: all 0.5s ease;
+        }
+        .dark-mode #mtOverlay { background: rgba(15, 23, 42, 0.85); }
+        #mtOverlay.active { opacity: 1; visibility: visible; }
+
+        .mt-card {
+            background: var(--card-solid); border: 3px solid var(--text-main);
+            border-radius: 20px; padding: 40px 30px; max-width: 500px; width: 90%;
+            text-align: center; box-shadow: 8px 8px 0px var(--text-main);
+            transform: translateY(30px); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #mtOverlay.active .mt-card { transform: translateY(0); }
+        
+        .mt-img-wrap {
+            width: 100px; height: 100px; margin: 0 auto 25px; border-radius: 20px;
+            background: var(--primary-blue);
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 5px 5px 0px var(--text-main); border: 3px solid var(--text-main);
+        }
+        .mt-img-wrap i { font-size: 3rem; color: white; }
+
+        .mt-title { font-weight: 900; font-size: 1.8rem; color: var(--text-main); margin-bottom: 15px; text-transform: uppercase; letter-spacing: -0.5px; line-height: 1.2; }
+        .mt-desc { font-size: 0.95rem; color: var(--text-muted); font-weight: 700; line-height: 1.6; margin-bottom: 30px; }
+
+        .mt-grid { display: flex; justify-content: center; gap: 12px; }
+        .mt-box { background: var(--bg-color); border: 3px solid var(--text-main); width: 80px; height: 90px; border-radius: 14px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 4px 4px 0px var(--text-main);}
+        .mt-box span { font-size: 2rem; font-weight: 900; color: var(--primary-blue); line-height: 1; margin-bottom: 4px; }
+        .mt-box small { font-size: 0.8rem; font-weight: 900; color: var(--text-main); text-transform: uppercase; letter-spacing: 1px; }
+
+        @media (max-width: 768px) { 
+            .server-grid { grid-template-columns: 1fr; }
+            .mt-title { font-size: 1.5rem; }
+            .mt-box { width: 65px; height: 80px; border-radius: 12px; }
+            .mt-box span { font-size: 1.6rem; }
+            .mt-card { padding: 30px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <div class="brutal-header-text"><i>DAFTAR HARGA</i></div>
+        </div>
+        <div style="width:24px;"></div>
+    </header>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar-left" id="sidebar" onclick="event.stopPropagation()">
+        <div class="sidebar-header">
+            <div style="display:flex; align-items:center; gap:10px; font-weight:900; color:var(--primary-blue); font-size:1.3rem; letter-spacing: -0.5px;">
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" style="width:38px; border-radius:10px;"> Menu
+            </div>
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard"><i class="fas fa-home ic-dash"></i> Dashboard</a></li>
+            <li><a href="/orderotp"><i class="fas fa-shopping-cart ic-order"></i> Order OTP Utama</a></li>
+            <li><a href="/orderotp2"><i class="fas fa-bolt ic-order"></i> Order OTP Kedua</a></li>
+            <li><a href="/deposit"><i class="fas fa-wallet ic-depo"></i> Deposit Saldo</a></li>
+            <li><a href="/transfer"><i class="fas fa-exchange-alt ic-trf"></i> Transfer Saldo</a></li>
+            <li><a href="/mutasi" class="fas fa-file-invoice-dollar ic-mutasi"></i> Mutasi Saldo</a></li>
+            <li><a href="/riwayat"><i class="fas fa-history ic-hist"></i> Riwayat Transaksi</a></li>
+            <li><a href="/daftarharga" class="active"><i class="fas fa-tags ic-price"></i> Daftar Harga</a></li>
+            <li><a href="/informasi"><i class="fas fa-newspaper ic-info"></i> Pusat Informasi</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle ic-faq"></i> Bantuan (FAQ)</a></li>
+            <li><a href="/documentaci"><i class="fas fa-code ic-api"></i> Docs Server1</a></li>
+            <li><a href="/documentaci2"><i class="fas fa-terminal ic-api2"></i> Docs Server2</a></li>
+        </ul>
+    </aside>
+
+    <main class="container">
+    
+        <div id="mtOverlay">
+            <div class="mt-card">
+                <div class="mt-img-wrap"><i class="fas fa-tools"></i></div>
+                <h1 class="mt-title">Sistem Ditingkatkan</h1>
+                <p class="mt-desc">Layanan terkait Harga & Server sedang dalam proses optimalisasi agar pengalaman Anda lebih lancar. Segera kembali dalam:</p>
+                <div class="mt-grid">
+                    <div class="mt-box"><span id="mtD">00</span><small>Hari</small></div>
+                    <div class="mt-box"><span id="mtH">00</span><small>Jam</small></div>
+                    <div class="mt-box"><span id="mtM">00</span><small>Menit</small></div>
+                    <div class="mt-box"><span id="mtS">00</span><small>Detik</small></div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="page-header">
+            <button class="btn-back" id="btnBack" onclick="goBack()"><i class="fas fa-arrow-left"></i> KEMBALI</button>
+            <div class="search-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-bar" id="searchInput" placeholder="Cari layanan (cth: WhatsApp)..." onkeyup="filterItems()">
+            </div>
+        </div>
+
+        <div id="loader" class="loader"></div>
+        
+        <div class="grid-container" id="serviceGrid"></div>
+        
+        <div class="price-list" id="priceList"></div>
+    </main>
+
+    <script>
+        // --- INISIALISASI ---
+        const token = localStorage.getItem('wn_token');
+        if (!token) window.location.href = '/login';
+        if (localStorage.getItem('wn_theme') === 'dark') document.body.classList.add('dark-mode');
+
+        let currentState = 'services'; 
+        let currentAppId = null;
+        let allDataCache = []; 
+        let globalCountries = []; 
+
+        const domLoader = document.getElementById('loader');
+        const domSrvGrid = document.getElementById('serviceGrid');
+        const domPriceList = document.getElementById('priceList');
+        const btnBack = document.getElementById('btnBack');
+        const searchInput = document.getElementById('searchInput');
+
+        document.addEventListener("DOMContentLoaded", () => {
+            loadServices();
+            preloadCountries(); 
+        });
+
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('overlay').classList.toggle('active'); 
+        }
+
+        async function preloadCountries() {
+            try {
+                const res = await fetch('/api/smscode/countries', { headers: { 'Authorization': `Bearer ${token}` } });
+                const result = await res.json();
+                if(result.data) globalCountries = result.data;
+            } catch (err) {}
+        }
+
+        // --- 1. LOAD SERVICES (APPS) ---
+        async function loadServices() {
+            currentState = 'services';
+            currentAppId = null;
+            btnBack.style.display = 'none';
+            domSrvGrid.style.display = 'grid';
+            domPriceList.style.display = 'none';
+            searchInput.placeholder = "Cari Aplikasi...";
+            searchInput.value = '';
+            
+            domSrvGrid.innerHTML = '';
+            domLoader.style.display = 'block';
+            
+            try {
+                const res = await fetch('/api/smscode/services', { headers: { 'Authorization': `Bearer ${token}` } });
+                const result = await res.json();
+                
+                if(result.data) {
+                    let apps = result.data.filter(a => a.active);
+                    apps.sort((a, b) => {
+                        const aName = (a.name || '').toLowerCase();
+                        const bName = (b.name || '').toLowerCase();
+                        const aIsWa = (a.id === 3 || aName.includes('whatsapp'));
+                        const bIsWa = (b.id === 3 || bName.includes('whatsapp'));
+                        if (aIsWa && !bIsWa) return -1;
+                        if (!aIsWa && bIsWa) return 1;
+                        return aName.localeCompare(bName);
+                    });
+
+                    allDataCache = apps;
+                    renderServices(allDataCache);
+                }
+            } catch (err) {
+                domSrvGrid.innerHTML = "<div style='grid-column:1/-1; text-align:center; font-weight:900; color:var(--error-color);'>GAGAL MEMUAT LAYANAN.</div>";
+            }
+            domLoader.style.display = 'none';
+        }
+
+        function renderServices(data) {
+            domSrvGrid.innerHTML = '';
+            data.forEach(srv => {
+                const safeName = (srv.name || '').replace(/'/g, "\\'");
+
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.onclick = () => loadPrices(srv.id, safeName);
+                card.innerHTML = `
+                    <i class="fas fa-shopping-cart app-icon"></i>
+                    <div class="item-title">${safeName}</div>
+                `;
+                domSrvGrid.appendChild(card);
+            });
+        }
+
+        // --- 2. LOAD PRICES (COUNTRIES + SERVERS) ---
+        async function loadPrices(appId, appName) {
+            currentState = 'prices';
+            currentAppId = appId;
+            btnBack.style.display = 'flex';
+            domSrvGrid.style.display = 'none';
+            domPriceList.style.display = 'flex';
+            searchInput.placeholder = `Cari Negara di ${appName}...`;
+            searchInput.value = '';
+            
+            domPriceList.innerHTML = '';
+            domLoader.style.display = 'block';
+            
+            try {
+                const res = await fetch(`/api/smscode/products?platform_id=${appId}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const result = await res.json();
+                
+                if(result.data && result.data.length > 0) {
+                    const products = result.data;
+                    
+                    const groupedData = {};
+                    products.forEach(p => {
+                        if (!groupedData[p.country_id]) {
+                            const ctyInfo = globalCountries.find(c => c.id === p.country_id) || { name: `Negara ${p.country_id}`, emoji: '🏳️' };
+                            groupedData[p.country_id] = {
+                                id: p.country_id,
+                                name: ctyInfo.name,
+                                emoji: ctyInfo.emoji,
+                                servers: []
+                            };
+                        }
+                        groupedData[p.country_id].servers.push(p);
+                    });
+
+                    let groupedArray = Object.values(groupedData);
+
+                    groupedArray.sort((a, b) => {
+                        const aName = (a.name || '').toLowerCase();
+                        const bName = (b.name || '').toLowerCase();
+                        const aIsId = (a.id === 6 || aName === 'indonesia');
+                        const bIsId = (b.id === 6 || bName === 'indonesia');
+                        if (aIsId && !bIsId) return -1;
+                        if (!aIsId && bIsId) return 1;
+                        return aName.localeCompare(bName);
+                    });
+
+                    allDataCache = groupedArray;
+                    renderPrices(allDataCache);
+                } else {
+                    domPriceList.innerHTML = "<div style='text-align:center; padding:30px; font-weight:900; font-size:1.2rem; color:var(--text-muted); border:3px dashed var(--text-main); border-radius:16px;'>SERVER SEDANG KOSONG</div>";
+                }
+            } catch (err) {
+                domPriceList.innerHTML = "<div style='text-align:center; font-weight:900; color:var(--error-color);'>GAGAL MENGAMBIL HARGA.</div>";
+            }
+            domLoader.style.display = 'none';
+        }
+
+        function renderPrices(data) {
+            domPriceList.innerHTML = '';
+            if (data.length === 0) {
+                domPriceList.innerHTML = "<div style='text-align:center; padding:30px; font-weight:900; color:var(--text-muted); border:3px dashed var(--text-main); border-radius:16px;'>TIDAK ADA NEGARA DITEMUKAN.</div>";
+                return;
+            }
+
+            data.forEach(cty => {
+                const card = document.createElement('div');
+                card.className = 'price-card';
+                
+                const totalStock = cty.servers.reduce((sum, s) => sum + (s.available || 0), 0);
+                if(totalStock === 0) card.style.opacity = '0.6';
+
+                let html = `
+                    <div class="srv-info">
+                        <div class="srv-details">
+                            <div class="country-emoji">${cty.emoji}</div>
+                            <div>
+                                <div class="srv-name">${cty.name}</div>
+                                <div class="stock-tag" style="${totalStock === 0 ? 'color:var(--error-color); border-color:var(--text-main); background:var(--bg-color)' : ''}">
+                                    <i class="fas fa-box-open"></i> TOTAL STOK: ${totalStock}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="country-arrow"><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                `;
+
+                let serverHtml = `<div class="server-grid">`;
+                
+                cty.servers.sort((a, b) => a.price - b.price);
+
+                cty.servers.forEach((prod, index) => {
+                    const price = prod.price || 0;
+                    const stock = prod.available || 0;
+                    const serverName = `Server ${index + 1}`;
+                    
+                    serverHtml += `
+                        <div class="server-item">
+                            <div>
+                                <div class="server-name-lbl">${serverName}</div>
+                                <div class="server-stats" style="color: ${stock > 0 ? 'var(--text-muted)' : 'var(--error-color)'};">STOK: ${stock > 0 ? stock : 'HABIS'}</div>
+                            </div>
+                            <div class="server-price">Rp ${price.toLocaleString('id-ID')}</div>
+                        </div>
+                    `;
+                });
+                serverHtml += `</div>`;
+                
+                card.innerHTML = html + serverHtml;
+                
+                const headerArea = card.querySelector('.srv-info');
+                headerArea.onclick = () => {
+                    card.classList.toggle('open');
+                };
+                
+                domPriceList.appendChild(card);
+            });
+        }
+
+        // --- FILTER & NAVIGATION ---
+        function filterItems() {
+            const query = searchInput.value.toLowerCase();
+            const filtered = allDataCache.filter(item => {
+                const name = item.name || '';
+                return name.toLowerCase().includes(query);
+            });
+            if(currentState === 'services') renderServices(filtered);
+            else renderPrices(filtered);
+        }
+
+        function goBack() {
+            if(currentState === 'prices') loadServices();
+        }
+
+        // ==========================================
+        // 🚀 LOGIKA MAINTENANCE OVERLAY 🚀
+        // ==========================================
+        let mtGlobalInterval = null;
+        
+        async function checkMaintenanceStatus() {
+            try {
+                const res = await fetch('/api/maintenance/status');
+                const json = await res.json();
+                
+                if(json && json.data && json.data.otp) {
+                    const mtData = json.data.otp;
+                    const overlay = document.getElementById('mtOverlay');
+                    const now = new Date().getTime();
+
+                    if (mtData.active && mtData.endTime > now) {
+                        overlay.classList.add('active');
+                        startMtGlobalCountdown(mtData.endTime);
+                    } else {
+                        if (overlay.classList.contains('active')) {
+                            overlay.classList.remove('active');
+                            clearInterval(mtGlobalInterval);
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function startMtGlobalCountdown(endTimeMs) {
+            clearInterval(mtGlobalInterval);
+            
+            mtGlobalInterval = setInterval(() => {
+                const distance = endTimeMs - new Date().getTime();
+                
+                if (distance <= 0) {
+                    clearInterval(mtGlobalInterval);
+                    document.getElementById('mtD').innerText = "00";
+                    document.getElementById('mtH').innerText = "00";
+                    document.getElementById('mtM').innerText = "00";
+                    document.getElementById('mtS').innerText = "00";
+                    document.getElementById('mtOverlay').classList.remove('active');
+                    return;
+                }
+                
+                document.getElementById('mtD').innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                document.getElementById('mtH').innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                document.getElementById('mtM').innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                document.getElementById('mtS').innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+            }, 1000);
+        }
+
+        checkMaintenanceStatus();
+        setInterval(checkMaintenanceStatus, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Informasi - WarungNokos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg" sizes="any">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+        
+        body { font-family: 'Outfit', sans-serif; background: #f8fafc; overflow-x: hidden; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* --- SIDEBAR & OVERLAY --- */
+        .sidebar-left { position: fixed; top: 0; left: -280px; width: 280px; height: 100vh; background: #ffffff; border-right: 1px solid rgba(226, 232, 240, 0.8); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: 10px 0 30px rgba(0,0,0,0.05); }
+        .sidebar-left.active { left: 0; }
+        .sidebar-header { padding: 25px; border-bottom: 1px solid rgba(226, 232, 240, 0.8); display: flex; justify-content: space-between; align-items: center; }
+        
+        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.3s ease; border-radius: 14px; margin-bottom: 8px; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: #f8fafc; color: #3b82f6; transform: translateX(5px);}
+        
+        /* Warna Dasar Icon */
+        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.1rem; transition: all 0.3s ease;}
+        .ic-dash { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+        .ic-order { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .ic-depo { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+        .ic-hist { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .ic-ref { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
+        .ic-price { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
+        .ic-info { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
+        .ic-faq { background: rgba(100, 116, 139, 0.15); color: #64748b; }
+        .ic-api { background: rgba(30, 41, 59, 0.15); color: #1e293b; }
+
+        /* Efek Menyala (Glowing) Sesuai Halaman Aktif */
+        .sidebar-menu a.active .ic-dash { background: #3b82f6; color: white; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);}
+        .sidebar-menu a.active .ic-order { background: #10b981; color: white; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);}
+        .sidebar-menu a.active .ic-depo { background: #8b5cf6; color: white; box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);}
+        .sidebar-menu a.active .ic-hist { background: #f59e0b; color: white; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);}
+        .sidebar-menu a.active .ic-ref { background: #ec4899; color: white; box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);}
+        .sidebar-menu a.active .ic-price { background: #0ea5e9; color: white; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);}
+        .sidebar-menu a.active .ic-info { background: #f43f5e; color: white; box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);}
+        .sidebar-menu a.active .ic-faq { background: #64748b; color: white; box-shadow: 0 4px 10px rgba(100, 116, 139, 0.3);}
+        .sidebar-menu a.active .ic-api { background: #1e293b; color: white; box-shadow: 0 4px 10px rgba(30, 41, 59, 0.3);}
+        
+        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 600; color: var(--text-main); text-decoration: none; transition: var(--transition); border-radius: 14px; margin-bottom: 8px; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: var(--bg-color); color: var(--primary); transform: translateX(5px);}
+        
+        /* Warna Dasar Icon */
+        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.1rem; transition: var(--transition);}
+        .ic-dash { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
+        .ic-order { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+        .ic-depo { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
+        .ic-hist { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
+        .ic-ref { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
+        .ic-price { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
+        .ic-info { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
+        .ic-faq { background: rgba(100, 116, 139, 0.15); color: #64748b; }
+        .ic-api { background: rgba(30, 41, 59, 0.15); color: #1e293b; }
+        .dark-mode .ic-api { background: rgba(248, 250, 252, 0.15); color: #f8fafc; }
+
+        
+
+        /* --- TABS --- */
+        .tab-btn { transition: all 0.2s; white-space: nowrap; }
+        .tab-btn.active { background-color: #2563eb; color: white; border-color: #2563eb; }
+        .top-tab { transition: all 0.2s; border-bottom: 3px solid transparent; }
+        .top-tab.active { border-bottom: 3px solid white; font-weight: bold; color: white !important; }
+        
+        /* --- ANIMATIONS --- */
+        .number-bump { animation: bump 0.3s ease-out; }
+        @keyframes bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); color: #2563eb; } 100% { transform: scale(1); } }
+        
+        .modal-enter { animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        
+        .hashtag { color: #f87171; font-weight: 600; }
+        .loader { border-top-color: #2563eb; animation: spinner 0.8s linear infinite; }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+
+<body class="text-gray-800 antialiased max-w-md mx-auto relative min-h-screen bg-gray-50 shadow-xl shadow-gray-200/50">
+    
+    <header class="bg-white sticky top-0 z-40 shadow-sm border-b border-gray-100 h-[70px] flex items-center justify-between px-5">
+        <div class="flex items-center gap-4">
+            <button onclick="toggleSidebar()" class="text-gray-500 hover:text-blue-600 text-xl transition"><i class="fas fa-bars"></i></button>
+            <div class="font-black text-lg text-blue-600 tracking-tight">WarungNokos</div>
+        </div>
+        <img src="https://uploader.june.biz.id/d69ed7.jpg" class="w-9 h-9 rounded-xl shadow-sm object-cover border border-gray-100">
+    </header>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar-left" id="sidebar" onclick="event.stopPropagation()">
+        <div class="sidebar-header">
+            <div style="display:flex; align-items:center; gap:10px; font-weight:900; color:var(--primary-blue); font-size:1.3rem; letter-spacing: -0.5px;">
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" style="width:38px; border-radius:10px;"> Menu
+            </div>
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard"><i class="fas fa-home ic-dash"></i> Dashboard</a></li>
+            <li><a href="/orderotp"><i class="fas fa-shopping-cart ic-order"></i> Order OTP Utama</a></li>
+            <li><a href="/orderotp2"><i class="fas fa-bolt ic-order"></i> Order OTP Kedua</a></li>
+            <li><a href="/deposit"><i class="fas fa-wallet ic-depo"></i> Deposit Saldo</a></li>
+            <li><a href="/transfer"><i class="fas fa-exchange-alt ic-trf"></i> Transfer Saldo</a></li>
+            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar ic-mutasi"></i> Mutasi Saldo</a></li>
+            <li><a href="/riwayat"><i class="fas fa-history ic-hist"></i> Riwayat Transaksi</a></li>
+            <li><a href="/daftarharga"><i class="fas fa-tags ic-price"></i> Daftar Harga</a></li>
+            <li><a href="/informasi" class="active"><i class="fas fa-newspaper ic-info"></i> Pusat Informasi</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle ic-faq"></i> Bantuan (FAQ)</a></li>
+            <li><a href="/documentaci"><i class="fas fa-code ic-api"></i> Docs Server1</a></li>
+            <li><a href="/documentaci2"><i class="fas fa-terminal ic-api2"></i> Docs Server2</a></li>
+        </ul>
+    </aside>
+
+    <div class="bg-blue-600 text-white shadow-md relative z-30">
+        <div class="p-4 pb-1 flex justify-between items-center">
+            <h1 class="font-bold text-lg tracking-tight">Update Terkini</h1>
+            <div id="syncIndicator" class="text-[10px] text-blue-200 font-mono hidden flex items-center gap-1 bg-blue-700/50 px-2 py-1 rounded-md">
+                Sync <i class="fas fa-sync fa-spin"></i>
+            </div>
+        </div>
+        <div class="flex mt-1 px-4 border-b border-white/20">
+            <button onclick="switchMainTab('informasi')" id="tabInfoMaster" class="top-tab active flex-1 py-3.5 text-sm text-center text-white/90 hover:text-white transition cursor-pointer font-medium tracking-wide">PENGUMUMAN</button>
+            <button onclick="switchMainTab('notifikasi')" id="tabNotifMaster" class="top-tab flex-1 py-3.5 text-sm text-center text-white/70 hover:text-white transition cursor-pointer font-medium tracking-wide">KOTAK MASUK</button>
+        </div>
+    </div>
+
+    <div id="viewInformasi" class="block">
+        <div class="flex overflow-x-auto no-scrollbar border-b border-gray-100 px-4 py-3.5 gap-2 bg-white sticky top-[70px] z-20 shadow-sm">
+            <button onclick="changeType('Semua', this)" class="tab-btn active px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Semua</button>
+            <button onclick="changeType('info', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Informasi</button>
+            <button onclick="changeType('promo', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Promo</button>
+            <button onclick="changeType('urgent', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Penting</button>
+        </div>
+
+        <div class="p-4 space-y-4" id="infoContainer">
+            <div class="text-center py-20 text-gray-400">
+                <i class="fas fa-circle-notch fa-spin text-3xl mb-3 text-blue-600"></i>
+                <p class="text-sm font-medium">Menarik Data...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewNotifikasi" class="hidden">
+        <div class="flex overflow-x-auto no-scrollbar border-b border-gray-100 px-4 py-3.5 gap-2 bg-white sticky top-[70px] z-20 shadow-sm">
+            <button onclick="filterNotifStatus('semua', this)" class="tab-btn active px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Semua</button>
+            <button onclick="filterNotifStatus('belum', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Belum dibaca</button>
+            <button onclick="filterNotifStatus('sudah', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Sudah dibaca</button>
+        </div>
+        
+        <div class="p-4" id="notifHistoryContainer"></div>
+    </div>
+
+    <div id="trxDetailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" onclick="closeTrxModal()"></div>
+        <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl relative z-10 modal-enter border border-gray-100">
+            
+            <div class="bg-blue-600 p-5 flex items-center gap-4 text-white">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-lg shadow-inner"><i class="fas fa-receipt"></i></div>
+                <div>
+                    <h3 class="font-bold text-sm uppercase tracking-wider" id="modalTrxTitle">Status Order</h3>
+                    <p class="text-[10px] text-blue-200 font-mono mt-0.5" id="modalTrxDate">...</p>
+                </div>
+            </div>
+
+            <div class="p-6 text-center">
+                <div id="modalTrxBody" class="text-sm text-gray-700 leading-relaxed font-medium bg-blue-50 p-5 rounded-2xl border border-blue-100 mb-6 text-left break-words shadow-sm">
+                    </div>
+
+                <div class="flex gap-3">
+                    <button onclick="window.location.href='/riwayat'" class="flex-1 bg-blue-600 text-white hover:bg-blue-700 py-3.5 rounded-xl text-xs font-black transition uppercase tracking-wider shadow-lg shadow-blue-200">
+                        Ke Riwayat
+                    </button>
+                    <button onclick="closeTrxModal()" class="flex-1 bg-gray-100 text-gray-600 hover:bg-gray-200 py-3.5 rounded-xl text-xs font-black transition uppercase tracking-wider">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- INISIALISASI ---
+        const token = localStorage.getItem('wn_token');
+        if(!token) window.location.href = '/login';
+
+        let allInfos = [];
+        let currentInfoFilter = 'Semua';
+        
+        let allNotifHistory = [];
+        let currentNotifFilter = 'semua';
+        
+        let interactedInfos = JSON.parse(localStorage.getItem('wn_interacted_infos') || '{}');
+        let viewedInfos = JSON.parse(localStorage.getItem('wn_viewed_infos') || '[]');
+        let readNotifTrx = JSON.parse(localStorage.getItem('wn_read_notif_trx') || '[]');
+        let syncInterval;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchInfo(false);
+            syncInterval = setInterval(() => { fetchInfo(true) }, 10000);
+        });
+
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('overlay').classList.toggle('active'); 
+        }
+
+        // --- SISTEM SWITCH TAB UTAMA ---
+        function switchMainTab(tab) {
+            document.getElementById('tabInfoMaster').classList.remove('active', 'border-bottom', 'font-bold', 'text-white');
+            document.getElementById('tabInfoMaster').classList.add('text-white/70');
+            
+            document.getElementById('tabNotifMaster').classList.remove('active', 'border-bottom', 'font-bold', 'text-white');
+            document.getElementById('tabNotifMaster').classList.add('text-white/70');
+
+            document.getElementById('viewInformasi').classList.add('hidden');
+            document.getElementById('viewNotifikasi').classList.add('hidden');
+
+            if(tab === 'informasi') {
+                document.getElementById('tabInfoMaster').classList.add('active', 'font-bold', 'text-white');
+                document.getElementById('tabInfoMaster').classList.remove('text-white/70');
+                document.getElementById('viewInformasi').classList.remove('hidden');
+                renderInfo();
+            } else {
+                document.getElementById('tabNotifMaster').classList.add('active', 'font-bold', 'text-white');
+                document.getElementById('tabNotifMaster').classList.remove('text-white/70');
+                document.getElementById('viewNotifikasi').classList.remove('hidden');
+                fetchNotifHistory();
+            }
+        }
+
+        // --- FETCH DATA PENGUMUMAN DARI BACKEND WARUNGNOKOS ---
+        function isImageUrl(url) { return /\.(jpeg|jpg|gif|png|webp)$/i.test(url); }
+        function formatHashtags(text) { return text.replace(/#(\w+)/g, '<span class="hashtag">#$1</span>'); }
+        function isToday(dateString) {
+            const date = new Date(dateString);
+            const today = new Date();
+            return date.getDate() === today.getDate() && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear();
+        }
+
+        async function fetchInfo(isSilent = false) {
+            if(!isSilent) document.getElementById('syncIndicator').classList.remove('hidden');
+            
+            try {
+                const res = await axios.get('/api/user/notifications', { headers: { 'Authorization': `Bearer ${token}` } });
+                
+                if(res.data.success) {
+                    allInfos = res.data.data.map(item => ({
+                        _id: item._id,
+                        type: item.category || 'info',
+                        message: item.message,
+                        title: item.title,
+                        icon: item.icon,
+                        created_at: item.createdAt,
+                        views: Math.floor(Math.random() * 50) + 10,
+                        likes: Math.floor(Math.random() * 20) + 5,
+                        fire_count: Math.floor(Math.random() * 10) + 2
+                    }));
+                    
+                    if(!document.getElementById('viewInformasi').classList.contains('hidden')) {
+                        renderInfo();
+                    }
+                }
+            } catch (e) {
+                if(!isSilent && allInfos.length === 0) {
+                    document.getElementById('infoContainer').innerHTML = `<p class="text-center text-red-500 py-10 text-sm font-bold">Gagal terhubung ke pusat informasi.</p>`;
+                }
+            } finally {
+                setTimeout(()=> document.getElementById('syncIndicator').classList.add('hidden'), 500);
+            }
+        }
+
+        function changeType(type, el) {
+            const container = el.parentElement;
+            container.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active', 'bg-blue-600', 'text-white', 'border-transparent');
+                b.classList.add('bg-white', 'text-gray-500', 'border-gray-200');
+            });
+            el.classList.remove('bg-white', 'text-gray-500', 'border-gray-200');
+            el.classList.add('active', 'bg-blue-600', 'text-white', 'border-transparent');
+            
+            currentInfoFilter = type;
+            renderInfo();
+        }
+
+        function renderInfo() {
+            const container = document.getElementById('infoContainer');
+            
+            let filtered = allInfos;
+            if(currentInfoFilter !== 'Semua') {
+                filtered = allInfos.filter(i => i.type === currentInfoFilter);
+            }
+
+            if(filtered.length === 0) {
+                container.innerHTML = `
+                <div class="text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-sm mt-2">
+                    <i class="far fa-folder-open text-5xl text-gray-200 mb-4 block"></i>
+                    <p class="text-gray-500 text-sm font-bold">Belum ada pengumuman ${currentInfoFilter !== 'Semua' ? currentInfoFilter : ''}.</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const dateObj = new Date(item.created_at);
+                const timeStr = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                const dateStr = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                
+                const userActions = interactedInfos[item._id] || [];
+                const hasLiked = userActions.includes('like');
+                const hasFired = userActions.includes('fire');
+                
+                const showNewBadge = isToday(item.created_at) ? `<span class="bg-red-500 text-white text-[9px] font-black px-2 py-0.5 rounded shadow-sm ml-auto animate-pulse uppercase tracking-wider">Baru</span>` : '';
+                
+                // Pisahkan logika jika isi message adalah URL gambar murni
+                const isImg = isImageUrl(item.message);
+                const contentHtml = isImg 
+                    ? `<div class="mb-2 mt-2"><img src="${item.message}" class="w-full h-auto rounded-xl border border-gray-100 shadow-sm object-contain bg-gray-50"></div>` 
+                    : `<p class="text-[13.5px] text-gray-700 leading-relaxed whitespace-pre-wrap font-medium">${formatHashtags(item.message)}</p>`;
+
+                let catLabel = item.type;
+                let bgIcon = "bg-blue-50 text-blue-500 border-blue-100";
+                
+                if(item.type === 'urgent') bgIcon = "bg-red-50 text-red-500 border-red-100";
+                if(item.type === 'promo') bgIcon = "bg-yellow-50 text-yellow-600 border-yellow-200";
+
+                return `
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 relative overflow-hidden transition hover:shadow-md hover:border-blue-200">
+                    <div class="flex items-center justify-between mb-4 border-b border-gray-50 pb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl ${bgIcon} flex items-center justify-center text-xl shadow-inner border shrink-0">
+                                ${item.icon || '📢'}
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-gray-800 text-[14.5px] leading-tight">${item.title}</h4>
+                                <div class="flex items-center gap-2 mt-1.5">
+                                    <span class="text-[9px] font-black text-gray-500 uppercase bg-gray-100 border border-gray-200 px-1.5 py-0.5 rounded tracking-wider">${catLabel}</span>
+                                    <span class="text-[9px] text-gray-400 font-mono"><i class="far fa-clock"></i> ${dateStr}, ${timeStr} WIB</span>
+                                </div>
+                            </div>
+                        </div>
+                        ${showNewBadge}
+                    </div>
+
+                    <div>
+                        ${contentHtml}
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-gray-50 flex items-center justify-between text-gray-400">
+                        <div class="text-[10px] font-bold bg-gray-50 px-2 py-1 rounded-lg border border-gray-100"><i class="fas fa-eye text-blue-400 mr-1"></i> <span id="view-${item._id}">${item.views}</span></div>
+                        
+                        <div class="flex gap-4">
+                            <button onclick="interact('${item._id}', 'like', this)" class="transition ${hasLiked ? 'text-red-500' : 'hover:text-red-400'} flex items-center gap-1.5">
+                                <i class="${hasLiked ? 'fas' : 'far'} fa-heart text-base"></i> 
+                                <span id="like-${item._id}" class="text-xs font-bold">${item.likes}</span>
+                            </button>
+                            
+                            <button onclick="interact('${item._id}', 'fire', this)" class="transition ${hasFired ? 'text-orange-500' : 'text-gray-300 hover:text-orange-400'} flex items-center gap-1.5">
+                                <i class="fas fa-fire text-base"></i> 
+                                <span id="fire-${item._id}" class="text-xs font-bold ${hasFired ? 'text-orange-500' : 'text-gray-400'}">${item.fire_count}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        async function interact(id, type, btnElement) {
+            let actions = interactedInfos[id] || [];
+            if(actions.includes(type)) return;
+
+            const icon = btnElement.querySelector('i');
+            const span = document.getElementById(`${type}-${id}`);
+            
+            if (type === 'like') {
+                icon.classList.remove('far'); icon.classList.add('fas', 'text-red-500');
+                btnElement.classList.add('text-red-500');
+            } else {
+                icon.classList.remove('text-gray-300'); icon.classList.add('text-orange-500');
+                btnElement.classList.remove('text-gray-300'); btnElement.classList.add('text-orange-500');
+                span.classList.replace('text-gray-400', 'text-orange-500');
+            }
+            
+            let currentNum = parseInt(span.innerText);
+            span.innerText = currentNum + 1;
+            span.classList.add('number-bump');
+            setTimeout(()=> span.classList.remove('number-bump'), 300);
+
+            actions.push(type);
+            interactedInfos[id] = actions;
+            localStorage.setItem('wn_interacted_infos', JSON.stringify(interactedInfos));
+        }
+
+        // --- LOGIC KOTAK MASUK (TRANSAKSI) ---
+        function filterNotifStatus(type, el) {
+            const container = el.parentElement;
+            container.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active', 'bg-blue-600', 'text-white', 'border-transparent');
+                b.classList.add('bg-white', 'text-gray-500', 'border-gray-200');
+            });
+            el.classList.remove('bg-white', 'text-gray-500', 'border-gray-200');
+            el.classList.add('active', 'bg-blue-600', 'text-white', 'border-transparent');
+            
+            currentNotifFilter = type;
+            renderNotifHistory();
+        }
+
+        async function fetchNotifHistory() {
+            const container = document.getElementById('notifHistoryContainer');
+            try {
+                // Endpoint WarungNokos
+                const res = await axios.get('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
+                if(res.data.success) {
+                    allNotifHistory = res.data.data;
+                    renderNotifHistory();
+                }
+            } catch (e) {
+                container.innerHTML = `<p class="text-center text-red-500 bg-red-50 border border-red-100 rounded-xl py-6 text-sm font-bold mx-4 mt-4">Gagal memuat riwayat.</p>`;
+            }
+        }
+
+        function markAllAsRead() {
+            if(allNotifHistory.length > 0) {
+                const allIds = allNotifHistory.map(t => t.trxId);
+                localStorage.setItem('wn_read_notif_trx', JSON.stringify(allIds));
+                readNotifTrx = allIds;
+                renderNotifHistory();
+            }
+        }
+
+        function renderNotifHistory() {
+            const container = document.getElementById('notifHistoryContainer');
+            
+            let filtered = allNotifHistory;
+            if (currentNotifFilter === 'sudah') {
+                filtered = allNotifHistory.filter(t => readNotifTrx.includes(t.trxId));
+            } else if (currentNotifFilter === 'belum') {
+                filtered = allNotifHistory.filter(t => !readNotifTrx.includes(t.trxId));
+            }
+
+            if(filtered.length === 0) {
+                container.innerHTML = `
+                <div class="text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-sm mt-2">
+                    <i class="fas fa-inbox text-5xl text-gray-200 mb-4 block"></i>
+                    <p class="text-gray-500 text-sm font-bold">Kotak Masuk Kosong</p>
+                </div>`;
+                return;
+            }
+
+            let markHtml = '';
+            if(currentNotifFilter !== 'sudah' && filtered.length > 0) {
+                markHtml = `<div class="flex justify-end mb-4"><button onclick="markAllAsRead()" class="text-[10px] text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full font-bold hover:bg-blue-100 transition border border-blue-100 shadow-sm">Tandai semua dibaca <i class="fas fa-check-double ml-1"></i></button></div>`;
+            }
+
+            container.innerHTML = markHtml + filtered.map(trx => {
+                const dateObj = new Date(trx.createdAt);
+                const timeStr = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                const dateStr = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+                
+                const isRead = readNotifTrx.includes(trx.trxId);
+                const bgClass = isRead ? 'bg-white border-gray-100 opacity-80' : 'bg-blue-50 border-blue-200 shadow-sm';
+                const iconBell = isRead ? 'fa-bell text-gray-300' : 'fa-bell text-blue-600 ring-4 ring-blue-100 rounded-full bg-white';
+                
+                let title = trx.type === 'deposit' ? `Topup Saldo Rp${trx.amount.toLocaleString('id-ID')}` : `Order OTP ${trx.serviceName}`;
+                let msgStatus = trx.status.toUpperCase();
+                
+                let msgBody = `Status Transaksi #${trx.trxId.substring(0,8)} saat ini adalah: ${msgStatus}.`;
+                if(trx.status === 'success' || trx.status === 'completed') msgBody = `Alhamdulillah, transaksi Anda telah BERHASIL diproses.`;
+                else if(trx.status === 'canceled' || trx.status === 'failed') msgBody = `Mohon maaf, transaksi GAGAL. Saldo Anda telah dikembalikan.`;
+
+                return `
+                <div class="${bgClass} rounded-2xl border p-4 mb-3 flex items-start gap-4 cursor-pointer transition hover:-translate-y-1 hover:shadow-md group" onclick="showTrxModal('${trx.trxId}')">
+                    <div class="mt-1 shrink-0">
+                        <i class="far ${iconBell} text-lg w-8 h-8 flex items-center justify-center transition group-hover:scale-110"></i>
+                    </div>
+                    <div class="flex-1 overflow-hidden">
+                        <div class="flex justify-between items-start mb-1.5">
+                            <h4 class="font-extrabold text-gray-800 text-sm truncate pr-2">${title}</h4>
+                            <span class="text-[9px] text-gray-500 shrink-0 font-mono bg-white px-1.5 py-0.5 rounded border border-gray-200 shadow-sm">${dateStr} ${timeStr}</span>
+                        </div>
+                        <p class="text-[11.5px] text-gray-600 leading-snug font-medium line-clamp-2">${msgBody}</p>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // --- MODAL STATUS TRANSAKSI ---
+        async function showTrxModal(refId) {
+            if(!readNotifTrx.includes(refId)) {
+                readNotifTrx.push(refId);
+                localStorage.setItem('wn_read_notif_trx', JSON.stringify(readNotifTrx));
+                renderNotifHistory();
+            }
+
+            const modal = document.getElementById('trxDetailModal');
+            const title = document.getElementById('modalTrxTitle');
+            const date = document.getElementById('modalTrxDate');
+            const body = document.getElementById('modalTrxBody');
+
+            title.innerText = `Status ID #${refId.substring(0,8)}`;
+            date.innerText = 'Syncing...';
+            body.innerHTML = `<div class="text-center py-6"><div class="loader w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto animate-spin"></div><p class="text-xs text-gray-500 mt-3 font-bold">Mengecek data...</p></div>`;
+            modal.classList.remove('hidden');
+
+            try {
+                // Cek dari array lokal cache kita
+                const trx = allNotifHistory.find(t => t.trxId === refId);
+                if(trx) {
+                    const dateObj = new Date(trx.createdAt);
+                    date.innerText = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' + dateObj.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
+                    
+                    let msgStatus = trx.status.toUpperCase();
+                    let titleType = trx.type === 'deposit' ? 'Isi Saldo' : trx.serviceName;
+                    
+                    let finalBody = `<div class="mb-3 border-b border-blue-100 pb-3">Transaksi <b>${titleType}</b> senilai <b class="text-blue-600">Rp${trx.amount.toLocaleString('id-ID')}</b>.</div>`;
+                    
+                    if(trx.status === 'success' || trx.status === 'completed') {
+                        finalBody += `<div class="text-green-600 font-black text-sm mb-2"><i class="fas fa-check-circle"></i> TRANSAKSI BERHASIL</div>`;
+                        if(trx.otp_code && trx.otp_code !== '-') finalBody += `Kode OTP: <div class="bg-green-100 text-green-700 px-3 py-2 rounded-lg font-black tracking-[0.3em] text-xl mt-1 text-center border border-green-200">${trx.otp_code}</div>`;
+                    }
+                    else if(trx.status === 'canceled' || trx.status === 'failed') {
+                        finalBody += `<div class="text-red-500 font-black text-sm"><i class="fas fa-times-circle"></i> TRANSAKSI DIBATALKAN</div><p class="text-xs text-gray-500 mt-1">Saldo telah dikembalikan ke akun Anda.</p>`;
+                    }
+                    else {
+                        finalBody += `<div class="text-yellow-600 font-black text-sm"><i class="fas fa-clock"></i> SEDANG DIPROSES</div><p class="text-xs text-gray-500 mt-1">Harap tunggu beberapa saat...</p>`;
+                    }
+                    
+                    body.innerHTML = finalBody;
+                } else {
+                    body.innerHTML = `<p class="text-red-500 text-center font-bold">Detail tidak ditemukan.</p>`;
+                }
+            } catch (error) {
+                body.innerHTML = `<p class="text-red-500 text-center font-bold">Gagal memuat status.</p>`;
+            }
+        }
+
+        function closeTrxModal() { document.getElementById('trxDetailModal').classList.add('hidden'); }
+    </script>
+</body>
+</html>

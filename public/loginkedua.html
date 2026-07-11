@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Masuk Partner · WarungNokos</title>
+    <link rel="icon" href="https://upload-image-ten.vercel.app/1c0cce.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root { 
+            --blue: #3b82f6; --blue-dark: #2563eb; --blue-light: #eff6ff;
+            --dark: #0f172a; --text-muted: #64748b; 
+            --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0;
+            --transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background: var(--bg); color: var(--dark); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+
+        .login-card { background: var(--card); padding: 45px 35px; border-radius: 32px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08); width: 100%; max-width: 400px; text-align: center; border: 1px solid var(--border); animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .logo-box { width: 75px; height: 75px; background: var(--blue-light); color: var(--blue); font-size: 2.2rem; border-radius: 24px; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; border: 2px solid rgba(59,130,246,0.1); box-shadow: 0 10px 20px rgba(59,130,246,0.1); }
+        h2 { margin-bottom: 5px; font-weight: 900; font-size: 1.8rem; letter-spacing: -0.5px;}
+        p { margin-bottom: 30px; color:var(--text-muted); font-weight: 500; font-size: 0.95rem; }
+
+        .form-group { margin-bottom: 20px; text-align: left; position: relative;}
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 800; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-input { width: 100%; padding: 16px 20px 16px 45px; border-radius: 16px; border: 2px solid var(--border); outline: none; font-size: 1.05rem; font-weight: 600; color: var(--dark); background: var(--bg); transition: var(--transition); }
+        .form-input:focus { border-color: var(--blue); background: var(--card); box-shadow: 0 0 0 4px var(--blue-light); }
+        .form-group i { position: absolute; left: 18px; top: 45px; color: #94a3b8; font-size: 1.1rem; }
+
+        .btn-primary { width: 100%; padding: 18px; border-radius: 16px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: var(--transition); border: none; display: flex; justify-content: center; align-items: center; gap: 10px; background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: white; box-shadow: 0 10px 20px rgba(59,130,246,0.25); margin-top: 10px;}
+        .btn-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(59,130,246,0.35); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* TOAST */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); color: white; padding: 14px 24px; border-radius: 50px; display: flex; align-items: center; gap: 12px; z-index: 5000; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); font-weight: 600; font-size: 0.95rem; box-shadow: 0 15px 35px rgba(0,0,0,0.2);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { background: rgba(255,255,255,0.2); width: 28px; height: 28px; border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+        .spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid white; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage">Pesan</span>
+    </div>
+
+    <div class="login-card">
+        <div class="logo-box"><i class="fas fa-handshake"></i></div>
+        <h2>Portal Partner</h2>
+        <p>Akses aman untuk memantau komisi Anda.</p>
+        <form id="loginForm">
+            <div class="form-group">
+                <label>Username Partner</label>
+                <i class="fas fa-user"></i>
+                <input type="text" class="form-input" id="logUser" placeholder="Ketik username" required>
+            </div>
+            <div class="form-group">
+                <label>Kata Sandi</label>
+                <i class="fas fa-lock"></i>
+                <input type="password" class="form-input" id="logPass" placeholder="Ketik sandi" required>
+            </div>
+            <button type="submit" class="btn-primary" id="logBtn">Masuk Dashboard <i class="fas fa-arrow-right"></i></button>
+        </form>
+    </div>
+
+    <script>
+        // Cek Sesi (Jika sudah login, lempar ke dashboard)
+        if (localStorage.getItem('subadmin_token')) window.location.href = '/adminkedua';
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            toast.style.background = type === 'success' ? '#10b981' : '#ef4444';
+            icon.innerHTML = type === 'success' ? '<i class="fas fa-check"></i>' : '<i class="fas fa-exclamation"></i>';
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('logBtn'); 
+            btn.innerHTML = '<div class="spinner"></div> Otentikasi...'; btn.disabled = true;
+            
+            try {
+                const res = await fetch('/api/subadmin/login', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: document.getElementById('logUser').value, password: document.getElementById('logPass').value })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    localStorage.setItem('subadmin_token', data.token);
+                    showToast('Berhasil masuk! Mengalihkan...', 'success');
+                    setTimeout(() => window.location.href = '/adminkedua', 1000);
+                } else {
+                    showToast(data.message, 'error');
+                }
+            } catch (err) { showToast('Kesalahan server', 'error'); }
+            
+            btn.innerHTML = 'Masuk Dashboard <i class="fas fa-arrow-right"></i>'; btn.disabled = false;
+        });
+    </script>
+</body>
+</html>

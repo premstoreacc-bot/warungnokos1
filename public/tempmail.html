@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temp Mail - WarungNokos</title>
+    <link rel="icon" href="https://uploader.june.biz.id/2ca92d.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+        /* --- CSS VARIABLES & THEME --- */
+        :root { 
+            --bg-color: #f8fafc;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --border-color: rgba(226, 232, 240, 0.8);
+            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+        }
+        
+        .dark-mode { 
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.85);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #60a5fa;
+            --primary-dark: #3b82f6;
+            --border-color: rgba(51, 65, 85, 0.8);
+            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); transition: var(--transition); padding-top: 100px; overflow-x: hidden; }
+        
+        /* --- HEADER & SIDEBAR --- */
+        header { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 75px; 
+            background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); 
+            display: flex; align-items: center; justify-content: space-between; 
+            padding: 0 20px; z-index: 1000; border-bottom: 1px solid var(--border-color);
+        }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .menu-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); }
+        .menu-btn:hover { color: var(--primary); transform: scale(1.1); }
+        
+        .logo-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.3rem; color: var(--primary); letter-spacing: -0.5px; }
+        .logo-center img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid var(--border-color); }
+        
+        .balance-badge { background: rgba(59, 130, 246, 0.1); color: var(--primary); padding: 8px 15px; border-radius: 12px; font-weight: 800; font-size: 0.9rem; border: 1px solid var(--border-color); display: flex; align-items: center; gap: 6px; }
+
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1000; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        .sidebar-left { position: fixed; top: 0; left: -280px; width: 280px; height: 100vh; background: var(--card-bg); border-right: 1px solid var(--border-color); transition: var(--transition); z-index: 1001; display: flex; flex-direction: column; box-shadow: 10px 0 30px rgba(0,0,0,0.05); }
+        .sidebar-left.active { left: 0; }
+        .sidebar-header { padding: 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 14px 20px; font-weight: 600; color: var(--text-main); text-decoration: none; transition: var(--transition); border-radius: 14px; margin-bottom: 5px; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: rgba(59,130,246,0.1); color: var(--primary); }
+        .sidebar-menu a i { width: 20px; text-align: center; font-size: 1.1rem; }
+
+        /* --- STYLING TEMP MAIL --- */
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px 40px; }
+
+        .page-title { display: flex; align-items: center; gap: 12px; font-size: 1.8rem; font-weight: 900; margin-bottom: 25px; color: var(--text-main); }
+        .page-title i { color: var(--primary); background: rgba(59, 130, 246, 0.1); padding: 12px; border-radius: 14px; }
+
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 25px; }
+        .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px; display: flex; align-items: center; gap: 15px; box-shadow: var(--glass-shadow); transition: var(--transition); }
+        .stat-card:hover { border-color: var(--primary); transform: translateY(-3px); }
+        .stat-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; }
+        .icon-blue { background: rgba(59, 130, 246, 0.1); color: var(--primary); }
+        .icon-green { background: rgba(16, 185, 129, 0.1); color: var(--success-color); }
+        .stat-info h4 { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+        .stat-info span { font-size: 1.5rem; font-weight: 900; color: var(--text-main); line-height: 1; }
+
+        /* Main Card */
+        .mail-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px; padding: 35px 30px; box-shadow: var(--glass-shadow); text-align: center; position: relative; overflow: hidden; transition: var(--transition); }
+        
+        .mail-empty { padding: 30px 0; }
+        .mail-empty img { width: 120px; opacity: 0.8; margin-bottom: 20px; filter: drop-shadow(0 10px 20px rgba(59,130,246,0.2)); }
+        .mail-empty h3 { font-size: 1.4rem; font-weight: 900; margin-bottom: 10px; }
+        .mail-empty p { color: var(--text-muted); font-weight: 500; margin-bottom: 30px; line-height: 1.6; }
+
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; border: none; padding: 16px 30px; border-radius: 16px; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: var(--transition); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); display: inline-flex; align-items: center; gap: 10px; }
+        .btn-primary:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(59, 130, 246, 0.4); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .btn-danger { background: rgba(239, 68, 68, 0.1); color: var(--error-color); border: 2px dashed var(--error-color); padding: 12px 20px; border-radius: 14px; font-weight: 800; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; width: 100%; justify-content: center;}
+        .btn-danger:hover { background: var(--error-color); color: white; }
+
+        /* Active Email View */
+        .mail-active { display: none; }
+        .email-display-box { background: var(--bg-color); border: 2px dashed var(--primary); border-radius: 18px; padding: 25px; margin-bottom: 30px; position: relative; }
+        .email-label { font-size: 0.85rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+        .email-address { font-size: 1.8rem; font-weight: 900; color: var(--text-main); word-break: break-all; margin-bottom: 15px; }
+        .btn-copy { background: white; border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 20px; border-radius: 12px; font-weight: 800; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .btn-copy:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+
+        /* Inbox List */
+        .inbox-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 2px dashed var(--border-color); padding-bottom: 15px; }
+        .inbox-header h3 { font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+        .refresh-status { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; display: flex; align-items: center; gap: 5px; }
+        .spin-icon { animation: spin 1.5s linear infinite; color: var(--primary); }
+
+        .inbox-list { display: flex; flex-direction: column; gap: 12px; text-align: left; max-height: 400px; overflow-y: auto; padding-right: 5px; }
+        .inbox-list::-webkit-scrollbar { width: 6px; }
+        .inbox-list::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
+
+        .msg-item { background: var(--bg-color); border: 1px solid var(--border-color); padding: 18px; border-radius: 16px; cursor: pointer; transition: var(--transition); display: flex; gap: 15px; align-items: flex-start; }
+        .msg-item:hover { border-color: var(--primary); background: rgba(59, 130, 246, 0.05); transform: translateX(5px); }
+        .msg-icon { width: 40px; height: 40px; background: white; border-radius: 12px; display: flex; justify-content: center; align-items: center; color: var(--primary); font-size: 1.2rem; flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .msg-content { flex: 1; overflow: hidden; }
+        .msg-sender { font-weight: 800; font-size: 0.95rem; color: var(--text-main); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .msg-subject { font-weight: 600; font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .msg-time { font-size: 0.75rem; font-weight: 700; color: var(--primary); margin-top: 8px; }
+
+        .empty-inbox { padding: 40px 0; text-align: center; color: var(--text-muted); }
+        .empty-inbox i { font-size: 3rem; opacity: 0.5; margin-bottom: 15px; }
+        .empty-inbox p { font-weight: 600; font-size: 1rem; }
+
+        /* --- CUSTOM MODALS --- */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); padding: 20px; }
+        .modal.active { opacity: 1; visibility: visible; }
+        
+        /* Modal Baca Pesan */
+        .modal-read { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); transform: translateY(30px); transition: var(--transition); display: flex; flex-direction: column; max-height: 90vh; }
+        .modal.active .modal-read { transform: translateY(0); }
+        
+        .mr-header { padding: 20px 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .mr-header h3 { font-weight: 900; font-size: 1.2rem; }
+        .btn-close { background: var(--bg-color); border: none; width: 35px; height: 35px; border-radius: 10px; color: var(--text-muted); cursor: pointer; transition: 0.3s; }
+        .btn-close:hover { background: var(--error-color); color: white; }
+        
+        .mr-info { padding: 20px 25px; background: var(--bg-color); border-bottom: 1px dashed var(--border-color); }
+        .mr-info-row { display: flex; margin-bottom: 8px; font-size: 0.95rem; }
+        .mr-info-row strong { width: 70px; color: var(--text-muted); }
+        .mr-info-row span { font-weight: 700; color: var(--text-main); word-break: break-all; }
+        
+        .mr-body { padding: 25px; overflow-y: auto; font-size: 1rem; line-height: 1.6; color: var(--text-main); flex: 1; white-space: pre-wrap; background: white; border-radius: 0 0 24px 24px;}
+
+        /* Modal Hapus */
+        .modal-confirm { background: var(--card-bg); width: 100%; max-width: 350px; border-radius: 24px; padding: 30px; text-align: center; transform: scale(0.9); transition: var(--transition); }
+        .modal.active .modal-confirm { transform: scale(1); }
+        .mc-icon { font-size: 3.5rem; color: var(--error-color); margin-bottom: 15px; }
+        .mc-title { font-weight: 900; font-size: 1.3rem; margin-bottom: 10px; }
+        .mc-desc { font-weight: 500; color: var(--text-muted); margin-bottom: 25px; line-height: 1.5; }
+        .mc-actions { display: flex; gap: 10px; }
+        .btn-mc-cancel { flex: 1; padding: 12px; background: var(--bg-color); border: 2px solid var(--border-color); color: var(--text-main); border-radius: 12px; font-weight: 800; cursor: pointer; }
+        .btn-mc-delete { flex: 1; padding: 12px; background: var(--error-color); border: none; color: white; border-radius: 12px; font-weight: 800; cursor: pointer; box-shadow: 0 5px 15px rgba(239,68,68,0.3); }
+
+        /* Toast */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: white; padding: 15px 25px; border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; z-index: 3000; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; min-width: 300px; justify-content: center; }
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.5rem; }
+        .toast-message { font-weight: 800; font-size: 0.95rem; color: var(--text-main); }
+        
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 768px) { 
+            .logo-center { display: none; } 
+            .email-address { font-size: 1.3rem; }
+            .mail-card { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message"></span>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <div style="font-weight:900; font-size:1.2rem; color: var(--text-main);">Temp Mail</div>
+        </div>
+        <div class="logo-center"><img src="https://uploader.june.biz.id/2ca92d.jpg" alt="Logo"> WarungNokos</div>
+        <div class="header-right">
+            <div class="balance-badge" id="userBalance"><i class="fas fa-wallet"></i> Rp --</div>
+        </div>
+    </header>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar-left" id="sidebar">
+        <div class="sidebar-header">
+            <div style="display:flex; align-items:center; gap:10px; font-weight:900; color:var(--primary); font-size:1.3rem; letter-spacing: -0.5px;">
+                <img src="https://uploader.june.biz.id/2ca92d.jpg" style="width:38px; border-radius:10px;"> Menu
+            </div>
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP</a></li>
+            <li><a href="/tempmail" class="active"><i class="fas fa-envelope-open-text"></i> Temp Mail Baru!</a></li>
+            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
+            <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Transaksi</a></li>
+            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
+        </ul>
+    </aside>
+
+    <main class="container">
+        
+        <div class="page-title">
+            <i class="fas fa-envelope-open-text"></i> Email Sementara Premium
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue"><i class="fas fa-at"></i></div>
+                <div class="stat-info">
+                    <h4>Email Aktif</h4>
+                    <span id="statActive">0</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-green"><i class="fas fa-inbox"></i></div>
+                <div class="stat-info">
+                    <h4>Total Pesan</h4>
+                    <span id="statMsg">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mail-card">
+            
+            <div class="mail-empty" id="mailEmptyView">
+                <i class="fas fa-mail-bulk" style="font-size: 5rem; color: var(--primary); margin-bottom: 20px; opacity: 0.8; filter: drop-shadow(0 10px 15px rgba(59,130,246,0.3));"></i>
+                <h3>Kotak Masuk Kosong</h3>
+                <p>Hasilkan alamat email sementara dengan satu klik.<br>Gunakan untuk verifikasi akun tanpa spam ke email asli Anda.</p>
+                <button class="btn-primary" onclick="generateNewEmail()" id="btnGenerate">
+                    <i class="fas fa-magic"></i> Buat Email Sekarang
+                </button>
+            </div>
+
+            <div class="mail-active" id="mailActiveView">
+                <div class="email-display-box">
+                    <span class="email-label"><i class="fas fa-shield-alt"></i> Alamat Email Anda</span>
+                    <div class="email-address" id="displayEmail">loading@domain.com</div>
+                    <button class="btn-copy" onclick="copyEmail()"><i class="far fa-copy"></i> Salin Alamat Email</button>
+                </div>
+
+                <div class="inbox-header">
+                    <h3><i class="fas fa-inbox" style="color:var(--primary);"></i> Kotak Masuk</h3>
+                    <div class="refresh-status" id="refreshStatus">
+                        <i class="fas fa-sync-alt spin-icon"></i> Menunggu pesan...
+                    </div>
+                </div>
+
+                <div class="inbox-list" id="inboxList">
+                    </div>
+
+                <button class="btn-danger" onclick="openDeleteModal()">
+                    <i class="fas fa-trash-alt"></i> Hapus Email Ini & Buat Baru
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <div class="modal" id="modalReadMsg">
+        <div class="modal-read">
+            <div class="mr-header">
+                <h3>Isi Pesan</h3>
+                <button class="btn-close" onclick="closeReadModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="mr-info">
+                <div class="mr-info-row"><strong>Dari:</strong> <span id="readSender">---</span></div>
+                <div class="mr-info-row"><strong>Subjek:</strong> <span id="readSubject">---</span></div>
+                <div class="mr-info-row"><strong>Waktu:</strong> <span id="readTime">---</span></div>
+            </div>
+            <div class="mr-body" id="readBody">Memuat konten pesan...</div>
+        </div>
+    </div>
+
+    <div class="modal" id="modalDelete">
+        <div class="modal-confirm">
+            <i class="fas fa-exclamation-circle mc-icon"></i>
+            <h3 class="mc-title">Hapus Email?</h3>
+            <p class="mc-desc">Semua pesan di inbox ini akan hilang permanen dan tidak bisa dikembalikan.</p>
+            <div class="mc-actions">
+                <button class="btn-mc-cancel" onclick="closeDeleteModal()">Batal</button>
+                <button class="btn-mc-delete" onclick="executeDeleteEmail()">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 🛡️ PROTEKSI LOGIN
+        const token = localStorage.getItem('wn_token');
+        if (!token) window.location.href = '/login';
+        if (localStorage.getItem('wn_theme') === 'dark') document.body.classList.add('dark-mode');
+
+        // --- KONFIGURASI API TEMP MAIL ---
+        const API_BASE = 'https://api.mail.tm';
+        const MAIL_PASS = "Warungnoko12!Sultan"; // Password statis backend
+        
+        let currentEmail = localStorage.getItem('wn_temp_email') || null;
+        let currentToken = localStorage.getItem('wn_temp_token') || null;
+        let currentAccountId = localStorage.getItem('wn_temp_id') || null;
+        
+        let pollingInterval = null;
+        let totalMessages = 0;
+
+        // FUNGSI UTAMA SAAT HALAMAN DIMUAT
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchBalance();
+            checkCurrentState();
+        });
+
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('overlay').classList.toggle('active'); 
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            toast.className = 'toast-container';
+            
+            if (type === 'success') { toast.style.borderBottom = '4px solid var(--success-color)'; icon.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success-color)"></i>'; } 
+            else if (type === 'error') { toast.style.borderBottom = '4px solid var(--error-color)'; icon.innerHTML = '<i class="fas fa-exclamation-circle" style="color:var(--error-color)"></i>'; }
+            
+            document.getElementById('toastMessage').innerText = message;
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        async function fetchBalance() {
+            try {
+                const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if(data.success) document.getElementById('userBalance').innerHTML = `<i class="fas fa-wallet"></i> Rp ${data.data.balance.toLocaleString('id-ID')}`;
+            } catch (err) {}
+        }
+
+        // --- LOGIKA TEMP MAIL CLIENT-SIDE (0 LAG SERVER) ---
+
+        function checkCurrentState() {
+            if (currentEmail && currentToken) {
+                document.getElementById('mailEmptyView').style.display = 'none';
+                document.getElementById('mailActiveView').style.display = 'block';
+                document.getElementById('displayEmail').innerText = currentEmail;
+                document.getElementById('statActive').innerText = "1";
+                startPolling();
+            } else {
+                document.getElementById('mailEmptyView').style.display = 'block';
+                document.getElementById('mailActiveView').style.display = 'none';
+                document.getElementById('statActive').innerText = "0";
+                document.getElementById('statMsg').innerText = "0";
+            }
+        }
+
+        function copyEmail() {
+            navigator.clipboard.writeText(currentEmail).then(() => showToast('Alamat email disalin!', 'success'));
+        }
+
+        function generateRandomString(length) {
+            const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < length; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+            return result;
+        }
+
+        async function generateNewEmail() {
+            const btn = document.getElementById('btnGenerate');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyiapkan Sistem...';
+
+            try {
+                // 1. Ambil Domain
+                const domRes = await fetch(`${API_BASE}/domains`);
+                const domData = await domRes.json();
+                const domain = domData['hydra:member'][0].domain;
+
+                // 2. Buat Akun
+                const newEmail = `wn_${generateRandomString(6)}@${domain}`;
+                const accRes = await fetch(`${API_BASE}/accounts`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address: newEmail, password: MAIL_PASS })
+                });
+
+                if (!accRes.ok) throw new Error("Gagal buat akun");
+                const accData = await accRes.json();
+
+                // 3. Ambil Token
+                const tokRes = await fetch(`${API_BASE}/token`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ address: newEmail, password: MAIL_PASS })
+                });
+                
+                const tokData = await tokRes.json();
+
+                // 4. Simpan ke LocalStorage & Update UI
+                currentEmail = newEmail;
+                currentToken = tokData.token;
+                currentAccountId = accData.id;
+                
+                localStorage.setItem('wn_temp_email', currentEmail);
+                localStorage.setItem('wn_temp_token', currentToken);
+                localStorage.setItem('wn_temp_id', currentAccountId);
+
+                showToast('Email Sementara Berhasil Dibuat!', 'success');
+                checkCurrentState();
+
+            } catch (err) {
+                showToast('Gagal membuat email. Coba lagi nanti.', 'error');
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-magic"></i> Buat Email Sekarang';
+        }
+
+        function startPolling() {
+            if (pollingInterval) clearInterval(pollingInterval);
+            fetchInbox(); // Panggil pertama kali
+            pollingInterval = setInterval(fetchInbox, 5000); // Polling setiap 5 detik
+        }
+
+        async function fetchInbox() {
+            if (!currentToken) return;
+            
+            const refreshIcon = document.querySelector('.spin-icon');
+            refreshIcon.style.display = 'inline-block';
+
+            try {
+                const res = await fetch(`${API_BASE}/messages`, {
+                    headers: { 'Authorization': `Bearer ${currentToken}` }
+                });
+
+                if (res.status === 401) {
+                    // Token expired atau dihapus
+                    executeDeleteEmail(false);
+                    showToast('Sesi email berakhir.', 'error');
+                    return;
+                }
+
+                const data = await res.json();
+                const messages = data['hydra:member'];
+                
+                // Update Statistik
+                if (totalMessages !== data['hydra:totalItems']) {
+                    totalMessages = data['hydra:totalItems'];
+                    document.getElementById('statMsg').innerText = totalMessages;
+                    if(totalMessages > 0 && navigator.vibrate) navigator.vibrate([200, 100, 200]);
+                }
+
+                renderInbox(messages);
+
+            } catch (err) { console.log("Gagal memuat inbox"); }
+            
+            setTimeout(() => refreshIcon.style.display = 'none', 1000);
+        }
+
+        function renderInbox(messages) {
+            const list = document.getElementById('inboxList');
+            list.innerHTML = '';
+
+            if (messages.length === 0) {
+                list.innerHTML = `
+                    <div class="empty-inbox">
+                        <i class="fas fa-box-open"></i>
+                        <p>Belum ada pesan masuk.<br>Sistem otomatis mengecek setiap 5 detik.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            messages.forEach(msg => {
+                const item = document.createElement('div');
+                item.className = 'msg-item';
+                item.onclick = () => openMessage(msg.id);
+
+                // Format Waktu
+                const date = new Date(msg.createdAt);
+                const timeStr = `${String(date.getHours()).padStart(2,'0')}:${String(date.getMinutes()).padStart(2,'0')} WIB`;
+
+                item.innerHTML = `
+                    <div class="msg-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="msg-content">
+                        <div class="msg-sender">${msg.from.address}</div>
+                        <div class="msg-subject">${msg.subject || '(Tanpa Subjek)'}</div>
+                        <div class="msg-time"><i class="far fa-clock"></i> Masuk Pukul ${timeStr}</div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // --- BACA PESAN (MODAL) ---
+        async function openMessage(msgId) {
+            const modal = document.getElementById('modalReadMsg');
+            document.getElementById('readBody').innerHTML = '<div style="text-align:center; padding:30px;"><i class="fas fa-spinner fa-spin fa-2x" style="color:var(--primary);"></i><p style="margin-top:15px; font-weight:600;">Mengambil isi pesan...</p></div>';
+            modal.classList.add('active');
+
+            try {
+                const res = await fetch(`${API_BASE}/messages/${msgId}`, {
+                    headers: { 'Authorization': `Bearer ${currentToken}` }
+                });
+                const data = await res.json();
+
+                document.getElementById('readSender').innerText = data.from.address;
+                document.getElementById('readSubject').innerText = data.subject || '(Tanpa Subjek)';
+                document.getElementById('readTime').innerText = new Date(data.createdAt).toLocaleString('id-ID');
+                
+                // Gunakan text biasa untuk keamanan, konversi newline ke <br>
+                const safeText = data.text ? data.text.replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>") : "Isi pesan tidak dapat dirender.";
+                document.getElementById('readBody').innerHTML = safeText;
+
+            } catch (err) {
+                document.getElementById('readBody').innerHTML = '<div style="color:var(--error-color); font-weight:bold; text-align:center;">Gagal memuat isi pesan.</div>';
+            }
+        }
+
+        function closeReadModal() { document.getElementById('modalReadMsg').classList.remove('active'); }
+
+        // --- HAPUS EMAIL (MODAL) ---
+        function openDeleteModal() { document.getElementById('modalDelete').classList.add('active'); }
+        function closeDeleteModal() { document.getElementById('modalDelete').classList.remove('active'); }
+
+        async function executeDeleteEmail(callApi = true) {
+            closeDeleteModal();
+            if (pollingInterval) clearInterval(pollingInterval);
+            
+            // Hapus Akun dari Server mail.tm jika callApi true
+            if (callApi && currentAccountId && currentToken) {
+                try {
+                    await fetch(`${API_BASE}/accounts/${currentAccountId}`, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${currentToken}` }
+                    });
+                } catch(e) {}
+            }
+
+            // Bersihkan Data Lokal
+            localStorage.removeItem('wn_temp_email');
+            localStorage.removeItem('wn_temp_token');
+            localStorage.removeItem('wn_temp_id');
+            currentEmail = null; currentToken = null; currentAccountId = null; totalMessages = 0;
+
+            showToast('Email dan pesan berhasil dihapus.', 'success');
+            checkCurrentState(); // Kembali ke tampilan awal
+        }
+    </script>
+</body>
+</html>

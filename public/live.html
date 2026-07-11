@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Live OTP Tracking · WarungNokos</title>
+    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap');
+        :root { --primary: #3b82f6; --bg: #f8fafc; --text: #0f172a; --soft: #64748b; --success: #10b981; --danger: #ef4444; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        
+        .tracker-card { background: white; width: 100%; max-width: 400px; border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); padding: 40px 30px; text-align: center; border: 1px solid #e2e8f0; animation: scaleUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .logo { width: 60px; height: 60px; border-radius: 16px; margin-bottom: 15px; box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .brand { font-weight: 900; font-size: 1.4rem; color: var(--primary); margin-bottom: 5px; letter-spacing: -0.5px; }
+        .subtitle { font-size: 0.85rem; color: var(--soft); font-weight: 600; margin-bottom: 30px; }
+
+        .info-box { background: #f1f5f9; padding: 15px; border-radius: 16px; margin-bottom: 25px; text-align: left; }
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
+        .info-row:last-child { margin-bottom: 0; }
+        .info-row span { color: var(--soft); font-weight: 600; }
+        .info-row b { color: var(--text); font-weight: 800; }
+
+        .status-container { margin: 30px 0; }
+        .pulsing-dot { width: 60px; height: 60px; background: rgba(59,130,246,0.1); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 15px; color: var(--primary); font-size: 1.5rem; animation: pulse 1.5s infinite; }
+        
+        .otp-display { display: none; margin: 20px 0; }
+        .otp-code { font-size: 2.8rem; font-weight: 900; letter-spacing: 5px; color: var(--success); text-shadow: 0 4px 10px rgba(16,185,129,0.2); margin-bottom: 10px; cursor: pointer; }
+        .copy-hint { font-size: 0.8rem; color: var(--soft); font-weight: 600; }
+
+        .badge-status { padding: 8px 20px; border-radius: 50px; font-weight: 800; font-size: 0.85rem; display: inline-block; }
+        .s-waiting { background: #eff6ff; color: var(--primary); }
+        .s-success { background: #ecfdf5; color: var(--success); }
+        .s-failed { background: #fef2f2; color: var(--danger); }
+
+        #toast { position: fixed; bottom: 30px; background: var(--text); color: white; padding: 12px 25px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; transition: 0.3s; opacity: 0; transform: translateY(20px); }
+        #toast.show { opacity: 1; transform: translateY(0); }
+
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.4); } 70% { box-shadow: 0 0 0 20px rgba(59,130,246,0); } 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); } }
+        @keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="toast"><i class="fas fa-check-circle"></i> OTP Tersalin!</div>
+
+    <div class="tracker-card">
+        <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo" class="logo">
+        <h1 class="brand">WarungNokos</h1>
+        <p class="subtitle">Live OTP Tracking System</p>
+
+        <div class="info-box">
+            <div class="info-row"><span>Layanan:</span> <b id="ui-service">Memuat...</b></div>
+            <div class="info-row"><span>Nomor:</span> <b id="ui-phone" style="color:var(--primary)">...</b></div>
+        </div>
+
+        <div class="status-container" id="loadingState">
+            <div class="pulsing-dot"><i class="fas fa-comment-dots"></i></div>
+            <div class="badge-status s-waiting">Menunggu SMS Masuk...</div>
+            <p style="font-size:0.75rem; color:var(--soft); margin-top:10px;">Halaman ini akan otomatis menampilkan kode saat SMS diterima.</p>
+        </div>
+
+        <div class="otp-display" id="successState">
+            <div class="badge-status s-success" style="margin-bottom:15px;"><i class="fas fa-check"></i> SMS Diterima</div>
+            <div class="otp-code" onclick="copyOTP()" id="ui-otp">------</div>
+            <p class="copy-hint"><i class="far fa-copy"></i> Ketuk angka untuk menyalin</p>
+        </div>
+
+        <div class="otp-display" id="errorState">
+            <div class="badge-status s-failed" style="margin-bottom:15px;"><i class="fas fa-times"></i> Dibatalkan</div>
+            <p style="font-size:0.85rem; color:var(--danger); font-weight:600;">Pesanan ini telah dibatalkan atau kadaluarsa.</p>
+        </div>
+    </div>
+
+    <script>
+        // Ambil TrxID dari URL (Contoh: warungnokos.web.id/live?id=WN123456)
+        const urlParams = new URLSearchParams(window.location.search);
+        const trxId = urlParams.get('id');
+        let pollingInterval;
+        let otpCodeSaved = "";
+
+        if (!trxId) {
+            document.querySelector('.tracker-card').innerHTML = "<h3>Link Tidak Valid</h3><p>ID Transaksi tidak ditemukan.</p>";
+        } else {
+            fetchStatus(); // Panggilan pertama
+            pollingInterval = setInterval(fetchStatus, 3000); // Cek otomatis tiap 3 detik
+        }
+
+        async function fetchStatus() {
+            try {
+                const res = await fetch(`/api/public/live-otp/${trxId}`);
+                const result = await res.json();
+
+                if (result.success) {
+                    const data = result.data;
+                    document.getElementById('ui-service').innerText = data.serviceName;
+                    document.getElementById('ui-phone').innerText = data.phoneNumber;
+
+                    // Jika SUKSES
+                    if (data.status === 'success' || data.status === 'completed') {
+                        clearInterval(pollingInterval); // Hentikan pengecekan
+                        document.getElementById('loadingState').style.display = 'none';
+                        document.getElementById('successState').style.display = 'block';
+                        
+                        otpCodeSaved = data.otp_code;
+                        // Format angka cantik jika 6 digit (contoh 123-456)
+                        let displayOtp = otpCodeSaved;
+                        if (displayOtp && displayOtp.length === 6) displayOtp = displayOtp.slice(0,3) + '-' + displayOtp.slice(3);
+                        document.getElementById('ui-otp').innerText = displayOtp;
+                    }
+                    // Jika BATAL
+                    else if (data.status === 'cancel' || data.status === 'canceled' || data.status === 'expired') {
+                        clearInterval(pollingInterval);
+                        document.getElementById('loadingState').style.display = 'none';
+                        document.getElementById('errorState').style.display = 'block';
+                    }
+                } else {
+                    clearInterval(pollingInterval);
+                    document.querySelector('.tracker-card').innerHTML = `<h3>Error</h3><p>${result.message}</p>`;
+                }
+            } catch (e) {
+                console.log("Koneksi tertunda, mencoba lagi...");
+            }
+        }
+
+        function copyOTP() {
+            if (!otpCodeSaved) return;
+            navigator.clipboard.writeText(otpCodeSaved).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2000);
+            });
+        }
+    </script>
+</body>
+</html>
