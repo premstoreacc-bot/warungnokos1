@@ -236,14 +236,18 @@ const mtSchema = new mongoose.Schema({
 const Maintenance = mongoose.models.Maintenance || mongoose.model('Maintenance', mtSchema);
 
 // ==========================================
-// SCHEMA: APP SETTINGS (UNTUK SETTING FEE DINAMIS)
+// SCHEMA: APP SETTINGS (UNTUK SETTING FEE & UI)
 // ==========================================
 const appSettingSchema = new mongoose.Schema({
     _id: { type: String, default: 'global_settings' },
-    otp_markup_percent: { type: Number, default: 10 }, // Default Keuntungan 10%
-    deposit_admin_fee: { type: Number, default: 0 }
+    otp_markup_percent: { type: Number, default: 10 },
+    deposit_admin_fee: { type: Number, default: 0 },
+    // Tambahan untuk Settings Logo UI
+    main_logo: { type: String, default: 'https://files.catbox.moe/281krs.jpg' },
+    favicon: { type: String, default: 'https://files.catbox.moe/281krs.jpg' }
 });
 const AppSetting = mongoose.models.AppSetting || mongoose.model('AppSetting', appSettingSchema);
+
 
 
 // ==========================================
@@ -3199,6 +3203,43 @@ app.post('/api/webhook/smscode', async (req, res) => {
     } catch (error) { res.sendStatus(500); }
 });
 
+// ==========================================
+// ENDPOINT: PENGATURAN UI WEB (LOGO & FAVICON)
+// ==========================================
+// 1. Ambil data pengaturan UI
+app.get('/api/admin/ui-settings', protectAdmin, async (req, res) => {
+    try {
+        await connectDB();
+        const settings = await getAppSettings();
+        res.json({ 
+            success: true, 
+            data: { 
+                main_logo: settings.main_logo, 
+                favicon: settings.favicon 
+            } 
+        });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+});
+
+// 2. Simpan pengaturan UI
+app.post('/api/admin/ui-settings', protectAdmin, async (req, res) => {
+    try {
+        await connectDB();
+        const { main_logo, favicon } = req.body;
+        const settings = await getAppSettings();
+        
+        if (main_logo) settings.main_logo = main_logo;
+        if (favicon) settings.favicon = favicon;
+        
+        await settings.save();
+        res.json({ success: true, message: 'Pengaturan tampilan berhasil disimpan!' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+});
+
 
 
 
@@ -3244,6 +3285,9 @@ app.get('/admin/utama', (req, res) => res.sendFile(path.join(__dirname, 'public'
 app.get('/documentaci', (req, res) => res.sendFile(path.join(__dirname, 'public', 'documentaci.html')));
 app.get('/admin/activities', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'activities.html')));
 app.get('/admin/controlfee', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'controlfee.html')));
+// Route Frontend Settings
+app.get('/admin/settings', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'settings.html')));
+
 
 //====================\\
 
