@@ -2,41 +2,105 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Dashboard - WarungNokos</title>
-    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg">
+
+    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
-        
-        /* --- CSS VARIABLES (LIGHT & DARK MODE) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
         :root {
-            --bg-color: #f8fafc;
-            --card-bg: rgba(255, 255, 255, 0.95);
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --primary: #3b82f6;
-            --primary-dark: #2563eb;
-            --border-color: rgba(226, 232, 240, 0.8);
-            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            /* --- Palet identik dengan login.html: hitam / merah / biru --- */
+            --black: #0a0a0c;
+            --black-soft: #121216;
+            --panel: #17171c;
+            --panel-2: #1d1d23;
+
+            --surface: #ffffff;
+            --surface-alt: #f4f4f6;
+            --text-main: #0a0a0c;
+            --text-muted: #5c5c66;
+            --text-dim: #8c8c96;
+
+            --white: #f5f5f7;
+            --off: #b8b8c2;
+            --off-dim: #6b6b76;
+
+            --red: #e1272e;
+            --red-2: #ff4b52;
+            --red-dim: #7a1519;
+            --blue: #2054e8;
+            --blue-2: #4d79ff;
+            --blue-dim: #12308c;
+
+            --line: rgba(10, 10, 12, 0.1);
+            --line-dark: rgba(245, 245, 247, 0.09);
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --radius-full: 999px;
+
+            --shadow-sm: 0 2px 10px rgba(10, 10, 12, 0.05);
+            --shadow-md: 0 14px 34px rgba(10, 10, 12, 0.08);
+            --shadow-lg: 0 30px 60px rgba(10, 10, 12, 0.14);
+            --shadow-red: 0 16px 32px -12px rgba(225, 39, 46, 0.45);
+            --shadow-blue: 0 16px 32px -12px rgba(32, 84, 232, 0.4);
+
+            --ease: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-fast: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+            --font-display: 'Space Grotesk', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            /* alias supaya kompatibel dengan sisa kode lama */
+            --bg-color: var(--surface-alt);
+            --card-bg: var(--surface);
+            --primary: var(--blue);
+            --primary-dark: var(--blue-dim);
+            --border-color: var(--line);
+            --glass-shadow: var(--shadow-md);
+            --transition: var(--ease-fast);
         }
 
         .dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: rgba(30, 41, 59, 0.85);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #60a5fa;
-            --primary-dark: #3b82f6;
-            --border-color: rgba(51, 65, 85, 0.8);
-            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --surface: #121216;
+            --surface-alt: #0a0a0c;
+            --text-main: #f5f5f7;
+            --text-muted: #b8b8c2;
+            --text-dim: #74747d;
+            --line: rgba(245, 245, 247, 0.09);
+
+            --bg-color: var(--surface-alt);
+            --card-bg: rgba(23, 23, 28, 0.9);
+            --primary: var(--blue-2);
+            --primary-dark: var(--blue);
+            --border-color: var(--line);
+            --glass-shadow: 0 20px 45px rgba(0,0,0,0.45);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
-        body { background-color: var(--bg-color); color: var(--text-main); transition: var(--transition); overflow-x: hidden; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-color); color: var(--text-main); transition: var(--ease); overflow-x: hidden; position: relative; }
         a { text-decoration: none; color: inherit; }
+        ::selection { background: var(--red); color: white; }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 700px 420px at 15% -5%, rgba(225,39,46,0.07), transparent 60%),
+                radial-gradient(ellipse 700px 420px at 90% 105%, rgba(32,84,232,0.07), transparent 60%);
+            pointer-events: none; z-index: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+        }
 
         /* --- HEADER NAVBAR --- */
         header {
@@ -44,175 +108,257 @@
             background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
             display: flex; align-items: center; justify-content: space-between;
             padding: 0 20px; border-bottom: 1px solid var(--border-color); z-index: 1000;
-            transition: var(--transition);
+            transition: var(--ease);
         }
-        
+        header::after {
+            content: ''; position: absolute; bottom: -1px; left: 20px; right: 20px; height: 2px;
+            background: linear-gradient(90deg, var(--red), var(--blue));
+            opacity: 0.85;
+        }
+
         .header-left { display: flex; align-items: center; gap: 15px; }
-        .menu-btn { background: var(--bg-color); border: 1px solid var(--border-color); width: 42px; height: 42px; border-radius: 12px; font-size: 1.2rem; color: var(--primary); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center;}
-        .menu-btn:hover { background: var(--primary); color: white; transform: scale(1.05); }
-        
-        .header-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--text-main); letter-spacing: -0.5px; }
-        .logo-img { width: 34px; height: 34px; border-radius: 10px; object-fit: contain; }
+        .menu-btn { background: var(--bg-color); border: 1px solid var(--border-color); width: 42px; height: 42px; border-radius: 12px; font-size: 1.2rem; color: var(--primary); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center;}
+        .menu-btn:hover { background: var(--red); border-color: var(--red); color: white; transform: scale(1.05) rotate(-3deg); }
 
-        .header-right { display: flex; align-items: center; gap: 15px; }
-        
-        /* Tombol Profil (Lonceng Dihapus) */
-        .icon-btn { background: var(--bg-color); border: 1px solid var(--border-color); width: 42px; height: 42px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); transition: var(--transition); overflow: hidden;}
-        .icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(59,130,246,0.1); }
+        .header-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; color: var(--text-main); letter-spacing: -0.5px; }
+        .logo-img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-color); }
+
+        .header-right { display: flex; align-items: center; gap: 15px; position: relative; }
+
+        .icon-btn { background: var(--bg-color); border: 1px solid var(--border-color); width: 42px; height: 42px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); overflow: hidden; position: relative;}
+        .icon-btn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-blue); }
         .icon-btn img { width: 100%; height: 100%; object-fit: cover;}
+        .icon-btn.active { border-color: var(--red); box-shadow: var(--shadow-red); }
 
-        /* --- STYLING MENU SIDEBAR LEBIH HIDUP --- */
-        .sidebar-left { position: fixed; top: 0; left: -280px; width: 280px; height: 100vh; background: var(--card-bg); border-right: 1px solid var(--border-color); transition: var(--transition); z-index: 99999; display: flex; flex-direction: column; box-shadow: 10px 0 30px rgba(0,0,0,0.05); }
+        /* --- DROPDOWN PROFIL RINGAN (pengganti sidebar kanan lama) --- */
+        .profile-dropdown {
+            position: absolute; top: 54px; right: 0; width: 260px;
+            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); z-index: 1001;
+            opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.98);
+            transform-origin: top right;
+            transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.16,1,0.3,1), visibility 0.18s;
+            overflow: hidden;
+        }
+        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .profile-dropdown::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--blue));
+        }
+
+        .pd-header { padding: 18px 18px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border-color); position: relative; }
+        .pd-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue); padding: 1px; flex-shrink: 0; }
+        .pd-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); letter-spacing: -0.2px; line-height: 1.2; }
+        .pd-email { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+        .pd-close {
+            position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%;
+            background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-muted);
+            display: flex; align-items: center; justify-content: center; font-size: 0.75rem; cursor: pointer;
+            transition: var(--ease-fast);
+        }
+        .pd-close:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
+
+        .pd-body { padding: 8px; }
+        .pd-item {
+            display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px;
+            font-weight: 600; font-size: 0.88rem; color: var(--text-main); cursor: pointer; transition: var(--ease-fast);
+        }
+        .pd-item:hover { background: var(--bg-color); color: var(--blue); transform: translateX(3px); }
+        .pd-item i { width: 26px; text-align: center; color: var(--blue); font-size: 0.95rem; }
+        .pd-item.logout { color: var(--red); }
+        .pd-item.logout i { color: var(--red); }
+        .pd-item.logout:hover { background: rgba(225,39,46,0.08); color: var(--red-2); }
+
+        .pd-theme { display: flex; align-items: center; justify-content: space-between; padding: 11px 12px; border-radius: 12px; cursor: pointer; transition: var(--ease-fast); }
+        .pd-theme:hover { background: var(--bg-color); }
+        .pd-theme-left { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 0.88rem; }
+        .pd-theme-left i { width: 26px; text-align: center; color: var(--blue); font-size: 0.95rem; }
+        .pd-switch { width: 40px; height: 22px; border-radius: 999px; background: var(--border-color); position: relative; transition: var(--ease-fast); flex-shrink: 0; }
+        .pd-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: white; box-shadow: var(--shadow-sm); transition: var(--ease-fast); }
+        .dark-mode .pd-switch { background: var(--blue); }
+        .dark-mode .pd-switch::after { transform: translateX(18px); }
+
+        .pd-divider { height: 1px; background: var(--border-color); margin: 6px 4px; }
+
+        /* Overlay */
+        .overlay { position: fixed; inset: 0; background: rgba(10,10,12,0.5); backdrop-filter: blur(4px); z-index: 998; opacity: 0; visibility: hidden; transition: var(--ease-fast); }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        /* --- SIDEBAR KIRI (MENU UTAMA) --- */
+        .sidebar-left { position: fixed; top: 0; left: -290px; width: 290px; height: 100vh; background: var(--card-bg); border-right: 1px solid var(--border-color); transition: var(--ease); z-index: 99999; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
         .sidebar-left.active { left: 0; }
-        .sidebar-header { padding: 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
-        
-        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 600; color: var(--text-main); text-decoration: none; transition: var(--transition); border-radius: 14px; margin-bottom: 8px; }
-        .sidebar-menu a:hover, .sidebar-menu a.active { background: var(--bg-color); color: var(--primary); transform: translateX(5px);}
-        
-        /* Warna Dasar Icon */
-        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.1rem; transition: var(--transition);}
-        .ic-dash { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
-        .ic-order { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-        .ic-depo { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
-        .ic-hist { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-        .ic-ref { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
-        .ic-price { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
-        .ic-info { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
-        .ic-faq { background: rgba(100, 116, 139, 0.15); color: #64748b; }
-        .ic-api { background: rgba(30, 41, 59, 0.15); color: #1e293b; }
-        .dark-mode .ic-api { background: rgba(248, 250, 252, 0.15); color: #f8fafc; }
+        .sidebar-header { padding: 22px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; position: relative; }
+        .sidebar-header::after { content:''; position:absolute; bottom:-1px; left:22px; right:22px; height:2px; background:linear-gradient(90deg, var(--red), var(--blue)); opacity:0.85; }
+        .sidebar-brand { display:flex; align-items:center; gap:10px; font-family: var(--font-display); font-weight:700; color: var(--text-main); font-size:1.15rem; letter-spacing: -0.5px; }
+        .sidebar-brand img { width:36px; height:36px; border-radius:10px; object-fit:cover; border: 1px solid var(--border-color); }
 
-        /* Efek Menyala (Glowing) Sesuai Halaman Aktif */
-        .sidebar-menu a.active .ic-dash { background: #3b82f6; color: white; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);}
-        .sidebar-menu a.active .ic-order { background: #10b981; color: white; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);}
-        .sidebar-menu a.active .ic-depo { background: #8b5cf6; color: white; box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);}
-        .sidebar-menu a.active .ic-hist { background: #f59e0b; color: white; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);}
-        .sidebar-menu a.active .ic-ref { background: #ec4899; color: white; box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);}
-        .sidebar-menu a.active .ic-price { background: #0ea5e9; color: white; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);}
-        .sidebar-menu a.active .ic-info { background: #f43f5e; color: white; box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);}
-        .sidebar-menu a.active .ic-faq { background: #64748b; color: white; box-shadow: 0 4px 10px rgba(100, 116, 139, 0.3);}
-        .sidebar-menu a.active .ic-api { background: #1e293b; color: white; box-shadow: 0 4px 10px rgba(30, 41, 59, 0.3);}
-        .dark-mode .sidebar-menu a.active .ic-api { background: #f8fafc; color: #0f172a; box-shadow: 0 4px 10px rgba(248, 250, 252, 0.3);}
+        .sidebar-menu { list-style: none; padding: 16px 10px; overflow-y: auto; flex: 1; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; font-weight: 600; font-size: 0.92rem; color: var(--text-main); text-decoration: none; transition: var(--ease-fast); border-radius: 14px; margin-bottom: 6px; }
+        .sidebar-menu a:hover { background: var(--bg-color); color: var(--blue); transform: translateX(5px);}
+        .sidebar-menu a.active { background: var(--bg-color); color: var(--blue); box-shadow: inset 3px 0 0 var(--blue); }
 
-        /* --- SIDEBAR KANAN (PROFIL & THEME) --- */
-        .sidebar-right { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: var(--card-bg); border-left: 1px solid var(--border-color); transition: var(--transition); z-index: 1001; padding: 25px; display: flex; flex-direction: column; box-shadow: -20px 0 40px rgba(0,0,0,0.05); }
-        .sidebar-right.active { right: 0; }
-        
-        .profile-header { text-align: center; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px dashed var(--border-color); }
-        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 15px; border: 3px solid var(--primary); padding: 2px; box-shadow: 0 10px 20px rgba(59,130,246,0.2); object-fit: cover; }
-        .profile-name { font-weight: 900; font-size: 1.2rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.5px;}
-        .profile-email { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; }
-        
-        .theme-toggle { display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); padding: 15px 20px; border-radius: 16px; margin-bottom: 20px; border: 1px solid var(--border-color); cursor: pointer; transition: var(--transition); }
-        .theme-toggle:hover { border-color: var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .theme-icon { font-size: 1.2rem; background: var(--card-bg); width: 35px; height: 35px; border-radius: 10px; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.05rem; transition: var(--ease-fast); flex-shrink: 0; }
+        .ic-dash { background: rgba(32, 84, 232, 0.12); color: var(--blue); }
+        .ic-order { background: rgba(225, 39, 46, 0.12); color: var(--red); }
+        .ic-depo { background: rgba(32, 84, 232, 0.12); color: var(--blue); }
+        .ic-trf { background: rgba(225, 39, 46, 0.12); color: var(--red); }
+        .ic-mutasi { background: rgba(32, 84, 232, 0.12); color: var(--blue); }
+        .ic-hist { background: rgba(225, 39, 46, 0.12); color: var(--red); }
+        .ic-price { background: rgba(32, 84, 232, 0.12); color: var(--blue); }
+        .ic-info { background: rgba(225, 39, 46, 0.12); color: var(--red); }
+        .ic-faq { background: rgba(140, 140, 150, 0.15); color: var(--text-dim); }
+        .ic-api { background: rgba(10, 10, 12, 0.08); color: var(--text-main); }
+        .ic-api2 { background: rgba(10, 10, 12, 0.08); color: var(--text-main); }
+        .dark-mode .ic-faq { background: rgba(184,184,194,0.15); color: var(--off); }
+        .dark-mode .ic-api, .dark-mode .ic-api2 { background: rgba(245, 250, 252, 0.1); color: var(--white); }
 
-        .btn-logout { width: 100%; padding: 16px; background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 16px; font-weight: 800; cursor: pointer; transition: var(--transition); margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1rem;}
-        .btn-logout:hover { background: #ef4444; color: white; box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
+        .sidebar-menu a.active .ic-dash,
+        .sidebar-menu a.active .ic-depo,
+        .sidebar-menu a.active .ic-mutasi,
+        .sidebar-menu a.active .ic-price { background: var(--blue); color: white; box-shadow: 0 4px 10px rgba(32,84,232,0.35); }
+        .sidebar-menu a.active .ic-order,
+        .sidebar-menu a.active .ic-trf,
+        .sidebar-menu a.active .ic-hist,
+        .sidebar-menu a.active .ic-info { background: var(--red); color: white; box-shadow: 0 4px 10px rgba(225,39,46,0.35); }
+        .sidebar-menu a.active .ic-faq { background: var(--text-dim); color: white; box-shadow: 0 4px 10px rgba(140,140,150,0.35); }
+        .sidebar-menu a.active .ic-api,
+        .sidebar-menu a.active .ic-api2 { background: var(--text-main); color: var(--surface); box-shadow: 0 4px 10px rgba(10,10,12,0.25); }
 
-        /* --- DASHBOARD CONTENT --- */
-        .main-content { padding: 100px 20px 40px; max-width: 1000px; margin: 0 auto; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);}
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        
-        /* Kartu Sapaan Cuaca */
-        .greeting-card { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; background: var(--card-bg); padding: 20px 25px; border-radius: 24px; border: 1px solid var(--border-color); box-shadow: var(--glass-shadow); }
-        .greeting-text { font-size: 1.15rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 15px; letter-spacing: -0.3px;}
-        .greeting-icon { font-size: 2rem; background: var(--bg-color); width: 55px; height: 55px; border-radius: 18px; display: flex; justify-content: center; align-items: center; border: 1px solid var(--border-color);}
-        .battery-status { font-size: 0.85rem; font-weight: 800; color: #10b981; display: flex; align-items: center; gap: 8px; background: rgba(16, 185, 129, 0.1); padding: 8px 16px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.2);}
-        
+        .sidebar-footer { padding: 16px 20px 20px; border-top: 1px solid var(--border-color); }
+        .btn-logout-side { width: 100%; padding: 14px; background: rgba(225,39,46,0.08); color: var(--red); border: 1px solid rgba(225,39,46,0.2); border-radius: 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-logout-side:hover { background: var(--red); color: white; box-shadow: var(--shadow-red); }
+
+        /* --- MAIN CONTENT --- */
+        .main-content { padding: 100px 20px 40px; max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+
+        @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .fade-in.d1 { animation-delay: 0.05s; }
+        .fade-in.d2 { animation-delay: 0.1s; }
+        .fade-in.d3 { animation-delay: 0.15s; }
+        .fade-in.d4 { animation-delay: 0.2s; }
+        .fade-in.d5 { animation-delay: 0.25s; }
+
+        /* Kartu Sapaan */
+        .greeting-card { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: var(--card-bg); padding: 20px 25px; border-radius: var(--radius-xl); border: 1px solid var(--border-color); box-shadow: var(--glass-shadow); transition: var(--ease-fast); }
+        .greeting-card:hover { box-shadow: var(--shadow-md); border-color: var(--blue); }
+        .greeting-text { font-size: 1.1rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 15px; letter-spacing: -0.3px; font-family: var(--font-display); }
+        .greeting-icon { font-size: 1.9rem; background: var(--bg-color); width: 55px; height: 55px; border-radius: 18px; display: flex; justify-content: center; align-items: center; border: 1px solid var(--border-color); transition: var(--ease-fast); }
+        .greeting-card:hover .greeting-icon { transform: rotate(-8deg) scale(1.05); }
+        .battery-status { font-size: 0.82rem; font-weight: 700; color: var(--blue); display: flex; align-items: center; gap: 8px; background: rgba(32, 84, 232, 0.1); padding: 8px 16px; border-radius: 12px; border: 1px solid rgba(32, 84, 232, 0.18);}
+
         /* Kartu Saldo */
-        .balance-card { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 40px 30px; border-radius: 32px; box-shadow: 0 20px 40px -10px rgba(59, 130, 246, 0.5); margin-bottom: 30px; position: relative; overflow: hidden; }
-        .balance-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; pointer-events: none; }
-        .balance-title { font-size: 0.95rem; opacity: 0.9; margin-bottom: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
-        .balance-amount { font-size: 3.5rem; font-weight: 900; letter-spacing: -2px; line-height: 1; }
+        .balance-card { background: linear-gradient(135deg, var(--blue), var(--blue-dim)); color: white; padding: 38px 30px; border-radius: var(--radius-xl); box-shadow: var(--shadow-blue); margin-bottom: 24px; position: relative; overflow: hidden; transition: var(--ease-fast); }
+        .balance-card:hover { transform: translateY(-3px); }
+        .balance-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%); border-radius: 50%; pointer-events: none; }
+        .balance-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--red), transparent 60%); }
+        .balance-title { font-size: 0.85rem; opacity: 0.9; margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+        .balance-amount { font-family: var(--font-display); font-size: 3.2rem; font-weight: 700; letter-spacing: -1.5px; line-height: 1; }
 
         /* Grid Statistik */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 35px; }
-        .stat-card { background: var(--card-bg); padding: 25px 20px; border-radius: 24px; box-shadow: var(--glass-shadow); border: 1px solid var(--border-color); display: flex; align-items: center; gap: 20px; transition: var(--transition); }
-        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
-        
-        .stat-icon { width: 55px; height: 55px; border-radius: 18px; background: rgba(59,130,246,0.1); display: flex; justify-content: center; align-items: center; font-size: 1.5rem; color: var(--primary); flex-shrink: 0;}
-        .stat-icon.green { background: rgba(16,185,129,0.1); color: #10b981; }
-        .stat-icon.yellow { background: rgba(245,158,11,0.1); color: #f59e0b; }
-        
-        .stat-info h3 { font-size: 1.8rem; color: var(--text-main); margin-bottom: 2px; font-weight: 900; letter-spacing: -1px;}
-        .stat-info p { color: var(--text-muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+        .stat-card { background: var(--card-bg); padding: 22px 20px; border-radius: var(--radius-lg); box-shadow: var(--glass-shadow); border: 1px solid var(--border-color); display: flex; align-items: center; gap: 18px; transition: var(--ease-fast); position: relative; overflow: hidden; }
+        .stat-card::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background: var(--blue); opacity:0; transition: var(--ease-fast); }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--blue); box-shadow: var(--shadow-md); }
+        .stat-card:hover::before { opacity: 1; }
+        .stat-card:nth-child(2)::before { background: var(--red); }
+        .stat-card:nth-child(2):hover { border-color: var(--red); }
+
+        .stat-icon { width: 52px; height: 52px; border-radius: 16px; background: rgba(32,84,232,0.1); display: flex; justify-content: center; align-items: center; font-size: 1.4rem; color: var(--blue); flex-shrink: 0; transition: var(--ease-fast); }
+        .stat-card:hover .stat-icon { transform: scale(1.08) rotate(-4deg); }
+        .stat-icon.green { background: rgba(225,39,46,0.1); color: var(--red); }
+        .stat-icon.yellow { background: rgba(32,84,232,0.1); color: var(--blue-2); }
+
+        .stat-info h3 { font-family: var(--font-display); font-size: 1.7rem; color: var(--text-main); margin-bottom: 2px; font-weight: 700; letter-spacing: -1px;}
+        .stat-info p { color: var(--text-muted); font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
 
         /* Quick Action Buttons */
-        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 40px;}
-        .action-btn { background: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: 24px; text-align: center; font-weight: 800; color: var(--text-main); cursor: pointer; transition: var(--transition); display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: var(--glass-shadow); font-size: 1.05rem;}
-        .action-btn:hover { border-color: var(--primary); transform: translateY(-3px); color: var(--primary);}
-        .action-btn i { font-size: 2.5rem; color: var(--primary); }
+        .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 32px;}
+        .action-btn { background: var(--card-bg); border: 1px solid var(--border-color); padding: 24px; border-radius: var(--radius-lg); text-align: center; font-weight: 700; color: var(--text-main); cursor: pointer; transition: var(--ease-fast); display: flex; flex-direction: column; align-items: center; gap: 12px; box-shadow: var(--glass-shadow); font-size: 1rem;}
+        .action-btn:hover { border-color: var(--red); transform: translateY(-4px); color: var(--red); box-shadow: var(--shadow-red); }
+        .action-btn:nth-child(2):hover { border-color: var(--blue); color: var(--blue); box-shadow: var(--shadow-blue); }
+        .action-btn i { font-size: 2.2rem; color: var(--blue); transition: var(--ease-fast); }
+        .action-btn:hover i { transform: scale(1.1); color: var(--red); }
+        .action-btn:nth-child(2):hover i { color: var(--blue); }
 
-        /* --- TOP 10 USERS SECTION --- */
-        .top-users-section { background: var(--card-bg); border-radius: 32px; padding: 30px; border: 1px solid var(--border-color); box-shadow: var(--glass-shadow); margin-bottom: 40px;}
-        .top-header { display: flex; align-items: center; gap: 12px; margin-bottom: 25px; font-size: 1.4rem; font-weight: 900; color: var(--text-main); letter-spacing: -0.5px;}
-        .top-header i { color: #f59e0b; font-size: 1.8rem; }
-        
-        .top-list { display: flex; flex-direction: column; gap: 15px; }
-        .top-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: var(--bg-color); border-radius: 20px; border: 1px solid var(--border-color); transition: var(--transition);}
-        .top-item:hover { transform: translateX(5px); border-color: var(--primary); }
-        
-        .top-left { display: flex; align-items: center; gap: 15px; }
-        .rank-badge { width: 35px; height: 35px; border-radius: 12px; background: var(--text-muted); color: white; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 1.1rem; }
-        .rank-1 { background: linear-gradient(135deg, #f59e0b, #fbbf24); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3); }
-        .rank-2 { background: linear-gradient(135deg, #94a3b8, #cbd5e1); box-shadow: 0 4px 10px rgba(148, 163, 184, 0.3); }
-        .rank-3 { background: linear-gradient(135deg, #b45309, #d97706); box-shadow: 0 4px 10px rgba(180, 83, 9, 0.3); }
-        
-        .top-name { font-weight: 800; color: var(--text-main); font-size: 1.1rem; margin-bottom: 2px;}
-        .top-desc { font-size: 0.85rem; color: var(--text-muted); font-weight: 500;}
-        .top-right { background: rgba(59, 130, 246, 0.1); color: var(--primary); padding: 8px 16px; border-radius: 12px; font-weight: 800; font-size: 0.9rem;}
+        /* --- TOP 10 USERS --- */
+        .top-users-section { background: var(--card-bg); border-radius: var(--radius-xl); padding: 28px; border: 1px solid var(--border-color); box-shadow: var(--glass-shadow); margin-bottom: 32px; position: relative; overflow: hidden; }
+        .top-users-section::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
+        .top-header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px;}
+        .top-header i { color: var(--red); font-size: 1.6rem; }
 
-        /* --- REALTIME POPUP NOTIF PESANAN SUKSES --- */
+        .top-list { display: flex; flex-direction: column; gap: 10px; }
+        .top-item {
+            display: flex; justify-content: space-between; align-items: center; padding: 14px 16px;
+            background: var(--bg-color); border-radius: var(--radius-md); border: 1px solid var(--border-color);
+            transition: var(--ease-fast); opacity: 0; transform: translateY(10px);
+            animation: fadeSlideUp 0.5s cubic-bezier(0.16,1,0.3,1) forwards;
+        }
+        .top-item:hover { transform: translateX(6px) !important; border-color: var(--blue); box-shadow: var(--shadow-sm); }
+
+        .top-left { display: flex; align-items: center; gap: 14px; }
+        .rank-badge { width: 34px; height: 34px; border-radius: 11px; background: var(--text-dim); color: white; display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1rem; font-family: var(--font-display); flex-shrink: 0; }
+        .rank-1 { background: linear-gradient(135deg, var(--red), var(--red-2)); box-shadow: 0 4px 10px rgba(225, 39, 46, 0.3); }
+        .rank-2 { background: linear-gradient(135deg, var(--blue), var(--blue-2)); box-shadow: 0 4px 10px rgba(32, 84, 232, 0.3); }
+        .rank-3 { background: linear-gradient(135deg, #6b6b76, #8c8c96); box-shadow: 0 4px 10px rgba(107, 107, 118, 0.3); }
+
+        .top-name { font-weight: 700; color: var(--text-main); font-size: 1rem; margin-bottom: 1px; letter-spacing: -0.2px;}
+        .top-desc { font-size: 0.8rem; color: var(--text-muted); font-weight: 500;}
+        .top-right { background: rgba(32, 84, 232, 0.1); color: var(--blue); padding: 7px 14px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; font-family: var(--font-mono); }
+        .top-item:nth-child(1) .top-right { background: rgba(225,39,46,0.1); color: var(--red); }
+
+        /* --- POPUP NOTIF PESANAN SUKSES --- */
         .popup-container { position: fixed; bottom: 25px; left: 25px; z-index: 2000; display: flex; flex-direction: column; gap: 12px; pointer-events: none; width: 90%; max-width: 340px; }
-        .popup { background: var(--card-bg); padding: 20px; border-radius: 24px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); display: flex; align-items: flex-start; gap: 15px; transform: translateX(-120%); opacity: 0; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid var(--border-color); backdrop-filter: blur(10px); }
+        .popup { background: var(--card-bg); padding: 20px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); display: flex; align-items: flex-start; gap: 15px; transform: translateX(-120%); opacity: 0; transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid var(--border-color); backdrop-filter: blur(10px); }
         .popup.show { transform: translateX(0); opacity: 1; }
-        
-        .popup-icon { width: 38px; height: 38px; background: rgba(16, 185, 129, 0.1); color: #10b981; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; flex-shrink: 0; margin-top: 2px;}
-        .popup-content { flex: 1; }
-        .popup-title { font-weight: 900; font-size: 1.1rem; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.3px;}
-        
-        .popup-row { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 4px; line-height: 1.4; font-weight: 500;}
-        .popup-row span { font-weight: 700; color: var(--text-main); }
-        .popup-row span.price { color: #10b981; font-weight: 800; }
 
-        /* --- MODAL PENGUMUMAN INBOX --- */
-        .modal-inbox { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 3000; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .popup-icon { width: 38px; height: 38px; background: rgba(32, 84, 232, 0.1); color: var(--blue); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; flex-shrink: 0; margin-top: 2px;}
+        .popup-content { flex: 1; }
+        .popup-title { font-weight: 700; font-size: 1.05rem; color: var(--text-main); margin-bottom: 8px; letter-spacing: -0.3px; font-family: var(--font-display); }
+
+        .popup-row { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 4px; line-height: 1.4; font-weight: 500;}
+        .popup-row span { font-weight: 700; color: var(--text-main); }
+        .popup-row span.price { color: var(--blue); font-weight: 700; }
+
+        /* --- MODAL INBOX --- */
+        .modal-inbox { position: fixed; inset: 0; background: rgba(10, 10, 12, 0.6); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 3000; opacity: 0; visibility: hidden; transition: var(--ease-fast); }
         .modal-inbox.active { opacity: 1; visibility: visible; }
-        
-        .inbox-content { background: var(--card-bg); width: 90%; max-width: 450px; border-radius: 28px; box-shadow: 0 25px 50px rgba(0,0,0,0.25); transform: translateY(30px) scale(0.95); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid var(--border-color); overflow: hidden; display: flex; flex-direction: column; max-height: 85vh;}
+
+        .inbox-content { background: var(--card-bg); width: 90%; max-width: 450px; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); transform: translateY(30px) scale(0.95); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid var(--border-color); overflow: hidden; display: flex; flex-direction: column; max-height: 85vh;}
         .modal-inbox.active .inbox-content { transform: translateY(0) scale(1); }
-        
-        .inbox-header { padding: 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: var(--bg-color);}
-        .inbox-header h3 { color: var(--primary); font-weight: 900; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px;}
-        .inbox-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); transition: var(--transition); width: 36px; height: 36px; display: flex; justify-content: center; align-items: center; border-radius: 50%;}
-        .inbox-close:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
-        
+
+        .inbox-header { padding: 22px 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); position: relative; }
+        .inbox-header::after { content:''; position:absolute; bottom:-1px; left:0; right:0; height:2px; background: linear-gradient(90deg, var(--red), var(--blue)); }
+        .inbox-header h3 { color: var(--text-main); font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px;}
+        .inbox-header h3 i { color: var(--red); }
+        .inbox-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); width: 34px; height: 34px; display: flex; justify-content: center; align-items: center; border-radius: 50%;}
+        .inbox-close:hover { background: rgba(225, 39, 46, 0.1); color: var(--red); transform: rotate(90deg); }
+
         .inbox-body { padding: 0; overflow-y: auto; flex: 1; }
-        .inbox-item { padding: 20px 25px; border-bottom: 1px solid var(--border-color); transition: var(--transition);}
+        .inbox-item { padding: 18px 25px; border-bottom: 1px solid var(--border-color); transition: var(--ease-fast);}
         .inbox-item:last-child { border-bottom: none; }
         .inbox-item:hover { background: var(--bg-color); }
-        
-        .inbox-item-title { font-weight: 800; font-size: 1.1rem; color: var(--primary); margin-bottom: 8px; line-height: 1.3;}
-        .inbox-item-desc { font-size: 0.95rem; color: var(--text-main); line-height: 1.6; font-weight: 500;}
-        .inbox-item-desc a { color: var(--primary); font-weight: 700; text-decoration: underline; word-break: break-all;}
-        .inbox-item-desc .highlight-hashtag { color: #ef4444; font-weight: 800; }
-        .inbox-item-date { font-size: 0.8rem; color: var(--text-muted); margin-top: 10px; font-weight: 600;}
 
-        .inbox-footer { padding: 20px 25px; border-top: 1px solid var(--border-color); background: var(--bg-color);}
-        .btn-close-inbox { width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 16px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: var(--transition); box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);}
-        .btn-close-inbox:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 12px 25px rgba(59, 130, 246, 0.35);}
+        .inbox-item-title { font-weight: 700; font-size: 1.05rem; color: var(--blue); margin-bottom: 8px; line-height: 1.3;}
+        .inbox-item-desc { font-size: 0.92rem; color: var(--text-main); line-height: 1.6; font-weight: 500;}
+        .inbox-item-desc a { color: var(--blue); font-weight: 700; text-decoration: underline; word-break: break-all;}
+        .inbox-item-desc .highlight-hashtag { color: var(--red); font-weight: 700; }
+        .inbox-item-date { font-size: 0.78rem; color: var(--text-muted); margin-top: 10px; font-weight: 600;}
+
+        .inbox-footer { padding: 18px 25px; border-top: 1px solid var(--border-color); background: var(--bg-color);}
+        .btn-close-inbox { width: 100%; padding: 15px; background: var(--red); color: white; border: none; border-radius: var(--radius-md); font-weight: 700; font-size: 1rem; cursor: pointer; transition: var(--ease-fast); box-shadow: var(--shadow-red);}
+        .btn-close-inbox:hover { background: var(--red-2); transform: translateY(-2px); }
 
         @media (max-width: 768px) {
-            .header-center { font-size: 1.1rem; }
-            .balance-amount { font-size: 2.8rem; }
+            .header-center { font-size: 1.05rem; }
+            .balance-amount { font-size: 2.6rem; }
             .greeting-card { flex-direction: column; align-items: flex-start; gap: 15px; }
             .battery-status { align-self: flex-start; }
             .popup-container { bottom: 20px; left: 50%; transform: translateX(-50%); width: 95%;}
             .popup { transform: translateY(150%); padding: 15px;}
             .popup.show { transform: translateY(0); }
             .top-users-section { padding: 20px 15px; }
+            .profile-dropdown { right: -8px; width: 240px; }
         }
     </style>
 </head>
@@ -222,15 +368,38 @@
         <div class="header-left">
             <button class="menu-btn" onclick="toggleSidebar('left')"><i class="fas fa-bars"></i></button>
         </div>
-        
+
         <div class="header-center">
-            <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo" class="logo-img">
+            <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo" class="logo-img dynamic-logo" id="headerLogo">
             WarungNokos
         </div>
 
         <div class="header-right">
-            <button class="icon-btn" onclick="toggleSidebar('right')" id="btnProfile">
-                </button>
+            <button class="icon-btn" onclick="toggleProfileDropdown()" id="btnProfile"></button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="pd-header">
+                    <img src="" alt="Avatar" class="pd-avatar" id="pdAvatar">
+                    <div>
+                        <div class="pd-name" id="pdName">Loading...</div>
+                        <div class="pd-email" id="pdEmail">loading@mail.com</div>
+                    </div>
+                    <button class="pd-close" onclick="toggleProfileDropdown(false)"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="pd-body">
+                    <a href="/profile" class="pd-item"><i class="fas fa-user-cog"></i> Edit Profil</a>
+                    <div class="pd-divider"></div>
+                    <div class="pd-theme" onclick="toggleTheme()">
+                        <div class="pd-theme-left">
+                            <i class="fas fa-moon" id="pdThemeIcon"></i>
+                            <span id="pdThemeText">Mode Terang</span>
+                        </div>
+                        <div class="pd-switch"></div>
+                    </div>
+                    <div class="pd-divider"></div>
+                    <div class="pd-item logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</div>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -238,8 +407,8 @@
 
     <aside class="sidebar-left" id="sidebarLeft">
         <div class="sidebar-header">
-            <div style="display:flex; align-items:center; gap:10px; font-weight:900; color:var(--primary-blue); font-size:1.3rem; letter-spacing: -0.5px;">
-                <img src="https://uploader.june.biz.id/d69ed7.jpg" style="width:38px; border-radius:10px;"> Menu
+            <div class="sidebar-brand">
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo"> Menu
             </div>
             <button class="menu-btn" onclick="closeAllSidebars()"><i class="fas fa-times"></i></button>
         </div>
@@ -257,39 +426,18 @@
             <li><a href="/documentaci"><i class="fas fa-code ic-api"></i> Docs Server1</a></li>
             <li><a href="/documentaci2"><i class="fas fa-terminal ic-api2"></i> Docs Server2</a></li>
         </ul>
-    </aside>
-
-    <aside class="sidebar-right" id="sidebarRight">
-        <div class="profile-header">
-            <img src="" alt="Avatar" class="profile-avatar" id="sidebarAvatar">
-            <h3 class="profile-name" id="profileName">Loading...</h3>
-            <p class="profile-email" id="profileEmail">loading@mail.com</p>
+        <div class="sidebar-footer">
+            <button class="btn-logout-side" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
         </div>
-
-        <div style="flex: 1;">
-            <a href="/profile" style="display: flex; align-items: center; gap: 12px; padding: 15px 20px; background: var(--bg-color); border-radius: 16px; margin-bottom: 20px; font-weight: 700; border: 1px solid var(--border-color); transition: var(--transition);">
-                <div class="theme-icon"><i class="fas fa-cog"></i></div> Edit Profil
-            </a>
-            
-            <div class="theme-toggle" onclick="toggleTheme()">
-                <div>
-                    <strong id="themeText" style="display: block; margin-bottom: 2px;">Mode Terang</strong>
-                    <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Ubah tampilan warna</span>
-                </div>
-                <div class="theme-icon" id="themeIcon"><i class="fas fa-sun"></i></div>
-            </div>
-        </div>
-
-        <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
     </aside>
 
     <main class="main-content">
-        
-        <div class="greeting-card">
+
+        <div class="greeting-card fade-in d1">
             <div class="greeting-text" id="greetingUI">
                 <div class="greeting-icon" id="weatherIcon">☀️</div>
                 <div>
-                    <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom:2px;" id="greetingTime">Selamat Pagi,</span>
+                    <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom:2px;" id="greetingTime">Selamat Pagi,</span>
                     <span id="greetingMessage">Memuat...</span>
                 </div>
             </div>
@@ -298,12 +446,12 @@
             </div>
         </div>
 
-        <div class="balance-card">
+        <div class="balance-card fade-in d2">
             <div class="balance-title">Total Saldo Aktif</div>
             <div class="balance-amount" id="domBalance">Rp 0</div>
         </div>
 
-        <div class="stats-grid">
+        <div class="stats-grid fade-in d3">
             <div class="stat-card">
                 <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
                 <div class="stat-info">
@@ -327,7 +475,7 @@
             </div>
         </div>
 
-        <div class="action-grid">
+        <div class="action-grid fade-in d4">
             <a href="/orderotp" class="action-btn">
                 <i class="fas fa-shopping-cart"></i>
                 Pesan OTP
@@ -338,7 +486,7 @@
             </a>
         </div>
 
-        <div class="top-users-section">
+        <div class="top-users-section fade-in d5">
             <div class="top-header">
                 <i class="fas fa-trophy"></i> Peringkat 10 User
             </div>
@@ -366,7 +514,7 @@
     </div>
 
     <script>
-        // --- 1. INISIALISASI & AMBIL DATA API ---
+        // --- 1. INISIALISASI & AMBIL DATA API (BACKEND TIDAK DIUBAH) ---
         const token = localStorage.getItem('wn_token');
         let currentUsername = localStorage.getItem('wn_username') || "User";
 
@@ -374,29 +522,61 @@
             window.location.href = '/login';
         }
 
+        // --- LOGO & FAVICON DINAMIS (pola sama seperti login.html) ---
+        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
+        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+
+        function applyUISettings(data) {
+            if (!data) return;
+            const { main_logo, favicon } = data;
+            if (favicon) {
+                document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
+            }
+            if (main_logo) {
+                document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
+            }
+        }
+
+        function loadCachedUISettings() {
+            try {
+                const cached = localStorage.getItem(UI_CACHE_KEY);
+                if (cached) applyUISettings(JSON.parse(cached));
+            } catch (e) {}
+        }
+
+        async function fetchUISettings() {
+            try {
+                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
+                if (!res.ok) return;
+                const json = await res.json();
+                if (json.success && json.data) {
+                    applyUISettings(json.data);
+                    try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
+                }
+            } catch (e) {}
+        }
+        loadCachedUISettings();
+
         async function fetchDashboardData() {
             try {
-                // Fetch Profil
                 const resProfile = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
                 const dataProfile = await resProfile.json();
 
                 if(dataProfile.success) {
                     currentUsername = dataProfile.data.username;
-                    document.getElementById('profileName').innerText = currentUsername;
-                    document.getElementById('profileEmail').innerText = dataProfile.data.email;
-                    
-                    // Set Avatar Profil dari Dicebear
-                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${currentUsername}&backgroundColor=eff6ff`;
-                    document.getElementById('sidebarAvatar').src = avatarUrl;
+                    document.getElementById('pdName').innerText = currentUsername;
+                    document.getElementById('pdEmail').innerText = dataProfile.data.email;
+
+                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${currentUsername}&backgroundColor=f4f4f6`;
+                    document.getElementById('pdAvatar').src = avatarUrl;
                     document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
-                    
+
                     animateValue(document.getElementById('domBalance'), 0, dataProfile.data.balance, 1500, true);
-                    updateGreeting(); 
+                    updateGreeting();
                 } else {
                     logout();
                 }
 
-                // Fetch History Stats
                 const resHistory = await fetch('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
                 const dataHistory = await resHistory.json();
 
@@ -413,14 +593,13 @@
             } catch (error) {}
         }
 
-        // --- FETCH TOP 10 USERS (MENGGUNAKAN API BARU) ---
+        // --- FETCH TOP 10 USERS ---
         async function fetchTopUsers() {
             const list = document.getElementById('topUsersList');
             try {
-                // TEMBAK KE ROUTE API KHUSUS YANG BARU KITA BUAT
                 const res = await fetch('/api/user/top-10', { headers: { 'Authorization': `Bearer ${token}` } });
                 const result = await res.json();
-                
+
                 if (result.success && result.data) {
                     const topUsers = result.data;
                     list.innerHTML = '';
@@ -437,11 +616,11 @@
                         else if(rank === 2) badgeClass = 'rank-2';
                         else if(rank === 3) badgeClass = 'rank-3';
 
-                        // Sensor nama untuk privasi (contoh: Ahmad***)
                         const maskedName = u.username.length > 4 ? u.username.substring(0, 4) + "***" : u.username + "***";
 
                         const item = document.createElement('div');
                         item.className = 'top-item';
+                        item.style.animationDelay = `${index * 0.05}s`;
                         item.innerHTML = `
                             <div class="top-left">
                                 <div class="rank-badge ${badgeClass}">${rank}</div>
@@ -458,11 +637,11 @@
                     list.innerHTML = `<div style="text-align:center; padding:20px; color:var(--text-muted);">Gagal memuat peringkat.</div>`;
                 }
             } catch (err) {
-                list.innerHTML = `<div style="text-align:center; padding:20px; color:var(--error-color);">Terjadi kesalahan koneksi server.</div>`;
+                list.innerHTML = `<div style="text-align:center; padding:20px; color:var(--red);">Terjadi kesalahan koneksi server.</div>`;
             }
         }
 
-        // --- FETCH INBOX (PENGUMUMAN TENGAH) ---
+        // --- FETCH INBOX ---
         function formatNotificationText(text) {
             let formatted = text.replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
             formatted = formatted.replace(/(#[^\s]+)/g, '<span class="highlight-hashtag">$1</span>');
@@ -472,12 +651,12 @@
 
         async function fetchInboxAndShow() {
             const hasSeenInbox = sessionStorage.getItem('wn_seen_inbox');
-            if (hasSeenInbox) return; 
+            if (hasSeenInbox) return;
 
             try {
                 const res = await fetch('/api/user/notifications', { headers: { 'Authorization': `Bearer ${token}` } });
                 const result = await res.json();
-                
+
                 if (result.success && result.data && result.data.length > 0) {
                     const body = document.getElementById('inboxBody');
                     body.innerHTML = '';
@@ -485,7 +664,7 @@
                     result.data.forEach(notif => {
                         const dateObj = new Date(notif.createdAt);
                         const dateStr = `${dateObj.getDate()} ${dateObj.toLocaleString('id-ID', {month:'long'})} ${dateObj.getFullYear()}`;
-                        
+
                         const item = document.createElement('div');
                         item.className = 'inbox-item';
                         item.innerHTML = `
@@ -497,7 +676,7 @@
                     });
 
                     document.getElementById('inboxModal').classList.add('active');
-                    sessionStorage.setItem('wn_seen_inbox', 'true'); 
+                    sessionStorage.setItem('wn_seen_inbox', 'true');
                 }
             } catch (err) {}
         }
@@ -508,26 +687,27 @@
 
         // --- 2. LOGIKA UI UMUM ---
         document.addEventListener("DOMContentLoaded", () => {
+            fetchUISettings();
             fetchDashboardData();
-            fetchTopUsers(); // Memanggil data top 10
+            fetchTopUsers();
             initTheme();
             initBattery();
             updateGreeting();
-            
-            setTimeout(fetchInboxAndShow, 1000); 
+
+            setTimeout(fetchInboxAndShow, 1000);
 
             startRealtimeNewOrderPopups();
-            setInterval(updateGreeting, 60000); 
+            setInterval(updateGreeting, 60000);
         });
 
         function animateValue(obj, start, end, duration, isCurrency = false) {
-            if (start === end) return; 
+            if (start === end) return;
             let startTimestamp = null;
             const step = (timestamp) => {
                 if (!startTimestamp) startTimestamp = timestamp;
                 const progress = Math.min((timestamp - startTimestamp) / duration, 1);
                 const currentVal = Math.floor(progress * (end - start) + start);
-                
+
                 obj.innerHTML = isCurrency ? `Rp ${currentVal.toLocaleString('id-ID')}` : currentVal.toLocaleString('id-ID');
                 if (progress < 1) window.requestAnimationFrame(step);
                 else obj.innerHTML = isCurrency ? `Rp ${end.toLocaleString('id-ID')}` : end.toLocaleString('id-ID');
@@ -575,41 +755,60 @@
         }
 
         function updateThemeUI(isDark) {
-            document.getElementById('themeText').innerText = isDark ? "Mode Gelap" : "Mode Terang";
-            document.getElementById('themeIcon').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+            document.getElementById('pdThemeText').innerText = isDark ? "Mode Gelap" : "Mode Terang";
+            document.getElementById('pdThemeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-sun';
         }
 
+        // --- SIDEBAR KIRI (MENU) ---
         function toggleSidebar(side) {
-            const sidebar = document.getElementById(side === 'left' ? 'sidebarLeft' : 'sidebarRight');
-            const overlay = document.getElementById('overlay');
-            sidebar.classList.toggle('active');
-            overlay.classList.toggle('active');
+            if (side === 'left') {
+                document.getElementById('sidebarLeft').classList.toggle('active');
+                document.getElementById('overlay').classList.toggle('active');
+            }
         }
 
         function closeAllSidebars() {
             document.getElementById('sidebarLeft').classList.remove('active');
-            document.getElementById('sidebarRight').classList.remove('active');
             document.getElementById('overlay').classList.remove('active');
+            toggleProfileDropdown(false);
         }
+
+        // --- DROPDOWN PROFIL (RINGAN, PENGGANTI SIDEBAR KANAN) ---
+        function toggleProfileDropdown(forceState) {
+            const dd = document.getElementById('profileDropdown');
+            const btn = document.getElementById('btnProfile');
+            const shouldOpen = typeof forceState === 'boolean' ? forceState : !dd.classList.contains('active');
+
+            dd.classList.toggle('active', shouldOpen);
+            btn.classList.toggle('active', shouldOpen);
+        }
+
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('profileDropdown');
+            const btn = document.getElementById('btnProfile');
+            if (dd.classList.contains('active') && !dd.contains(e.target) && !btn.contains(e.target)) {
+                toggleProfileDropdown(false);
+            }
+        });
 
         function logout() {
             localStorage.removeItem('wn_token');
             localStorage.removeItem('wn_username');
-            sessionStorage.removeItem('wn_seen_inbox'); 
+            sessionStorage.removeItem('wn_seen_inbox');
             window.location.href = '/login';
         }
 
         // --- 3. POPUP PESANAN SUKSES (HANYA YANG BARU) ---
-        let lastCheckedTime = new Date().getTime(); 
+        let lastCheckedTime = new Date().getTime();
 
         async function fetchNewTransactionsAndPopup() {
             try {
                 const res = await fetch('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
                 const result = await res.json();
-                
+
                 if (result.success) {
                     const currentTime = new Date().getTime();
-                    
+
                     const newSuccessTrx = result.data.filter(t => {
                         const trxTime = new Date(t.createdAt).getTime();
                         return (t.status === 'success' || t.status === 'completed') && (trxTime > lastCheckedTime);
@@ -629,7 +828,7 @@
             const container = document.getElementById('popupContainer');
             const popup = document.createElement('div');
             popup.className = 'popup';
-            
+
             const trxDate = new Date(trx.createdAt);
             const dateStr = `${String(trxDate.getDate()).padStart(2,'0')} ${trxDate.toLocaleString('id-ID', {month:'short'})} ${trxDate.getFullYear()}, ${String(trxDate.getHours()).padStart(2,'0')}.${String(trxDate.getMinutes()).padStart(2,'0')}`;
 
@@ -647,13 +846,13 @@
                     <div class="popup-row">Tanggal: <span>${dateStr}</span></div>
                 </div>
             `;
-            
+
             container.appendChild(popup);
             requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.add('show')));
 
             setTimeout(() => {
                 popup.classList.remove('show');
-                setTimeout(() => { if(container.contains(popup)) container.removeChild(popup); }, 500); 
+                setTimeout(() => { if(container.contains(popup)) container.removeChild(popup); }, 500);
             }, 5000);
         }
 
