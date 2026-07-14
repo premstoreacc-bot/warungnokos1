@@ -4,135 +4,219 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Daftar - WarungNokos</title>
+
     <!-- Favicon Dinamis -->
-    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg">
+    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    
+
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
-        /* --- CSS VARIABLES & THEME --- */
-        :root { 
-            --primary-blue: #3b82f6; 
-            --primary-dark: #2563eb;
-            --light-blue: #f8fafc; 
-            --dark-text: #0f172a; 
-            --text-muted: #64748b;
-            --border-color: #e2e8f0;
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
-            --error-color: #ef4444;
-            --success-color: #10b981;
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; }
-        
-        body { 
-            background-color: var(--light-blue); 
-            color: var(--dark-text); 
-            display: flex; justify-content: center; align-items: center; 
-            min-height: 100vh; padding: 20px; overflow-x: hidden; 
-        }
-        
-        a { text-decoration: none; color: var(--primary-blue); font-weight: 700; transition: var(--transition); }
-        a:hover { color: var(--primary-dark); text-decoration: underline; }
+        :root {
+            /* --- Palet identik dengan index.html: hitam / merah / biru --- */
+            --black: #0a0a0c;
+            --black-soft: #121216;
+            --panel: #17171c;
+            --panel-2: #1d1d23;
 
-        /* --- AUTH CONTAINER --- */
-        .auth-container { 
-            background: #ffffff; 
-            width: 100%; 
-            max-width: 420px; 
-            padding: 40px 30px; 
-            border-radius: 28px; 
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08); 
-            text-align: center; 
+            --surface: #ffffff;
+            --surface-alt: #f4f4f6;
+            --text-main: #0a0a0c;
+            --text-muted: #5c5c66;
+            --text-dim: #8c8c96;
+
+            --white: #f5f5f7;
+            --off: #b8b8c2;
+            --off-dim: #6b6b76;
+
+            --red: #e1272e;
+            --red-2: #ff4b52;
+            --red-dim: #7a1519;
+            --blue: #2054e8;
+            --blue-2: #4d79ff;
+            --blue-dim: #12308c;
+
+            --line: rgba(10, 10, 12, 0.1);
+            --line-dark: rgba(245, 245, 247, 0.09);
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 999px;
+
+            --shadow-sm: 0 2px 10px rgba(10, 10, 12, 0.05);
+            --shadow-md: 0 14px 34px rgba(10, 10, 12, 0.08);
+            --shadow-lg: 0 30px 60px rgba(10, 10, 12, 0.14);
+            --shadow-red: 0 16px 32px -12px rgba(225, 39, 46, 0.45);
+            --shadow-blue: 0 16px 32px -12px rgba(32, 84, 232, 0.4);
+
+            --ease: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-fast: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+            --font-display: 'Space Grotesk', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--surface-alt);
+            color: var(--text-main);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; padding: 20px; overflow-x: hidden;
             position: relative;
         }
-        
-        .logo-box { width: 65px; height: 65px; margin: 0 auto 15px; display: flex; justify-content: center; align-items: center; }
-        .logo-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15); }
-        
-        .auth-container h2 { color: var(--dark-text); margin-bottom: 5px; font-weight: 800; font-size: 1.7rem; letter-spacing: -0.5px; }
-        .auth-container p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; font-weight: 500; }
 
-        /* --- SOCIAL LOGIN BUTTONS --- */
-        .social-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 25px; position: relative; }
-        .btn-social { 
-            background: #ffffff; border: 1px solid var(--border-color); border-radius: 14px; 
-            padding: 12px; font-weight: 700; font-size: 0.95rem; color: var(--dark-text); 
-            display: flex; justify-content: center; align-items: center; gap: 8px; 
-            cursor: pointer; transition: var(--transition); box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-            position: relative; overflow: hidden; height: 48px;
+        /* Ambient background — konsisten dengan hero index.html tapi versi halus untuk halaman auth */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 700px 420px at 15% -5%, rgba(225,39,46,0.08), transparent 60%),
+                radial-gradient(ellipse 700px 420px at 90% 105%, rgba(32,84,232,0.08), transparent 60%);
+            pointer-events: none; z-index: 0;
         }
-        .btn-social:hover { border-color: #cbd5e1; background: #f8fafc; transform: translateY(-2px); }
+
+        a { text-decoration: none; color: var(--blue); font-weight: 700; transition: var(--ease-fast); }
+        a:hover { color: var(--red); }
+
+        ::selection { background: var(--red); color: white; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+        }
+
+        /* --- AUTH CONTAINER --- */
+        .auth-container {
+            background: var(--surface);
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 34px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--line);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .auth-container::before {
+            content: '';
+            position: absolute; top: 0; left: 20px; right: 20px; height: 3px;
+            background: linear-gradient(90deg, var(--red), var(--blue));
+            border-radius: 0 0 4px 4px;
+        }
+
+        .logo-box { width: 60px; height: 60px; margin: 8px auto 16px; display: flex; justify-content: center; align-items: center; }
+        .logo-box img {
+            width: 100%; height: 100%; object-fit: cover; border-radius: 14px;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--line); background: var(--surface-alt);
+        }
+
+        .auth-container h2 { font-family: var(--font-display); color: var(--text-main); margin-bottom: 6px; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.5px; }
+        .auth-container p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 26px; font-weight: 500; }
+
+        /* --- SOCIAL LOGIN --- */
+        .social-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
+        .btn-social {
+            background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+            padding: 12px; font-weight: 700; font-size: 0.92rem; color: var(--text-main);
+            display: flex; justify-content: center; align-items: center; gap: 9px;
+            cursor: pointer; transition: var(--ease-fast); height: 48px;
+        }
+        .btn-social:hover { border-color: var(--text-main); background: var(--surface-alt); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .btn-social i { font-size: 1.15rem; }
 
         /* --- DIVIDER --- */
-        .divider { display: flex; align-items: center; text-align: center; margin-bottom: 25px; color: #94a3b8; font-size: 0.85rem; font-weight: 500; }
-        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--border-color); }
-        .divider:not(:empty)::before { margin-right: 15px; }
-        .divider:not(:empty)::after { margin-left: 15px; }
+        .divider { display: flex; align-items: center; text-align: center; margin-bottom: 24px; color: var(--text-dim); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--line); }
+        .divider:not(:empty)::before { margin-right: 14px; }
+        .divider:not(:empty)::after { margin-left: 14px; }
 
         /* --- FORM ELEMENTS --- */
-        .form-group { margin-bottom: 16px; position: relative; width: 100%; text-align: left; }
-        .form-group i.icon-left { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 1.1rem; }
-        .form-group input { 
-            width: 100%; padding: 15px 45px 15px 45px; border: 1px solid var(--border-color); 
-            border-radius: 14px; outline: none; transition: var(--transition); font-size: 1rem; 
-            background: #f8fafc; font-weight: 500; color: var(--dark-text);
+        .form-group { margin-bottom: 14px; position: relative; width: 100%; text-align: left; }
+        .form-group i.icon-left { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 1.02rem; transition: var(--ease-fast); }
+        .form-group input {
+            width: 100%; padding: 14px 44px 14px 44px; border: 1px solid var(--line);
+            border-radius: var(--radius-md); outline: none; transition: var(--ease-fast); font-size: 0.96rem;
+            background: var(--surface-alt); font-weight: 500; color: var(--text-main);
         }
-        .form-group input::placeholder { color: #94a3b8; font-weight: 400; }
-        .form-group input:focus { border-color: var(--primary-blue); background: white; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
-        
-        .icon-right { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 1.1rem; cursor: pointer; transition: var(--transition); padding: 5px; }
-        .icon-right:hover { color: var(--dark-text); }
+        .form-group input::placeholder { color: var(--text-dim); font-weight: 400; }
+        .form-group input:focus { border-color: var(--blue); background: var(--surface); box-shadow: 0 0 0 4px rgba(32,84,232,0.1); }
+        .form-group input:focus ~ i.icon-left { color: var(--blue); }
+
+        .icon-right { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 1.05rem; cursor: pointer; transition: var(--ease-fast); padding: 5px; }
+        .icon-right:hover { color: var(--text-main); }
 
         /* --- REFERRAL UI --- */
-        .ref-toggle { display: inline-block; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; cursor: pointer; margin-bottom: 15px; text-decoration: underline; text-decoration-style: dashed; }
-        .ref-toggle:hover { color: var(--primary-blue); }
-        .ref-container { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
-        .ref-container.open { max-height: 80px; margin-bottom: 16px; }
-        .input-optional { padding-left: 20px !important; text-align: center; letter-spacing: 1px; font-family: monospace; font-size: 1.05rem !important; }
+        .ref-toggle { display: inline-flex; align-items: center; gap: 5px; font-size: 0.82rem; color: var(--text-muted); font-weight: 600; cursor: pointer; margin-bottom: 14px; transition: var(--ease-fast); }
+        .ref-toggle:hover { color: var(--blue); }
+        .ref-toggle i { font-size: 0.7rem; transition: var(--ease-fast); }
+        .ref-toggle.active i { transform: rotate(180deg); color: var(--blue); }
+        .ref-container { max-height: 0; overflow: hidden; transition: max-height 0.35s cubic-bezier(0.16,1,0.3,1); }
+        .ref-container.open { max-height: 80px; margin-bottom: 14px; }
+        .input-optional { padding-left: 18px !important; text-align: center; letter-spacing: 1.5px; font-family: var(--font-mono); font-size: 0.95rem !important; text-transform: uppercase; }
+
+        /* --- reCAPTCHA WRAPPER --- */
+        .recaptcha-wrap { display: flex; justify-content: center; margin: 4px 0 18px; padding: 12px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: var(--radius-md); transform: scale(0.98); }
+        .recaptcha-wrap .g-recaptcha { transform-origin: center; }
 
         /* --- CHECKBOX --- */
-        .checkbox-group { display: flex; align-items: center; gap: 10px; margin: 0 0 20px 0; text-align: left; }
-        .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary-blue); border-radius: 4px; }
-        .checkbox-group label { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; cursor: pointer; user-select: none; }
+        .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 22px 0; text-align: left; }
+        .checkbox-group input[type="checkbox"] { width: 17px; height: 17px; margin-top: 1px; cursor: pointer; accent-color: var(--red); border-radius: 4px; flex-shrink: 0; }
+        .checkbox-group label { font-size: 0.86rem; color: var(--text-muted); font-weight: 500; cursor: pointer; user-select: none; line-height: 1.5; }
 
         /* --- SUBMIT BUTTON --- */
-        .btn-submit { 
-            width: 100%; padding: 15px; background: var(--primary-blue); 
-            color: white; border: none; border-radius: 14px; font-size: 1.1rem; font-weight: 700; 
-            cursor: pointer; transition: var(--transition); box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
-            display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 25px;
+        .btn-submit {
+            width: 100%; padding: 15px; background: var(--red);
+            color: white; border: none; border-radius: var(--radius-md); font-size: 1.02rem; font-weight: 700;
+            cursor: pointer; transition: var(--ease-fast); box-shadow: var(--shadow-red);
+            display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 24px;
         }
-        .btn-submit:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 12px 25px rgba(59, 130, 246, 0.35); }
-        .btn-submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-submit:hover:not(:disabled) { background: var(--red-2); transform: translateY(-2px); box-shadow: var(--shadow-blue); }
+        .btn-submit:active:not(:disabled) { transform: translateY(0); }
+        .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; box-shadow: none; }
 
-        .footer-text { font-size: 0.95rem; color: var(--text-muted); font-weight: 500; }
+        .footer-text { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
 
         /* --- TOAST --- */
-        .toast-container { 
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); 
-            background: #0f172a; padding: 16px 22px; border-radius: 16px; 
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.25); 
-            display: flex; align-items: center; gap: 14px; z-index: 3000; 
-            opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+        .toast-container {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-120px);
+            background: var(--black); padding: 15px 20px; border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex; align-items: center; gap: 13px; z-index: 3000;
+            opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             pointer-events: none; min-width: 320px; max-width: 90%;
-            border-left: 5px solid transparent; 
+            border: 1px solid var(--line-dark);
+            border-left: 3px solid transparent;
         }
         .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .toast-icon { font-size: 1.6rem; display: flex; align-items: center; justify-content: center;}
-        .toast-message { font-weight: 600; font-size: 0.95rem; color: #f8fafc; line-height: 1.4; text-align: left;}
-        
-        .toast-success { border-left-color: var(--primary-blue); }
-        .toast-success .toast-icon { color: var(--primary-blue); }
-        
-        .toast-error { border-left-color: var(--error-color); }
-        .toast-error .toast-icon { color: var(--error-color); }
+        .toast-icon { font-size: 1.4rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .toast-message { font-weight: 600; font-size: 0.9rem; color: var(--white); line-height: 1.45; text-align: left; }
 
-        .spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid white; border-radius: 50%; animation: spin 1s linear infinite; }
+        .toast-success { border-left-color: var(--blue); }
+        .toast-success .toast-icon { color: var(--blue-2); }
+
+        .toast-error { border-left-color: var(--red); }
+        .toast-error .toast-icon { color: var(--red-2); }
+
+        .toast-info { border-left-color: var(--off-dim); }
+        .toast-info .toast-icon { color: var(--off); }
+
+        .spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,0.3); border-top: 2.5px solid white; border-radius: 50%; animation: spin 0.8s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        a:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 2px solid var(--red); outline-offset: 2px; border-radius: 6px;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container { padding: 32px 24px; border-radius: var(--radius-md); }
+            .recaptcha-wrap { transform: scale(0.9); padding: 8px; }
+        }
     </style>
 </head>
 <body>
@@ -144,87 +228,123 @@
 
     <div class="auth-container">
         <div class="logo-box">
-            <img id="mainLogo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo">
+            <img id="mainLogo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;">
         </div>
         <h2>Hello new member! 🚀</h2>
         <p>Buat akun dan nikmati layanannya</p>
 
         <div class="social-grid">
             <div class="btn-social" onclick="handleGitHubLogin()">
-                <i class="fab fa-github" style="font-size: 1.2rem;"></i> Lanjutkan dengan GitHub
+                <i class="fab fa-github"></i> Lanjutkan dengan GitHub
             </div>
         </div>
 
-        <div class="divider">or continue with email</div>
+        <div class="divider">atau lanjut dengan email</div>
 
         <form id="registerForm">
             <div class="form-group">
                 <i class="far fa-user icon-left"></i>
                 <input type="text" id="username" required placeholder="Username">
             </div>
-            
+
             <div class="form-group">
                 <i class="far fa-envelope icon-left"></i>
                 <input type="email" id="email" required placeholder="Email">
             </div>
-            
+
             <div class="form-group">
                 <i class="fas fa-lock icon-left"></i>
                 <input type="password" id="password" required placeholder="Password" minlength="6">
                 <i class="far fa-eye-slash icon-right" id="togglePassword" onclick="togglePass()"></i>
             </div>
-            
+
             <div style="text-align: right;">
-                <span class="ref-toggle" onclick="toggleReferral()">Punya kode referral?</span>
+                <span class="ref-toggle" id="refToggle" onclick="toggleReferral()">Punya kode referral? <i class="fas fa-chevron-down"></i></span>
             </div>
-            
+
             <div class="ref-container" id="refContainer">
                 <div class="form-group" style="margin-bottom: 0;">
                     <input type="text" id="referral" class="input-optional" placeholder="Ketik Kode Referral">
                 </div>
             </div>
 
-            <div class="g-recaptcha" data-sitekey="6Lcsg08tAAAAAJT-7Mgtd5i12CbdsGciFyGxOct7"></div>
+            <div class="recaptcha-wrap">
+                <div class="g-recaptcha" data-sitekey="6Lcsg08tAAAAAJT-7Mgtd5i12CbdsGciFyGxOct7"></div>
+            </div>
 
             <div class="checkbox-group">
                 <input type="checkbox" id="tos" required>
-                <label for="tos">I agree to <a href="#">privacy policy & terms</a></label>
+                <label for="tos">Saya menyetujui <a href="#">kebijakan privasi & ketentuan layanan</a></label>
             </div>
 
             <button type="submit" class="btn-submit" id="btnRegister">
                 <div id="btnContent" style="display: flex; align-items: center; gap: 8px;">Daftar</div>
             </button>
         </form>
-        
+
         <div class="footer-text">
-            Already have an account? <a href="/login">Sign in</a>
+            Sudah punya akun? <a href="/login">Masuk</a>
         </div>
     </div>
 
     <script>
-        // --- DINAMIS LOGO & FAVICON DARI DB ---
+        // ==========================================================
+        // LOGO & FAVICON DINAMIS — pola sama seperti index.html
+        // (cache lokal diterapkan instan sebelum fetch, agar logo
+        // tidak sempat "hilang" saat halaman di-refresh)
+        // ==========================================================
+        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
+        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+
+        function applyUISettings(data) {
+            if (!data) return;
+            const { main_logo, favicon } = data;
+
+            if (favicon) {
+                document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
+            }
+            if (main_logo) {
+                document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
+            }
+        }
+
+        function loadCachedUISettings() {
+            try {
+                const cached = localStorage.getItem(UI_CACHE_KEY);
+                if (cached) applyUISettings(JSON.parse(cached));
+            } catch (e) { /* cache korup, abaikan dan lanjut fetch */ }
+        }
+
         async function fetchUISettings() {
             try {
-                const res = await fetch('/api/admin/ui-settings');
+                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
+                if (!res.ok) return;
                 const json = await res.json();
-                if(json.success && json.data) {
-                    if(json.data.main_logo) document.getElementById('mainLogo').src = json.data.main_logo;
-                    if(json.data.favicon) document.getElementById('dynamicFavicon').href = json.data.favicon;
+                if (json.success && json.data) {
+                    applyUISettings(json.data);
+                    try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
                 }
-            } catch(e) { console.error("Logo default digunakan."); }
+            } catch (e) {
+                // fetch gagal — cache lokal & fallback bawaan tetap tampil
+            }
         }
+
+        // 1) Terapkan cache instan
+        loadCachedUISettings();
 
         // --- LOGIKA PENANGKAP STATUS ---
         document.addEventListener('DOMContentLoaded', () => {
-            fetchUISettings(); // Panggil fungsi logo
-            
+            // 2) Perbarui dari server begitu DOM siap
+            fetchUISettings();
+
             const urlParams = new URLSearchParams(window.location.search);
             const statusUrl = urlParams.get('status');
             const refCode = urlParams.get('ref');
-            
-            if(refCode) {
+
+            if (refCode) {
                 document.getElementById('referral').value = refCode;
-                document.getElementById('refContainer').classList.add('open'); 
+                document.getElementById('refContainer').classList.add('open');
+                document.getElementById('refToggle').classList.add('active');
             }
 
             if (statusUrl === 'success') {
@@ -239,6 +359,7 @@
 
         function toggleReferral() {
             document.getElementById('refContainer').classList.toggle('open');
+            document.getElementById('refToggle').classList.toggle('active');
         }
 
         function showToast(message, type) {
@@ -253,6 +374,9 @@
             } else if (type === 'error') {
                 toast.classList.add('toast-error');
                 toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+            } else {
+                toast.classList.add('toast-info');
+                toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>';
             }
 
             toastMessage.innerHTML = message;
@@ -267,12 +391,12 @@
                 passInput.type = "text";
                 eyeIcon.classList.remove('fa-eye-slash');
                 eyeIcon.classList.add('fa-eye');
-                eyeIcon.style.color = 'var(--primary-blue)';
+                eyeIcon.style.color = 'var(--blue)';
             } else {
                 passInput.type = "password";
                 eyeIcon.classList.remove('fa-eye');
                 eyeIcon.classList.add('fa-eye-slash');
-                eyeIcon.style.color = '#94a3b8';
+                eyeIcon.style.color = '';
             }
         }
 
@@ -294,8 +418,8 @@
             e.preventDefault();
             const btn = document.getElementById('btnRegister');
             const btnContent = document.getElementById('btnContent');
-            
-            if(!document.getElementById('tos').checked) return showToast('Anda harus menyetujui Terms & Conditions.', 'error');
+
+            if (!document.getElementById('tos').checked) return showToast('Anda harus menyetujui Terms & Conditions.', 'error');
             const recaptchaResponse = grecaptcha.getResponse();
             if (recaptchaResponse.length === 0) return showToast('Selesaikan reCAPTCHA.', 'error');
 
@@ -308,7 +432,7 @@
                 password: document.getElementById('password').value,
                 referral_code: document.getElementById('referral').value,
                 clientIp: await fetchClientIp(),
-                recaptcha_token: recaptchaResponse 
+                recaptcha_token: recaptchaResponse
             };
 
             fetch('/api/auth/register', {
@@ -318,22 +442,22 @@
             })
             .then(res => res.json())
             .then(res => {
-                if(res.success) {
+                if (res.success) {
                     showToast('Link verifikasi berhasil dikirim! Periksa Email Anda.', 'success');
                     document.getElementById('registerForm').reset();
-                    grecaptcha.reset(); 
+                    grecaptcha.reset();
                     btn.disabled = false;
                     btnContent.innerHTML = `Daftar`;
                 } else {
                     showToast(res.message || 'Gagal mendaftar.', 'error');
-                    grecaptcha.reset(); 
+                    grecaptcha.reset();
                     btn.disabled = false;
                     btnContent.innerHTML = `Daftar`;
                 }
             })
             .catch(() => {
                 showToast('Terjadi kesalahan koneksi.', 'error');
-                grecaptcha.reset(); 
+                grecaptcha.reset();
                 btn.disabled = false;
                 btnContent.innerHTML = `Daftar`;
             });
