@@ -3368,6 +3368,26 @@ app.post('/api/admin/ui-settings', protectAdmin, async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT: DETAIL SINGLE TRANSAKSI & REDIRECT PAGE
+// ==========================================
+
+// 1. API Endpoint: Mengambil data JSON 1 spesifik transaksi
+app.get('/api/transactions/detail/:trxId', protect, async (req, res) => {
+    try {
+        await connectDB();
+        const trx = await Transaction.findOne({ trxId: req.params.trxId, userId: req.user._id });
+        
+        if (!trx) {
+            return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan atau bukan milik Anda.' });
+        }
+        res.json({ success: true, data: trx });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memuat detail transaksi server.' });
+    }
+});
+
+
 
 
 
@@ -3400,7 +3420,11 @@ app.get('/live', (req, res) => res.sendFile(path.join(__dirname, 'public', 'live
 app.get('/tempmail', (req, res) => res.sendFile(path.join(__dirname, 'public', 'tempmail.html')));
 app.get('/transfer', (req, res) => res.sendFile(path.join(__dirname, 'public', 'transfer.html')));
 app.get('/documentaci2', (req, res) => res.sendFile(path.join(__dirname, 'public', 'documentaci2.html')));
-
+// 2. Page Route: Me-render file HTML halaman detail riwayat
+app.get('/riwayat/:trxId', (req, res) => {
+    // Akan me-render file bernama riwayat_detail.html yang ada di folder public
+    res.sendFile(path.join(__dirname, 'public', 'riwayat_detail.html'));
+});
 
 //===================\\
 
