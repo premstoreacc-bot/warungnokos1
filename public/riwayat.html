@@ -338,8 +338,7 @@
                 
                 // MENGAMBIL DATA LANGSUNG DARI DATABASE SESUAI SCHEMA BARU
                 const appImg = trx.appLogo || getAppLogoFallback(appName);
-                const countryName = trx.countryName || 'Luar Negeri';
-                const countryEmoji = trx.countryEmoji || '🌐';
+                
                 
                 // Format ID Trx (# di awal)
                 let displayId = trx.trxId.replace('WN', '#');
@@ -357,9 +356,6 @@
                             </div>
                             <div class="bottom-line">
                                 <span class="country-info">
-                                    <span class="flag-emoji">${countryEmoji}</span>
-                                    <span>${countryName}</span>
-                                </span>
                                 <span class="phone-num">${displayPhone}</span>
                             </div>
                         </div>
