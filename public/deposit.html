@@ -92,8 +92,8 @@
         @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
         
         .deposit-card { background: var(--card-solid); border: 3px solid var(--text-main); border-radius: 24px; padding: 35px 30px; box-shadow: 8px 8px 0px var(--text-main); margin-bottom: 25px; transition: var(--transition); text-align: left; }
-        .card-title { font-size: 1.6rem; font-weight: 900; color: var(--text-main); margin-bottom: 5px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: -0.5px;}
-        .card-subtitle { font-size: 1rem; color: var(--text-muted); margin-bottom: 25px; line-height: 1.5; font-weight: 600; }
+        .card-title { font-size: 1.5rem; font-weight: 900; color: var(--text-main); margin-bottom: 5px; display: flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: -0.5px;}
+        .card-subtitle { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 25px; line-height: 1.5; font-weight: 600; }
 
         /* Preset Nominal Brutal */
         .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 30px; }
@@ -146,6 +146,41 @@
         .rec-detail-box .row span { color: var(--text-muted); font-weight: 700; }
         .rec-detail-box .row strong { font-weight: 900; text-align: right; }
 
+        /* --- TAMPILAN RIWAYAT DEPOSIT (BARU) --- */
+        .hist-item { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 2px dashed var(--border-color); }
+        .hist-item:last-child { border-bottom: none; padding-bottom: 0;}
+        .hist-item:first-child { padding-top: 0;}
+        
+        .hist-left { display: flex; align-items: center; gap: 15px; }
+        .hist-icon { width: 45px; height: 45px; background: var(--bg-color); border: 2px solid var(--text-main); border-radius: 14px; display: flex; justify-content: center; align-items: center; color: var(--text-main); font-size: 1.2rem; box-shadow: 2px 2px 0px var(--text-main); flex-shrink: 0;}
+        .hist-info h4 { font-size: 1rem; font-weight: 900; color: var(--text-main); margin-bottom: 4px; letter-spacing: -0.2px;}
+        .hist-info p { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+        
+        .hist-right { text-align: right; }
+        .hist-amount { font-size: 1.1rem; font-weight: 900; color: var(--text-main); margin-bottom: 6px; }
+        
+        .badge { padding: 4px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid transparent;}
+        .badge.success { background: rgba(16, 185, 129, 0.1); color: var(--success-color); border-color: var(--success-color);}
+        .badge.pending { background: rgba(245, 158, 11, 0.1); color: var(--warning-color); border-color: var(--warning-color);}
+        .badge.cancel { background: rgba(239, 68, 68, 0.1); color: var(--error-color); border-color: var(--error-color);}
+
+        /* Pagination Riwayat */
+        .pagination { display: flex; justify-content: center; gap: 8px; margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--border-color); }
+        .page-btn { background: var(--card-solid); border: 2px solid var(--text-main); width: 38px; height: 38px; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 1rem; cursor: pointer; transition: var(--transition); color: var(--text-main); box-shadow: 2px 2px 0px var(--text-main); }
+        .page-btn:hover { background: var(--bg-color); transform: translate(-2px,-2px); box-shadow: 4px 4px 0px var(--text-main); }
+        .page-btn.active { background: var(--primary-blue); color: white; box-shadow: 2px 2px 0px var(--primary-dark) inset; transform: translate(1px,1px); }
+
+        /* --- CARA PEMBAYARAN (BARU) --- */
+        .guide-box { background: var(--primary-light); border: 3px solid var(--primary-blue); border-radius: 20px; padding: 25px; margin-bottom: 25px; text-align: left; box-shadow: 6px 6px 0px rgba(59, 130, 246, 0.2); }
+        .guide-box h3 { font-size: 1.2rem; font-weight: 900; color: var(--primary-dark); margin-bottom: 5px; display: flex; align-items: center; gap: 8px; text-transform: uppercase;}
+        .guide-box p { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); margin-bottom: 15px; }
+        
+        .instruction-list { list-style: none; padding: 0; }
+        .instruction-list li { position: relative; padding-left: 35px; margin-bottom: 15px; font-size: 0.95rem; font-weight: 600; color: var(--text-main); line-height: 1.5; }
+        .instruction-list li:last-child { margin-bottom: 0;}
+        .instruction-list li::before { content: counter(inst); counter-increment: inst; position: absolute; left: 0; top: 0; width: 24px; height: 24px; background: var(--primary-blue); color: white; border: 2px solid var(--primary-dark); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 0.8rem; font-weight: 900; box-shadow: 2px 2px 0px rgba(59, 130, 246, 0.4);}
+        .instruction-list { counter-reset: inst; }
+
         /* --- MODAL KONFIRMASI CANCEL & ZOOM QR --- */
         .modal { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); padding: 20px;}
         .modal.active { opacity: 1; visibility: visible; }
@@ -181,12 +216,9 @@
         
         /* --- 🚀 FULL OVERLAY MAINTENANCE KACA 🚀 --- */
         #mtOverlay {
-            position: fixed; 
-            top: 0; left: 0; width: 100%; height: 100vh;
-            background: rgba(248, 250, 252, 0.85); 
-            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            z-index: 9999;
-            display: flex; justify-content: center; align-items: center;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: rgba(248, 250, 252, 0.85); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            z-index: 9999; display: flex; justify-content: center; align-items: center;
             opacity: 0; visibility: hidden; transition: all 0.5s ease;
         }
         .dark-mode #mtOverlay { background: rgba(15, 23, 42, 0.85); }
@@ -200,14 +232,7 @@
         }
         #mtOverlay.active .mt-card { transform: translateY(0); }
         
-        .mt-img-wrap {
-            width: 100px; height: 100px; margin: 0 auto 25px; border-radius: 24px;
-            background: var(--primary-blue); color: white;
-            display: flex; justify-content: center; align-items: center;
-            box-shadow: 5px 5px 0px var(--text-main); border: 3px solid var(--text-main);
-            font-size: 3rem;
-        }
-
+        .mt-img-wrap { width: 100px; height: 100px; margin: 0 auto 25px; border-radius: 24px; background: var(--primary-blue); color: white; display: flex; justify-content: center; align-items: center; box-shadow: 5px 5px 0px var(--text-main); border: 3px solid var(--text-main); font-size: 3rem; }
         .mt-title { font-weight: 900; font-size: 1.8rem; color: var(--text-main); margin-bottom: 15px; letter-spacing: -0.5px; text-transform: uppercase;}
         .mt-desc { font-size: 1rem; color: var(--text-muted); font-weight: 700; line-height: 1.6; margin-bottom: 30px; }
 
@@ -300,6 +325,7 @@
 
     <main class="container">
         
+        <!-- CARD DEPOSIT UTAMA -->
         <div class="deposit-card" id="depositFormContainer">
             <div class="card-title"><i class="fas fa-wallet" style="color: var(--primary-blue);"></i> TOP UP SALDO</div>
             <div class="card-subtitle">Deposit via QRIS instan otomatis masuk 24 Jam.</div>
@@ -327,6 +353,7 @@
             </button>
         </div>
 
+        <!-- CARD MENUNGGU PEMBAYARAN -->
         <div class="deposit-card" id="qrisResult">
             <div class="card-title" style="color:var(--primary-blue); justify-content: center; text-align:center;" id="waitTitle"><i class="fas fa-qrcode"></i> MENUNGGU PEMBAYARAN</div>
             <p style="color:var(--text-muted); font-size:1rem; margin-top:5px; font-weight: 700; text-align: center;">Scan QRIS di bawah menggunakan M-Banking atau E-Wallet.</p>
@@ -352,6 +379,7 @@
             <button class="btn-danger" onclick="openCancelModal()"><i class="fas fa-times"></i> Batalkan Deposit</button>
         </div>
 
+        <!-- CARD DEPOSIT BERHASIL/BATAL -->
         <div class="deposit-card" id="receiptResult" style="text-align: center;">
             <div class="receipt-icon" id="recIcon">🎉</div>
             <div class="card-title" id="recTitle" style="color:white; justify-content: center;">DEPOSIT BERHASIL!</div>
@@ -371,8 +399,38 @@
             <button class="btn-submit" onclick="resetForm()" style="background:var(--card-solid); color:var(--text-main);"><i class="fas fa-plus-circle"></i> Buat Deposit Baru</button>
         </div>
 
+        <!-- NEW: CARD CARA DEPOSIT -->
+        <div class="guide-box">
+            <h3><i class="fas fa-info-circle"></i> CARA PEMBAYARAN VIA QRIS</h3>
+            <p>Jika sudah membuat tagihan, mohon tunggu proses dan jangan membatalkan topup.</p>
+            <ul class="instruction-list">
+                <li>Buka aplikasi e-wallet atau mobile banking yang mendukung QRIS (seperti LinkAja, DANA, OVO, GoPay, ShopeePay, BCA Mobile, Livin Mandiri, dll).</li>
+                <li>Pilih menu <b>Scan QR</b> di aplikasi Anda.</li>
+                <li>Arahkan kamera ke kode QRIS yang muncul pada halaman pembayaran ini, atau unggah gambar QRIS jika Anda sudah menyimpannya.</li>
+                <li>Periksa <b>Nominal Pembayaran</b> yang tertera (Pastikan sama persis hingga 3 digit terakhir).</li>
+                <li>Konfirmasi dan lanjutkan pembayaran.</li>
+                <li>Masukkan PIN / verifikasi sesuai aplikasi yang digunakan.</li>
+                <li>Transaksi akan diproses otomatis setelah pembayaran berhasil.</li>
+            </ul>
+        </div>
+
+        <!-- NEW: CARD RIWAYAT DEPOSIT -->
+        <div class="deposit-card">
+            <div class="card-title" style="font-size: 1.25rem;"><i class="fas fa-history"></i> RIWAYAT DEPOSIT</div>
+            <div class="card-subtitle" style="margin-bottom: 15px;">Daftar 10 riwayat pengisian saldo terakhir Anda.</div>
+            
+            <div id="historyList">
+                <div style="text-align:center; padding:30px; color:var(--text-muted);"><i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i><br><br>Memuat riwayat...</div>
+            </div>
+
+            <div class="pagination" id="paginationControls">
+                <!-- Pagination di-render via JS -->
+            </div>
+        </div>
+
     </main>
 
+    <!-- MODAL CANCEL -->
     <div class="modal" id="cancelModal">
         <div class="modal-content">
             <div class="modal-icon">⚠️</div>
@@ -385,6 +443,7 @@
         </div>
     </div>
 
+    <!-- MODAL ZOOM QR -->
     <div class="modal" id="qrModal" onclick="closeQrModal()">
         <div class="modal-content" style="background: transparent; border: none; box-shadow: none;" onclick="event.stopPropagation()">
             <img id="qrImageZoom" class="modal-qr-img" src="" alt="Zoom QR">
@@ -395,6 +454,7 @@
         </div>
     </div>
 
+    <!-- POPUP REALTIME -->
     <div class="popup-bottom" id="popupContainer"></div>
 
     <script>
@@ -406,6 +466,11 @@
 
         let currentAmount = 0;
         let pollingInterval = null;
+        
+        // --- VARIABLES FOR HISTORY ---
+        let allDepositHistory = [];
+        let currentHistoryPage = 1;
+        const historyItemsPerPage = 10;
 
         document.addEventListener("DOMContentLoaded", () => {
             fetchBalance();
@@ -413,6 +478,7 @@
             checkMaintenanceStatus(); 
             setInterval(checkMaintenanceStatus, 5000); 
             startRealtimePopups();
+            loadDepositHistory(); // Panggil fungsi riwayat baru
         });
 
         function toggleSidebar() { 
@@ -444,6 +510,92 @@
                     document.getElementById('userBalance').innerHTML = `<i class="fas fa-wallet"></i> Rp ${data.data.balance.toLocaleString('id-ID')}`;
                 }
             } catch (err) {}
+        }
+
+        // --- NEW: FUNGSI RIWAYAT DEPOSIT ---
+        async function loadDepositHistory() {
+            try {
+                const res = await fetch('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
+                const json = await res.json();
+                if (json.success) {
+                    // Filter hanya transaksi dengan tipe deposit
+                    allDepositHistory = json.data.filter(t => t.type === 'deposit');
+                    renderDepositHistory();
+                }
+            } catch (err) {
+                document.getElementById('historyList').innerHTML = '<div style="text-align:center; padding:30px; color:var(--error-color); font-weight:700;"><i class="fas fa-wifi"></i> Gagal memuat riwayat.</div>';
+            }
+        }
+
+        function renderDepositHistory() {
+            const listEl = document.getElementById('historyList');
+            if (allDepositHistory.length === 0) {
+                listEl.innerHTML = '<div style="text-align:center; padding:30px; color:var(--text-muted); font-weight:700;"><i class="fas fa-inbox" style="font-size:2.5rem; margin-bottom:10px; display:block;"></i> Belum ada riwayat deposit.</div>';
+                document.getElementById('paginationControls').innerHTML = '';
+                return;
+            }
+
+            const startIndex = (currentHistoryPage - 1) * historyItemsPerPage;
+            const endIndex = startIndex + historyItemsPerPage;
+            const paginatedData = allDepositHistory.slice(startIndex, endIndex);
+
+            let html = '';
+            paginatedData.forEach(trx => {
+                const dateObj = new Date(trx.createdAt);
+                const dateStr = `${String(dateObj.getDate()).padStart(2,'0')}/${String(dateObj.getMonth()+1).padStart(2,'0')}/${dateObj.getFullYear()} ${String(dateObj.getHours()).padStart(2,'0')}:${String(dateObj.getMinutes()).padStart(2,'0')}`;
+                
+                let badgeClass = 'pending';
+                let badgeText = 'PENDING';
+                if (trx.status === 'success' || trx.status === 'completed') { badgeClass = 'success'; badgeText = 'BERHASIL'; }
+                else if (trx.status === 'cancel' || trx.status === 'canceled') { badgeClass = 'cancel'; badgeText = 'BATAL'; }
+
+                // Hitung total dengan fee
+                const totalDisplay = trx.total || (trx.amount + (trx.fee || 0));
+
+                html += `
+                    <div class="hist-item">
+                        <div class="hist-left">
+                            <div class="hist-icon"><i class="fas fa-wallet"></i></div>
+                            <div class="hist-info">
+                                <h4>Isi Saldo QRIS</h4>
+                                <p>${dateStr}</p>
+                            </div>
+                        </div>
+                        <div class="hist-right">
+                            <div class="hist-amount">Rp ${totalDisplay.toLocaleString('id-ID')}</div>
+                            <div class="badge ${badgeClass}">${badgeText}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            listEl.innerHTML = html;
+            renderPagination();
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(allDepositHistory.length / historyItemsPerPage);
+            const container = document.getElementById('paginationControls');
+            
+            if (totalPages <= 1) { 
+                container.innerHTML = ''; 
+                return; 
+            }
+
+            let html = '';
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === currentHistoryPage) {
+                    html += `<button class="page-btn active">${i}</button>`;
+                } else {
+                    html += `<button class="page-btn" onclick="changeHistoryPage(${i})">${i}</button>`;
+                }
+            }
+            container.innerHTML = html;
+        }
+
+        function changeHistoryPage(page) {
+            currentHistoryPage = page;
+            renderDepositHistory();
         }
 
         // --- FORM INPUT ---
@@ -499,6 +651,7 @@
                     
                     showToast("QRIS Berhasil Dibuat", "success");
                     displayQrisPage(depositData);
+                    loadDepositHistory(); // Segarkan riwayat saat deposit baru dibuat
                 } else {
                     showToast(result.message || "Gagal membuat deposit", "error");
                     btn.disabled = false; btn.innerHTML = `<i class="fas fa-qrcode"></i> <span id="btnText">COBA LAGI</span>`;
@@ -576,6 +729,8 @@
                 document.getElementById('recReceived').style.color = 'var(--error-color)';
                 document.getElementById('recReceived').innerText = 'Rp 0';
             }
+
+            loadDepositHistory(); // Segarkan riwayat saat deposit selesai/batal
         }
 
         // --- BUTTON UTILS ---
