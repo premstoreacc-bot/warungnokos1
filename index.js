@@ -125,13 +125,15 @@ const userSchema = new mongoose.Schema({
 });
 const User = mongoose.models.User || mongoose.model('User', userSchema);
 
+// ==========================================
+// 2. DATABASE SCHEMAS
+// ==========================================
 const transactionSchema = new mongoose.Schema({
     userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     trxId: { type: String, unique: true },
     rumahOtpId: { type: String },
     provider: { type: String, default: 'rumahotp' },
-    // MENJADI SEPERTI INI:
-type: { type: String, enum: ['deposit', 'order_otp', 'referral_bonus', 'transfer_out', 'transfer_in'] },
+    type: { type: String, enum: ['deposit', 'order_otp', 'referral_bonus', 'transfer_out', 'transfer_in', 'order_otp_jasaotp'] },
     serviceName: String,
     phoneNumber: String,
     amount: Number,
@@ -140,9 +142,16 @@ type: { type: String, enum: ['deposit', 'order_otp', 'referral_bonus', 'transfer
     status: { type: String, default: 'pending' },
     otp_code: { type: String, default: '-' },
     server: { type: String, default: '2' },
+    
+    // 👇 TAMBAHAN BARU UNTUK UI RIWAYAT YANG LEBIH RAPI 👇
+    countryName: { type: String, default: 'Indonesia' }, // Menyimpan nama negara
+    countryEmoji: { type: String, default: '🇮🇩' },     // Menyimpan bendera negara
+    appLogo: { type: String, default: '' },              // Menyimpan link gambar aplikasi
+    
     createdAt: { type: Date, default: Date.now }
 });
 const Transaction = mongoose.models.Transaction || mongoose.model('Transaction', transactionSchema);
+
 
 
 // ==========================================
@@ -3064,17 +3073,15 @@ app.get('/api/smscode/products', protect, async (req, res) => {
 
 // 3. ORDER OTP (SMSCODE) - FIX LOGIKA PENGECEKAN HARGA
 app.post('/api/smscode/order', protect, async (req, res) => {
-    // 🔥 PERBAIKAN: Sekarang kita menerima app_id dan country_id dari frontend
-    const { product_id, app_id, country_id, service_name } = req.body; 
+    // 🔥 PERBAIKAN: Tangkap data nama negara, emoji, dan logo aplikasi dari Frontend
+    const { product_id, app_id, country_id, service_name, country_name, country_emoji, app_logo } = req.body; 
     
     try {
         const user = await User.findById(req.user._id);
 
-        // 🔥 PERBAIKAN: Gunakan app_id dan country_id yang benar untuk mengecek harga modal
         const checkUrl = `https://api.smscode.gg/v1/catalog/products?platform_id=${app_id}&country_id=${country_id}`;
         const prodRes = await axios.get(checkUrl, { headers: getSmscodeHeader() });
         
-        // Cari produk yang ID-nya cocok dengan yang dipilih user
         const targetProduct = prodRes.data?.data?.find(p => p.id == product_id);
 
         if (!targetProduct) {
@@ -3109,6 +3116,7 @@ app.post('/api/smscode/order', protect, async (req, res) => {
             const orderData = d.data.orders[0];
             const customTrxId = await getNextTrxId();
 
+            // 🔥 PERBAIKAN: Masukkan data negara & logo ke Database
             const newOrder = await Transaction.create({
                 userId: user._id, 
                 trxId: customTrxId, 
@@ -3120,7 +3128,10 @@ app.post('/api/smscode/order', protect, async (req, res) => {
                 amount: finalPrice, 
                 total: finalPrice,
                 fee: keuntunganAdmin > 0 ? keuntunganAdmin : 0, 
-                status: 'waiting'
+                status: 'waiting',
+                countryName: country_name || 'Luar Negeri', // <--- SIMPAN KE DB
+                countryEmoji: country_emoji || '🌐',        // <--- SIMPAN KE DB
+                appLogo: app_logo || ''                     // <--- SIMPAN KE DB
             });
 
             res.json({ 
@@ -3142,6 +3153,7 @@ app.post('/api/smscode/order', protect, async (req, res) => {
         res.status(500).json({ success: false, message: 'Gangguan server backend' }); 
     }
 });
+
 
 
 // =========================================================
