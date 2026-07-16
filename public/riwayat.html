@@ -336,7 +336,10 @@
 
                 const appName = trx.serviceName || 'Application';
                 
-                
+                // MENGAMBIL DATA LANGSUNG DARI DATABASE SESUAI SCHEMA BARU
+                const appImg = trx.appLogo || getAppLogoFallback(appName);
+                const countryName = trx.countryName || 'Luar Negeri';
+                const countryEmoji = trx.countryEmoji || '🌐';
                 
                 // Format ID Trx (# di awal)
                 let displayId = trx.trxId.replace('WN', '#');
