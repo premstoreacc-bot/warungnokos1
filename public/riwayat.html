@@ -296,7 +296,7 @@
 
         // --- RENDERING ---
         function getAppLogoFallback(serviceName) {
-            if(!serviceName) return 'https://uploader.june.biz.id/2ca92d.jpg'; 
+            if(!serviceName) return 'https://files.catbox.moe/m0us0w.png'; 
             const nameLower = serviceName.toLowerCase();
             for (let key in apiServiceLogos) {
                 if (nameLower.includes(key)) return apiServiceLogos[key];
@@ -305,7 +305,7 @@
             if (nameLower.includes('telegram')) return 'https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg';
             if (nameLower.includes('instagram')) return 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg';
             if (nameLower.includes('facebook')) return 'https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png';
-            return 'https://uploader.june.biz.id/2ca92d.jpg'; 
+            return 'https://files.catbox.moe/m0us0w.png'; 
         }
 
         // REDIRECT KE DETAIL PAGE
