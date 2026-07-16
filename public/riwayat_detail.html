@@ -12,9 +12,9 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
-        //* ==========================================================
+        /* ==========================================================
            PALET IDENTIK RIWAYAT.HTML / DEPOSIT.HTML: hitam / merah / biru saja.
-        ========================================================== *//
+        ========================================================== */
         :root {
             --black: #0a0a0c;
             --bg: #121216;
@@ -32,6 +32,7 @@
             --blue: #2054e8;
             --blue-2: #4d79ff;
             --blue-dim: #12308c;
+            --amber: #ffb020;
 
             --line: rgba(245, 245, 247, 0.08);
             --line-strong: rgba(245, 245, 247, 0.14);
@@ -67,7 +68,7 @@
         body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 50px; overflow-x: hidden; line-height: 1.6; }
         a { text-decoration: none; color: inherit; }
         h1, h2, h3 { font-family: var(--font-display); }
-        button { outline: none; border: none; font-family: inherit; background: none; }
+        button { outline: none; border: none; font-family: inherit; background: none; cursor: pointer; }
         ::selection { background: var(--red); color: white; }
 
         ::-webkit-scrollbar { width: 8px; }
@@ -87,14 +88,14 @@
             padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000;
         }
 
-        .header-left { display: flex; align-items: center; gap: 12px; }
-        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; }
+        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
 
-        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
-        .header-title i { color: var(--red-2); font-size: 0.95rem; }
+        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-title i { color: var(--red-2); font-size: 0.95rem; flex-shrink: 0; }
 
-        .header-right { display: flex; align-items: center; gap: 10px; position: relative; }
+        .header-right { display: flex; align-items: center; gap: 10px; position: relative; flex-shrink: 0; }
 
         .balance-badge { background: var(--panel); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; box-shadow: var(--shadow-sm); font-family: var(--font-mono); }
         .balance-badge i { color: var(--blue-2); font-size: 0.85rem; }
@@ -129,7 +130,7 @@
 
         .sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
 
-        /* ===================== DROPDOWN PROFIL (identik deposit.html) ===================== */
+        /* ===================== DROPDOWN PROFIL (identik deposit.html / riwayat.html) ===================== */
         .profile-dropdown {
             position: absolute; top: 50px; right: 0; width: 270px;
             background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
@@ -176,82 +177,95 @@
         .anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
         @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
 
+        .breadcrumb { display: inline-flex; align-items: center; gap: 7px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; transition: var(--ease-fast); }
+        .breadcrumb i { font-size: 0.75rem; transition: var(--ease-fast); }
+        .breadcrumb:hover { color: var(--red-2); }
+        .breadcrumb:hover i { transform: translateX(-3px); }
+
+        /* ===================== ORDER HEAD ===================== */
+        .order-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+        .order-title { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; font-family: var(--font-display); display: flex; align-items: baseline; gap: 8px; }
+        .order-title span { font-family: var(--font-mono); background: linear-gradient(135deg, var(--red-2), var(--blue-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .badge-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .live-badge { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: 0.5px; }
+        .live-badge .dot { width: 6px; height: 6px; background: var(--amber); border-radius: 50%; animation: pulse 1.4s infinite; box-shadow: 0 0 0 0 rgba(255,176,32,0.5); }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,176,32,0.45); } 70% { box-shadow: 0 0 0 6px rgba(255,176,32,0); } 100% { box-shadow: 0 0 0 0 rgba(255,176,32,0); } }
+
+        .status-badge { padding: 6px 14px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid transparent; }
+        .badge-success { background: rgba(32,84,232,0.14); color: var(--blue-2); border-color: rgba(32,84,232,0.25); }
+        .badge-active { background: rgba(225,39,46,0.1); color: var(--amber); border-color: rgba(255,176,32,0.22); }
+        .badge-canceled { background: rgba(225,39,46,0.14); color: var(--red-2); border-color: rgba(225,39,46,0.28); }
+
+        .timer-text { font-family: var(--font-mono); font-size: 0.85rem; color: var(--amber); font-weight: 700; transition: var(--ease-fast); }
+        .timer-text.expired { color: var(--red-2); }
+
+        /* ===================== CARD (identik riwayat.html) ===================== */
         .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); margin-bottom: 18px; transition: var(--ease-fast); }
         .card:hover { border-color: var(--line-strong); }
 
-        /* ===================== BREADCRUMB ===================== */
-        .breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; margin-bottom: 16px; transition: var(--ease-fast); }
-        .breadcrumb:hover { color: var(--red-2); transform: translateX(-2px); }
+        .card-title { font-size: 1.02rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; letter-spacing: -0.2px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
+        .card-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px; font-weight: 500; }
 
-        /* ===================== PAGE HEADER ===================== */
-        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
-        .page-title { font-size: 1.4rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: -0.4px; font-family: var(--font-display); }
-        .page-title span { background: linear-gradient(135deg, var(--red-2), var(--blue-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-        .header-badges { display: flex; align-items: center; gap: 10px; }
-        .live-badge { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: var(--blue-2); text-transform: uppercase; letter-spacing: 0.5px; }
-        .live-badge .dot { width: 6px; height: 6px; background: var(--blue-2); border-radius: 50%; animation: pulse 1.5s infinite; }
-        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-
-        .badge { padding: 5px 13px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; }
-        .badge.success { background: rgba(32,84,232,0.14); color: var(--blue-2); }
-        .badge.pending { background: rgba(225,39,46,0.1); color: #ffb020; }
-        .badge.expired { background: rgba(225,39,46,0.14); color: var(--red-2); }
-
-        .timer-text { font-family: var(--font-mono); font-size: 0.85rem; color: #ffb020; font-weight: 700; background: rgba(255,176,32,0.1); padding: 5px 12px; border-radius: var(--radius-full); }
-
-        /* ===================== CARD 1: APP HEADER ===================== */
-        .app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); gap: 10px; }
-        .app-info { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.05rem; color: var(--text-main); font-family: var(--font-display); min-width: 0; }
-        .app-info img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; background: var(--panel-3); }
+        /* Card 1: App + Phone + OTP */
+        .app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--line); gap: 10px; flex-wrap: wrap; }
+        .app-info { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.02rem; color: var(--text-main); font-family: var(--font-display); min-width: 0; }
+        .app-icon-lg { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); background: var(--panel-3); flex-shrink: 0; box-shadow: var(--shadow-sm); }
         .app-info span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .dr-id-tag { font-family: var(--font-mono); color: var(--text-dim); font-size: 0.78rem; flex-shrink: 0; }
 
-        /* ===================== DATA GROUPS ===================== */
+        .country-badge { display: flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); background: var(--panel-2); border: 1px solid var(--line); padding: 6px 12px; border-radius: var(--radius-full); flex-shrink: 0; }
+
         .data-group { margin-bottom: 22px; }
-        .data-label { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 9px; }
+        .data-label { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: flex; align-items: center; gap: 7px; }
+        .data-label i { color: var(--blue-2); font-size: 0.75rem; }
 
-        .copy-wrapper { display: flex; align-items: center; justify-content: space-between; gap: 15px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px; transition: var(--ease-fast); }
-        .copy-wrapper:hover { border-color: var(--line-strong); }
-        .data-value { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.5px; word-break: break-all; }
-        .data-value.otp-text { color: var(--blue-2); }
-        .data-value.otp-waiting { font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; color: var(--text-muted); font-style: italic; letter-spacing: 0; display: flex; align-items: center; gap: 9px; }
-        .data-value.otp-waiting .wait-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffb020; animation: pulse 1.2s infinite; flex-shrink: 0; }
+        .copy-wrapper { display: flex; align-items: center; gap: 14px; }
+        .data-value { font-family: var(--font-mono); font-size: 1.55rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.5px; word-break: break-all; }
+        .data-value.otp-text { background: linear-gradient(135deg, var(--red-2), var(--blue-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .data-value.otp-waiting { font-family: var(--font-body); font-size: 1rem; font-weight: 600; color: var(--text-dim); font-style: italic; letter-spacing: 0; display: flex; align-items: center; gap: 8px; }
+        .data-value.otp-waiting::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); animation: pulse 1.4s infinite; flex-shrink: 0; }
+        .data-value.otp-empty { color: var(--text-dim); font-size: 1.3rem; }
 
-        .btn-copy { background: var(--panel-3); border: 1px solid var(--line); color: var(--text-muted); width: 34px; height: 34px; border-radius: var(--radius-sm); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: var(--ease-fast); flex-shrink: 0; }
-        .btn-copy:hover { background: var(--blue); border-color: var(--blue); color: white; transform: translateY(-1px); }
+        .btn-copy { background: var(--panel-2); border: 1px solid var(--line); color: var(--text-muted); width: 34px; height: 34px; border-radius: var(--radius-sm); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: var(--ease-fast); flex-shrink: 0; }
+        .btn-copy:hover { background: var(--panel-3); border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
+        .btn-copy:active { transform: translateY(0) scale(0.94); }
 
-        .full-msg-box { background: rgba(32,84,232,0.06); border: 1px dashed rgba(32,84,232,0.3); border-radius: var(--radius-md); padding: 16px; font-family: var(--font-mono); font-size: 0.82rem; color: var(--blue-2); margin-top: -6px; margin-bottom: 22px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
+        .full-msg-box { background: rgba(32,84,232,0.06); border: 1px dashed rgba(32,84,232,0.3); border-radius: var(--radius-md); padding: 14px 16px; font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-main); margin-top: -4px; margin-bottom: 22px; line-height: 1.6; white-space: pre-wrap; word-break: break-all; }
 
-        /* ===================== CARD 2: DETAILS GRID ===================== */
-        .card-title-sm { font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 18px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
-        .card-title-sm i { color: var(--blue-2); }
+        .cancel-wrap { border-top: 1px solid var(--line); padding-top: 18px; }
+        .btn-cancel-order { width: 100%; background: rgba(225,39,46,0.08); border: 1px solid rgba(225,39,46,0.25); color: var(--red-2); font-weight: 700; font-size: 0.85rem; padding: 12px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; transition: var(--ease-fast); letter-spacing: 0.2px; }
+        .btn-cancel-order:hover:not(:disabled) { background: var(--red); border-color: var(--red); color: white; transform: translateY(-1px); box-shadow: var(--shadow-red); }
+        .btn-cancel-order:active:not(:disabled) { transform: translateY(0); }
+        .btn-cancel-order:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        /* Card 2: Detail Grid */
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
         .detail-item { display: flex; flex-direction: column; gap: 6px; }
-        .detail-item .lbl { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
-        .detail-item .val { font-size: 0.92rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-        .val-price { color: var(--blue-2) !important; font-weight: 700 !important; font-family: var(--font-mono); }
+        .detail-item .lbl { font-size: 0.7rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; }
+        .detail-item .val { font-size: 0.9rem; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); }
+        .val-price { color: var(--blue-2) !important; font-weight: 700 !important; }
 
-        /* ===================== CARD 3: MESSAGES ===================== */
-        .badge-count { background: rgba(32,84,232,0.14); color: var(--blue-2); padding: 2px 9px; border-radius: 50px; font-size: 0.72rem; font-weight: 700; }
+        /* Card 3: Messages */
+        .badge-count { background: rgba(32,84,232,0.14); color: var(--blue-2); padding: 2px 9px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; }
 
-        .msg-log-item { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px; transition: var(--ease-fast); }
-        .msg-log-item:hover { border-color: var(--line-strong); }
-        .msg-meta { display: flex; gap: 10px; font-size: 0.78rem; color: var(--text-dim); margin-bottom: 13px; font-family: var(--font-mono); }
-        .msg-text { font-size: 0.86rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; font-family: var(--font-mono); white-space: pre-wrap; word-break: break-all; }
-        .msg-otp-hilight { display: flex; align-items: center; gap: 13px; font-size: 0.86rem; font-weight: 700; color: var(--text-main); }
-        .msg-otp-hilight span.otp-code-inline { color: var(--blue-2); font-family: var(--font-mono); font-size: 1rem; }
+        .msg-log-item { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px; }
+        .msg-meta { display: flex; gap: 8px; font-size: 0.76rem; color: var(--text-dim); margin-bottom: 13px; font-family: var(--font-mono); }
+        .msg-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 14px; font-family: var(--font-mono); white-space: pre-wrap; word-break: break-all; }
+        .msg-otp-hilight { display: flex; align-items: center; gap: 13px; font-size: 0.85rem; font-weight: 700; color: var(--text-main); }
+        .msg-otp-hilight span { color: var(--blue-2); font-family: var(--font-mono); font-size: 1.02rem; }
 
-        /* ===================== LOADER ===================== */
-        .loader-wrap { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+        /* ===================== LOADER / NOT FOUND ===================== */
+        .loader-wrap { text-align: center; padding: 90px 20px; color: var(--text-muted); }
         .loader-ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--line-strong); border-top-color: var(--red); border-right-color: var(--blue); animation: qrSpin 0.9s linear infinite; margin: 0 auto 14px; }
         @keyframes qrSpin { to { transform: rotate(360deg); } }
 
-        .not-found-wrap { text-align: center; padding: 70px 20px; color: var(--text-muted); }
-        .not-found-wrap i { font-size: 2.4rem; margin-bottom: 14px; display: block; color: var(--text-dim); }
-        .not-found-wrap h3 { font-weight: 700; color: var(--text-main); margin-bottom: 6px; font-family: var(--font-display); font-size: 1.1rem; }
-        .not-found-wrap a { color: var(--red-2); font-weight: 600; display: inline-block; margin-top: 10px; }
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); font-weight: 600; }
+        .empty-state i { font-size: 2.4rem; margin-bottom: 12px; display: block; color: var(--text-dim); }
+        .empty-state h3 { font-weight: 700; color: var(--text-main); margin-bottom: 5px; font-family: var(--font-display); font-size: 1.05rem; }
+        .empty-state p { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; margin-bottom: 16px; }
+        .empty-state a { display: inline-flex; align-items: center; gap: 8px; color: var(--red-2); font-weight: 700; font-size: 0.85rem; }
+        .empty-state a:hover { color: var(--blue-2); }
 
         .hidden { display: none !important; }
 
@@ -268,13 +282,14 @@
         @media (max-width: 768px) {
             header { padding: 0 16px; }
             .container { padding: 0 14px; }
-            .card { padding: 20px 16px; }
+            .card { padding: 20px 17px; }
             .profile-dropdown { width: calc(100vw - 32px); right: -6px; }
             .balance-badge span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-            .page-title { font-size: 1.2rem; }
+            .header-title span.htxt { display: none; }
+            .order-title { font-size: 1.25rem; }
+            .data-value { font-size: 1.25rem; }
             .detail-grid { grid-template-columns: 1fr; gap: 16px; }
-            .data-value { font-size: 1.15rem; }
-            .app-info span { max-width: 140px; }
+            .app-header { flex-direction: column; align-items: flex-start; }
         }
     </style>
 </head>
@@ -288,14 +303,14 @@
     <header>
         <div class="header-left">
             <button class="menu-btn" onclick="toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
-            <div class="header-title"><i class="fas fa-receipt"></i> Detail Pesanan</div>
+            <div class="header-title"><i class="fas fa-receipt"></i> <span class="htxt">Detail Pesanan</span></div>
         </div>
         <div class="header-right">
             <div class="balance-badge" id="userBalance"><i class="fas fa-coins"></i> <span>Rp --</span></div>
 
             <button class="icon-btn" onclick="toggleProfileDropdown(event)" id="btnProfile" aria-label="Menu profil"></button>
 
-            <!-- Dropdown profil — identik fungsi & tampilan deposit.html -->
+            <!-- Dropdown profil — identik fungsi & tampilan deposit.html / riwayat.html -->
             <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
                 <div class="pd-header">
                     <button class="pd-close" onclick="closeProfileDropdown()"><i class="fas fa-times"></i></button>
@@ -350,15 +365,15 @@
 
     <main class="container">
 
-        <a href="/riwayat" class="breadcrumb anim-card"><i class="fas fa-chevron-left"></i> Kembali ke Riwayat</a>
+        <a href="/riwayat" class="breadcrumb"><i class="fas fa-chevron-left"></i> Semua Pesanan</a>
 
-        <div id="loader" class="loader-wrap anim-card">
+        <div id="loader" class="loader-wrap">
             <div class="loader-ring"></div>
             Memuat detail pesanan...
         </div>
 
-        <div id="notFoundArea" class="card not-found-wrap hidden">
-            <i class="fas fa-box-open"></i>
+        <div id="notFoundArea" class="empty-state hidden">
+            <i class="fas fa-ghost"></i>
             <h3>Pesanan Tidak Ditemukan</h3>
             <p>ID transaksi tidak valid atau sudah tidak tersedia.</p>
             <a href="/riwayat"><i class="fas fa-arrow-left"></i> Kembali ke Riwayat</a>
@@ -366,27 +381,33 @@
 
         <div id="contentArea" class="hidden">
 
-            <div class="page-header anim-card">
-                <h1 class="page-title">Order <span id="displayTrxId">#---</span></h1>
-                <div class="header-badges">
-                    <div id="liveBadge" class="live-badge hidden"><div class="dot"></div> LIVE</div>
-                    <div id="statusBadge" class="badge pending">---</div>
+            <div class="order-head anim-card">
+                <div class="order-title">Order <span id="displayTrxId">#---</span></div>
+                <div class="badge-row">
+                    <div id="liveBadge" class="live-badge hidden"><div class="dot"></div> Live</div>
+                    <div id="statusBadge" class="status-badge">---</div>
                     <div id="timerBadge" class="timer-text hidden">--:--</div>
                 </div>
             </div>
 
-            <!-- CARD 1: Core Data -->
+            <!-- CARD 1: Nomor & OTP -->
             <div class="card anim-card" style="animation-delay:0.05s;">
+                <div class="card-title"><i class="fas fa-sim-card" style="color:var(--red-2);"></i> Nomor &amp; Kode OTP</div>
+                <div class="card-subtitle">Nomor tujuan dan kode verifikasi yang masuk.</div>
+
                 <div class="app-header">
                     <div class="app-info">
-                        <img id="appLogo" src="https://uploader.june.biz.id/2ca92d.jpg" alt="Logo" onerror="this.src='https://uploader.june.biz.id/2ca92d.jpg'">
+                        <img id="appLogo" class="app-icon-lg" src="" alt="App">
                         <span id="appName">Application</span>
                     </div>
-                    <span class="dr-id-tag" id="detIdTag">#---</span>
+                    <div class="country-badge hidden" id="countryBadge">
+                        <span id="countryEmoji"></span>
+                        <span id="countryName"></span>
+                    </div>
                 </div>
 
                 <div class="data-group">
-                    <div class="data-label">Nomor Telepon</div>
+                    <div class="data-label"><i class="fas fa-phone"></i> Nomor Telepon</div>
                     <div class="copy-wrapper">
                         <div class="data-value" id="phoneNumber">---</div>
                         <button class="btn-copy" onclick="copyText('phoneNumber')"><i class="far fa-copy"></i></button>
@@ -394,23 +415,33 @@
                 </div>
 
                 <div class="data-group" style="margin-bottom:0;">
-                    <div class="data-label">Kode OTP</div>
+                    <div class="data-label"><i class="fas fa-key"></i> Kode OTP</div>
                     <div class="copy-wrapper">
-                        <div id="otpCode" class="data-value otp-text">---</div>
-                        <button class="btn-copy" id="btnCopyOtp" onclick="copyText('otpCode')"><i class="far fa-copy"></i></button>
+                        <div id="otpCode" class="data-value otp-waiting">Menunggu OTP...</div>
+                        <button class="btn-copy hidden" id="btnCopyOtp" onclick="copyText('otpCode')"><i class="far fa-copy"></i></button>
                     </div>
                 </div>
 
-                <div id="fullSmsBox" class="full-msg-box hidden" style="margin-top:22px; margin-bottom:0;"></div>
+                <div id="fullSmsBox" class="full-msg-box hidden"></div>
+
+                <div class="cancel-wrap hidden" id="cancelWrap">
+                    <button class="btn-cancel-order" id="btnCancel" onclick="cancelOrder()"><i class="fas fa-ban"></i> Batalkan Pesanan</button>
+                </div>
             </div>
 
-            <!-- CARD 2: Details -->
+            <!-- CARD 2: Detail Transaksi -->
             <div class="card anim-card" style="animation-delay:0.1s;">
-                <div class="card-title-sm"><i class="fas fa-circle-info"></i> Rincian Transaksi</div>
+                <div class="card-title"><i class="fas fa-info-circle" style="color:var(--blue-2);"></i> Detail Transaksi</div>
+                <div class="card-subtitle">Ringkasan lengkap informasi pesanan.</div>
+
                 <div class="detail-grid">
                     <div class="detail-item">
                         <span class="lbl">Layanan</span>
                         <span class="val" id="detService">---</span>
+                    </div>
+                    <div class="detail-item hidden" id="countryDetailItem">
+                        <span class="lbl">Negara</span>
+                        <span class="val"><span id="detEmoji"></span> <span id="detCountry"></span></span>
                     </div>
                     <div class="detail-item">
                         <span class="lbl">Harga</span>
@@ -421,22 +452,27 @@
                         <span class="val" id="detCreated">---</span>
                     </div>
                     <div class="detail-item">
+                        <span class="lbl">Kadaluarsa</span>
+                        <span class="val" id="detExpires">---</span>
+                    </div>
+                    <div class="detail-item">
                         <span class="lbl" id="lblFinished">Selesai</span>
                         <span class="val" id="detFinished">—</span>
                     </div>
                 </div>
             </div>
 
-            <!-- CARD 3: Messages -->
+            <!-- CARD 3: Pesan Masuk -->
             <div class="card hidden anim-card" id="msgCard" style="animation-delay:0.15s;">
-                <div class="card-title-sm"><i class="far fa-comment-dots"></i> Pesan Masuk <span class="badge-count">1</span></div>
+                <div class="card-title"><i class="far fa-comment-dots" style="color:var(--blue-2);"></i> Pesan Masuk <span class="badge-count">1</span></div>
+                <div class="card-subtitle">Isi lengkap SMS yang diterima.</div>
                 <div class="msg-log-item">
                     <div class="msg-meta">
                         <span id="msgTime">--:--</span> | Dari: <span id="msgFrom">---</span>
                     </div>
                     <div class="msg-text" id="msgText">---</div>
                     <div class="msg-otp-hilight">
-                        OTP: <span class="otp-code-inline" id="msgOtpCode">---</span>
+                        OTP: <span id="msgOtpCode">---</span>
                         <button class="btn-copy" onclick="copyText('msgOtpCode')" style="width:26px; height:26px; font-size:0.72rem;"><i class="far fa-copy"></i></button>
                     </div>
                 </div>
@@ -448,7 +484,7 @@
 
     <script>
         // ==========================================================
-        // LOGO & FAVICON DINAMIS — pola sama seperti riwayat.html
+        // LOGO & FAVICON DINAMIS — identik riwayat.html
         // ==========================================================
         const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
         const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
@@ -484,22 +520,24 @@
         let currentUsername = localStorage.getItem('wn_username') || "User";
         if (!token) window.location.href = '/login';
 
-        // Extract ID from URL (e.g. /riwayat/WN000000007)
+        // Extract ID dari URL (e.g. /riwayat/WN000000007)
         const pathParts = window.location.pathname.split('/');
         const trxId = pathParts[pathParts.length - 1];
 
         let currentTrx = null;
         let pollingInterval = null;
         let timerInterval = null;
+        let apiServiceLogos = {};
 
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             fetchDynamicUISettings();
             fetchProfileAndBalance();
             initTheme();
+            await loadServiceLogos();
             fetchDetail();
         });
 
-        // --- PANEL CONTROL: sidebar kiri (menu) & dropdown profil kanan (identik riwayat.html/deposit.html) ---
+        // --- PANEL CONTROL: sidebar kiri (menu) & dropdown profil kanan (identik riwayat.html) ---
         function toggleLeftSidebar() {
             closeProfileDropdown();
             document.getElementById('sidebarLeft').classList.toggle('active');
@@ -544,7 +582,7 @@
             }
         });
 
-        // --- THEME TOGGLE (identik riwayat.html/deposit.html) ---
+        // --- THEME TOGGLE (identik riwayat.html) ---
         function toggleTheme() {
             const body = document.body;
             body.classList.toggle('dark-mode');
@@ -602,6 +640,7 @@
             } catch (err) {}
         }
 
+        // --- COPY UTIL ---
         function copyText(elementId) {
             const text = document.getElementById(elementId).innerText;
             navigator.clipboard.writeText(text).then(() => showToast('Disalin ke clipboard!', 'success'));
@@ -610,13 +649,42 @@
         function formatDateTime(dateStr) {
             if (!dateStr) return '—';
             const d = new Date(dateStr);
-            const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+            if (isNaN(d.getTime())) return '—';
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
             let hours = d.getHours();
             let minutes = String(d.getMinutes()).padStart(2, '0');
             let ampm = hours >= 12 ? 'PM' : 'AM';
             hours = hours % 12;
             hours = hours ? hours : 12;
-            return `${d.getDate()} ${months[d.getMonth()]}, ${String(hours).padStart(2,'0')}:${minutes} ${ampm}`;
+            return `${months[d.getMonth()]} ${d.getDate()}, ${String(hours).padStart(2,'0')}:${minutes} ${ampm}`;
+        }
+
+        // ==========================================================
+        // LOGO APP FALLBACK — logic identik riwayat.html
+        // ==========================================================
+        async function loadServiceLogos() {
+            try {
+                const res = await fetch('/api/otp/services', { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if (data.success && data.data) {
+                    data.data.forEach(item => {
+                        apiServiceLogos[item.service_name.toLowerCase()] = item.service_img;
+                    });
+                }
+            } catch (err) {}
+        }
+
+        function getAppLogoFallback(serviceName) {
+            if (!serviceName) return 'https://files.catbox.moe/m0us0w.png';
+            const nameLower = serviceName.toLowerCase();
+            for (let key in apiServiceLogos) {
+                if (nameLower.includes(key)) return apiServiceLogos[key];
+            }
+            if (nameLower.includes('whatsapp')) return 'https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png';
+            if (nameLower.includes('telegram')) return 'https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg';
+            if (nameLower.includes('instagram')) return 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg';
+            if (nameLower.includes('facebook')) return 'https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png';
+            return 'https://files.catbox.moe/m0us0w.png';
         }
 
         // ==========================================================
@@ -631,7 +699,7 @@
                     currentTrx = json.data;
                     renderData();
 
-                    // Auto Polling if still waiting
+                    // Auto Polling jika masih menunggu
                     const isPending = currentTrx.status === 'pending' || currentTrx.status === 'waiting';
                     if (isPending && !pollingInterval) {
                         pollingInterval = setInterval(fetchDetail, 4000);
@@ -646,15 +714,11 @@
                     document.getElementById('loader').classList.add('hidden');
                     document.getElementById('notFoundArea').classList.remove('hidden');
                 }
-            } catch (err) {
-                document.getElementById('loader').classList.add('hidden');
-                document.getElementById('notFoundArea').classList.remove('hidden');
-            }
+            } catch (err) {}
         }
 
         function renderData() {
             document.getElementById('loader').classList.add('hidden');
-            document.getElementById('notFoundArea').classList.add('hidden');
             document.getElementById('contentArea').classList.remove('hidden');
 
             const trx = currentTrx;
@@ -665,46 +729,70 @@
             let displayId = trx.trxId.replace('WN', '#');
             if (!displayId.startsWith('#')) displayId = '#' + displayId;
             document.getElementById('displayTrxId').innerText = displayId;
-            document.getElementById('detIdTag').innerText = displayId;
 
             // BADGES
             const statusBadge = document.getElementById('statusBadge');
             const liveBadge = document.getElementById('liveBadge');
 
             if (isPending) {
-                statusBadge.className = 'badge pending';
+                statusBadge.className = 'status-badge badge-active';
                 statusBadge.innerText = 'Aktif';
                 liveBadge.classList.remove('hidden');
-
-                // Set Expiry (Mocking +16 mins from created if backend doesn't provide expires_at)
-                const createdTime = new Date(trx.createdAt).getTime();
-                const expiryTime = createdTime + (16 * 60000); // 16 mins
-                startTimer(expiryTime);
-
             } else if (isSuccess) {
-                statusBadge.className = 'badge success';
+                statusBadge.className = 'status-badge badge-success';
                 statusBadge.innerText = 'Selesai';
                 liveBadge.classList.add('hidden');
                 document.getElementById('lblFinished').innerText = 'Selesai';
                 document.getElementById('detFinished').innerText = formatDateTime(trx.updatedAt || new Date().toISOString());
             } else {
-                statusBadge.className = 'badge expired';
-                statusBadge.innerText = 'Batal';
+                statusBadge.className = 'status-badge badge-canceled';
+                statusBadge.innerText = 'Dibatalkan';
                 liveBadge.classList.add('hidden');
                 document.getElementById('lblFinished').innerText = 'Dibatalkan';
                 document.getElementById('detFinished').innerText = formatDateTime(trx.updatedAt || new Date().toISOString());
+            }
+
+            // EXPIRES — dihitung dari createdAt (20 menit) atau expiresAt bila tersedia dari backend
+            const createdTime = new Date(trx.createdAt).getTime();
+            const expiryTime = trx.expiresAt ? new Date(trx.expiresAt).getTime() : createdTime + (20 * 60000);
+            document.getElementById('detExpires').innerText = formatDateTime(new Date(expiryTime).toISOString());
+
+            if (isPending) {
+                startTimer(expiryTime);
+            } else {
+                document.getElementById('timerBadge').classList.add('hidden');
             }
 
             // APP
             document.getElementById('appName').innerText = trx.serviceName || 'Application';
             document.getElementById('detService').innerText = trx.serviceName || 'Application';
 
-            // Mengambil dari DB (Schema Baru) atau fallback
-            const appLogoUrl = trx.appLogo || 'https://uploader.june.biz.id/2ca92d.jpg';
+            const appLogoUrl = trx.appLogo || getAppLogoFallback(trx.serviceName);
             document.getElementById('appLogo').src = appLogoUrl;
+            document.getElementById('appLogo').onerror = function () { this.onerror = null; this.src = 'https://files.catbox.moe/m0us0w.png'; };
 
-            // PHONE & OTP
-            document.getElementById('phoneNumber').innerText = trx.phoneNumber || 'Processing...';
+            // COUNTRY — disembunyikan total bila data tidak tersedia (tanpa fallback "Luar Negeri" / ikon bola dunia)
+            const hasCountry = !!(trx.countryName && String(trx.countryName).trim() && trx.countryName !== 'Luar Negeri');
+            const countryBadge = document.getElementById('countryBadge');
+            const countryDetailItem = document.getElementById('countryDetailItem');
+            if (hasCountry) {
+                countryBadge.classList.remove('hidden');
+                document.getElementById('countryEmoji').innerText = trx.countryEmoji || '';
+                document.getElementById('countryName').innerText = trx.countryName;
+                countryDetailItem.classList.remove('hidden');
+                document.getElementById('detEmoji').innerText = trx.countryEmoji || '';
+                document.getElementById('detCountry').innerText = trx.countryName;
+            } else {
+                countryBadge.classList.add('hidden');
+                countryDetailItem.classList.add('hidden');
+            }
+
+            // PHONE
+            document.getElementById('phoneNumber').innerText = trx.phoneNumber || 'Diproses...';
+
+            // OTP & FULL SMS — mendukung nama field lama (otp_code/otp_message) maupun baru (otpCode/fullSms)
+            const otpVal = trx.otpCode || trx.otp_code || '';
+            const fullSmsVal = trx.fullSms || trx.otp_message || '';
 
             const otpCodeEl = document.getElementById('otpCode');
             const btnCopyOtp = document.getElementById('btnCopyOtp');
@@ -712,50 +800,101 @@
 
             if (isPending) {
                 otpCodeEl.className = 'data-value otp-waiting';
-                otpCodeEl.innerHTML = '<span class="wait-dot"></span> Menunggu OTP masuk...';
-                btnCopyOtp.style.display = 'none';
+                otpCodeEl.innerText = 'Menunggu OTP...';
+                btnCopyOtp.classList.add('hidden');
                 fullSmsBox.classList.add('hidden');
             } else if (isSuccess) {
                 otpCodeEl.className = 'data-value otp-text';
-                otpCodeEl.innerText = trx.otp_code || trx.otpCode || '---';
-                btnCopyOtp.style.display = 'flex';
+                otpCodeEl.innerText = otpVal || '---';
+                btnCopyOtp.classList.remove('hidden');
 
-                // Show Full SMS if available
-                const fullSmsVal = trx.fullSms || trx.full_sms;
                 if (fullSmsVal && fullSmsVal !== '-') {
                     fullSmsBox.classList.remove('hidden');
                     fullSmsBox.innerText = fullSmsVal;
+                } else {
+                    fullSmsBox.classList.add('hidden');
                 }
             } else {
-                otpCodeEl.className = 'data-value';
+                otpCodeEl.className = 'data-value otp-empty';
                 otpCodeEl.innerText = '-';
-                btnCopyOtp.style.display = 'none';
+                btnCopyOtp.classList.add('hidden');
                 fullSmsBox.classList.add('hidden');
             }
 
-            // DETAILS GRID
-            document.getElementById('detPrice').innerText = `Rp ${trx.amount.toLocaleString('id-ID')}`;
+            // TOMBOL BATALKAN — hanya tampil saat pesanan masih aktif/menunggu
+            const cancelWrap = document.getElementById('cancelWrap');
+            if (isPending) {
+                cancelWrap.classList.remove('hidden');
+            } else {
+                cancelWrap.classList.add('hidden');
+            }
+
+            // DETAIL GRID
+            const priceVal = (trx.price !== undefined && trx.price !== null) ? trx.price : (trx.amount || 0);
+            document.getElementById('detPrice').innerText = `Rp ${Number(priceVal).toLocaleString('id-ID')}`;
             document.getElementById('detCreated').innerText = formatDateTime(trx.createdAt);
 
             // MESSAGES LOG
             const msgCard = document.getElementById('msgCard');
-            const otpVal = trx.otp_code || trx.otpCode;
             if (isSuccess && otpVal && otpVal !== '-') {
                 msgCard.classList.remove('hidden');
 
                 const dTime = new Date(trx.updatedAt || new Date());
                 let hours = dTime.getHours();
-                let mins = String(dTime.getMinutes()).padStart(2,'0');
-                let secs = String(dTime.getSeconds()).padStart(2,'0');
+                let mins = String(dTime.getMinutes()).padStart(2, '0');
+                let secs = String(dTime.getSeconds()).padStart(2, '0');
                 let ampm = hours >= 12 ? 'PM' : 'AM';
                 hours = hours % 12; hours = hours ? hours : 12;
 
                 document.getElementById('msgTime').innerText = `${String(hours).padStart(2,'0')}:${mins}:${secs} ${ampm}`;
-                document.getElementById('msgFrom').innerText = trx.phoneNumber;
-                document.getElementById('msgText').innerText = trx.fullSms || trx.full_sms || `[${trx.serviceName}] ${otpVal} adalah kode verifikasi Anda.`;
+                document.getElementById('msgFrom').innerText = trx.phoneNumber || '---';
+                document.getElementById('msgText').innerText = fullSmsVal || `[${trx.serviceName}] ${otpVal} adalah kode verifikasi Anda.`;
                 document.getElementById('msgOtpCode').innerText = otpVal;
             } else {
                 msgCard.classList.add('hidden');
+            }
+        }
+
+        // --- CANCEL ORDER (fungsi & endpoint backend dipertahankan penuh) ---
+        async function cancelOrder() {
+            if (!currentTrx) return;
+            const btn = document.getElementById('btnCancel');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
+            btn.disabled = true;
+
+            // Tentukan endpoint berdasarkan provider (smscode / jasaotp / rumahotp)
+            let endpoint = '/api/otp/set_status';
+            let payload = { trxId: currentTrx.trxId, action: 'cancel' };
+
+            if (currentTrx.provider === 'smscode') {
+                endpoint = '/api/smscode/cancel';
+                payload = { trxId: currentTrx.trxId };
+            } else if (currentTrx.provider === 'jasaotp') {
+                endpoint = '/api/jasaotp/cancel';
+                payload = { trxId: currentTrx.trxId };
+            }
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+
+                if (json.success) {
+                    showToast('Pesanan berhasil dibatalkan. Saldo dikembalikan.', 'success');
+                    fetchDetail();
+                } else {
+                    showToast(json.message || 'Gagal membatalkan pesanan', 'error');
+                    btn.innerHTML = originalHTML;
+                    btn.disabled = false;
+                }
+            } catch (e) {
+                showToast('Koneksi terputus', 'error');
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
             }
         }
 
@@ -763,6 +902,7 @@
         function startTimer(endTimeMs) {
             const timerEl = document.getElementById('timerBadge');
             timerEl.classList.remove('hidden');
+            timerEl.classList.remove('expired');
 
             clearInterval(timerInterval);
             timerInterval = setInterval(() => {
@@ -772,7 +912,7 @@
                 if (distance <= 0) {
                     clearInterval(timerInterval);
                     timerEl.innerText = "00:00";
-                    timerEl.style.color = "var(--red-2)";
+                    timerEl.classList.add('expired');
                     return;
                 }
 
