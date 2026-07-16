@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Order Detail - WarungNokos</title>
+    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+
+        /* --- CSS VARIABLES PREMIUM DARK SAAS --- */
+        :root { 
+            --bg-body: #0b0e14; 
+            --bg-surface: #12161f;
+            --bg-surface-hover: #181d29;
+            --text-main: #f8fafc;
+            --text-muted: #8b9bb4;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --primary: #3b82f6; 
+            --primary-glow: rgba(59, 130, 246, 0.15);
+            
+            --success-text: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --success-border: rgba(16, 185, 129, 0.2);
+            
+            --error-text: #ef4444;
+            --error-bg: rgba(239, 68, 68, 0.1);
+            --error-border: rgba(239, 68, 68, 0.2);
+            
+            --warning-text: #0ea5e9; /* Cyan for Active in mockup */
+            --warning-bg: rgba(14, 165, 233, 0.1);
+            --warning-border: rgba(14, 165, 233, 0.2);
+
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-body); color: var(--text-main); overflow-x: hidden; padding-top: 80px; padding-bottom: 50px; }
+
+        /* --- HEADER --- */
+        header { position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: rgba(11, 14, 20, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: space-between; padding: 0 25px; z-index: 1000; border-bottom: 1px solid var(--border-color); }
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .menu-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-main); cursor: pointer; transition: var(--transition); }
+        .menu-btn:hover { color: var(--primary); }
+        
+        .logo-center { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px;}
+        .logo-center img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
+
+        /* --- SIDEBAR --- */
+        .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1000; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        
+        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background: var(--bg-surface); border-right: 1px solid var(--border-color); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; }
+        .sidebar.active { left: 0; }
+        .sidebar-header { padding: 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-header img { width: 35px; border-radius: 8px;}
+        .sidebar-title { font-weight: 800; font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 10px;}
+        .close-btn { background: transparent; color: var(--text-muted); border: none; font-size: 1.2rem; cursor: pointer; transition: var(--transition); }
+        .close-btn:hover { color: var(--error-text); }
+
+        .sidebar-menu { list-style: none; padding: 20px 15px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 5px;}
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-weight: 600; font-size: 0.95rem; color: var(--text-muted); text-decoration: none; transition: var(--transition); border-radius: 10px; }
+        .sidebar-menu a:hover { background: rgba(255,255,255,0.03); color: var(--text-main); }
+        .sidebar-menu a.active { background: var(--primary); color: white; }
+        .sidebar-menu a i { width: 20px; text-align: center; font-size: 1.1rem; }
+
+        /* --- MAIN CONTAINER --- */
+        .container { max-width: 650px; margin: 0 auto; padding: 0 20px; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .breadcrumb { display: inline-flex; align-items: center; gap: 8px; color: var(--error-text); font-weight: 600; font-size: 0.9rem; text-decoration: none; margin-bottom: 15px; transition: var(--transition);}
+        .breadcrumb:hover { opacity: 0.8; }
+
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 15px;}
+        .page-title { font-size: 1.8rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px;}
+        .page-title span { background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+        
+        .header-badges { display: flex; align-items: center; gap: 10px; }
+        .live-badge { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700; color: var(--success-text); text-transform: uppercase;}
+        .live-badge .dot { width: 6px; height: 6px; background: var(--success-text); border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+        
+        .status-badge { padding: 6px 14px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid transparent; }
+        .badge-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+        .badge-active { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+        .badge-canceled { background: var(--error-bg); color: var(--error-text); border-color: var(--error-border); }
+        
+        .timer-text { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--warning-text); font-weight: 600;}
+
+        /* --- CARD STYLES --- */
+        .card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);}
+        
+        /* Card 1: Phone & OTP */
+        .app-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color);}
+        .app-info { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; color: var(--text-main);}
+        .app-info img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover;}
+        .country-info { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 500; color: var(--text-muted);}
+
+        .data-group { margin-bottom: 25px; }
+        .data-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;}
+        
+        .copy-wrapper { display: flex; align-items: center; gap: 15px; }
+        .data-value { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--text-main); letter-spacing: 1px;}
+        .data-value.otp-text { color: var(--warning-text); }
+        .data-value.otp-waiting { font-family: 'Outfit', sans-serif; font-size: 1.1rem; font-weight: 500; color: var(--text-muted); font-style: italic; letter-spacing: 0;}
+        
+        .btn-copy { background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: var(--text-muted); width: 32px; height: 32px; border-radius: 8px; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: var(--transition);}
+        .btn-copy:hover { background: var(--bg-surface-hover); color: var(--text-main); }
+
+        .full-msg-box { background: rgba(16, 185, 129, 0.05); border: 1px dashed rgba(16, 185, 129, 0.3); border-radius: 8px; padding: 15px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--success-text); margin-top: -5px; margin-bottom: 25px; line-height: 1.5; white-space: pre-wrap; word-break: break-all;}
+
+        .action-row { display: flex; gap: 10px; border-top: 1px solid var(--border-color); padding-top: 20px;}
+        .btn-action { flex: 1; background: transparent; border: none; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: var(--transition); padding: 10px;}
+        .btn-action:hover:not(:disabled) { color: var(--text-main); background: rgba(255,255,255,0.03); border-radius: 8px;}
+        .btn-action:disabled { opacity: 0.3; cursor: not-allowed;}
+        
+        /* Card 2: Details Grid */
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .detail-item { display: flex; flex-direction: column; gap: 6px; }
+        .detail-item .lbl { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;}
+        .detail-item .val { font-size: 0.95rem; font-weight: 500; color: var(--text-main); display: flex; align-items: center; gap: 8px;}
+        .val-price { color: var(--success-text) !important; font-weight: 700 !important;}
+
+        /* Card 3: Messages Log */
+        .card-header-small { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); margin-bottom: 20px; font-size: 1.1rem;}
+        .badge-count { background: var(--success-bg); color: var(--success-text); padding: 2px 8px; border-radius: 50px; font-size: 0.75rem;}
+        
+        .msg-log-item { background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; }
+        .msg-meta { display: flex; gap: 10px; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 15px; font-family: 'JetBrains Mono', monospace;}
+        .msg-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 15px; font-family: 'JetBrains Mono', monospace; white-space: pre-wrap;}
+        .msg-otp-hilight { display: flex; align-items: center; gap: 15px; font-size: 0.9rem; font-weight: 700; color: var(--text-main);}
+        .msg-otp-hilight span { color: var(--warning-text); font-family: 'JetBrains Mono', monospace; font-size: 1.1rem;}
+
+        /* Loader & Utility */
+        .loader { width: 40px; height: 40px; border: 3px solid var(--border-color); border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 100px auto; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        .hidden { display: none !important; }
+
+        @media (max-width: 768px) {
+            header { padding: 0 20px; }
+            .logo-center span { display: none; }
+            .container { padding: 0 15px; }
+            .page-header { flex-direction: column; align-items: flex-start; gap: 10px;}
+            .detail-grid { grid-template-columns: 1fr; gap: 15px;}
+            .data-value { font-size: 1.4rem; }
+            .action-row { flex-wrap: wrap; }
+            .btn-action { flex: 1 1 40%; }
+        }
+
+        /* --- TOAST --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: #0f172a; padding: 16px 22px; border-radius: 16px; box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 14px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); border-left: 4px solid transparent;}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.2rem; }
+        .toast-message { font-weight: 600; font-size: 0.9rem; color: white;}
+    </style>
+</head>
+<body>
+
+    <div id="toastNotification" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message"></span>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        </div>
+        <div class="logo-center">
+            <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo">
+            <span>WarungNokos</span>
+        </div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo"> Menu
+            </div>
+            <button class="close-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
+            <li><a href="/orderotp2"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
+            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
+            <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
+            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
+            <li><a href="/riwayat" class="active"><i class="fas fa-history"></i> Riwayat Pesanan</a></li>
+            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
+            <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
+        </ul>
+    </aside>
+
+    <main class="container">
+        <a href="/riwayat" class="breadcrumb"><i class="fas fa-chevron-left"></i> All Orders</a>
+
+        <div id="loader" class="loader"></div>
+
+        <div id="contentArea" class="hidden">
+            <div class="page-header">
+                <h1 class="page-title">Order <span id="displayTrxId">#---</span></h1>
+                
+                <div class="header-badges">
+                    <div id="liveBadge" class="live-badge hidden"><div class="dot"></div> LIVE</div>
+                    <div id="statusBadge" class="status-badge">---</div>
+                    <div id="timerBadge" class="timer-text hidden">--:--</div>
+                </div>
+            </div>
+
+            <!-- CARD 1: Core Action -->
+            <div class="card">
+                <div class="app-header">
+                    <div class="app-info">
+                        <img id="appLogo" src="https://uploader.june.biz.id/2ca92d.jpg" alt="Logo" onerror="this.src='https://uploader.june.biz.id/2ca92d.jpg'">
+                        <span id="appName">Application</span>
+                    </div>
+                    <div class="country-info">
+                        <span id="countryEmoji">🌐</span>
+                        <span id="countryName">Global</span>
+                    </div>
+                </div>
+
+                <div class="data-group">
+                    <div class="data-label">PHONE NUMBER</div>
+                    <div class="copy-wrapper">
+                        <div class="data-value" id="phoneNumber">---</div>
+                        <button class="btn-copy" onclick="copyText('phoneNumber')"><i class="far fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <div class="data-group">
+                    <div class="data-label">OTP CODE</div>
+                    <div class="copy-wrapper">
+                        <div id="otpCode" class="data-value otp-text">---</div>
+                        <button class="btn-copy" id="btnCopyOtp" onclick="copyText('otpCode')"><i class="far fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <div id="fullSmsBox" class="full-msg-box hidden"></div>
+
+                <div class="action-row">
+                    <button class="btn-action" disabled><i class="fas fa-check"></i> DONE</button>
+                    <button class="btn-action" disabled><i class="fas fa-redo"></i> RESEND</button>
+                    <button class="btn-action" id="btnCancel" onclick="cancelOrder()"><i class="fas fa-times"></i> CANCEL</button>
+                    <button class="btn-action" disabled><i class="fas fa-sync"></i> REPLACE</button>
+                </div>
+            </div>
+
+            <!-- CARD 2: Details -->
+            <div class="card">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="lbl">SERVICE</span>
+                        <span class="val" id="detService">---</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl">COUNTRY</span>
+                        <span class="val"><span id="detEmoji">🌐</span> <span id="detCountry">---</span></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl">PRICE</span>
+                        <span class="val val-price" id="detPrice">Rp 0</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl">CREATED</span>
+                        <span class="val" id="detCreated">---</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl">EXPIRES</span>
+                        <span class="val" id="detExpires">---</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="lbl" id="lblFinished">FINISHED</span>
+                        <span class="val" id="detFinished">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3: Messages -->
+            <div class="card hidden" id="msgCard">
+                <div class="card-header-small">
+                    <i class="far fa-comment-dots"></i> Messages <span class="badge-count">1</span>
+                </div>
+                <div class="msg-log-item">
+                    <div class="msg-meta">
+                        <span id="msgTime">--:--</span> | From: <span id="msgFrom">---</span>
+                    </div>
+                    <div class="msg-text" id="msgText">---</div>
+                    <div class="msg-otp-hilight">
+                        OTP: <span id="msgOtpCode">---</span> 
+                        <button class="btn-copy" onclick="copyText('msgOtpCode')" style="width:24px; height:24px; font-size:0.75rem;"><i class="far fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const token = localStorage.getItem('wn_token');
+        if (!token) window.location.href = '/login';
+
+        // Extract ID from URL (e.g. /riwayat/WN000000007)
+        const pathParts = window.location.pathname.split('/');
+        const trxId = pathParts[pathParts.length - 1];
+
+        let currentTrx = null;
+        let pollingInterval = null;
+        let timerInterval = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDetail();
+        });
+
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('overlay').classList.toggle('active'); 
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            const icon = document.getElementById('toastIcon');
+            const msg = document.getElementById('toastMessage');
+
+            toast.style.borderLeftColor = type === 'success' ? 'var(--success-text)' : 'var(--error-text)';
+            icon.style.color = type === 'success' ? 'var(--success-text)' : 'var(--error-text)';
+            icon.innerHTML = type === 'success' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-exclamation-circle"></i>';
+            
+            msg.innerText = message;
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => showToast('Disalin ke clipboard!', 'success'));
+        }
+
+        function formatDateTime(dateStr) {
+            if(!dateStr) return '—';
+            const d = new Date(dateStr);
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            let hours = d.getHours();
+            let minutes = String(d.getMinutes()).padStart(2, '0');
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            return `${months[d.getMonth()]} ${d.getDate()}, ${String(hours).padStart(2,'0')}:${minutes} ${ampm}`;
+        }
+
+        async function fetchDetail() {
+            try {
+                const res = await fetch(`/api/transactions/detail/${trxId}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const json = await res.json();
+
+                if (json.success && json.data) {
+                    currentTrx = json.data;
+                    renderData();
+                    
+                    // Auto Polling if still waiting
+                    const isPending = currentTrx.status === 'pending' || currentTrx.status === 'waiting';
+                    if (isPending && !pollingInterval) {
+                        pollingInterval = setInterval(fetchDetail, 4000);
+                    } else if (!isPending && pollingInterval) {
+                        clearInterval(pollingInterval);
+                        pollingInterval = null;
+                        clearInterval(timerInterval);
+                        document.getElementById('timerBadge').classList.add('hidden');
+                    }
+
+                } else {
+                    document.getElementById('loader').style.display = 'none';
+                    document.body.innerHTML += `<div style="text-align:center; padding:100px 20px;"><h2 style="color:var(--error-text);">Order Not Found</h2><p>Invalid transaction ID.</p><a href="/riwayat" style="color:var(--primary);">Back to Orders</a></div>`;
+                }
+            } catch (err) { }
+        }
+
+        function renderData() {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('contentArea').classList.remove('hidden');
+
+            const trx = currentTrx;
+            const isSuccess = trx.status === 'success' || trx.status === 'completed';
+            const isPending = trx.status === 'pending' || trx.status === 'waiting';
+            const isCancel = trx.status === 'cancel' || trx.status === 'canceled' || trx.status === 'expired';
+
+            // FORMAT ID
+            let displayId = trx.trxId.replace('WN', '#');
+            if(!displayId.startsWith('#')) displayId = '#' + displayId;
+            document.getElementById('displayTrxId').innerText = displayId;
+
+            // BADGES
+            const statusBadge = document.getElementById('statusBadge');
+            const liveBadge = document.getElementById('liveBadge');
+            
+            if (isPending) {
+                statusBadge.className = 'status-badge badge-active';
+                statusBadge.innerText = 'ACTIVE';
+                liveBadge.classList.remove('hidden');
+                
+                // Set Expiry (Mocking +15 mins from created if backend doesn't provide expires_at)
+                const createdTime = new Date(trx.createdAt).getTime();
+                const expiryTime = createdTime + (16 * 60000); // 16 mins
+                startTimer(expiryTime);
+                document.getElementById('detExpires').innerText = formatDateTime(new Date(expiryTime).toISOString());
+                
+            } else if (isSuccess) {
+                statusBadge.className = 'status-badge badge-success';
+                statusBadge.innerText = 'COMPLETED';
+                liveBadge.classList.add('hidden');
+                document.getElementById('lblFinished').innerText = 'COMPLETED';
+                document.getElementById('detFinished').innerText = formatDateTime(trx.updatedAt || new Date().toISOString());
+            } else {
+                statusBadge.className = 'status-badge badge-canceled';
+                statusBadge.innerText = 'CANCELED';
+                liveBadge.classList.add('hidden');
+                document.getElementById('lblFinished').innerText = 'CANCELED';
+                document.getElementById('detFinished').innerText = formatDateTime(trx.updatedAt || new Date().toISOString());
+            }
+
+            // APP & COUNTRY
+            document.getElementById('appName').innerText = trx.serviceName || 'Application';
+            document.getElementById('detService').innerText = trx.serviceName || 'Application';
+            
+            // Mengambil dari DB (Schema Baru) atau fallback
+            const appLogoUrl = trx.appLogo || 'https://uploader.june.biz.id/2ca92d.jpg';
+            document.getElementById('appLogo').src = appLogoUrl;
+            
+            const cName = trx.countryName || 'Luar Negeri';
+            const cEmoji = trx.countryEmoji || '🌐';
+            document.getElementById('countryName').innerText = cName;
+            document.getElementById('countryEmoji').innerText = cEmoji;
+            document.getElementById('detCountry').innerText = cName;
+            document.getElementById('detEmoji').innerText = cEmoji;
+
+            // PHONE & OTP
+            document.getElementById('phoneNumber').innerText = trx.phoneNumber || 'Processing...';
+            
+            const otpCodeEl = document.getElementById('otpCode');
+            const btnCopyOtp = document.getElementById('btnCopyOtp');
+            const fullSmsBox = document.getElementById('fullSmsBox');
+            
+            if (isPending) {
+                otpCodeEl.className = 'data-value otp-waiting';
+                otpCodeEl.innerText = 'Waiting for OTP...';
+                btnCopyOtp.style.display = 'none';
+                fullSmsBox.classList.add('hidden');
+            } else if (isSuccess) {
+                otpCodeEl.className = 'data-value otp-text';
+                otpCodeEl.innerText = trx.otp_code || '---';
+                btnCopyOtp.style.display = 'flex';
+                
+                // Show Full SMS if available
+                if (trx.fullSms && trx.fullSms !== '-') {
+                    fullSmsBox.classList.remove('hidden');
+                    fullSmsBox.innerText = trx.fullSms;
+                }
+            } else {
+                otpCodeEl.className = 'data-value';
+                otpCodeEl.innerText = '-';
+                btnCopyOtp.style.display = 'none';
+                fullSmsBox.classList.add('hidden');
+            }
+
+            // ACTION BUTTON (CANCEL)
+            const btnCancel = document.getElementById('btnCancel');
+            if (isPending) {
+                btnCancel.disabled = false;
+                btnCancel.style.color = 'var(--text-main)';
+            } else {
+                btnCancel.disabled = true;
+                btnCancel.style.color = 'var(--text-muted)';
+            }
+
+            // DETAILS GRID
+            document.getElementById('detPrice').innerText = `Rp ${trx.amount.toLocaleString('id-ID')}`;
+            document.getElementById('detCreated').innerText = formatDateTime(trx.createdAt);
+
+            // MESSAGES LOG
+            const msgCard = document.getElementById('msgCard');
+            if (isSuccess && trx.otp_code && trx.otp_code !== '-') {
+                msgCard.classList.remove('hidden');
+                
+                const dTime = new Date(trx.updatedAt || new Date());
+                let hours = dTime.getHours();
+                let mins = String(dTime.getMinutes()).padStart(2,'0');
+                let secs = String(dTime.getSeconds()).padStart(2,'0');
+                let ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12; hours = hours ? hours : 12;
+                
+                document.getElementById('msgTime').innerText = `${String(hours).padStart(2,'0')}:${mins}:${secs} ${ampm}`;
+                document.getElementById('msgFrom').innerText = trx.phoneNumber;
+                document.getElementById('msgText').innerText = trx.fullSms || `[${trx.serviceName}] ${trx.otp_code} adalah kode verifikasi Anda.`;
+                document.getElementById('msgOtpCode').innerText = trx.otp_code;
+            } else {
+                msgCard.classList.add('hidden');
+            }
+        }
+
+        // --- CANCEL ORDER ---
+        async function cancelOrder() {
+            if(!currentTrx) return;
+            const btn = document.getElementById('btnCancel');
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> WAIT`;
+            btn.disabled = true;
+
+            // Tentukan endpoint berdasarkan provider (Jika smscode atau jasaotp atau rumahotp)
+            let endpoint = '/api/otp/set_status'; 
+            let payload = { trxId: currentTrx.trxId, action: 'cancel' };
+
+            if (currentTrx.provider === 'smscode') {
+                endpoint = '/api/smscode/cancel';
+                payload = { trxId: currentTrx.trxId };
+            } else if (currentTrx.provider === 'jasaotp') {
+                endpoint = '/api/jasaotp/cancel';
+                payload = { trxId: currentTrx.trxId };
+            }
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+
+                if (json.success) {
+                    showToast('Pesanan berhasil dibatalkan. Saldo dikembalikan.', 'success');
+                    fetchDetail(); // Reload UI
+                } else {
+                    showToast(json.message || 'Gagal membatalkan pesanan', 'error');
+                    btn.innerHTML = `<i class="fas fa-times"></i> CANCEL`;
+                    btn.disabled = false;
+                }
+            } catch(e) {
+                showToast('Koneksi terputus', 'error');
+                btn.innerHTML = `<i class="fas fa-times"></i> CANCEL`;
+                btn.disabled = false;
+            }
+        }
+
+        // --- TIMER ---
+        function startTimer(endTimeMs) {
+            const timerEl = document.getElementById('timerBadge');
+            timerEl.classList.remove('hidden');
+            
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = endTimeMs - now;
+
+                if (distance <= 0) {
+                    clearInterval(timerInterval);
+                    timerEl.innerText = "00:00";
+                    timerEl.style.color = "var(--error-text)";
+                    return;
+                }
+
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                timerEl.innerText = `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
