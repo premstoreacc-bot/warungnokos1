@@ -142,6 +142,7 @@ const transactionSchema = new mongoose.Schema({
     status: { type: String, default: 'pending' },
     otp_code: { type: String, default: '-' },
     server: { type: String, default: '2' },
+    appLogo: { type: String, default: '' },
     createdAt: { type: Date, default: Date.now }
 });
 const Transaction = mongoose.models.Transaction || mongoose.model('Transaction', transactionSchema);
@@ -3123,8 +3124,6 @@ app.post('/api/smscode/order', protect, async (req, res) => {
                 total: finalPrice,
                 fee: keuntunganAdmin > 0 ? keuntunganAdmin : 0, 
                 status: 'waiting',
-                countryName: country_name || 'Luar Negeri', // <--- SIMPAN KE DB
-                countryEmoji: country_emoji || '🌐',        // <--- SIMPAN KE DB
                 appLogo: app_logo || ''                     // <--- SIMPAN KE DB
             });
 
