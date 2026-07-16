@@ -3,250 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Riwayat Transaksi - WarungNokos</title>
-    <link rel="icon" href="https://uploader.june.biz.id/2ca92d.jpg">
+    <title>Riwayat Pesanan - WarungNokos</title>
+    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap');
 
-        /* --- CSS VARIABLES & THEME --- */
-        :root {
-            --primary-blue: #3b82f6; --primary-dark: #2563eb; --primary-light: #eff6ff;
-            --bg-color: #f8fafc; --dark-text: #0f172a; --text-muted: #64748b;
-            --card-solid: #ffffff; --border-color: #e2e8f0;
-            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            --success-color: #10b981; --error-color: #ef4444; --warning-color: #f59e0b;
-            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        /* --- CSS VARIABLES PREMIUM DARK SAAS --- */
+        :root { 
+            --bg-body: #0b0e14; 
+            --bg-surface: #12161f;
+            --bg-surface-hover: #181d29;
+            --text-main: #f8fafc;
+            --text-muted: #8b9bb4;
+            --border-color: rgba(255, 255, 255, 0.06);
+            --primary: #3b82f6; 
+            
+            --success-text: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --success-border: rgba(16, 185, 129, 0.2);
+            
+            --error-text: #ef4444;
+            --error-bg: rgba(239, 68, 68, 0.1);
+            --error-border: rgba(239, 68, 68, 0.2);
+            
+            --warning-text: #f59e0b;
+            --warning-bg: rgba(245, 158, 11, 0.1);
+            --warning-border: rgba(245, 158, 11, 0.2);
+
+            --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            --radius-md: 12px;
+            --radius-lg: 16px;
         }
 
-        .dark-mode {
-            --primary-blue: #60a5fa; --primary-dark: #3b82f6; --primary-light: rgba(59, 130, 246, 0.15);
-            --bg-color: #0f172a; --dark-text: #f8fafc; --text-muted: #94a3b8;
-            --card-solid: #1e293b; --border-color: #334155;
-            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-body); color: var(--text-main); overflow-x: hidden; padding-top: 80px; padding-bottom: 50px; }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
-        body { background-color: var(--bg-color); color: var(--dark-text); transition: var(--transition); padding-top: 90px; padding-bottom: 50px; overflow-x: hidden; }
-
-        /* --- HEADER & SIDEBAR SOLID --- */
-        header { position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--card-solid); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 1000; border-bottom: 1px solid var(--border-color); box-shadow: 0 4px 20px rgba(0,0,0,0.02); }
+        /* --- HEADER --- */
+        header { position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: rgba(11, 14, 20, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: space-between; padding: 0 25px; z-index: 1000; border-bottom: 1px solid var(--border-color); }
         .header-left { display: flex; align-items: center; gap: 15px; }
-        .menu-btn { background: none; border: none; font-size: 1.5rem; color: var(--dark-text); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; }
-        .menu-btn:hover { color: var(--primary-blue); transform: scale(1.05); }
+        .menu-btn { background: none; border: none; font-size: 1.4rem; color: var(--text-main); cursor: pointer; transition: var(--transition); }
+        .menu-btn:hover { color: var(--primary); }
         
-        .logo-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.25rem; color: var(--dark-text); }
-        .logo-center img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; }
+        .logo-center { position: absolute; left: 50%; transform: translateX(-50%); font-weight: 900; font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px;}
+        .logo-center img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
 
-        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1000; }
+        /* --- SIDEBAR --- */
+        .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1000; }
         .overlay.active { opacity: 1; visibility: visible; }
         
-        .sidebar-left { position: fixed; top: 0; left: -280px; width: 280px; height: 100vh; background: var(--card-solid); border-right: 1px solid var(--border-color); transition: var(--transition); z-index: 1001; display: flex; flex-direction: column; box-shadow: 10px 0 30px rgba(0,0,0,0.05); }
-        .sidebar-left.active { left: 0; }
+        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background: var(--bg-surface); border-right: 1px solid var(--border-color); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; }
+        .sidebar.active { left: 0; }
         .sidebar-header { padding: 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-header img { width: 35px; border-radius: 8px;}
+        .sidebar-title { font-weight: 800; font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 10px;}
         
-        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 600; color: var(--dark-text); text-decoration: none; transition: var(--transition); border-radius: 14px; margin-bottom: 8px; }
-        .sidebar-menu a:hover, .sidebar-menu a.active { background: var(--bg-color); color: var(--primary-blue); transform: translateX(5px);}
-        
-        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.1rem; transition: var(--transition);}
-        .ic-dash { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
-        .ic-order { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-        .ic-depo { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
-        .ic-trf { background: rgba(20, 184, 166, 0.15); color: #14b8a6; }
-        .ic-hist { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-        .sidebar-menu a.active .ic-hist { background: #f59e0b; color: white; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);}
-        .ic-ref { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
-        .ic-price { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
-        .ic-info { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
-        .ic-faq { background: rgba(100, 116, 139, 0.15); color: #64748b; }
-        .ic-api { background: rgba(30, 41, 59, 0.15); color: #1e293b; }
-        .dark-mode .ic-api { background: rgba(248, 250, 252, 0.15); color: #f8fafc; }
+        .close-btn { background: transparent; color: var(--text-muted); border: none; font-size: 1.2rem; cursor: pointer; transition: var(--transition); }
+        .close-btn:hover { color: var(--error-text); }
+
+        .sidebar-menu { list-style: none; padding: 20px 15px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 5px;}
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-weight: 600; font-size: 0.95rem; color: var(--text-muted); text-decoration: none; transition: var(--transition); border-radius: 10px; }
+        .sidebar-menu a:hover { background: rgba(255,255,255,0.03); color: var(--text-main); }
+        .sidebar-menu a.active { background: var(--primary); color: white; }
+        .sidebar-menu a i { width: 20px; text-align: center; font-size: 1.1rem; }
 
         /* --- MAIN CONTAINER --- */
-        .container { max-width: 600px; margin: 0 auto; padding: 0 20px; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* TABS FILTER */
-        .filter-wrapper { display: flex; gap: 10px; margin-bottom: 25px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: none; }
-        .filter-wrapper::-webkit-scrollbar { display: none; }
-        .filter-chip { padding: 10px 20px; background: var(--card-solid); border: 1px solid var(--border-color); border-radius: 50px; font-weight: 700; font-size: 0.9rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,0.02); display: flex; align-items: center; gap: 8px;}
-        .filter-chip:hover { border-color: var(--primary-blue); color: var(--primary-blue); }
-        .filter-chip.active { background: var(--primary-blue); color: white; border-color: var(--primary-blue); box-shadow: 0 6px 15px rgba(59, 130, 246, 0.3); }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .page-title { font-size: 1.5rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;}
 
-        /* TRANSACTIONS LIST */
-        .date-divider { font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin: 25px 0 10px 5px; display: flex; justify-content: space-between;}
-        .date-total { color: var(--primary-blue); }
-
-        .trx-card { background: var(--card-solid); border: 1px solid var(--border-color); border-radius: 20px; padding: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 15px; cursor: pointer; transition: var(--transition); box-shadow: var(--glass-shadow); }
-        .trx-card:hover { transform: translateY(-3px); border-color: var(--primary-blue); box-shadow: 0 12px 25px rgba(59, 130, 246, 0.1); }
+        /* --- TABS FILTER --- */
+        .tabs-container { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 20px; scrollbar-width: none; }
+        .tabs-container::-webkit-scrollbar { display: none; }
         
-        .trx-icon { width: 45px; height: 45px; border-radius: 14px; background: var(--bg-color); display: flex; justify-content: center; align-items: center; flex-shrink: 0; font-size: 1.2rem; border: 1px solid var(--border-color); overflow: hidden;}
-        .trx-icon img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+        .tab-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); padding: 8px 18px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+        .tab-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text-main); }
+        .tab-btn.active { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.05); color: var(--success-text); }
         
-        .trx-info { flex: 1; overflow: hidden; }
-        .trx-title { font-weight: 800; font-size: 1rem; color: var(--dark-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
-        .trx-sub { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+        .tab-count { background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; }
+        .tab-btn.active .tab-count { background: var(--success-bg); color: var(--success-text); }
+
+        /* --- LIST ROWS --- */
+        .trx-list { display: flex; flex-direction: column; gap: 12px; }
         
-        .trx-amount-box { text-align: right; flex-shrink: 0; }
-        .trx-amount { font-weight: 900; font-size: 1.05rem; }
-        .amount-plus { color: var(--success-color); }
-        .amount-minus { color: var(--dark-text); }
-        
-        .trx-status { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; display: inline-block; margin-top: 4px; }
-        .stat-success { background: rgba(16, 185, 129, 0.1); color: var(--success-color); }
-        .stat-pending { background: rgba(245, 158, 11, 0.1); color: var(--warning-color); }
-        .stat-cancel { background: rgba(239, 68, 68, 0.1); color: var(--error-color); }
+        .trx-row { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--transition); position: relative; overflow: hidden; }
+        .trx-row:hover { background: var(--bg-surface-hover); border-color: rgba(255,255,255,0.15); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2);}
 
-        /* --- BOTTOM SHEET MODAL (DETAIL TRX) --- */
-        .modal-bottom { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); display: flex; align-items: flex-end; justify-content: center; }
-        .modal-bottom.active { opacity: 1; visibility: visible; }
-        .modal-sheet { background: var(--card-solid); width: 100%; max-width: 500px; border-radius: 30px 30px 0 0; padding: 30px 25px 40px; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 -10px 40px rgba(0,0,0,0.1); max-height: 90vh; overflow-y: auto; }
-        .modal-bottom.active .modal-sheet { transform: translateY(0); }
-        
-        .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px dashed var(--border-color); padding-bottom: 15px; }
-        .sheet-title { font-weight: 900; font-size: 1.2rem; color: var(--dark-text); }
+        .row-left { display: flex; flex-direction: column; gap: 10px; }
+        .row-right { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; text-align: right; }
 
-        .mdl-amount-box { text-align: center; margin-bottom: 25px; }
-        .mdl-amount-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 5px; }
-        .mdl-amount { font-size: 2.5rem; font-weight: 900; color: var(--dark-text); letter-spacing: -1px; line-height: 1; }
+        /* Top Line */
+        .top-line { display: flex; align-items: center; gap: 8px; }
+        .trx-id { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); }
+        .app-icon { width: 18px; height: 18px; border-radius: 4px; object-fit: cover; }
+        .app-name { font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
 
-        .mdl-detail-box { background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px; margin-bottom: 20px; }
-        .mdl-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem; align-items: flex-start;}
-        .mdl-row:last-child { margin-bottom: 0; }
-        .mdl-label { color: var(--text-muted); font-weight: 600; width: 40%;}
-        .mdl-value { color: var(--dark-text); font-weight: 800; text-align: right; flex: 1; word-break: break-word;}
-        .mdl-value.copyable { color: var(--primary-blue); cursor: pointer; display: flex; justify-content: flex-end; gap: 5px; align-items: center;}
+        /* Bottom Line */
+        .bottom-line { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+        .country-info { display: flex; align-items: center; gap: 6px; }
+        .flag-emoji { font-size: 1rem; }
+        .phone-num { font-family: 'JetBrains Mono', monospace; color: var(--text-main); font-weight: 600;}
 
-        .mdl-msg-box { background: rgba(59, 130, 246, 0.05); border: 1px dashed var(--primary-blue); border-radius: 16px; padding: 15px; margin-bottom: 20px; font-size: 0.9rem; font-weight: 600; color: var(--dark-text); line-height: 1.5; white-space: pre-wrap;}
+        /* Right Side - Badge & Price */
+        .status-badge { padding: 4px 12px; border-radius: 50px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid transparent; }
+        .badge-success { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+        .badge-pending { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-border); }
+        .badge-expired { background: var(--error-bg); color: var(--error-text); border-color: var(--error-border); }
 
-        .btn-modal-close { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark)); color: white; border: none; border-radius: 18px; font-weight: 900; cursor: pointer; transition: var(--transition); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); font-size: 1.05rem;}
-        .btn-modal-close:hover { transform: translateY(-2px); }
+        .trx-price { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); }
 
-        /* Loader & Empty */
-        .loader { width: 35px; height: 35px; border: 4px solid var(--border-color); border-top: 4px solid var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 40px auto; }
+        /* --- PAGINATION (20 Items) --- */
+        .pagination { display: flex; justify-content: center; gap: 6px; margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border-color); }
+        .page-btn { background: var(--bg-surface); border: 1px solid var(--border-color); width: 36px; height: 36px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: var(--transition); color: var(--text-muted); }
+        .page-btn:hover:not(:disabled) { background: var(--bg-surface-hover); color: var(--text-main); border-color: rgba(255,255,255,0.2); }
+        .page-btn.active { background: rgba(16, 185, 129, 0.1); color: var(--success-text); border-color: rgba(16, 185, 129, 0.3); }
+        .page-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* --- EMPTY & LOADER --- */
+        .loader { width: 30px; height: 30px; border: 3px solid var(--border-color); border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 50px auto; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
-        
-        .empty-state { text-align: center; padding: 60px 20px; background: var(--card-solid); border-radius: 24px; border: 1px dashed var(--border-color); margin-top: 20px;}
+
+        .empty-state { text-align: center; padding: 60px 20px; background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px dashed var(--border-color); }
         .empty-state i { font-size: 3rem; color: var(--border-color); margin-bottom: 15px; }
-        .empty-state h3 { font-weight: 800; color: var(--dark-text); margin-bottom: 5px;}
+        .empty-state h3 { font-weight: 700; color: var(--text-main); margin-bottom: 5px;}
         .empty-state p { color: var(--text-muted); font-size: 0.9rem; }
 
-        /* Toast */
-        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--dark-text); padding: 12px 20px; border-radius: 100px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 10px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; white-space: nowrap;}
-        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .toast-icon { font-size: 1.1rem; }
-        .toast-message { font-weight: 600; font-size: 0.9rem; color: white; }
-
+        @media (max-width: 768px) {
+            header { padding: 0 20px; }
+            .logo-center span { display: none; }
+            .trx-row { padding: 15px; }
+            .top-line { gap: 6px; }
+            .bottom-line { gap: 8px; }
+        }
     </style>
 </head>
 <body>
 
-    <div id="toastNotification" class="toast-container">
-        <span id="toastIcon" class="toast-icon"></span>
-        <span id="toastMessage" class="toast-message"></span>
-    </div>
-
     <header>
         <div class="header-left">
             <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
-            <div style="font-weight:800; font-size:1.15rem;">Riwayat</div>
         </div>
         <div class="logo-center">
-            <img src="https://uploader.june.biz.id/2ca92d.jpg" alt="Logo">
+            <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo">
+            <span>WarungNokos</span>
         </div>
-        <div style="width: 40px;"></div> 
+        <div style="width: 24px;"></div> 
     </header>
 
     <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
 
-    <aside class="sidebar-left" id="sidebar" onclick="event.stopPropagation()">
+    <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
-            <div style="display:flex; align-items:center; gap:10px; font-weight:900; color:var(--primary-blue); font-size:1.3rem; letter-spacing: -0.5px;">
-                <img src="https://uploader.june.biz.id/d69ed7.jpg" style="width:38px; border-radius:10px;"> Menu
+            <div class="sidebar-title">
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo"> Menu
             </div>
-            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+            <button class="close-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
         </div>
         <ul class="sidebar-menu">
-            <li><a href="/dashboard"><i class="fas fa-home ic-dash"></i> Dashboard</a></li>
-            <li><a href="/orderotp"><i class="fas fa-shopping-cart ic-order"></i> Order OTP Utama</a></li>
-            <li><a href="/orderotp2"><i class="fas fa-bolt ic-order"></i> Order OTP Kedua</a></li>
-            <li><a href="/deposit"><i class="fas fa-wallet ic-depo"></i> Deposit Saldo</a></li>
-            <li><a href="/transfer"><i class="fas fa-exchange-alt ic-trf"></i> Transfer Saldo</a></li>
-            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar ic-mutasi"></i> Mutasi Saldo</a></li>
-            <li><a href="/riwayat" class="active"><i class="fas fa-history ic-hist"></i> Riwayat Transaksi</a></li>
-            <li><a href="/daftarharga"><i class="fas fa-tags ic-price"></i> Daftar Harga</a></li>
-            <li><a href="/informasi"><i class="fas fa-newspaper ic-info"></i> Pusat Informasi</a></li>
-            <li><a href="/faq"><i class="fas fa-question-circle ic-faq"></i> Bantuan (FAQ)</a></li>
-            <li><a href="/documentaci"><i class="fas fa-code ic-api"></i> Docs Server1</a></li>
-            <li><a href="/documentaci2"><i class="fas fa-terminal ic-api2"></i> Docs Server2</a></li>
+            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
+            <li><a href="/orderotp2"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
+            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
+            <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
+            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
+            <li><a href="/riwayat" class="active"><i class="fas fa-history"></i> Riwayat Pesanan</a></li>
+            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
+            <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
+            <li><a href="/documentaci"><i class="fas fa-code"></i> Docs Server1</a></li>
+            <li><a href="/documentaci2"><i class="fas fa-terminal"></i> Docs Server2</a></li>
         </ul>
     </aside>
 
     <main class="container">
         
-        <div class="filter-wrapper">
-            <div class="filter-chip active" onclick="filterData('all', this)"><i class="fas fa-layer-group"></i> Semua</div>
-            <div class="filter-chip" onclick="filterData('deposit', this)"><i class="fas fa-wallet"></i> Deposit</div>
-            <div class="filter-chip" onclick="filterData('order_otp', this)"><i class="fas fa-comment-sms"></i> Numbers</div>
-            <div class="filter-chip" onclick="filterData('transfer', this)"><i class="fas fa-exchange-alt"></i> Transfer</div>
+        <div class="page-header">
+            <h1 class="page-title">Your Orders</h1>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" id="tab-all" onclick="filterData('all')">All <span class="tab-count" id="count-all">0</span></button>
+            <button class="tab-btn" id="tab-active" onclick="filterData('active')">Active <span class="tab-count" id="count-active">0</span></button>
+            <button class="tab-btn" id="tab-completed" onclick="filterData('completed')">Completed <span class="tab-count" id="count-completed">0</span></button>
+            <button class="tab-btn" id="tab-canceled" onclick="filterData('canceled')">Canceled <span class="tab-count" id="count-canceled">0</span></button>
         </div>
 
         <div id="loader" class="loader"></div>
-        <div id="trxList"></div>
+        <div class="trx-list" id="trxList"></div>
+        
+        <div class="pagination" id="paginationControls"></div>
 
     </main>
 
-    <div class="modal-bottom" id="detailModal">
-        <div class="absolute inset-0" onclick="closeModal()"></div>
-        <div class="modal-sheet relative z-10">
-            <div class="sheet-header">
-                <div class="sheet-title">Detail Transaksi</div>
-                <button class="menu-btn" onclick="closeModal()" style="width:30px; height:30px;"><i class="fas fa-times"></i></button>
-            </div>
-
-            <div class="mdl-amount-box">
-                <div class="mdl-amount-label" id="mdlStatusLabel">TOTAL TRANSAKSI</div>
-                <div class="mdl-amount" id="mdlAmount">Rp 0</div>
-            </div>
-
-            <div id="mdlMsgArea"></div>
-
-            <div class="mdl-detail-box">
-                <div class="mdl-row">
-                    <div class="mdl-label">ID Transaksi</div>
-                    <div class="mdl-value copyable" onclick="copyText('mdlTrxId')"><span id="mdlTrxId">---</span> <i class="far fa-copy"></i></div>
-                </div>
-                <div class="mdl-row mt-2">
-                    <div class="mdl-label">Tanggal</div>
-                    <div class="mdl-value" id="mdlDate">---</div>
-                </div>
-                <div class="mdl-row mt-2">
-                    <div class="mdl-label">Jenis</div>
-                    <div class="mdl-value" id="mdlType">---</div>
-                </div>
-                <div class="mdl-row mt-2" id="rowTarget" style="display:none;">
-                    <div class="mdl-label" id="lblTarget">Tujuan</div>
-                    <div class="mdl-value" id="mdlTarget">---</div>
-                </div>
-                <div class="mdl-row mt-2">
-                    <div class="mdl-label">Status</div>
-                    <div class="mdl-value" id="mdlStatus">---</div>
-                </div>
-            </div>
-
-            <button class="btn-modal-close" onclick="closeModal()">Tutup Detail</button>
-        </div>
-    </div>
-
     <script>
+        // Session Check
         const token = localStorage.getItem('wn_token');
         if (!token) window.location.href = '/login';
-        if (localStorage.getItem('wn_theme') === 'dark') document.body.classList.add('dark-mode');
 
-        let allTransactions = [];
-        let apiServiceLogos = {};
+        // State Variables
+        let rawTransactions = [];
+        let filteredTransactions = [];
+        let apiServiceLogos = {}; // Fallback caching
+        
+        let currentPage = 1;
+        const itemsPerPage = 20;
+        let currentFilter = 'all';
 
+        // --- INIT & FETCH ---
         document.addEventListener('DOMContentLoaded', () => {
             initData();
         });
@@ -256,36 +223,17 @@
             document.getElementById('overlay').classList.toggle('active'); 
         }
 
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toastNotification');
-            const icon = document.getElementById('toastIcon');
-            const msg = document.getElementById('toastMessage');
-
-            toast.className = 'toast-container';
-            if (type === 'success') { icon.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success-color)"></i>'; } 
-            else if (type === 'error') { icon.innerHTML = '<i class="fas fa-exclamation-circle" style="color:var(--error-color)"></i>'; }
-            
-            msg.innerText = message;
-            setTimeout(() => toast.classList.add('show'), 10);
-            setTimeout(() => toast.classList.remove('show'), 2500);
-        }
-
-        function copyText(elementId) {
-            const text = document.getElementById(elementId).innerText;
-            navigator.clipboard.writeText(text).then(() => showToast('ID Transaksi tersalin!'));
-        }
-
         async function initData() {
             const loader = document.getElementById('loader');
             loader.style.display = 'block';
 
             try {
-                // Fetch Logos
+                // Fetch Fallback Logos (Hanya jika DB tidak punya appLogo)
                 const resLogo = await fetch('/api/otp/services', { headers: { 'Authorization': `Bearer ${token}` } });
                 const logoData = await resLogo.json();
                 if (logoData.success && logoData.data) {
                     logoData.data.forEach(item => {
-                        apiServiceLogos[item.service_name] = item.service_img;
+                        apiServiceLogos[item.service_name.toLowerCase()] = item.service_img;
                     });
                 }
 
@@ -294,9 +242,13 @@
                 const histResult = await resHist.json();
 
                 if (histResult.success) {
-                    allTransactions = histResult.data;
-                    renderList(allTransactions);
-                } else { throw new Error("Gagal load history"); }
+                    // FILTER: HANYA AMBIL ORDER OTP
+                    rawTransactions = histResult.data.filter(t => t.type === 'order_otp' || t.type === 'order_otp_jasaotp');
+                    updateTabCounts();
+                    filterData('all');
+                } else { 
+                    throw new Error("Gagal load history"); 
+                }
 
             } catch (err) {
                 document.getElementById('trxList').innerHTML = `<div class="empty-state"><i class="fas fa-wifi"></i><h3>Koneksi Terputus</h3><p>Gagal memuat riwayat transaksi.</p></div>`;
@@ -304,203 +256,164 @@
             loader.style.display = 'none';
         }
 
-        function filterData(type, btnElement) {
-            document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
-            btnElement.classList.add('active');
+        // --- FILTERING ---
+        function updateTabCounts() {
+            const counts = { all: 0, active: 0, completed: 0, canceled: 0 };
+            
+            rawTransactions.forEach(trx => {
+                counts.all++;
+                if (trx.status === 'pending' || trx.status === 'waiting') counts.active++;
+                else if (trx.status === 'success' || trx.status === 'completed') counts.completed++;
+                else if (trx.status === 'cancel' || trx.status === 'canceled' || trx.status === 'expired') counts.canceled++;
+            });
 
-            if (type === 'all') {
-                renderList(allTransactions);
-            } else if (type === 'transfer') {
-                renderList(allTransactions.filter(t => t.type === 'transfer_out' || t.type === 'transfer_in'));
-            } else {
-                renderList(allTransactions.filter(t => t.type === type));
-            }
+            document.getElementById('count-all').innerText = counts.all;
+            document.getElementById('count-active').innerText = counts.active;
+            document.getElementById('count-completed').innerText = counts.completed;
+            document.getElementById('count-canceled').innerText = counts.canceled;
         }
 
-        function renderList(data) {
+        function filterData(filterType) {
+            currentFilter = filterType;
+            currentPage = 1;
+
+            // Update UI Tab Active
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`tab-${filterType}`).classList.add('active');
+
+            if (filterType === 'all') {
+                filteredTransactions = rawTransactions;
+            } else if (filterType === 'active') {
+                filteredTransactions = rawTransactions.filter(t => t.status === 'pending' || t.status === 'waiting');
+            } else if (filterType === 'completed') {
+                filteredTransactions = rawTransactions.filter(t => t.status === 'success' || t.status === 'completed');
+            } else if (filterType === 'canceled') {
+                filteredTransactions = rawTransactions.filter(t => t.status === 'cancel' || t.status === 'canceled' || t.status === 'expired');
+            }
+
+            renderList();
+        }
+
+        // --- RENDERING ---
+        function getAppLogoFallback(serviceName) {
+            if(!serviceName) return 'https://uploader.june.biz.id/2ca92d.jpg'; 
+            const nameLower = serviceName.toLowerCase();
+            for (let key in apiServiceLogos) {
+                if (nameLower.includes(key)) return apiServiceLogos[key];
+            }
+            if (nameLower.includes('whatsapp')) return 'https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png';
+            if (nameLower.includes('telegram')) return 'https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg';
+            if (nameLower.includes('instagram')) return 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg';
+            if (nameLower.includes('facebook')) return 'https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png';
+            return 'https://uploader.june.biz.id/2ca92d.jpg'; 
+        }
+
+        // REDIRECT KE DETAIL PAGE
+        function handleRowClick(trxId) {
+            const currentOrigin = window.location.origin;
+            window.location.href = `${currentOrigin}/riwayat/${trxId}`;
+        }
+
+        function renderList() {
             const listEl = document.getElementById('trxList');
-            if (data.length === 0) {
-                listEl.innerHTML = `<div class="empty-state"><i class="fas fa-receipt"></i><h3>Belum Ada Riwayat</h3><p>Aktifitas transaksi akan muncul di sini.</p></div>`;
+            if (filteredTransactions.length === 0) {
+                listEl.innerHTML = `<div class="empty-state"><i class="fas fa-box-open"></i><h3>No Orders Found</h3><p>Belum ada riwayat pada kategori ini.</p></div>`;
+                document.getElementById('paginationControls').innerHTML = '';
                 return;
             }
 
-            const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
-            const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agt','Sep','Okt','Nov','Des'];
-
-            // Grouping by Date
-            const groups = data.reduce((acc, trx) => {
-                const d = new Date(trx.createdAt);
-                const dateKey = `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
-                if (!acc[dateKey]) acc[dateKey] = [];
-                acc[dateKey].push(trx);
-                return acc;
-            }, {});
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedData = filteredTransactions.slice(startIndex, endIndex);
 
             let html = '';
-            for (const [date, items] of Object.entries(groups)) {
-                html += `<div class="date-divider"><span>${date}</span></div>`;
+            paginatedData.forEach(trx => {
+                const isSuccess = trx.status === 'success' || trx.status === 'completed';
+                const isPending = trx.status === 'pending' || trx.status === 'waiting';
+                
+                let badgeClass = isSuccess ? 'badge-success' : (isPending ? 'badge-pending' : 'badge-expired');
+                let badgeText = isSuccess ? 'COMPLETED' : (isPending ? 'ACTIVE' : 'CANCELED');
 
-                items.forEach(trx => {
-                    const isSuccess = trx.status === 'success' || trx.status === 'completed';
-                    const isPending = trx.status === 'pending' || trx.status === 'waiting';
-                    const isCancel = trx.status === 'cancel' || trx.status === 'canceled';
+                const appName = trx.serviceName || 'Application';
+                
+                // MENGAMBIL DATA LANGSUNG DARI DATABASE SESUAI SCHEMA BARU
+                const appImg = trx.appLogo || getAppLogoFallback(appName);
+                const countryName = trx.countryName || 'Luar Negeri';
+                const countryEmoji = trx.countryEmoji || '🌐';
+                
+                // Format ID Trx (# di awal)
+                let displayId = trx.trxId.replace('WN', '#');
+                if(!displayId.startsWith('#')) displayId = '#' + displayId;
 
-                    const dTime = new Date(trx.createdAt);
-                    const time = `${String(dTime.getHours()).padStart(2,'0')}.${String(dTime.getMinutes()).padStart(2,'0')} WIB`;
+                let displayPhone = trx.phoneNumber || 'Processing...';
 
-                    // Variabel Dinamis per Tipe
-                    let iconHtml = '';
-                    let title = '';
-                    let subTitle = '';
-                    let amountPrefix = '';
-                    let amountClass = '';
-                    
-                    // DEPOSIT
-                    if (trx.type === 'deposit') {
-                        iconHtml = `<i class="fas fa-wallet" style="color: var(--primary-blue); font-size: 1.5rem;"></i>`;
-                        title = 'Top Up Saldo';
-                        subTitle = 'Metode QRIS';
-                        amountPrefix = '+';
-                        amountClass = isSuccess ? 'amount-plus' : 'amount-minus';
-                    } 
-                    // ORDER OTP
-                    else if (trx.type === 'order_otp') {
-                        const img = apiServiceLogos[trx.serviceName] || 'https://uploader.june.biz.id/2ca92d.jpg';
-                        iconHtml = `<img src="${img}">`;
-                        title = `Order ${trx.serviceName || 'Nomor'}`;
-                        subTitle = trx.phoneNumber || 'Sedang Diproses...';
-                        
-                        if (isCancel) { amountPrefix = '+'; amountClass = 'amount-plus'; title = `Refund ${trx.serviceName}`; }
-                        else { amountPrefix = '-'; amountClass = 'amount-minus'; }
-                    }
-                    // TRANSFER OUT
-                    else if (trx.type === 'transfer_out') {
-                        iconHtml = `<i class="fas fa-arrow-circle-up" style="color: var(--error-color); font-size: 1.5rem;"></i>`;
-                        title = 'Transfer Keluar';
-                        subTitle = trx.serviceName; // format: "Transfer ke username"
-                        amountPrefix = '-';
-                        amountClass = 'amount-minus';
-                    }
-                    // TRANSFER IN
-                    else if (trx.type === 'transfer_in') {
-                        iconHtml = `<i class="fas fa-arrow-circle-down" style="color: var(--success-color); font-size: 1.5rem;"></i>`;
-                        title = 'Terima Saldo';
-                        subTitle = trx.serviceName; // format: "Terima dari username"
-                        amountPrefix = '+';
-                        amountClass = 'amount-plus';
-                    }
-                    // REFERRAL BONUS
-                    else if (trx.type === 'referral_bonus') {
-                        iconHtml = `<i class="fas fa-gift" style="color: var(--warning-color); font-size: 1.5rem;"></i>`;
-                        title = 'Bonus Referral';
-                        subTitle = 'Komisi Undangan';
-                        amountPrefix = '+';
-                        amountClass = 'amount-plus';
-                    }
-
-                    let badgeClass = isSuccess ? 'stat-success' : (isPending ? 'stat-pending' : 'stat-cancel');
-                    let badgeText = isSuccess ? 'Berhasil' : (isPending ? 'Pending' : 'Dibatalkan');
-
-                    // Data aman untuk dilempar ke fungsi Modal
-                    const safeData = encodeURIComponent(JSON.stringify(trx));
-
-                    html += `
-                        <div class="trx-card" onclick="openModal('${safeData}')">
-                            <div class="trx-icon">${iconHtml}</div>
-                            <div class="trx-info">
-                                <div class="trx-title">${title}</div>
-                                <div class="trx-sub">${subTitle}</div>
-                                <div class="trx-status ${badgeClass}">${badgeText}</div>
+                html += `
+                    <div class="trx-row" onclick="handleRowClick('${trx.trxId}')">
+                        <div class="row-left">
+                            <div class="top-line">
+                                <span class="trx-id">${displayId}</span>
+                                <img src="${appImg}" alt="App" class="app-icon" onerror="this.src='https://uploader.june.biz.id/2ca92d.jpg'">
+                                <span class="app-name">${appName}</span>
                             </div>
-                            <div class="trx-amount-box">
-                                <div class="trx-amount ${amountClass}">${amountPrefix}Rp${trx.amount.toLocaleString('id-ID')}</div>
-                                <div style="font-size:0.7rem; color:var(--text-muted); font-weight:600; margin-top:3px;">${time}</div>
+                            <div class="bottom-line">
+                                <span class="country-info">
+                                    <span class="flag-emoji">${countryEmoji}</span>
+                                    <span>${countryName}</span>
+                                </span>
+                                <span class="phone-num">${displayPhone}</span>
                             </div>
                         </div>
-                    `;
-                });
-            }
+                        <div class="row-right">
+                            <div class="status-badge ${badgeClass}">${badgeText}</div>
+                            <div class="trx-price">Rp ${trx.amount.toLocaleString('id-ID')}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
             listEl.innerHTML = html;
+            renderPagination();
         }
 
-        // --- BOTTOM SHEET MODAL ---
-        function openModal(encodedData) {
-            const trx = JSON.parse(decodeURIComponent(encodedData));
-            const modal = document.getElementById('detailModal');
-
-            const isSuccess = trx.status === 'success' || trx.status === 'completed';
-            const isCancel = trx.status === 'cancel' || trx.status === 'canceled';
-
-            const d = new Date(trx.createdAt);
-            const timeStr = `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} • ${String(d.getHours()).padStart(2,'0')}.${String(d.getMinutes()).padStart(2,'0')} WIB`;
-
-            // Setup Data Dasar
-            document.getElementById('mdlTrxId').innerText = trx.trxId;
-            document.getElementById('mdlDate').innerText = timeStr;
-            document.getElementById('mdlAmount').innerText = `Rp ${trx.amount.toLocaleString('id-ID')}`;
+        // --- PAGINATION (20 ITEMS PER PAGE) ---
+        function renderPagination() {
+            const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+            const container = document.getElementById('paginationControls');
             
-            let statusHtml = `<span style="color:var(--warning-color)"><i class="fas fa-clock"></i> Diproses</span>`;
-            if (isSuccess) statusHtml = `<span style="color:var(--success-color)"><i class="fas fa-check-circle"></i> Berhasil</span>`;
-            if (isCancel) statusHtml = `<span style="color:var(--error-color)"><i class="fas fa-times-circle"></i> Dibatalkan</span>`;
-            document.getElementById('mdlStatus').innerHTML = statusHtml;
-
-            // Setup Spesifik per Tipe
-            const rowTarget = document.getElementById('rowTarget');
-            const msgArea = document.getElementById('mdlMsgArea');
-            rowTarget.style.display = 'none';
-            msgArea.innerHTML = '';
-
-            if (trx.type === 'deposit') {
-                document.getElementById('mdlType').innerText = 'Isi Saldo (Top Up)';
-            } 
-            else if (trx.type === 'order_otp') {
-                document.getElementById('mdlType').innerText = 'Order Nomor Virtual';
-                rowTarget.style.display = 'flex';
-                document.getElementById('lblTarget').innerText = 'Layanan / Nomor';
-                document.getElementById('mdlTarget').innerText = `${trx.serviceName} • ${trx.phoneNumber || '-'}`;
-                
-                // TAMPILAN FULL SMS / KODE OTP LANSUNG DARI DATABASE
-                if (isSuccess && trx.otp_code && trx.otp_code !== '-') {
-                    msgArea.innerHTML = `
-                        <div class="mdl-amount-label">ISI PESAN / KODE OTP</div>
-                        <div class="mdl-msg-box">${trx.otp_code}</div>
-                    `;
-                } else if (isCancel) {
-                    msgArea.innerHTML = `<div class="mdl-msg-box" style="border-color:var(--error-color); color:var(--error-color); background:rgba(239,68,68,0.05); text-align:center;">Pesanan dibatalkan. Saldo otomatis dikembalikan.</div>`;
-                }
-            } 
-            else if (trx.type === 'transfer_out') {
-                document.getElementById('mdlType').innerText = 'Transfer Saldo Keluar';
-                rowTarget.style.display = 'flex';
-                document.getElementById('lblTarget').innerText = 'Tujuan';
-                document.getElementById('mdlTarget').innerText = trx.serviceName.replace('Transfer ke ', '');
-                
-                if (trx.otp_code && trx.otp_code !== '-') {
-                    msgArea.innerHTML = `
-                        <div class="mdl-amount-label">CATATAN TRANSFER</div>
-                        <div class="mdl-msg-box" style="border-color:var(--border-color); background:var(--bg-color); font-style:italic;">"${trx.otp_code}"</div>
-                    `;
-                }
+            if (totalPages <= 1) { 
+                container.innerHTML = ''; 
+                return; 
             }
-            else if (trx.type === 'transfer_in') {
-                document.getElementById('mdlType').innerText = 'Terima Saldo Masuk';
-                rowTarget.style.display = 'flex';
-                document.getElementById('lblTarget').innerText = 'Pengirim';
-                document.getElementById('mdlTarget').innerText = trx.serviceName.replace('Terima dari ', '');
-                
-                if (trx.otp_code && trx.otp_code !== '-') {
-                    msgArea.innerHTML = `
-                        <div class="mdl-amount-label">CATATAN PENGIRIM</div>
-                        <div class="mdl-msg-box" style="border-color:var(--border-color); background:var(--bg-color); font-style:italic;">"${trx.otp_code}"</div>
-                    `;
+
+            let html = '';
+            html += `<button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})"><i class="fas fa-chevron-left"></i></button>`;
+
+            let startPage = Math.max(1, currentPage - 2);
+            let endPage = Math.min(totalPages, currentPage + 2);
+            
+            if (currentPage <= 2) endPage = Math.min(totalPages, 5);
+            if (currentPage >= totalPages - 1) startPage = Math.max(1, totalPages - 4);
+
+            for (let i = startPage; i <= endPage; i++) {
+                if (i === currentPage) {
+                    html += `<button class="page-btn active">${i}</button>`;
+                } else {
+                    html += `<button class="page-btn" onclick="changePage(${i})">${i}</button>`;
                 }
             }
 
-            modal.classList.add('active');
+            html += `<button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})"><i class="fas fa-chevron-right"></i></button>`;
+
+            container.innerHTML = html;
         }
 
-        function closeModal() {
-            document.getElementById('detailModal').classList.remove('active');
+        function changePage(page) {
+            const totalPages = Math.ceil(filteredTransactions.length / itemsPerPage);
+            if (page >= 1 && page <= totalPages) {
+                currentPage = page;
+                renderList();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         }
     </script>
 </body>
