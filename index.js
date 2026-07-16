@@ -142,12 +142,6 @@ const transactionSchema = new mongoose.Schema({
     status: { type: String, default: 'pending' },
     otp_code: { type: String, default: '-' },
     server: { type: String, default: '2' },
-    
-    // 👇 TAMBAHAN BARU UNTUK UI RIWAYAT YANG LEBIH RAPI 👇
-    countryName: { type: String, default: 'Indonesia' }, // Menyimpan nama negara
-    countryEmoji: { type: String, default: '🇮🇩' },     // Menyimpan bendera negara
-    appLogo: { type: String, default: '' },              // Menyimpan link gambar aplikasi
-    
     createdAt: { type: Date, default: Date.now }
 });
 const Transaction = mongoose.models.Transaction || mongoose.model('Transaction', transactionSchema);
