@@ -319,6 +319,11 @@
         .loader-ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--line-strong); border-top-color: var(--red); border-right-color: var(--blue); animation: qrSpin 0.9s linear infinite; margin: 0 auto 14px; }
         @keyframes qrSpin { to { transform: rotate(360deg); } }
 
+        /* ===================== SECTION DIVIDER (form & list tampil bersamaan) ===================== */
+        .section-divider { display: flex; align-items: center; gap: 12px; margin: 26px 0 18px; }
+        .section-divider .line { flex: 1; height: 1px; background: var(--line); }
+        .section-divider span { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.6px; white-space: nowrap; }
+
         @media (max-width: 768px) {
             header { padding: 0 16px; }
             .container { padding: 0 14px; }
@@ -403,7 +408,7 @@
 
     <main class="container">
 
-        <!-- ===================== FORM ORDER ===================== -->
+        <!-- ===================== FORM ORDER (SELALU TAMPIL, TIDAK PERNAH DISEMBUNYIKAN) ===================== -->
         <div class="card anim-card" id="formOrderSection">
             <div class="card-title-row">
                 <div>
@@ -478,7 +483,12 @@
             </button>
         </div>
 
-        <!-- ===================== ACTIVE ORDER LIST (SERVER-SIDE PERSISTENT) ===================== -->
+        <!-- Pemisah, hanya tampil kalau ada order aktif (pending) -->
+        <div class="section-divider" id="sectionDivider" style="display:none;">
+            <div class="line"></div><span>Order Berlangsung</span><div class="line"></div>
+        </div>
+
+        <!-- ===================== ACTIVE ORDER LIST (SERVER-SIDE PERSISTENT, STATUS PENDING SAJA) ===================== -->
         <div id="activeOrderSection">
             <div class="section-heading anim-card">
                 <h2><i class="fas fa-list-ul"></i> Riwayat Order Aktif</h2>
@@ -486,10 +496,6 @@
             </div>
 
             <div class="active-orders-wrapper" id="activeOrdersContainer"></div>
-
-            <button class="btn-new-order anim-card" style="animation-delay:0.1s;" onclick="closeActiveOrderUI()">
-                <i class="fas fa-plus-circle"></i> Beli Nomor Tambahan
-            </button>
         </div>
 
     </main>
@@ -539,7 +545,7 @@
         let currentQty = 1;
         let maxQty = 1;
 
-        let activeOrders = [];       // Diisi dari server (bukan localStorage lagi)
+        let activeOrders = [];       // Diisi dari server, hanya order berstatus PENDING (waiting)
         let globalPollingInterval = null;
         let apiServiceLogos = {};
 
@@ -1009,7 +1015,6 @@
             if (successCount > 0) {
                 showToast(`${successCount} OTP Berhasil Dibeli!`, "success");
                 await refreshActiveOrdersFromServer();
-                openActiveOrderUI();
                 fetchBalance();
             }
 
@@ -1021,7 +1026,10 @@
 
         // ==========================================================
         // 🆕 MANAJEMEN LIST RIWAYAT ORDER — SERVER-SIDE PERSISTENT
-        // Menggantikan localStorage 'active_otp_multi'
+        // Hanya menampilkan & mem-polling order berstatus PENDING (waiting).
+        // Order dengan status success/completed atau expired/canceled
+        // TIDAK ditampilkan dan TIDAK di-hit lagi statusnya di sini,
+        // karena akan otomatis hilang dari daftar begitu status berubah.
         // ==========================================================
         async function refreshActiveOrdersFromServer(silentOpenCheck = false) {
             try {
@@ -1029,28 +1037,26 @@
                 const json = await res.json();
 
                 if (json.success) {
-                    activeOrders = (json.data || []).map(o => ({
-                        trxId: o.trxId,
-                        appName: (o.serviceName || '').split(' (')[0] || o.serviceName,
-                        countryName: extractCountryFromServiceName(o.serviceName),
-                        serverName: 'Server',
-                        phoneNumber: o.phoneNumber || 'Memproses...',
-                        price: o.amount || 0,
-                        createdAt: o.createdAt,
-                        status: normalizeStatus(o.status),
-                        otpCode: o.otp_code || '',
-                        appLogo: o.appLogo || ''
-                    }));
+                    activeOrders = (json.data || [])
+                        .map(o => ({
+                            trxId: o.trxId,
+                            appName: (o.serviceName || '').split(' (')[0] || o.serviceName,
+                            countryName: extractCountryFromServiceName(o.serviceName),
+                            serverName: 'Server',
+                            phoneNumber: o.phoneNumber || 'Memproses...',
+                            price: o.amount || 0,
+                            createdAt: o.createdAt,
+                            status: normalizeStatus(o.status),
+                            otpCode: o.otp_code || '',
+                            appLogo: o.appLogo || ''
+                        }))
+                        // Hanya pertahankan order berstatus PENDING (waiting) di daftar aktif.
+                        // Order success/completed dan expired/canceled disaring keluar di sini,
+                        // sehingga tidak ditampilkan dan tidak akan pernah di-poll statusnya lagi.
+                        .filter(o => o.status === 'waiting');
 
                     renderActiveOrders();
-
-                    if (activeOrders.length > 0) {
-                        if (!silentOpenCheck || document.getElementById('activeOrderSection').style.display !== 'none') {
-                            openActiveOrderUI();
-                        } else {
-                            openActiveOrderUI();
-                        }
-                    }
+                    updateSectionVisibility();
                 }
             } catch (err) {
                 // Diamkan agar tidak mengganggu UX form order jika gagal fetch riwayat
@@ -1069,17 +1075,24 @@
             return match ? match[1] : '';
         }
 
-        function openActiveOrderUI() {
-            document.getElementById('formOrderSection').style.display = 'none';
-            document.getElementById('activeOrderSection').style.display = 'block';
-            renderActiveOrders();
-            startGlobalPolling();
-        }
+        // Menampilkan/menyembunyikan section list order aktif TANPA pernah
+        // menyembunyikan form order. Form order (#formOrderSection) selalu tampil.
+        function updateSectionVisibility() {
+            const section = document.getElementById('activeOrderSection');
+            const divider = document.getElementById('sectionDivider');
 
-        function closeActiveOrderUI() {
-            document.getElementById('activeOrderSection').style.display = 'none';
-            document.getElementById('formOrderSection').style.display = 'block';
-            checkBuyButton();
+            if (activeOrders.length > 0) {
+                section.style.display = 'block';
+                divider.style.display = 'flex';
+                startGlobalPolling();
+            } else {
+                section.style.display = 'none';
+                divider.style.display = 'none';
+                if (globalPollingInterval) {
+                    clearInterval(globalPollingInterval);
+                    globalPollingInterval = null;
+                }
+            }
         }
 
         function renderActiveOrders() {
@@ -1088,71 +1101,39 @@
             pill.innerText = activeOrders.length;
 
             if (activeOrders.length === 0) {
-                container.innerHTML = `
-                    <div class="empty-state">
-                        <i class="fas fa-inbox"></i>
-                        <h3>Belum Ada Order Aktif</h3>
-                        <p>Riwayat order OTP yang sedang berlangsung akan muncul di sini.</p>
-                    </div>
-                `;
+                container.innerHTML = '';
                 return;
             }
 
+            // Di titik ini activeOrders sudah difilter hanya status 'waiting' (pending),
+            // sehingga tidak ada lagi cabang render untuk status completed/canceled di list ini.
             container.innerHTML = activeOrders.map(data => {
-                let badgeHtml = '';
-                let bodyHtml = '';
-                let actionsHtml = '';
                 const priceStr = `Rp ${Number(data.price).toLocaleString('id-ID')}`;
                 const timeStr = formatShortTime(data.createdAt);
                 const iconHtml = renderAppIcon(data.appName, data.appLogo);
                 const phoneVal = (data.phoneNumber || '').replace(/'/g, "\\'");
 
-                if (data.status === 'completed') {
-                    badgeHtml = `<div class="oi-status-badge badge-success"><i class="fas fa-check-circle"></i> Selesai</div>`;
-                    bodyHtml = `
-                        <div class="oi-number-box" onclick="copyText('${phoneVal}', 'Nomor HP disalin!')">
-                            <div class="oi-num-text">
-                                <span class="oi-num-label">Nomor Virtual</span>
-                                <span class="oi-num-value">${data.phoneNumber}</span>
-                            </div>
-                            <i class="far fa-copy oi-copy-icon"></i>
+                const badgeHtml = `<div class="oi-status-badge badge-wait"><div class="dot"></div> Menunggu SMS</div>`;
+                const bodyHtml = `
+                    <div class="oi-number-box" onclick="copyText('${phoneVal}', 'Nomor HP disalin!')">
+                        <div class="oi-num-text">
+                            <span class="oi-num-label">Nomor Virtual</span>
+                            <span class="oi-num-value">${data.phoneNumber}</span>
                         </div>
-                        <div class="oi-otp-box" onclick="copyText('${(data.otpCode||'').replace(/'/g,"\\'")}', 'Kode OTP disalin!')">
-                            <div class="oi-num-text">
-                                <span class="oi-num-label" style="color:var(--success);">Kode OTP</span>
-                                <span class="oi-otp-value">${data.otpCode || '---'}</span>
-                            </div>
-                            <i class="far fa-copy oi-copy-icon" style="color:var(--success);"></i>
-                        </div>
-                    `;
-                    actionsHtml = `
-                        <button class="btn-oi btn-oi-done" onclick="markOrderDone('${data.trxId}')">
-                            <i class="fas fa-check"></i> Done
+                        <i class="far fa-copy oi-copy-icon"></i>
+                    </div>
+                    <div class="oi-otp-msg">Sistem sedang memantau pesan masuk secara berkala.</div>
+                `;
+                const actionsHtml = `
+                    <div class="oi-actions">
+                        <button class="btn-oi btn-oi-refresh" id="btnRefresh_${data.trxId}" onclick="manualCheckSpecific('${data.trxId}')">
+                            <i class="fas fa-sync-alt"></i> Cek Status
                         </button>
-                    `;
-                } else {
-                    badgeHtml = `<div class="oi-status-badge badge-wait"><div class="dot"></div> Menunggu SMS</div>`;
-                    bodyHtml = `
-                        <div class="oi-number-box" onclick="copyText('${phoneVal}', 'Nomor HP disalin!')">
-                            <div class="oi-num-text">
-                                <span class="oi-num-label">Nomor Virtual</span>
-                                <span class="oi-num-value">${data.phoneNumber}</span>
-                            </div>
-                            <i class="far fa-copy oi-copy-icon"></i>
-                        </div>
-                        <div class="oi-otp-msg">Sistem sedang memantau pesan masuk secara berkala.</div>
-                    `;
-                    actionsHtml = `
-                        <div class="oi-actions">
-                            <button class="btn-oi btn-oi-refresh" id="btnRefresh_${data.trxId}" onclick="manualCheckSpecific('${data.trxId}')">
-                                <i class="fas fa-sync-alt"></i> Cek Status
-                            </button>
-                            <button class="btn-oi btn-oi-cancel" id="btnCancel_${data.trxId}" onclick="cancelSpecificOrder('${data.trxId}')" disabled>
-                                <i class="fas fa-times"></i> Batal <span id="lockTxt_${data.trxId}">(2:00)</span>
-                            </button>
-                        </div>
-                    `;
-                }
+                        <button class="btn-oi btn-oi-cancel" id="btnCancel_${data.trxId}" onclick="cancelSpecificOrder('${data.trxId}')" disabled>
+                            <i class="fas fa-times"></i> Batal <span id="lockTxt_${data.trxId}">(2:00)</span>
+                        </button>
+                    </div>
+                `;
 
                 return `
                 <div class="order-item-card anim-card" id="card_${data.trxId}">
@@ -1185,7 +1166,9 @@
             return `${String(hours).padStart(2, '0')}:${minutes}`;
         }
 
-        // Global Polling untuk semua order yang masih 'waiting' + hitung mundur expired
+        // Global Polling HANYA untuk order yang berstatus 'waiting' (pending) di dalam activeOrders.
+        // Order yang sudah completed/success atau expired/canceled tidak pernah masuk activeOrders
+        // (sudah difilter di refreshActiveOrdersFromServer), sehingga otomatis tidak ikut di-poll.
         function startGlobalPolling() {
             if (globalPollingInterval) clearInterval(globalPollingInterval);
 
@@ -1199,7 +1182,8 @@
                 const now = new Date().getTime();
 
                 activeOrders.forEach(order => {
-                    if (order.status === 'completed') return;
+                    // Guard tambahan: hanya proses order yang statusnya masih 'waiting' (pending)
+                    if (order.status !== 'waiting') return;
 
                     const createdTime = new Date(order.createdAt).getTime();
                     const elapsed = now - createdTime;
@@ -1224,7 +1208,7 @@
                             }
                         }
 
-                        // Polling status otomatis setiap ~5 detik
+                        // Polling status otomatis setiap ~5 detik, hanya untuk order pending
                         if (Math.floor(elapsed / 1000) % 5 === 0) {
                             manualCheckSpecific(order.trxId, false);
                         }
@@ -1233,9 +1217,12 @@
             }, 1000);
         }
 
+        // Cek status HANYA dipanggil untuk trxId yang masih ada di activeOrders (yaitu status pending).
+        // Begitu status berubah jadi completed/canceled, order langsung dikeluarkan dari activeOrders
+        // sehingga tidak akan di-hit lagi status-nya pada polling berikutnya.
         async function manualCheckSpecific(trxId, showToastUser = true) {
             const orderIndex = activeOrders.findIndex(o => o.trxId === trxId);
-            if (orderIndex === -1) return;
+            if (orderIndex === -1) return; // Sudah bukan pending / sudah keluar dari list, jangan hit lagi
 
             const btn = document.getElementById(`btnRefresh_${trxId}`);
             if (showToastUser && btn) btn.innerHTML = `<div class="spinner"></div> Mengecek...`;
@@ -1247,18 +1234,20 @@
                 if (result.success) {
                     if (result.status === 'completed' || result.status === 'success') {
                         if (showToastUser) showToast("Kode OTP masuk!", "success");
-                        activeOrders[orderIndex].status = 'completed';
-                        activeOrders[orderIndex].otpCode = result.otp_code;
+                        // Order sukses: keluarkan dari daftar aktif (form tetap tampil seperti biasa)
+                        activeOrders = activeOrders.filter(o => o.trxId !== trxId);
                         renderActiveOrders();
-                        startGlobalPolling();
+                        updateSectionVisibility();
+                        fetchBalance();
+                        showToast(`Nomor ${result.otp_code ? 'dan OTP ' : ''}berhasil, cek di Riwayat Pesanan.`, "success");
                         if (navigator.vibrate) try { navigator.vibrate([200, 100, 200]); } catch (e) {}
                     }
                     else if (result.status === 'canceled' || result.status === 'cancel' || result.status === 'expired') {
                         activeOrders = activeOrders.filter(o => o.trxId !== trxId);
                         renderActiveOrders();
+                        updateSectionVisibility();
                         fetchBalance();
                         if (showToastUser) showToast("Pesanan kedaluwarsa/batal. Saldo dikembalikan.", "error");
-                        if (activeOrders.length === 0) closeActiveOrderUI();
                     }
                     else {
                         if (showToastUser) showToast("SMS belum masuk. Mohon tunggu.", "info");
@@ -1291,8 +1280,8 @@
 
                     activeOrders = activeOrders.filter(o => o.trxId !== trxId);
                     renderActiveOrders();
+                    updateSectionVisibility();
                     fetchBalance();
-                    if (activeOrders.length === 0) closeActiveOrderUI();
                 } else {
                     if (!isAuto) showToast(result.message || "Gagal membatalkan pesanan.", "error");
                     if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fas fa-times"></i> Batal`; }
@@ -1300,34 +1289,6 @@
             } catch (err) {
                 if (!isAuto) showToast("Terjadi gangguan koneksi internet", "error");
                 if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fas fa-times"></i> Batal`; }
-            }
-        }
-
-        // 🆕 Tandai order selesai (completed) sebagai "Done" -> hilang dari list riwayat (server-side)
-        async function markOrderDone(trxId) {
-            const card = document.getElementById(`card_${trxId}`);
-            if (card) { card.style.opacity = '0.5'; card.style.pointerEvents = 'none'; }
-
-            try {
-                const res = await fetch('/api/smscode/mark-done', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify({ trxId: trxId })
-                });
-                const result = await res.json();
-
-                if (result.success) {
-                    activeOrders = activeOrders.filter(o => o.trxId !== trxId);
-                    renderActiveOrders();
-                    showToast("Riwayat order dihapus dari daftar.", "success");
-                    if (activeOrders.length === 0) closeActiveOrderUI();
-                } else {
-                    showToast(result.message || "Gagal menghapus dari daftar.", "error");
-                    if (card) { card.style.opacity = '1'; card.style.pointerEvents = 'auto'; }
-                }
-            } catch (err) {
-                showToast("Terjadi gangguan koneksi internet", "error");
-                if (card) { card.style.opacity = '1'; card.style.pointerEvents = 'auto'; }
             }
         }
     </script>
