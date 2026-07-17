@@ -143,6 +143,7 @@ const transactionSchema = new mongoose.Schema({
     otp_code: { type: String, default: '-' },
     server: { type: String, default: '2' },
     appLogo: { type: String, default: '' },
+    hideFromList: { type: Boolean, default: false },
     createdAt: { type: Date, default: Date.now }
 });
 const Transaction = mongoose.models.Transaction || mongoose.model('Transaction', transactionSchema);
@@ -3380,7 +3381,73 @@ app.get('/api/transactions/detail/:trxId', protect, async (req, res) => {
     }
 });
 
+// ==========================================================
+// 🆕 ENDPOINT: DAFTAR ORDER OTP AKTIF (SERVER-SIDE PERSISTENT LIST)
+// Menggantikan localStorage 'active_otp_multi' di orderotp2.html
+// Order dianggap "aktif" selama statusnya waiting/pending DAN
+// belum ditandai 'done' oleh user (hideFromList = true)
+// ==========================================================
 
+// Tambahkan field hideFromList ke schema Transaction (letakkan dekat schema asli, atau gunakan updateOne langsung karena Mongoose fleksibel terhadap field baru walau tidak dideklarasikan eksplisit — namun agar aman & terquery, deklarasikan di schema):
+// -> Cukup tambahkan baris ini di dalam transactionSchema yang sudah ada:
+//    hideFromList: { type: Boolean, default: false }
+// (Lihat instruksi penempatan di bagian bawah jawaban ini)
+
+// 1. Ambil semua order OTP aktif milik user (server 2 / smscode) yang belum di-"Done"-kan
+app.get('/api/smscode/active-orders', protect, async (req, res) => {
+    try {
+        await connectDB();
+
+        // Auto-sweep dulu biar status yang sudah lewat waktu otomatis ke-refresh
+        autoSweepPending(req.user._id).catch(() => {});
+
+        const orders = await Transaction.find({
+            userId: req.user._id,
+            provider: 'smscode',
+            type: 'order_otp',
+            hideFromList: { $ne: true }
+        }).sort({ createdAt: -1 });
+
+        const data = orders.map(trx => ({
+            trxId: trx.trxId,
+            serviceName: trx.serviceName,
+            phoneNumber: trx.phoneNumber,
+            amount: trx.amount,
+            status: trx.status, // waiting | completed | canceled
+            otp_code: trx.otp_code,
+            appLogo: trx.appLogo || '',
+            createdAt: trx.createdAt
+        }));
+
+        res.json({ success: true, data });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memuat daftar order aktif' });
+    }
+});
+
+// 2. Tandai 1 order sebagai "selesai dilihat" (Done) -> hilang dari list riwayat aktif
+//    Hanya boleh dilakukan jika status sudah completed atau canceled (bukan waiting)
+app.post('/api/smscode/mark-done', protect, async (req, res) => {
+    try {
+        await connectDB();
+        const { trxId } = req.body;
+        if (!trxId) return res.status(400).json({ success: false, message: 'trxId wajib diisi' });
+
+        const trx = await Transaction.findOne({ trxId, userId: req.user._id, provider: 'smscode' });
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
+
+        if (trx.status === 'waiting') {
+            return res.status(400).json({ success: false, message: 'Order masih aktif, tidak bisa disembunyikan.' });
+        }
+
+        trx.hideFromList = true;
+        await trx.save();
+
+        res.json({ success: true, message: 'Order disembunyikan dari daftar aktif.' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memproses permintaan.' });
+    }
+});
 
 
 
