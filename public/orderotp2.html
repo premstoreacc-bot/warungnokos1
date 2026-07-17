@@ -3,197 +3,329 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Order Jasa OTP - WarungNokos</title>
-    <link rel="icon" href="https://upload-image-ten.vercel.app/1c0cce.jpg">
+    <title>Order OTP Kedua - WarungNokos</title>
+
+    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
-        /* --- DESAIN CLEAN, ELEGAN & PROFESIONAL --- */
-        :root { 
-            --primary-blue: #3b82f6; 
-            --primary-dark: #2563eb;
-            --primary-light: #eff6ff;
-            --bg-color: #f8fafc; 
-            --dark-text: #0f172a; 
-            --text-muted: #64748b;
-            --card-solid: #ffffff; 
-            --border-color: #e2e8f0;
-            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
-            --success-color: #10b981;
-            --error-color: #ef4444;
-            --warning-color: #f59e0b;
-            --glass-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+        /* ==========================================================
+           PALET IDENTIK RIWAYAT_DETAIL.HTML: hitam / merah / biru saja.
+        ========================================================== */
+        :root {
+            --black: #0a0a0c;
+            --bg: #121216;
+            --panel: #18181e;
+            --panel-2: #1e1e26;
+            --panel-3: #24242c;
+
+            --text-main: #f5f5f7;
+            --text-muted: #a8a8b3;
+            --text-dim: #77777f;
+
+            --red: #e1272e;
+            --red-2: #ff4b52;
+            --red-dim: #7a1519;
+            --blue: #2054e8;
+            --blue-2: #4d79ff;
+            --blue-dim: #12308c;
+            --amber: #ffb020;
+
+            --line: rgba(245, 245, 247, 0.08);
+            --line-strong: rgba(245, 245, 247, 0.14);
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 999px;
+
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
+            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
+            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
+
+            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+
+            --font-display: 'Space Grotesk', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
         }
-        
-        .dark-mode { 
-            --primary-blue: #60a5fa; 
-            --primary-dark: #3b82f6;
-            --primary-light: rgba(59, 130, 246, 0.15);
-            --bg-color: #0f172a; 
-            --dark-text: #f8fafc; 
-            --text-muted: #94a3b8;
-            --card-solid: #1e293b; 
-            --border-color: #334155;
-            --glass-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+
+        .dark-mode {
+            --bg: #000000;
+            --panel: #0d0d10;
+            --panel-2: #131317;
+            --panel-3: #18181d;
+            --line: rgba(245, 245, 247, 0.06);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', system-ui, sans-serif; -webkit-tap-highlight-color: transparent;}
-        body { background-color: var(--bg-color); color: var(--dark-text); transition: var(--transition); padding-top: 90px; overflow-x: hidden; padding-bottom: 40px;}
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 50px; overflow-x: hidden; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        h1, h2, h3 { font-family: var(--font-display); }
+        button { outline: none; border: none; font-family: inherit; background: none; cursor: pointer; }
+        input { font-family: inherit; }
+        ::selection { background: var(--red); color: white; }
 
-        /* Header */
-        header { position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--card-solid); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; z-index: 1000; border-bottom: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
-        .header-left { display: flex; align-items: center; gap: 15px; }
-        .menu-btn { background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center; }
-        .menu-btn:hover { color: var(--primary-blue); transform: scale(1.05); }
-        
-        .logo-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--dark-text); letter-spacing: -0.5px;}
-        .logo-center img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
-        
-        .balance-badge { background: var(--primary-light); color: var(--primary-blue); padding: 8px 15px; border-radius: 12px; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; border: 1px solid rgba(59, 130, 246, 0.2);}
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
-        /* Sidebar */
-        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: var(--transition); z-index: 1000; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+        }
+
+        /* ===================== HEADER (identik riwayat_detail.html) ===================== */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 68px;
+            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
+
+        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-title i { color: var(--red-2); font-size: 0.95rem; flex-shrink: 0; }
+
+        .header-right { display: flex; align-items: center; gap: 10px; position: relative; flex-shrink: 0; }
+
+        .balance-badge { background: var(--panel); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; box-shadow: var(--shadow-sm); font-family: var(--font-mono); }
+        .balance-badge i { color: var(--blue-2); font-size: 0.85rem; }
+
+        .icon-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.05rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); overflow: hidden; padding: 0; }
+        .icon-btn:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
+        .icon-btn img { width: 100%; height: 100%; object-fit: cover; }
+        .icon-btn.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,39,46,0.15); }
+
+        /* ===================== OVERLAY ===================== */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 998; }
         .overlay.active { opacity: 1; visibility: visible; }
-        
-        .sidebar-left { position: fixed; top: 0; left: -280px; width: 280px; height: 100vh; background: var(--card-solid); border-right: 1px solid var(--border-color); transition: var(--transition); z-index: 1001; display: flex; flex-direction: column; box-shadow: 10px 0 30px rgba(0,0,0,0.05); }
+
+        /* ===================== SIDEBAR KIRI (identik riwayat_detail.html) ===================== */
+        .sidebar-left { position: fixed; top: 0; left: -290px; width: 275px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
         .sidebar-left.active { left: 0; }
-        .sidebar-header { padding: 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
-        
-        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 600; color: var(--dark-text); text-decoration: none; transition: var(--transition); border-radius: 14px; margin-bottom: 8px; }
-        .sidebar-menu a:hover, .sidebar-menu a.active { background: var(--bg-color); color: var(--primary-blue); transform: translateX(5px);}
-        
-        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.1rem; transition: var(--transition);}
-        .ic-dash { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
-        .ic-order { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-        .sidebar-menu a.active .ic-order { background: #10b981; color: white; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);}
-        .ic-depo { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
-        .ic-trf { background: rgba(20, 184, 166, 0.15); color: #14b8a6; }
-        .ic-mutasi { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
-        .ic-hist { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-        .ic-fire { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
-        .ic-price { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
-        .ic-info { background: rgba(100, 116, 139, 0.15); color: #64748b; }
-        .ic-api { background: rgba(30, 41, 59, 0.15); color: #1e293b; }
-        .dark-mode .ic-api { background: rgba(248, 250, 252, 0.15); color: #f8fafc; }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); font-size: 1.05rem; font-family: var(--font-display); letter-spacing: -0.3px; }
+        .sidebar-header .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
+        .sidebar-close { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); font-size: 0.95rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
+        .sidebar-close:hover { background: var(--red); border-color: var(--red); color: white; }
 
-        /* Main Container */
-        .container { max-width: 500px; margin: 0 auto; padding: 0 20px; position: relative; animation: slideUp 0.5s ease-out;}
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .sidebar-menu { list-style: none; padding: 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 13px; font-weight: 600; font-size: 0.87rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
+        .sidebar-menu a:hover { background: rgba(225,39,46,0.08); color: var(--red-2); transform: translateX(3px); }
+        .sidebar-menu a.active { background: linear-gradient(90deg, rgba(225,39,46,0.16), rgba(32,84,232,0.1)); color: var(--text-main); }
 
-        /* --- FORM ORDER CARD --- */
-        .order-card { background: var(--card-solid); border: 1px solid var(--border-color); border-radius: 24px; padding: 30px 25px; box-shadow: var(--glass-shadow); position: relative; z-index: 1;}
-        .card-title { font-size: 1.3rem; font-weight: 800; color: var(--dark-text); margin-bottom: 25px; display: flex; align-items: center; gap: 10px; border-bottom: 1px dashed var(--border-color); padding-bottom: 15px;}
+        .sidebar-menu a i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.9rem; transition: var(--ease-fast); flex-shrink: 0; background: var(--panel-2); color: var(--text-dim); }
+        .sidebar-menu a:hover i { color: var(--red-2); background: rgba(225,39,46,0.14); }
+        .sidebar-menu a.active i { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; }
+        .sidebar-menu li:nth-child(even) a:hover i { color: var(--blue-2); background: rgba(32,84,232,0.14); }
 
-        .form-group { margin-bottom: 20px; position: relative; }
-        .form-label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 0.9rem; color: var(--dark-text); }
-        
+        .sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
+
+        /* ===================== DROPDOWN PROFIL (identik riwayat_detail.html) ===================== */
+        .profile-dropdown {
+            position: absolute; top: 50px; right: 0; width: 270px;
+            background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); z-index: 1001;
+            opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96); transform-origin: top right;
+            transition: opacity 0.18s cubic-bezier(0.16,1,0.3,1), transform 0.18s cubic-bezier(0.16,1,0.3,1), visibility 0.18s;
+            overflow: hidden;
+        }
+        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        .pd-header { position: relative; padding: 18px 16px 14px; text-align: center; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+        .pd-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
+        .pd-close { position: absolute; top: 9px; right: 9px; background: var(--panel-3); border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
+        .pd-close:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
+
+        .pd-avatar { width: 52px; height: 52px; border-radius: 50%; margin: 2px auto 9px; border: 2px solid var(--panel); box-shadow: var(--shadow-sm); object-fit: cover; display: block; background: var(--panel-3); }
+        .pd-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.2px; }
+        .pd-email { color: var(--text-muted); font-size: 0.74rem; font-weight: 500; }
+
+        .pd-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+        .pd-item {
+            display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+            border-radius: var(--radius-sm); font-weight: 600; font-size: 0.83rem; color: var(--text-main);
+            transition: var(--ease-fast); cursor: pointer; border: 1px solid transparent; background: none; width: 100%; text-align: left;
+        }
+        .pd-item:hover { background: var(--panel-2); border-color: var(--line); }
+        .pd-item i { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.78rem; background: rgba(32,84,232,0.14); color: var(--blue-2); flex-shrink: 0; }
+
+        .pd-theme { justify-content: space-between; }
+        .pd-theme-toggle { width: 36px; height: 20px; border-radius: 999px; background: var(--panel-3); position: relative; transition: var(--ease-fast); flex-shrink: 0; }
+        .pd-theme-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: var(--ease-fast); }
+        .dark-mode .pd-theme-toggle { background: rgba(32,84,232,0.35); }
+        .dark-mode .pd-theme-toggle::after { transform: translateX(16px); background: var(--blue-2); }
+
+        .pd-divider { height: 1px; background: var(--line); margin: 4px 11px; }
+
+        .pd-logout { color: var(--red-2); }
+        .pd-logout i { background: rgba(225,39,46,0.14); color: var(--red-2); }
+        .pd-logout:hover { background: rgba(225,39,46,0.08); border-color: rgba(225,39,46,0.25); }
+
+        /* ===================== MAIN CONTAINER ===================== */
+        .container { max-width: 560px; margin: 0 auto; padding: 0 18px; }
+
+        .anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
+        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+        /* ===================== CARD (identik riwayat_detail.html) ===================== */
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); margin-bottom: 18px; transition: var(--ease-fast); }
+        .card:hover { border-color: var(--line-strong); }
+
+        .card-title { font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; letter-spacing: -0.2px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
+        .card-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 22px; font-weight: 500; }
+
+        /* ===================== FORM ===================== */
+        .form-group { margin-bottom: 18px; position: relative; }
+        .form-label { display: block; margin-bottom: 9px; font-weight: 700; font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.7px; }
+
         .custom-select { position: relative; user-select: none; }
-        .select-trigger { background: var(--bg-color); border: 1px solid var(--border-color); padding: 16px 20px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--transition); font-weight: 600; color: var(--dark-text); font-size: 0.95rem; }
-        .select-trigger:hover, .custom-select.open .select-trigger { border-color: var(--primary-blue); background: var(--primary-light); }
-        .custom-select.disabled .select-trigger { opacity: 0.6; cursor: not-allowed; background: var(--bg-color); border-color: var(--border-color); }
-        
-        .selected-content { display: flex; align-items: center; gap: 12px; flex: 1; overflow: hidden; }
+        .select-trigger { background: var(--panel-2); border: 1px solid var(--line); padding: 14px 16px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--ease-fast); font-weight: 600; color: var(--text-main); font-size: 0.9rem; }
+        .select-trigger:hover, .custom-select.open .select-trigger { border-color: var(--blue); background: var(--panel-3); }
+        .custom-select.disabled .select-trigger { opacity: 0.5; cursor: not-allowed; }
+
+        .selected-content { display: flex; align-items: center; gap: 10px; flex: 1; overflow: hidden; }
         .selected-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: capitalize; }
-        
-        .select-arrow { color: var(--text-muted); transition: transform 0.3s; font-size: 0.9rem;}
-        .custom-select.open .select-arrow { transform: rotate(180deg); color: var(--primary-blue); }
 
-        .select-dropdown { position: absolute; top: 100%; left: 0; width: 100%; background: var(--card-solid); border: 1px solid var(--border-color); border-radius: 16px; margin-top: 8px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); z-index: 100; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); overflow: hidden; display: flex; flex-direction: column; }
+        .select-arrow { color: var(--text-dim); transition: transform 0.3s; font-size: 0.85rem; flex-shrink: 0; }
+        .custom-select.open .select-arrow { transform: rotate(180deg); color: var(--blue-2); }
+
+        .select-dropdown { position: absolute; top: 100%; left: 0; width: 100%; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-md); margin-top: 8px; box-shadow: var(--shadow-lg); z-index: 100; opacity: 0; visibility: hidden; transform: translateY(8px); transition: var(--ease-fast); overflow: hidden; display: flex; flex-direction: column; }
         .custom-select.open .select-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
-        
-        .select-search { padding: 12px; border-bottom: 1px solid var(--border-color); background: var(--bg-color); position: sticky; top: 0; z-index: 2; }
-        .select-search input { width: 100%; padding: 12px 15px 12px 38px; border: 1px solid var(--border-color); border-radius: 10px; outline: none; background: var(--card-solid); color: var(--dark-text); font-weight: 500; font-size: 0.9rem; }
-        .select-search input:focus { border-color: var(--primary-blue); }
-        .select-search i { position: absolute; left: 26px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;}
 
-        .select-options { max-height: 250px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px;}
-        .select-options::-webkit-scrollbar { width: 6px; }
-        .select-options::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 10px; }
-        
-        .option-item { padding: 12px 15px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: var(--transition); border: 1px solid transparent; }
-        .option-item:hover { background: var(--bg-color); border-color: var(--border-color); transform: translateX(3px); }
-        
+        .select-search { padding: 10px; border-bottom: 1px solid var(--line); background: var(--panel-2); position: relative; }
+        .select-search input { width: 100%; padding: 10px 12px 10px 34px; border: 1px solid var(--line); border-radius: var(--radius-sm); outline: none; background: var(--panel); color: var(--text-main); font-weight: 500; font-size: 0.85rem; }
+        .select-search input:focus { border-color: var(--blue); }
+        .select-search i { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 0.85rem; }
+
+        .select-options { max-height: 230px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+        .select-options::-webkit-scrollbar { width: 5px; }
+        .select-options::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 10px; }
+
+        .option-item { padding: 11px 13px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: var(--ease-fast); border: 1px solid transparent; }
+        .option-item:hover { background: var(--panel-3); border-color: var(--line); transform: translateX(2px); }
+
         .opt-left { display: flex; align-items: center; gap: 12px; }
-        .opt-title { font-weight: 700; font-size: 0.95rem; color: var(--dark-text); margin-bottom: 2px; text-transform: capitalize;}
-        .opt-price { font-weight: 800; color: var(--success-color); font-size: 0.9rem; text-align: right;}
-        .opt-stock { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+        .opt-title { font-weight: 700; font-size: 0.88rem; color: var(--text-main); margin-bottom: 2px; text-transform: capitalize; }
+        .opt-price { font-weight: 800; color: var(--blue-2); font-size: 0.85rem; text-align: right; font-family: var(--font-mono); }
+        .opt-stock { font-size: 0.7rem; color: var(--text-dim); font-weight: 600; }
 
-        .empty-option { text-align: center; padding: 25px; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; display: flex; flex-direction: column; gap: 10px; align-items: center;}
+        .empty-option { text-align: center; padding: 22px; color: var(--text-dim); font-weight: 600; font-size: 0.85rem; display: flex; flex-direction: column; gap: 8px; align-items: center; }
 
-        /* --- FITUR QTY / BULK ORDER --- */
-        .qty-wrapper { display: flex; align-items: center; justify-content: space-between; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 8px 12px; margin-bottom: 25px;}
-        .qty-label { font-weight: 700; font-size: 0.95rem; color: var(--dark-text); margin-left: 10px; display: flex; align-items: center; gap: 8px;}
-        .qty-controls { display: flex; align-items: center; gap: 15px; background: var(--card-solid); border-radius: 12px; border: 1px solid var(--border-color); padding: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.02);}
-        .btn-qty { background: var(--bg-color); border: none; width: 35px; height: 35px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 1.1rem; color: var(--text-muted); cursor: pointer; transition: var(--transition);}
-        .btn-qty:hover { background: var(--primary-light); color: var(--primary-blue); }
-        .qty-val { font-weight: 900; font-size: 1.1rem; color: var(--primary-blue); min-width: 25px; text-align: center;}
+        /* ===================== QTY ===================== */
+        .qty-wrapper { display: flex; align-items: center; justify-content: space-between; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 8px 14px; margin-bottom: 22px; }
+        .qty-label { font-weight: 700; font-size: 0.85rem; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
+        .qty-label i { color: var(--red-2); }
+        .qty-controls { display: flex; align-items: center; gap: 13px; background: var(--panel-3); border-radius: var(--radius-sm); border: 1px solid var(--line); padding: 4px; }
+        .btn-qty { background: var(--panel-2); border: 1px solid var(--line); width: 30px; height: 30px; border-radius: 7px; display: flex; justify-content: center; align-items: center; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
+        .btn-qty:hover { border-color: var(--blue); color: var(--blue-2); }
+        .qty-val { font-weight: 800; font-size: 1rem; color: var(--text-main); min-width: 22px; text-align: center; font-family: var(--font-mono); }
 
-        .btn-buy { width: 100%; padding: 18px; background: var(--primary-blue); color: white; border: none; border-radius: 16px; font-size: 1.05rem; font-weight: 800; cursor: pointer; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25); }
-        .btn-buy:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 12px 25px rgba(59, 130, 246, 0.35); }
-        .btn-buy:disabled { opacity: 0.6; cursor: not-allowed; background: var(--text-muted); box-shadow: none; transform: none;}
+        .btn-buy { width: 100%; padding: 15px; background: linear-gradient(135deg, var(--red), var(--blue)); color: white; border: none; border-radius: var(--radius-md); font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; gap: 9px; box-shadow: var(--shadow-md); letter-spacing: 0.2px; }
+        .btn-buy:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
+        .btn-buy:active:not(:disabled) { transform: translateY(0); }
+        .btn-buy:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; transform: none; }
 
-        /* --- ACTIVE ORDERS SECTION (TAMPILAN RAPI) --- */
-        #activeOrderSection { display: none; }
-        .active-orders-wrapper { display: flex; flex-direction: column; gap: 20px; max-height: 75vh; overflow-y: auto; padding-right: 5px; scrollbar-width: none;}
-        .active-orders-wrapper::-webkit-scrollbar { display: none; }
+        .spinner { width: 17px; height: 17px; border: 3px solid rgba(255,255,255,0.25); border-top: 3px solid white; border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; flex-shrink: 0; }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        .active-card { background: var(--card-solid); border: 1px solid var(--border-color); border-radius: 20px; padding: 25px 20px; box-shadow: var(--glass-shadow); text-align: center; animation: fadeIn 0.4s ease; position: relative;}
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
-        
-        .ac-app-name { font-size: 1.5rem; font-weight: 900; color: var(--dark-text); margin-bottom: 5px; text-transform: capitalize; }
-        .ac-op-name { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 25px; display: block; padding-bottom: 15px; border-bottom: 1px dashed var(--border-color);}
+        /* ===================== RIWAYAT PEMBELIAN OTP (LIST) ===================== */
+        .section-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+        .section-title { font-size: 0.98rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
+        .section-subtitle { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; width: 100%; margin-top: -8px; }
+        .badge-count { background: rgba(32,84,232,0.14); color: var(--blue-2); padding: 2px 10px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; margin-left: 4px; }
 
-        .ac-number-box { background: var(--primary-light); border: 2px dashed var(--primary-blue); border-radius: 16px; padding: 18px; margin-bottom: 20px; cursor: pointer; transition: var(--transition); position: relative; }
-        .ac-number-box:hover { background: rgba(59, 130, 246, 0.2); transform: scale(1.02); }
-        .ac-num-label { font-size: 0.85rem; color: var(--primary-blue); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
-        .ac-number { font-size: 2rem; font-weight: 900; color: var(--primary-dark); letter-spacing: 2px; }
-        .ac-copy-hint { position: absolute; top: 15px; right: 15px; color: var(--primary-blue); font-size: 1.2rem; }
+        .ro-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px; }
 
-        .ac-otp-box { background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; margin-bottom: 20px; }
-        
-        .ac-status-badge { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.95rem; padding: 8px 18px; border-radius: 50px; margin-bottom: 12px; }
-        .badge-wait { background: rgba(245, 158, 11, 0.1); color: var(--warning-color); border: 1px solid rgba(245, 158, 11, 0.2);}
-        .badge-success { background: rgba(16, 185, 129, 0.1); color: var(--success-color); border: 1px solid rgba(16, 185, 129, 0.2);}
-        
-        .ac-otp-msg { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; line-height: 1.5; }
-        
-        .ac-code-result { background: rgba(16, 185, 129, 0.1); border: 2px dashed var(--success-color); border-radius: 16px; padding: 20px; margin-top: 15px; cursor: pointer; transition: var(--transition); }
-        .ac-code-result:hover { background: rgba(16, 185, 129, 0.2); transform: scale(1.02); }
-        .ac-code { font-size: 2.8rem; font-weight: 900; color: var(--success-color); letter-spacing: 8px; }
+        .ro-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); transition: var(--ease-fast); opacity: 0; transform: translateY(10px); animation: rowIn 0.4s cubic-bezier(0.16,1,0.3,1) forwards; }
+        @keyframes rowIn { to { opacity: 1; transform: translateY(0); } }
+        .ro-card:hover { border-color: var(--line-strong); }
 
-        .ac-actions { display: flex; gap: 12px; }
-        .btn-ac { flex: 1; padding: 14px; border-radius: 14px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 8px; border: none; }
-        .btn-refresh { background: var(--primary-blue); color: white; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);}
-        .btn-refresh:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-2px); }
-        .btn-cancel { background: #ef4444; color: white; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);}
-        .btn-cancel:hover:not(:disabled) { background: #dc2626; transform: translateY(-2px); }
-        .btn-cancel:disabled { background: var(--text-muted); box-shadow: none; cursor: not-allowed; transform: none;}
+        .ro-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+        .ro-app { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
-        .btn-new-order { width: 100%; margin-top: 10px; padding: 16px; background: transparent; color: var(--primary-blue); border: 2px dashed var(--primary-blue); border-radius: 16px; font-weight: 800; font-size: 1.05rem; cursor: pointer; transition: var(--transition); }
-        .btn-new-order:hover { background: var(--primary-light); }
+        .ro-app-icon { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); background: var(--panel-3); flex-shrink: 0; box-shadow: var(--shadow-sm); }
+        .ro-app-initials { display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: #fff; background: linear-gradient(135deg, var(--red), var(--blue)); letter-spacing: 0.3px; }
 
-        .spinner { width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid white; border-radius: 50%; animation: spin 1s linear infinite; display: inline-block;}
-        
-        /* Toast Popup Keren */
-        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--card-solid); padding: 15px 25px; border-radius: 50px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 12px; z-index: 3000; opacity: 0; transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; white-space: nowrap; border: 1px solid var(--border-color); }
+        .ro-app-meta { min-width: 0; }
+        .ro-app-name { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.2px; }
+        .ro-app-sub { font-size: 0.74rem; color: var(--text-dim); font-weight: 500; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .ro-status-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+        .ro-trxid { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); }
+        .ro-time { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); }
+
+        .status-badge { padding: 5px 12px; border-radius: var(--radius-full); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid transparent; }
+        .badge-success { background: rgba(32,84,232,0.14); color: var(--blue-2); border-color: rgba(32,84,232,0.25); }
+        .badge-active { background: rgba(225,39,46,0.1); color: var(--amber); border-color: rgba(255,176,32,0.22); }
+
+        .ro-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px dashed var(--line); }
+        .ro-row:first-of-type { border-top: none; padding-top: 0; }
+
+        .ro-field { flex: 1; min-width: 0; }
+        .ro-field-label { font-size: 0.68rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+        .ro-field-label i { color: var(--blue-2); font-size: 0.68rem; }
+        .ro-field-value { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 700; color: var(--text-main); word-break: break-all; letter-spacing: 0.3px; }
+        .ro-field-value.otp-waiting { font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; color: var(--text-dim); font-style: italic; letter-spacing: 0; display: flex; align-items: center; gap: 7px; }
+        .ro-field-value.otp-waiting::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); animation: pulse 1.4s infinite; flex-shrink: 0; }
+        .ro-field-value.otp-text { background: linear-gradient(135deg, var(--red-2), var(--blue-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 1.3rem; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,176,32,0.45); } 70% { box-shadow: 0 0 0 6px rgba(255,176,32,0); } 100% { box-shadow: 0 0 0 0 rgba(255,176,32,0); } }
+
+        .btn-copy { background: var(--panel-2); border: 1px solid var(--line); color: var(--text-muted); width: 32px; height: 32px; border-radius: var(--radius-sm); display: flex; justify-content: center; align-items: center; cursor: pointer; transition: var(--ease-fast); flex-shrink: 0; }
+        .btn-copy:hover { background: var(--panel-3); border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
+        .btn-copy:active { transform: translateY(0) scale(0.94); }
+
+        .ro-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); flex-wrap: wrap; gap: 10px; }
+        .ro-timer-wrap { display: flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--amber); font-weight: 700; transition: var(--ease-fast); }
+        .ro-timer-wrap.expired { color: var(--red-2); }
+        .ro-timer-wrap i { font-size: 0.72rem; }
+
+        .ro-actions { display: flex; gap: 8px; }
+        .btn-ro { padding: 9px 14px; border-radius: var(--radius-md); font-weight: 700; font-size: 0.76rem; display: flex; align-items: center; gap: 7px; cursor: pointer; transition: var(--ease-fast); border: 1px solid var(--line); background: var(--panel-2); color: var(--text-muted); }
+        .btn-ro:hover:not(:disabled) { color: var(--blue-2); border-color: var(--blue); transform: translateY(-1px); }
+        .btn-ro.danger { color: var(--red-2); border-color: rgba(225,39,46,0.25); background: rgba(225,39,46,0.06); }
+        .btn-ro.danger:hover:not(:disabled) { background: var(--red); border-color: var(--red); color: white; }
+        .btn-ro.primary { background: linear-gradient(135deg, var(--red), var(--blue)); border-color: transparent; color: white; }
+        .btn-ro.primary:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+        .btn-ro:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+        .hidden { display: none !important; }
+
+        /* ===================== TOAST (identik riwayat_detail.html + varian warning) ===================== */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-110px); background: var(--black); padding: 14px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; min-width: 300px; max-width: 90vw; border: 1px solid var(--line-strong); border-left: 3px solid transparent; }
         .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .toast-icon { font-size: 1.3rem; }
-        .toast-message { font-weight: 700; font-size: 0.95rem; color: var(--text-main); }
+        .toast-icon { font-size: 1.3rem; flex-shrink: 0; }
+        .toast-message { font-weight: 600; font-size: 0.86rem; color: var(--text-main); line-height: 1.4; }
+        .toast-success { border-left-color: var(--blue); }
+        .toast-success .toast-icon { color: var(--blue-2); }
+        .toast-error { border-left-color: var(--red); }
+        .toast-error .toast-icon { color: var(--red-2); }
+        .toast-warning { border-left-color: var(--amber); }
+        .toast-warning .toast-icon { color: var(--amber); }
 
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        @media (max-width: 768px) { 
-            .logo-center { display: none; } 
-            .order-card, .active-card { padding: 25px 20px; }
-            .ac-number { font-size: 1.6rem; }
-            .ac-code { font-size: 2.2rem; }
+        @media (max-width: 768px) {
+            header { padding: 0 16px; }
+            .container { padding: 0 14px; }
+            .card { padding: 20px 17px; }
+            .profile-dropdown { width: calc(100vw - 32px); right: -6px; }
+            .balance-badge span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .header-title span.htxt { display: none; }
+            .ro-field-value { font-size: 0.95rem; }
+            .ro-app-sub { max-width: 160px; }
         }
     </style>
 </head>
-<body onclick="closeAllDropdowns(event)">
+<body>
 
     <div id="toastNotification" class="toast-container">
         <span id="toastIcon" class="toast-icon"></span>
@@ -202,52 +334,79 @@
 
     <header>
         <div class="header-left">
-            <button class="menu-btn" onclick="event.stopPropagation(); toggleSidebar()"><i class="fas fa-bars"></i></button>
-            <div style="font-weight:900; font-size:1.15rem; color: var(--dark-text);">Order Server 2</div>
+            <button class="menu-btn" onclick="event.stopPropagation(); toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
+            <div class="header-title"><i class="fas fa-bolt"></i> <span class="htxt">Order OTP Kedua</span></div>
         </div>
-        <div class="logo-center"><img src="https://upload-image-ten.vercel.app/1c0cce.jpg" alt="Logo"> WarungNokos</div>
         <div class="header-right">
-            <div class="balance-badge" id="userBalance"><i class="fas fa-wallet"></i> Rp --</div>
+            <div class="balance-badge" id="userBalance"><i class="fas fa-coins"></i> <span>Rp --</span></div>
+
+            <button class="icon-btn" onclick="toggleProfileDropdown(event)" id="btnProfile" aria-label="Menu profil"></button>
+
+            <!-- Dropdown profil — identik fungsi & tampilan riwayat_detail.html -->
+            <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
+                <div class="pd-header">
+                    <button class="pd-close" onclick="closeProfileDropdown()"><i class="fas fa-times"></i></button>
+                    <img src="" alt="Avatar" class="pd-avatar" id="sidebarAvatar">
+                    <h3 class="pd-name" id="profileName">Loading...</h3>
+                    <p class="pd-email" id="profileEmail">loading@mail.com</p>
+                </div>
+                <div class="pd-body">
+                    <a href="/profile" class="pd-item"><i class="fas fa-user-cog"></i> Edit Profil</a>
+
+                    <div class="pd-item pd-theme" onclick="toggleTheme()">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-circle-half-stroke" id="themeIcon"></i>
+                            <span id="themeText">Mode Standar</span>
+                        </div>
+                        <div class="pd-theme-toggle"></div>
+                    </div>
+
+                    <div class="pd-divider"></div>
+
+                    <button class="pd-item pd-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
 
-    <aside class="sidebar-left" id="sidebar" onclick="event.stopPropagation()">
+    <aside class="sidebar-left" id="sidebarLeft">
         <div class="sidebar-header">
-            <div style="display:flex; align-items:center; gap:10px; font-weight:900; color:var(--primary-blue); font-size:1.3rem; letter-spacing: -0.5px;">
-                <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" style="width:34px; border-radius:10px;"> Menu
+            <div class="brand">
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> Menu
             </div>
-            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+            <button class="sidebar-close" onclick="closeAllPanels()"><i class="fas fa-times"></i></button>
         </div>
         <ul class="sidebar-menu">
-            <li><a href="/dashboard"><i class="fas fa-home ic-dash"></i> Dashboard</a></li>
-            <li><a href="/orderotp"><i class="fas fa-shopping-cart ic-order"></i> Order OTP Utama</a></li>
-            <li><a href="/orderotp2" class="active"><i class="fas fa-bolt ic-order"></i> Order OTP Kedua</a></li>
-            <li><a href="/deposit"><i class="fas fa-wallet ic-depo"></i> Deposit Saldo</a></li>
-            <li><a href="/transfer"><i class="fas fa-exchange-alt ic-trf"></i> Transfer Saldo</a></li>
-            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar ic-mutasi"></i> Mutasi Saldo</a></li>
-            <li><a href="/riwayat"><i class="fas fa-history ic-hist"></i> Riwayat Transaksi</a></li>
-            <li><a href="/populer"><i class="fas fa-fire ic-fire"></i> Top Layanan</a></li>
-            <li><a href="/daftarharga"><i class="fas fa-tags ic-price"></i> Daftar Harga</a></li>
-            <li><a href="/informasi"><i class="fas fa-newspaper ic-info"></i> Pusat Informasi</a></li>
-            <li><a href="/faq"><i class="fas fa-question-circle ic-faq"></i> Bantuan (FAQ)</a></li>
-            <li><a href="/documentaci"><i class="fas fa-code ic-api"></i> Docs Server1</a></li>
-            <li><a href="/documentaci2"><i class="fas fa-terminal ic-api2"></i> Docs Server2</a></li>
+            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
+            <li><a href="/orderotp2" class="active"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
+            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
+            <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
+            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
+            <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Pesanan</a></li>
+            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
+            <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
+            <li><a href="/documentaci"><i class="fas fa-code"></i> Docs Server1</a></li>
+            <li><a href="/documentaci2"><i class="fas fa-terminal"></i> Docs Server2</a></li>
         </ul>
+        <div class="sidebar-footer">© 2026 Platform System</div>
     </aside>
 
-    <main class="container">
-        
-        <div class="order-card" id="formOrderSection">
-            <div class="card-title"><i class="fas fa-bolt" style="color: var(--primary-blue);"></i> OTP Premium</div>
-            
+    <main class="container" onclick="closeAllDropdowns()">
+
+        <div class="card anim-card" id="formOrderSection">
+            <div class="card-title"><i class="fas fa-bolt" style="color:var(--red-2);"></i> OTP Premium</div>
+            <div class="card-subtitle">Pilih layanan, negara, dan server untuk mendapatkan nomor virtual.</div>
+
             <div class="form-group">
                 <label class="form-label">Layanan Aplikasi</label>
                 <div class="custom-select" id="selApp" onclick="toggleSelect('App', event)">
                     <div class="select-trigger">
                         <div class="selected-content" id="valApp">
-                            <span class="selected-text" style="color:var(--text-muted);">Memuat Layanan...</span>
+                            <span class="selected-text" style="color:var(--text-dim);">Memuat Layanan...</span>
                         </div>
                         <i class="fas fa-chevron-down select-arrow"></i>
                     </div>
@@ -265,7 +424,7 @@
                 <div class="custom-select" id="selCountry" onclick="toggleSelect('Country', event)">
                     <div class="select-trigger">
                         <div class="selected-content" id="valCountry">
-                            <span class="selected-text" style="color:var(--text-muted);">Memuat Negara...</span>
+                            <span class="selected-text" style="color:var(--text-dim);">Memuat Negara...</span>
                         </div>
                         <i class="fas fa-chevron-down select-arrow"></i>
                     </div>
@@ -283,7 +442,7 @@
                 <div class="custom-select disabled" id="selProduct" onclick="toggleSelect('Product', event)">
                     <div class="select-trigger">
                         <div class="selected-content" id="valProduct">
-                            <span class="selected-text" style="color:var(--text-muted);">Pilih Aplikasi & Negara Dahulu</span>
+                            <span class="selected-text" style="color:var(--text-dim);">Pilih Aplikasi & Negara Dahulu</span>
                         </div>
                         <i class="fas fa-chevron-down select-arrow"></i>
                     </div>
@@ -295,7 +454,7 @@
             </div>
 
             <div class="qty-wrapper">
-                <div class="qty-label"><i class="fas fa-layer-group" style="color:var(--primary-blue);"></i> Jumlah Beli</div>
+                <div class="qty-label"><i class="fas fa-layer-group"></i> Jumlah Beli</div>
                 <div class="qty-controls">
                     <button class="btn-qty" onclick="changeQty(-1)"><i class="fas fa-minus"></i></button>
                     <span class="qty-val" id="qtyDisplay">1</span>
@@ -308,94 +467,245 @@
             </button>
         </div>
 
-        <div id="activeOrderSection">
-            <div class="active-orders-wrapper" id="activeOrdersContainer"></div>
-            
-            <button class="btn-new-order" onclick="closeActiveOrderUI()">
-                <i class="fas fa-plus-circle"></i> Beli Nomor Tambahan
-            </button>
+        <div class="section-head anim-card hidden" id="historyHead" style="animation-delay:0.05s;">
+            <div class="section-title"><i class="fas fa-history" style="color:var(--blue-2);"></i> Riwayat Pembelian OTP <span class="badge-count" id="historyCount">0</span></div>
+            <div class="section-subtitle">Pesanan yang baru saja Anda buat pada sesi ini.</div>
         </div>
+
+        <div class="ro-list" id="roList"></div>
 
     </main>
 
     <script>
+        // ==========================================================
+        // LOGO & FAVICON DINAMIS — identik riwayat_detail.html
+        // ==========================================================
+        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
+        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+
+        function applyUISettings(data) {
+            if (!data) return;
+            const { main_logo, favicon } = data;
+            if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
+            if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
+        }
+        function loadCachedUISettings() {
+            try {
+                const cached = localStorage.getItem(UI_CACHE_KEY);
+                if (cached) applyUISettings(JSON.parse(cached));
+            } catch (e) {}
+        }
+        async function fetchDynamicUISettings() {
+            try {
+                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json.success && json.data) {
+                        applyUISettings(json.data);
+                        try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
+                    }
+                }
+            } catch (err) {}
+        }
+        loadCachedUISettings();
+
+        // Session Check
         const token = localStorage.getItem('wn_token');
         let currentUsername = localStorage.getItem('wn_username') || "User";
-
         if (!token) window.location.href = '/login';
-        if (localStorage.getItem('wn_theme') === 'dark') document.body.classList.add('dark-mode');
 
         let myBalance = 0;
         let formState = { app: null, country: null, product: null };
         let currentQty = 1;
-        let maxQty = 1; // Default awal
-        
-        let activeOrders = []; // Array menampung banyak order
-        let globalPollingInterval = null;
+        let maxQty = 1;
 
-        document.addEventListener("DOMContentLoaded", () => {
-            fetchBalance();
-            if (!checkSavedMultiOrder()) {
-                fetchAppsAPI();
-                fetchCountriesAPI();
+        // Riwayat pembelian OTP — HANYA di memori (tidak lagi disimpan ke localStorage)
+        let activeOrders = [];
+        let globalPollingInterval = null;
+        let apiServiceLogos = {};
+
+        const ORDER_MAX_MS = 20 * 60000; // 20 menit total masa aktif nomor
+        const LOCK_MS = 2 * 60000;       // 2 menit kunci tombol batal (aturan lama)
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            fetchDynamicUISettings();
+            fetchProfileAndBalance();
+            initTheme();
+            await loadServiceLogos();
+            fetchAppsAPI();
+            fetchCountriesAPI();
+        });
+
+        // --- PANEL CONTROL: sidebar kiri (menu) & dropdown profil kanan (identik riwayat_detail.html) ---
+        function toggleLeftSidebar() {
+            closeProfileDropdown();
+            document.getElementById('sidebarLeft').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function toggleProfileDropdown(e) {
+            e.stopPropagation();
+            const dd = document.getElementById('profileDropdown');
+            const btn = document.getElementById('btnProfile');
+            const isOpen = dd.classList.contains('active');
+
+            document.getElementById('sidebarLeft').classList.remove('active');
+
+            if (isOpen) {
+                closeProfileDropdown();
+            } else {
+                dd.classList.add('active');
+                btn.classList.add('active');
+                document.getElementById('overlay').classList.add('active');
+            }
+        }
+
+        function closeProfileDropdown() {
+            document.getElementById('profileDropdown').classList.remove('active');
+            document.getElementById('btnProfile').classList.remove('active');
+            if (!document.getElementById('sidebarLeft').classList.contains('active')) {
+                document.getElementById('overlay').classList.remove('active');
+            }
+        }
+
+        function closeAllPanels() {
+            document.getElementById('sidebarLeft').classList.remove('active');
+            closeProfileDropdown();
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('profileDropdown');
+            if (dd.classList.contains('active') && !dd.contains(e.target) && e.target.id !== 'btnProfile') {
+                closeProfileDropdown();
             }
         });
 
-        function toggleSidebar() { 
-            document.getElementById('sidebar').classList.toggle('active'); 
-            document.getElementById('overlay').classList.toggle('active'); 
+        // --- THEME TOGGLE (identik riwayat_detail.html) ---
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('wn_theme', isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+        }
+        function initTheme() {
+            const isDark = localStorage.getItem('wn_theme') === 'dark';
+            if (isDark) document.body.classList.add('dark-mode');
+            updateThemeUI(isDark);
+        }
+        function updateThemeUI(isDark) {
+            document.getElementById('themeText').innerText = isDark ? "Mode Pekat" : "Mode Standar";
+            document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-circle-half-stroke';
         }
 
-        function showToast(message, type = 'info') {
+        function logout() {
+            localStorage.removeItem('wn_token');
+            localStorage.removeItem('wn_username');
+            sessionStorage.removeItem('wn_seen_inbox');
+            window.location.href = '/login';
+        }
+
+        // --- TOAST CUSTOM (identik riwayat_detail.html + varian warning) ---
+        function showToast(message, type) {
             const toast = document.getElementById('toastNotification');
-            const icon = document.getElementById('toastIcon');
-            const msg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
 
             toast.className = 'toast-container';
-            if (type === 'success') { 
-                icon.innerHTML = '<i class="fas fa-check-circle" style="color:var(--success-color);"></i>'; 
-            } else if (type === 'error') { 
-                icon.innerHTML = '<i class="fas fa-exclamation-circle" style="color:var(--error-color);"></i>'; 
-            } else { 
-                icon.innerHTML = '<i class="fas fa-info-circle" style="color:var(--primary-blue);"></i>'; 
-            }
+            if (type === 'success') { toast.classList.add('toast-success'); toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>'; }
+            else if (type === 'error') { toast.classList.add('toast-error'); toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>'; }
+            else if (type === 'warning') { toast.classList.add('toast-warning'); toastIcon.innerHTML = '<i class="fas fa-clock"></i>'; }
+            else { toast.classList.add('toast-success'); toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>'; }
 
-            msg.innerText = message;
+            toastMessage.innerText = message;
             toast.classList.remove('show');
-            setTimeout(() => toast.classList.add('show'), 50);
-            setTimeout(() => toast.classList.remove('show'), 3500);
+            setTimeout(() => { toast.classList.add('show'); }, 50);
+            setTimeout(() => { toast.classList.remove('show'); }, 3200);
         }
 
-        async function fetchBalance() {
+        async function fetchProfileAndBalance() {
             try {
                 const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
                 const data = await res.json();
-                if(data.success) {
+                if (data.success) {
                     currentUsername = data.data.username;
                     myBalance = data.data.balance;
-                    document.getElementById('userBalance').innerHTML = `<i class="fas fa-wallet"></i> Rp ${myBalance.toLocaleString('id-ID')}`;
+                    document.querySelector('#userBalance span').innerText = `Rp ${myBalance.toLocaleString('id-ID')}`;
+
+                    document.getElementById('profileName').innerText = currentUsername;
+                    document.getElementById('profileEmail').innerText = data.data.email;
+
+                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${currentUsername}&backgroundColor=18181e`;
+                    document.getElementById('sidebarAvatar').src = avatarUrl;
+                    document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
                 }
             } catch (err) {}
         }
 
-        function copyText(elementId, successMsg) {
-            const text = document.getElementById(elementId).innerText;
-            if(text && text !== 'Memproses...') {
-                navigator.clipboard.writeText(text).then(() => showToast(successMsg, "success"));
-            }
+        // --- COPY UTIL (dengan pengaman placeholder) ---
+        function copyText(elementId, successMsg = 'Disalin ke clipboard!') {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const text = el.innerText;
+            if (!text || text.includes('Menunggu') || text.includes('Diproses') || text === '---') return;
+            navigator.clipboard.writeText(text).then(() => showToast(successMsg, 'success'));
         }
 
+        function formatTimeOnly(ms) {
+            const d = new Date(ms);
+            let hours = d.getHours();
+            let minutes = String(d.getMinutes()).padStart(2, '0');
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12; hours = hours ? hours : 12;
+            return `${String(hours).padStart(2,'0')}:${minutes} ${ampm}`;
+        }
+
+        // ==========================================================
+        // LOGO APP — dari API layanan, fallback ke inisial 2 huruf
+        // ==========================================================
+        async function loadServiceLogos() {
+            try {
+                const res = await fetch('/api/otp/services', { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if (data.success && data.data) {
+                    data.data.forEach(item => {
+                        apiServiceLogos[item.service_name.toLowerCase()] = item.service_img;
+                    });
+                }
+            } catch (err) {}
+        }
+
+        function getAppLogo(serviceName) {
+            if (!serviceName) return null;
+            const nameLower = serviceName.toLowerCase();
+            for (let key in apiServiceLogos) {
+                if (nameLower.includes(key) || key.includes(nameLower)) return apiServiceLogos[key];
+            }
+            if (nameLower.includes('whatsapp')) return 'https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png';
+            if (nameLower.includes('telegram')) return 'https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg';
+            if (nameLower.includes('instagram')) return 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg';
+            if (nameLower.includes('facebook')) return 'https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png';
+            return null;
+        }
+
+        function getInitialsAvatar(name) {
+            if (!name) return '??';
+            return name.trim().substring(0, 2).toUpperCase();
+        }
+
+        // --- CUSTOM SELECT (form) ---
         function toggleSelect(id, event) {
             event.stopPropagation();
             const el = document.getElementById(`sel${id}`);
-            if(el.classList.contains('disabled')) return;
+            if (el.classList.contains('disabled')) return;
 
             const isOpen = el.classList.contains('open');
             closeAllDropdowns();
-            if(!isOpen) {
+            if (!isOpen) {
                 el.classList.add('open');
                 const input = el.querySelector('.select-search input');
-                if(input) { input.value = ''; input.focus(); filterSelect(id, ''); }
+                if (input) { input.value = ''; input.focus(); filterSelect(id, ''); }
             }
         }
 
@@ -417,7 +727,7 @@
             if (isHtml) {
                 valBox.innerHTML = title;
             } else {
-                valBox.innerHTML = `<span class="selected-text" style="color:var(--dark-text); font-weight:700; text-transform:capitalize;">${title}</span>`;
+                valBox.innerHTML = `<span class="selected-text" style="color:var(--text-main); font-weight:700; text-transform:capitalize;">${title}</span>`;
             }
             document.getElementById(`sel${id}`).classList.remove('open');
             checkBuyButton();
@@ -425,14 +735,13 @@
 
         function resetSelect(id, text) {
             document.getElementById(`sel${id}`).classList.add('disabled');
-            document.getElementById(`val${id}`).innerHTML = `<span class="selected-text" style="color:var(--text-muted); font-weight:500;">${text}</span>`;
+            document.getElementById(`val${id}`).innerHTML = `<span class="selected-text" style="color:var(--text-dim); font-weight:500;">${text}</span>`;
             document.getElementById(`opt${id}`).innerHTML = '';
         }
 
         // ========================================================
-        // 🚀 FULL API FETCHING & AUTO-FILL
+        // FETCH & AUTO-FILL — (fungsi backend lama dipertahankan penuh)
         // ========================================================
-        
         async function fetchAppsAPI() {
             updateTrigger('App', 'Pilih Aplikasi...');
             const optBox = document.getElementById('optApp');
@@ -440,7 +749,7 @@
             try {
                 const res = await fetch('/api/smscode/services', { headers: { 'Authorization': `Bearer ${token}` } });
                 const json = await res.json();
-                
+
                 let apps = json.data || [];
                 if (apps.length > 0) {
                     apps.sort((a, b) => {
@@ -476,16 +785,16 @@
                     }
 
                 } else {
-                    optBox.innerHTML = `<div class="empty-option error">Data aplikasi kosong</div>`;
+                    optBox.innerHTML = `<div class="empty-option">Data aplikasi kosong</div>`;
                 }
             } catch (err) {
-                optBox.innerHTML = `<div class="empty-option error"><i class="fas fa-exclamation-circle"></i> Gagal memuat aplikasi.</div>`;
+                optBox.innerHTML = `<div class="empty-option"><i class="fas fa-exclamation-circle"></i> Gagal memuat aplikasi.</div>`;
             }
         }
 
         function selectApp(id, name) {
             formState.app = { id, name };
-            const htmlFormat = `<span class="selected-text" style="color:var(--dark-text); font-weight:700; text-transform:capitalize;">${name}</span>`;
+            const htmlFormat = `<span class="selected-text" style="color:var(--text-main); font-weight:700; text-transform:capitalize;">${name}</span>`;
             updateTrigger('App', htmlFormat, true);
             checkReadyToFetchProducts();
         }
@@ -497,7 +806,7 @@
             try {
                 const res = await fetch('/api/smscode/countries', { headers: { 'Authorization': `Bearer ${token}` } });
                 const json = await res.json();
-                
+
                 let countries = json.data || [];
                 if (countries.length > 0) {
                     countries.sort((a, b) => {
@@ -514,7 +823,7 @@
                     countries.forEach(cty => {
                         if (!cty.active) return;
                         const safeName = (cty.name || '').replace(/'/g, "\\'");
-                        const emoji = cty.emoji || '🏳️';
+                        const emoji = cty.emoji || '';
                         html += `
                             <div class="option-item" data-search="${safeName}" onclick="selectCountry('${cty.id}', '${safeName}')">
                                 <span class="opt-title" style="font-weight:600;">${emoji} ${safeName}</span>
@@ -547,14 +856,14 @@
         async function fetchProducts(countryId, appId) {
             const selBox = document.getElementById('selProduct');
             const optBox = document.getElementById('optProduct');
-            
+
             selBox.classList.remove('disabled');
-            optBox.innerHTML = `<div class="empty-option"><div class="spinner spinner-blue" style="border-top-color:var(--primary-blue);"></div></div>`;
+            optBox.innerHTML = `<div class="empty-option"><div class="spinner" style="border-color: rgba(77,121,255,0.25); border-top-color:var(--blue-2);"></div></div>`;
 
             try {
                 const res = await fetch(`/api/smscode/products?country_id=${countryId}&platform_id=${appId}`, { headers: { 'Authorization': `Bearer ${token}` } });
                 const json = await res.json();
-                
+
                 const products = json.data || [];
                 if (products.length > 0) {
                     products.sort((a, b) => a.price - b.price);
@@ -564,13 +873,13 @@
                         const price = prod.price || 0;
                         const stock = prod.available || 0;
                         const serverName = `Server ${index + 1}`;
-                        
+
                         html += `
-                            <div class="option-item" style="border-bottom:1px dashed var(--border-color); border-radius:0;" data-search="server ${index + 1} ${price}" onclick="selectProduct('${prod.id}', '${serverName}', ${price}, ${stock})">
+                            <div class="option-item" data-search="server ${index + 1} ${price}" onclick="selectProduct('${prod.id}', '${serverName}', ${price}, ${stock})">
                                 <div class="opt-left">
                                     <div>
                                         <div class="opt-title">${serverName}</div>
-                                        <div class="opt-stock" style="color: ${stock > 0 ? 'var(--text-muted)' : 'var(--error-color)'};">Stok: ${stock > 0 ? stock : 'Habis'}</div>
+                                        <div class="opt-stock" style="color: ${stock > 0 ? 'var(--text-dim)' : 'var(--red-2)'};">Stok: ${stock > 0 ? stock : 'Habis'}</div>
                                     </div>
                                 </div>
                                 <div class="opt-price">Rp${price.toLocaleString('id-ID')}</div>
@@ -583,24 +892,24 @@
                     optBox.innerHTML = `<div class="empty-option">Stok habis di negara & layanan ini.</div>`;
                     updateTrigger('Product', 'Stok Kosong');
                 }
-            } catch(e) { 
-                optBox.innerHTML = `<div class="empty-option error"><i class="fas fa-exclamation-circle"></i> Gagal memuat server.</div>`; 
+            } catch (e) {
+                optBox.innerHTML = `<div class="empty-option"><i class="fas fa-exclamation-circle"></i> Gagal memuat server.</div>`;
                 updateTrigger('Product', 'Gagal Memuat');
             }
         }
 
         function selectProduct(id, serverName, price, stock) {
             formState.product = { id, name: serverName, price };
-            
-            maxQty = stock > 0 ? Math.min(stock, 20) : 1; 
+
+            maxQty = stock > 0 ? Math.min(stock, 20) : 1;
 
             currentQty = 1;
             document.getElementById('qtyDisplay').innerText = currentQty;
 
             const htmlFormat = `
                 <div style="display:flex; flex-direction:column; align-items:flex-start;">
-                    <span class="selected-text" style="color:var(--dark-text); font-weight:700; line-height:1;">${serverName}</span>
-                    <span style="font-size:0.8rem; color:var(--success-color); font-weight:800; margin-top:4px;">Rp ${price.toLocaleString('id-ID')}</span>
+                    <span class="selected-text" style="color:var(--text-main); font-weight:700; line-height:1;">${serverName}</span>
+                    <span style="font-size:0.76rem; color:var(--blue-2); font-weight:800; margin-top:4px; font-family:var(--font-mono);">Rp ${price.toLocaleString('id-ID')}</span>
                 </div>
             `;
             updateTrigger('Product', htmlFormat, true);
@@ -608,11 +917,11 @@
         }
 
         // ========================================================
-        // 🚀 FITUR QTY (BULK ORDER)
+        // QTY (BULK ORDER)
         // ========================================================
         function changeQty(delta) {
             let newQty = currentQty + delta;
-            
+
             if (newQty > maxQty) {
                 if (maxQty === 20) {
                     showToast(`Untuk menjaga performa sistem, batas sekali beli adalah 20 nomor.`, "error");
@@ -622,7 +931,7 @@
                 return;
             }
             if (newQty < 1) return;
-            
+
             currentQty = newQty;
             document.getElementById('qtyDisplay').innerText = currentQty;
             checkBuyButton();
@@ -641,11 +950,11 @@
         }
 
         // ========================================================
-        // 🚀 PROSES ORDER BANYAK SEKALIGUS (SEQUENTIAL API)
+        // PROSES ORDER (SEQUENTIAL API) — endpoint & payload dipertahankan penuh
         // ========================================================
         async function processOrder() {
             if (!formState.app || !formState.country || !formState.product) return showToast("Lengkapi data dahulu!", "error");
-            
+
             const totalPrice = formState.product.price * currentQty;
             if (myBalance < totalPrice) {
                 showToast(`Saldo tidak cukup untuk membeli ${currentQty} nomor. (Butuh Rp ${totalPrice.toLocaleString('id-ID')})`, "error");
@@ -654,7 +963,7 @@
 
             const btn = document.getElementById('btnBuyOrder');
             btn.disabled = true;
-            btn.innerHTML = `<div class="spinner" style="border-top-color:white;"></div> <span style="margin-left:8px;">Memproses ${currentQty} Pesanan...</span>`;
+            btn.innerHTML = `<div class="spinner"></div> <span>Memproses ${currentQty} Pesanan...</span>`;
 
             let successCount = 0;
 
@@ -663,8 +972,8 @@
                     const res = await fetch('/api/smscode/order', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                        body: JSON.stringify({ 
-                            product_id: formState.product.id, 
+                        body: JSON.stringify({
+                            product_id: formState.product.id,
                             app_id: formState.app.id,
                             country_id: formState.country.id,
                             service_name: `${formState.app.name} (${formState.country.name})`
@@ -672,24 +981,26 @@
                     });
                     const result = await res.json();
 
-                    if(result.success) {
-                        activeOrders.unshift({ // Tambahkan di atas
+                    if (result.success) {
+                        activeOrders.unshift({
                             trxId: result.data.trxId,
                             provider: 'smscode',
                             appName: formState.app.name,
                             countryName: formState.country.name,
                             serverName: formState.product.name,
-                            phoneNumber: result.data.phoneNumber || "Memproses...",
+                            phoneNumber: result.data.phoneNumber || "Diproses...",
                             price: formState.product.price,
                             startTime: new Date().getTime(),
                             status: 'waiting',
-                            otpCode: ''
+                            otpCode: '',
+                            appLogo: result.data.appLogo || '',
+                            checking: false
                         });
                         successCount++;
                     } else {
                         showToast(`Gagal pesanan ke-${i+1}: ${result.message}`, "error");
                     }
-                } catch(err) {
+                } catch (err) {
                     showToast(`Koneksi terputus di pesanan ke-${i+1}`, "error");
                 }
 
@@ -698,144 +1009,174 @@
             }
 
             if (successCount > 0) {
-                showToast(`${successCount} OTP Berhasil Dibeli!`, "success");
-                saveActiveOrders();
-                openActiveOrderUI();
-                fetchBalance();
+                showToast(`${successCount} OTP berhasil dibeli!`, "success");
+                renderActiveOrders();
+                startGlobalPolling();
+                fetchProfileAndBalance();
             }
 
-            // Kembalikan tombol qty ke 1
             currentQty = 1;
             document.getElementById('qtyDisplay').innerText = 1;
             checkBuyButton();
         }
 
         // ========================================================
-        // 🚀 MANAJEMEN MULTI-ACTIVE ORDER & POLLING GLOBAL
+        // RIWAYAT PEMBELIAN OTP (LIST) — tanpa localStorage, murni di memori
         // ========================================================
-        function saveActiveOrders() {
-            localStorage.setItem('active_otp_multi', JSON.stringify(activeOrders));
+        function renderOrderCard(order) {
+            const isSuccess = order.status === 'success' || order.status === 'completed';
+
+            const logoUrl = order.appLogo || getAppLogo(order.appName);
+            const initials = getInitialsAvatar(order.appName);
+            const logoHtml = logoUrl
+                ? `<img src="${logoUrl}" class="ro-app-icon" alt="${order.appName}" onerror="this.outerHTML='<div class=&quot;ro-app-icon ro-app-initials&quot;>${initials}</div>'">`
+                : `<div class="ro-app-icon ro-app-initials">${initials}</div>`;
+
+            const statusBadgeHtml = isSuccess
+                ? `<span class="status-badge badge-success">Selesai</span>`
+                : `<span class="status-badge badge-active">Aktif</span>`;
+
+            let displayTrx = String(order.trxId).replace('WN', '#');
+            if (!displayTrx.startsWith('#')) displayTrx = '#' + displayTrx;
+
+            const otpFieldHtml = isSuccess ? `
+                <div class="ro-row">
+                    <div class="ro-field">
+                        <div class="ro-field-label"><i class="fas fa-key"></i> Kode OTP</div>
+                        <div class="ro-field-value otp-text" id="otp_${order.trxId}">${order.otpCode || '---'}</div>
+                    </div>
+                    <button class="btn-copy" onclick="copyText('otp_${order.trxId}', 'Kode OTP disalin!')"><i class="far fa-copy"></i></button>
+                </div>
+            ` : `
+                <div class="ro-row">
+                    <div class="ro-field">
+                        <div class="ro-field-label"><i class="fas fa-key"></i> Kode OTP</div>
+                        <div class="ro-field-value otp-waiting" id="otp_${order.trxId}">Menunggu OTP...</div>
+                    </div>
+                </div>
+            `;
+
+            const actionsHtml = isSuccess ? `
+                <button class="btn-ro primary" onclick="dismissOrder('${order.trxId}')"><i class="fas fa-check"></i> Selesai</button>
+            ` : `
+                <button class="btn-ro" id="btnRefresh_${order.trxId}" onclick="manualCheckSpecific('${order.trxId}')"><i class="fas fa-sync-alt"></i> Cek Status</button>
+                <button class="btn-ro danger" id="btnCancel_${order.trxId}" onclick="cancelSpecificOrder('${order.trxId}')" disabled><i class="fas fa-ban"></i> Batal <span id="lockTxt_${order.trxId}">(2:00)</span></button>
+            `;
+
+            return `
+            <div class="ro-card" id="card_${order.trxId}">
+                <div class="ro-top">
+                    <div class="ro-app">
+                        ${logoHtml}
+                        <div class="ro-app-meta">
+                            <div class="ro-app-name">${order.appName}</div>
+                            <div class="ro-app-sub">${order.countryName} • ${order.serverName} • Rp ${order.price.toLocaleString('id-ID')}</div>
+                        </div>
+                    </div>
+                    <div class="ro-status-col">
+                        ${statusBadgeHtml}
+                        <span class="ro-trxid">${displayTrx}</span>
+                        <span class="ro-time">${formatTimeOnly(order.startTime)}</span>
+                    </div>
+                </div>
+
+                <div class="ro-row" style="border-top:none; padding-top:0;">
+                    <div class="ro-field">
+                        <div class="ro-field-label"><i class="fas fa-phone"></i> Nomor Telepon</div>
+                        <div class="ro-field-value" id="phone_${order.trxId}">${order.phoneNumber}</div>
+                    </div>
+                    <button class="btn-copy" onclick="copyText('phone_${order.trxId}', 'Nomor disalin!')"><i class="far fa-copy"></i></button>
+                </div>
+
+                ${otpFieldHtml}
+
+                <div class="ro-footer">
+                    <div class="ro-timer-wrap" id="timerWrap_${order.trxId}"><i class="fas fa-clock"></i> <span id="timer_${order.trxId}">--:--</span></div>
+                    <div class="ro-actions">${actionsHtml}</div>
+                </div>
+            </div>`;
         }
 
-        function checkSavedMultiOrder() {
-            const savedData = localStorage.getItem('active_otp_multi');
-            if (savedData) {
-                activeOrders = JSON.parse(savedData);
-                if (activeOrders.length > 0) {
-                    openActiveOrderUI();
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        function openActiveOrderUI() {
-            document.getElementById('formOrderSection').style.display = 'none';
-            document.getElementById('activeOrderSection').style.display = 'block';
-            renderActiveOrders();
-            startGlobalPolling();
-        }
-
-        function closeActiveOrderUI() {
-            document.getElementById('activeOrderSection').style.display = 'none';
-            document.getElementById('formOrderSection').style.display = 'block';
-            checkBuyButton();
-        }
-
-        // STRUKTUR HTML AKTIF YANG TELAH DIPERBAIKI 100% SESUAI GAMBAR
         function renderActiveOrders() {
-            const container = document.getElementById('activeOrdersContainer');
-            
+            const container = document.getElementById('roList');
+            const head = document.getElementById('historyHead');
+            const countBadge = document.getElementById('historyCount');
+
             if (activeOrders.length === 0) {
-                closeActiveOrderUI();
+                container.innerHTML = '';
+                head.classList.add('hidden');
                 return;
             }
 
-            container.innerHTML = activeOrders.map(data => {
-                let badgeHtml = '';
-                let msgHtml = '';
-                let resultHtml = '';
-                let actionsHtml = '';
-
-                if (data.status === 'success' || data.status === 'completed') {
-                    badgeHtml = `<div class="ac-status-badge badge-success"><i class='fas fa-check-circle'></i> Selesai</div>`;
-                    resultHtml = `
-                        <div class="ac-code-result" style="display:block;" onclick="copyText('code_${data.trxId}', 'Kode OTP disalin!')">
-                            <div class="ac-num-label" style="color:var(--success-color); margin-bottom:5px;">KODE OTP ANDA</div>
-                            <div class="ac-code" id="code_${data.trxId}">${data.otpCode || "DITERIMA"}</div>
-                            <div style="font-size:0.8rem; font-weight:700; color:var(--success-color); margin-top:8px;"><i class="far fa-copy"></i> Klik untuk menyalin</div>
-                        </div>`;
-                } else {
-                    badgeHtml = `<div class="ac-status-badge badge-wait"><i class='fas fa-circle-notch fa-spin'></i> Menunggu SMS...</div>`;
-                    msgHtml = `<div class="ac-otp-msg">Sistem sedang memantau pesan masuk.<br>Saldo akan dikembalikan otomatis jika waktu habis.</div>`;
-                    actionsHtml = `
-                        <div class="ac-actions">
-                            <button class="btn-ac btn-refresh" id="btnRefresh_${data.trxId}" onclick="manualCheckSpecific('${data.trxId}')">
-                                <i class="fas fa-sync-alt"></i> Cek Status
-                            </button>
-                            <button class="btn-ac btn-cancel" id="btnCancel_${data.trxId}" onclick="cancelSpecificOrder('${data.trxId}')" disabled>
-                                <i class="fas fa-times"></i> Batal <span id="lockTxt_${data.trxId}">(2:00)</span>
-                            </button>
-                        </div>`;
-                }
-
-                return `
-                <div class="active-card" id="card_${data.trxId}">
-                    <div class="ac-app-name">${data.appName}</div>
-                    <span class="ac-op-name">${data.countryName} • ${data.serverName} • Rp ${data.price.toLocaleString('id-ID')}</span>
-
-                    <div class="ac-number-box" onclick="copyText('phone_${data.trxId}', 'Nomor HP disalin!')">
-                        <div class="ac-num-label">NOMOR VIRTUAL ANDA</div>
-                        <div class="ac-number" id="phone_${data.trxId}">${data.phoneNumber}</div>
-                        <i class="far fa-copy ac-copy-hint"></i>
-                    </div>
-
-                    <div class="ac-otp-box">
-                        ${badgeHtml}
-                        ${msgHtml}
-                        ${resultHtml}
-                    </div>
-                    ${actionsHtml}
-                </div>`;
-            }).join('');
+            head.classList.remove('hidden');
+            countBadge.innerText = activeOrders.length;
+            container.innerHTML = activeOrders.map(renderOrderCard).join('');
         }
 
-        // Global Polling menangani semua order yang masih "waiting"
+        // "Selesai" — hanya menghapus dari daftar sesi ini; transaksi sudah otomatis
+        // tercatat di server dan tetap dapat dilihat lengkap di halaman Riwayat Pesanan.
+        function dismissOrder(trxId) {
+            activeOrders = activeOrders.filter(o => o.trxId !== trxId);
+            renderActiveOrders();
+            showToast('Pesanan dipindahkan ke Riwayat Pesanan.', 'success');
+        }
+
+        // Global Polling — mengelola semua order yang masih "waiting" sekaligus
+        // memperbarui hitung mundur (expired) & kunci tombol batal (2 menit)
         function startGlobalPolling() {
             if (globalPollingInterval) clearInterval(globalPollingInterval);
-            
+
             globalPollingInterval = setInterval(() => {
+                if (activeOrders.length === 0) {
+                    clearInterval(globalPollingInterval);
+                    globalPollingInterval = null;
+                    return;
+                }
+
                 const now = new Date().getTime();
 
-                activeOrders.forEach(order => {
+                [...activeOrders].forEach(order => {
                     if (order.status === 'completed' || order.status === 'success') return;
 
                     const elapsed = now - order.startTime;
-                    const remainingOrderTime = 1200000 - elapsed; // 20 Menit Max
+                    const remainingOrderTime = ORDER_MAX_MS - elapsed;
+
+                    const timerEl = document.getElementById(`timer_${order.trxId}`);
+                    const timerWrapEl = document.getElementById(`timerWrap_${order.trxId}`);
 
                     if (remainingOrderTime <= 0) {
+                        if (timerEl) timerEl.innerText = '00:00';
+                        if (timerWrapEl) timerWrapEl.classList.add('expired');
                         cancelSpecificOrder(order.trxId, true); // Expired otomatis
-                    } else {
-                        const remainingLock = Math.ceil((120000 - elapsed) / 1000); // 2 Menit SMSCode Lock
-                        const btnCnl = document.getElementById(`btnCancel_${order.trxId}`);
-                        const lockTxt = document.getElementById(`lockTxt_${order.trxId}`);
-                        
-                        if (btnCnl && lockTxt) {
-                            if (remainingLock > 0) {
-                                btnCnl.disabled = true;
-                                let m = Math.floor(remainingLock / 60);
-                                let s = remainingLock % 60;
-                                lockTxt.innerText = `(${m}:${String(s).padStart(2,'0')})`;
-                            } else {
-                                btnCnl.disabled = false;
-                                lockTxt.innerText = "";
-                            }
-                        }
+                        return;
+                    }
 
-                        // Polling Otomatis (Tiap 5 Detik)
-                        if(Math.floor(elapsed / 1000) % 5 === 0) {
-                            manualCheckSpecific(order.trxId, false);
+                    if (timerEl) {
+                        const m = Math.floor(remainingOrderTime / 60000);
+                        const s = Math.floor((remainingOrderTime % 60000) / 1000);
+                        timerEl.innerText = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+                        if (timerWrapEl) timerWrapEl.classList.toggle('expired', remainingOrderTime <= 60000);
+                    }
+
+                    const remainingLock = LOCK_MS - elapsed;
+                    const btnCnl = document.getElementById(`btnCancel_${order.trxId}`);
+                    const lockTxt = document.getElementById(`lockTxt_${order.trxId}`);
+
+                    if (btnCnl && lockTxt) {
+                        if (remainingLock > 0) {
+                            btnCnl.disabled = true;
+                            const m2 = Math.floor(remainingLock / 60000);
+                            const s2 = Math.floor((remainingLock % 60000) / 1000);
+                            lockTxt.innerText = `(${m2}:${String(s2).padStart(2,'0')})`;
+                        } else {
+                            btnCnl.disabled = false;
+                            lockTxt.innerText = "";
                         }
+                    }
+
+                    // Polling otomatis tiap ~5 detik
+                    if (Math.floor(elapsed / 1000) % 5 === 0) {
+                        manualCheckSpecific(order.trxId, false);
                     }
                 });
             }, 1000);
@@ -844,9 +1185,12 @@
         async function manualCheckSpecific(trxId, showToastUser = true) {
             const orderIndex = activeOrders.findIndex(o => o.trxId === trxId);
             if (orderIndex === -1) return;
+            const order = activeOrders[orderIndex];
+            if (order.checking) return; // cegah request ganda tumpang tindih
+            order.checking = true;
 
             const btn = document.getElementById(`btnRefresh_${trxId}`);
-            if (showToastUser && btn) btn.innerHTML = `<div class="spinner" style="border-top-color:white;"></div>`;
+            if (showToastUser && btn) btn.innerHTML = `<div class="spinner"></div>`;
 
             try {
                 const res = await fetch(`/api/smscode/status/${trxId}`, { headers: { 'Authorization': `Bearer ${token}` } });
@@ -854,20 +1198,18 @@
 
                 if (result.success) {
                     if (result.status === 'completed' || result.status === 'success') {
-                        if (showToastUser) showToast("KODE OTP MASUK!", "success");
-                        activeOrders[orderIndex].status = 'completed';
-                        activeOrders[orderIndex].otpCode = result.otp_code;
-                        saveActiveOrders();
-                        renderActiveOrders(); // Render ulang kartu khusus ini jadi sukses
-                        if(navigator.vibrate) try{ navigator.vibrate([200, 100, 200]); }catch(e){}
-                    } 
+                        if (showToastUser) showToast("Kode OTP masuk!", "success");
+                        order.status = 'completed';
+                        order.otpCode = result.otp_code || result.otpCode || order.otpCode;
+                        renderActiveOrders();
+                        if (navigator.vibrate) { try { navigator.vibrate([200, 100, 200]); } catch (e) {} }
+                    }
                     else if (result.status === 'canceled' || result.status === 'cancel' || result.status === 'expired') {
                         activeOrders = activeOrders.filter(o => o.trxId !== trxId);
-                        saveActiveOrders();
                         renderActiveOrders();
-                        fetchBalance();
+                        fetchProfileAndBalance();
                         if (showToastUser) showToast("Pesanan kedaluwarsa/batal. Saldo dikembalikan.", "error");
-                    } 
+                    }
                     else {
                         if (showToastUser) showToast("SMS belum masuk. Mohon tunggu.", "info");
                     }
@@ -878,12 +1220,18 @@
                 if (showToastUser) showToast("Terjadi gangguan koneksi internet", "error");
             }
 
-            if (showToastUser && btn) setTimeout(() => { btn.innerHTML = `<i class="fas fa-sync-alt"></i> Cek Status`; }, 500);
+            order.checking = false;
+            if (showToastUser && btn) {
+                setTimeout(() => {
+                    const b = document.getElementById(`btnRefresh_${trxId}`);
+                    if (b) b.innerHTML = `<i class="fas fa-sync-alt"></i> Cek Status`;
+                }, 400);
+            }
         }
 
         async function cancelSpecificOrder(trxId, isAuto = false) {
             const btn = document.getElementById(`btnCancel_${trxId}`);
-            if (btn) { btn.disabled = true; btn.innerHTML = `<div class="spinner" style="border-top-color:white;"></div>`; }
+            if (btn) { btn.disabled = true; btn.innerHTML = `<div class="spinner"></div>`; }
 
             try {
                 const res = await fetch('/api/smscode/cancel', {
@@ -893,20 +1241,19 @@
                 });
                 const result = await res.json();
 
-                if (result.success || (result.message && result.message.includes('batal'))) {
-                    if (!isAuto) showToast("Nomor dibatalkan. Saldo dikembalikan.", "error");
-                    
+                if (result.success || (result.message && result.message.toLowerCase().includes('batal'))) {
                     activeOrders = activeOrders.filter(o => o.trxId !== trxId);
-                    saveActiveOrders();
                     renderActiveOrders();
-                    fetchBalance();
+                    fetchProfileAndBalance();
+                    if (isAuto) showToast("Waktu pesanan habis. Saldo telah dikembalikan.", "warning");
+                    else showToast("Nomor dibatalkan. Saldo dikembalikan.", "success");
                 } else {
                     if (!isAuto) showToast(result.message || "Gagal membatalkan pesanan.", "error");
-                    if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fas fa-times"></i> Batal`; }
+                    if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fas fa-ban"></i> Batal`; }
                 }
             } catch (err) {
                 if (!isAuto) showToast("Terjadi gangguan koneksi internet", "error");
-                if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fas fa-times"></i> Batal`; }
+                if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fas fa-ban"></i> Batal`; }
             }
         }
     </script>
