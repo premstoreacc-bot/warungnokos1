@@ -2,241 +2,643 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pusat Informasi - WarungNokos</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg" sizes="any">
-    
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
-        
-        body { font-family: 'Outfit', sans-serif; background: #f8fafc; overflow-x: hidden; }
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+        /* ==========================================================
+           PALET IDENTIK orderotp2.html: hitam / merah / biru saja.
+        ========================================================== */
+        :root {
+            --black: #0a0a0c;
+            --bg: #121216;
+            --panel: #18181e;
+            --panel-2: #1e1e26;
+            --panel-3: #24242c;
+
+            --text-main: #f5f5f7;
+            --text-muted: #a8a8b3;
+            --text-dim: #77777f;
+
+            --red: #e1272e;
+            --red-2: #ff4b52;
+            --red-dim: #7a1519;
+            --blue: #2054e8;
+            --blue-2: #4d79ff;
+            --blue-dim: #12308c;
+            --amber: #ffb020;
+            --success: #22c55e;
+
+            --line: rgba(245, 245, 247, 0.08);
+            --line-strong: rgba(245, 245, 247, 0.14);
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 999px;
+
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
+            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
+            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
+
+            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+
+            --font-display: 'Space Grotesk', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        .dark-mode {
+            --bg: #000000;
+            --panel: #0d0d10;
+            --panel-2: #131317;
+            --panel-3: #18181d;
+            --line: rgba(245, 245, 247, 0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 50px; overflow-x: hidden; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        h1, h2, h3 { font-family: var(--font-display); }
+        button { outline: none; border: none; font-family: inherit; background: none; cursor: pointer; }
+        ::selection { background: var(--red); color: white; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        
-        /* --- SIDEBAR & OVERLAY --- */
-        .sidebar-left { position: fixed; top: 0; left: -280px; width: 280px; height: 100vh; background: #ffffff; border-right: 1px solid rgba(226, 232, 240, 0.8); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: 10px 0 30px rgba(0,0,0,0.05); }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+        }
+
+        /* ===================== HEADER (identik orderotp2.html) ===================== */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 68px;
+            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
+
+        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-title i { color: var(--red-2); font-size: 0.95rem; flex-shrink: 0; }
+
+        .header-right { display: flex; align-items: center; gap: 10px; position: relative; flex-shrink: 0; }
+
+        .balance-badge { background: var(--panel); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; box-shadow: var(--shadow-sm); font-family: var(--font-mono); }
+        .balance-badge i { color: var(--blue-2); font-size: 0.85rem; }
+
+        .icon-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.05rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); overflow: hidden; padding: 0; }
+        .icon-btn:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
+        .icon-btn img { width: 100%; height: 100%; object-fit: cover; }
+        .icon-btn.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,39,46,0.15); }
+
+        /* ===================== OVERLAY ===================== */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 998; }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        /* ===================== SIDEBAR KIRI (identik orderotp2.html) ===================== */
+        .sidebar-left { position: fixed; top: 0; left: -290px; width: 275px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
         .sidebar-left.active { left: 0; }
-        .sidebar-header { padding: 25px; border-bottom: 1px solid rgba(226, 232, 240, 0.8); display: flex; justify-content: space-between; align-items: center; }
-        
-        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 600; color: #0f172a; text-decoration: none; transition: all 0.3s ease; border-radius: 14px; margin-bottom: 8px; }
-        .sidebar-menu a:hover, .sidebar-menu a.active { background: #f8fafc; color: #3b82f6; transform: translateX(5px);}
-        
-        /* Warna Dasar Icon */
-        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.1rem; transition: all 0.3s ease;}
-        .ic-dash { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
-        .ic-order { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-        .ic-depo { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
-        .ic-hist { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-        .ic-ref { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
-        .ic-price { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
-        .ic-info { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
-        .ic-faq { background: rgba(100, 116, 139, 0.15); color: #64748b; }
-        .ic-api { background: rgba(30, 41, 59, 0.15); color: #1e293b; }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); font-size: 1.05rem; font-family: var(--font-display); letter-spacing: -0.3px; }
+        .sidebar-header .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
+        .sidebar-close { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); font-size: 0.95rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
+        .sidebar-close:hover { background: var(--red); border-color: var(--red); color: white; }
 
-        /* Efek Menyala (Glowing) Sesuai Halaman Aktif */
-        .sidebar-menu a.active .ic-dash { background: #3b82f6; color: white; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);}
-        .sidebar-menu a.active .ic-order { background: #10b981; color: white; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);}
-        .sidebar-menu a.active .ic-depo { background: #8b5cf6; color: white; box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3);}
-        .sidebar-menu a.active .ic-hist { background: #f59e0b; color: white; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);}
-        .sidebar-menu a.active .ic-ref { background: #ec4899; color: white; box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);}
-        .sidebar-menu a.active .ic-price { background: #0ea5e9; color: white; box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3);}
-        .sidebar-menu a.active .ic-info { background: #f43f5e; color: white; box-shadow: 0 4px 10px rgba(244, 63, 94, 0.3);}
-        .sidebar-menu a.active .ic-faq { background: #64748b; color: white; box-shadow: 0 4px 10px rgba(100, 116, 139, 0.3);}
-        .sidebar-menu a.active .ic-api { background: #1e293b; color: white; box-shadow: 0 4px 10px rgba(30, 41, 59, 0.3);}
-        
-        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 600; color: var(--text-main); text-decoration: none; transition: var(--transition); border-radius: 14px; margin-bottom: 8px; }
-        .sidebar-menu a:hover, .sidebar-menu a.active { background: var(--bg-color); color: var(--primary); transform: translateX(5px);}
-        
-        /* Warna Dasar Icon */
-        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.1rem; transition: var(--transition);}
-        .ic-dash { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
-        .ic-order { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-        .ic-depo { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
-        .ic-hist { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-        .ic-ref { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
-        .ic-price { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
-        .ic-info { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
-        .ic-faq { background: rgba(100, 116, 139, 0.15); color: #64748b; }
-        .ic-api { background: rgba(30, 41, 59, 0.15); color: #1e293b; }
-        .dark-mode .ic-api { background: rgba(248, 250, 252, 0.15); color: #f8fafc; }
+        .sidebar-menu { list-style: none; padding: 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 13px; font-weight: 600; font-size: 0.87rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
+        .sidebar-menu a:hover { background: rgba(225,39,46,0.08); color: var(--red-2); transform: translateX(3px); }
+        .sidebar-menu a.active { background: linear-gradient(90deg, rgba(225,39,46,0.16), rgba(32,84,232,0.1)); color: var(--text-main); }
 
-        
+        .sidebar-menu a i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.9rem; transition: var(--ease-fast); flex-shrink: 0; background: var(--panel-2); color: var(--text-dim); }
+        .sidebar-menu a:hover i { color: var(--red-2); background: rgba(225,39,46,0.14); }
+        .sidebar-menu a.active i { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; }
+        .sidebar-menu li:nth-child(even) a:hover i { color: var(--blue-2); background: rgba(32,84,232,0.14); }
 
-        /* --- TABS --- */
-        .tab-btn { transition: all 0.2s; white-space: nowrap; }
-        .tab-btn.active { background-color: #2563eb; color: white; border-color: #2563eb; }
-        .top-tab { transition: all 0.2s; border-bottom: 3px solid transparent; }
-        .top-tab.active { border-bottom: 3px solid white; font-weight: bold; color: white !important; }
-        
-        /* --- ANIMATIONS --- */
+        .sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
+
+        /* ===================== DROPDOWN PROFIL (identik orderotp2.html) ===================== */
+        .profile-dropdown {
+            position: absolute; top: 50px; right: 0; width: 270px;
+            background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); z-index: 1001;
+            opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96); transform-origin: top right;
+            transition: opacity 0.18s cubic-bezier(0.16,1,0.3,1), transform 0.18s cubic-bezier(0.16,1,0.3,1), visibility 0.18s;
+            overflow: hidden;
+        }
+        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        .pd-header { position: relative; padding: 18px 16px 14px; text-align: center; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+        .pd-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
+        .pd-close { position: absolute; top: 9px; right: 9px; background: var(--panel-3); border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
+        .pd-close:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
+
+        .pd-avatar { width: 52px; height: 52px; border-radius: 50%; margin: 2px auto 9px; border: 2px solid var(--panel); box-shadow: var(--shadow-sm); object-fit: cover; display: block; background: var(--panel-3); }
+        .pd-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.2px; }
+        .pd-email { color: var(--text-muted); font-size: 0.74rem; font-weight: 500; }
+
+        .pd-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+        .pd-item {
+            display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+            border-radius: var(--radius-sm); font-weight: 600; font-size: 0.83rem; color: var(--text-main);
+            transition: var(--ease-fast); cursor: pointer; border: 1px solid transparent; background: none; width: 100%; text-align: left;
+        }
+        .pd-item:hover { background: var(--panel-2); border-color: var(--line); }
+        .pd-item i { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.78rem; background: rgba(32,84,232,0.14); color: var(--blue-2); flex-shrink: 0; }
+
+        .pd-theme { justify-content: space-between; }
+        .pd-theme-toggle { width: 36px; height: 20px; border-radius: 999px; background: var(--panel-3); position: relative; transition: var(--ease-fast); flex-shrink: 0; }
+        .pd-theme-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: var(--ease-fast); }
+        .dark-mode .pd-theme-toggle { background: rgba(32,84,232,0.35); }
+        .dark-mode .pd-theme-toggle::after { transform: translateX(16px); background: var(--blue-2); }
+
+        .pd-divider { height: 1px; background: var(--line); margin: 4px 11px; }
+
+        .pd-logout { color: var(--red-2); }
+        .pd-logout i { background: rgba(225,39,46,0.14); color: var(--red-2); }
+        .pd-logout:hover { background: rgba(225,39,46,0.08); border-color: rgba(225,39,46,0.25); }
+
+        /* ===================== MAIN CONTAINER ===================== */
+        .container { max-width: 560px; margin: 0 auto; padding: 0 18px; }
+
+        .anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
+        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+        /* ===================== CARD (identik orderotp2.html) ===================== */
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); margin-bottom: 18px; transition: var(--ease-fast); }
+        .card:hover { border-color: var(--line-strong); }
+
+        .card-title { font-size: 1.02rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; letter-spacing: -0.2px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
+        .card-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px; font-weight: 500; }
+        .card-title-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed var(--line-strong); padding-bottom: 16px; margin-bottom: 20px; }
+
+        /* ===================== TOP TABS (PENGUMUMAN / KOTAK MASUK) ===================== */
+        .top-tabs-bar { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 6px; margin-bottom: 18px; gap: 6px; }
+        .top-tab { flex: 1; padding: 11px 10px; border-radius: 10px; text-align: center; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); letter-spacing: 0.2px; }
+        .top-tab:hover { color: var(--text-main); }
+        .top-tab.active { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; box-shadow: var(--shadow-sm); }
+
+        /* ===================== FILTER PILL TABS ===================== */
+        .filter-bar { display: flex; overflow-x: auto; gap: 8px; margin-bottom: 18px; padding-bottom: 2px; }
+        .filter-tab { flex-shrink: 0; padding: 9px 16px; border-radius: var(--radius-full); font-size: 0.76rem; font-weight: 700; color: var(--text-muted); background: var(--panel-2); border: 1px solid var(--line); cursor: pointer; transition: var(--ease-fast); white-space: nowrap; }
+        .filter-tab:hover { border-color: var(--blue); color: var(--blue-2); }
+        .filter-tab.active { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; border-color: transparent; box-shadow: var(--shadow-sm); }
+
+        .sync-pill { font-size: 0.66rem; color: var(--text-dim); font-family: var(--font-mono); display: flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--line); padding: 5px 10px; border-radius: var(--radius-full); }
+
+        /* ===================== INFO CARD LIST ===================== */
+        .info-item-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); position: relative; transition: var(--ease-fast); margin-bottom: 16px; overflow: hidden; }
+        .info-item-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .ii-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); gap: 10px; }
+        .ii-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+        .ii-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; background: rgba(32,84,232,0.12); border: 1px solid rgba(32,84,232,0.22); box-shadow: var(--shadow-sm); }
+        .ii-icon.type-urgent { background: rgba(225,39,46,0.12); border-color: rgba(225,39,46,0.25); }
+        .ii-icon.type-promo { background: rgba(255,176,32,0.12); border-color: rgba(255,176,32,0.25); }
+
+        .ii-text { min-width: 0; }
+        .ii-title { font-weight: 700; font-size: 0.93rem; color: var(--text-main); font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .ii-meta { display: flex; align-items: center; gap: 7px; margin-top: 5px; flex-wrap: wrap; }
+        .ii-cat { font-size: 0.62rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; background: var(--panel-2); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; }
+        .ii-date { font-size: 0.66rem; color: var(--text-dim); font-family: var(--font-mono); }
+
+        .badge-new { background: var(--red); color: white; font-size: 0.6rem; font-weight: 800; padding: 4px 9px; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: 0.5px; box-shadow: var(--shadow-red); animation: pulseNew 1.6s infinite; flex-shrink: 0; }
+        @keyframes pulseNew { 0% { box-shadow: 0 0 0 0 rgba(225,39,46,0.5); } 70% { box-shadow: 0 0 0 7px rgba(225,39,46,0); } 100% { box-shadow: 0 0 0 0 rgba(225,39,46,0); } }
+
+        .ii-body p { font-size: 0.86rem; color: var(--text-muted); font-weight: 500; line-height: 1.65; white-space: pre-wrap; }
+        .ii-body img { width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--line); margin-top: 4px; background: var(--panel-2); }
+        .hashtag { color: var(--blue-2); font-weight: 700; }
+
+        .ii-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+        .ii-views { font-size: 0.7rem; font-weight: 700; color: var(--text-dim); background: var(--panel-2); border: 1px solid var(--line); padding: 5px 10px; border-radius: var(--radius-full); display: flex; align-items: center; gap: 6px; }
+        .ii-views i { color: var(--blue-2); }
+
+        .ii-actions { display: flex; gap: 16px; }
+        .ii-action-btn { display: flex; align-items: center; gap: 6px; color: var(--text-dim); transition: var(--ease-fast); font-weight: 700; font-size: 0.78rem; }
+        .ii-action-btn:hover { color: var(--red-2); }
+        .ii-action-btn.liked { color: var(--red-2); }
+        .ii-action-btn.fired { color: var(--amber); }
+        .ii-action-btn i { font-size: 0.95rem; }
+
         .number-bump { animation: bump 0.3s ease-out; }
-        @keyframes bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); color: #2563eb; } 100% { transform: scale(1); } }
-        
-        .modal-enter { animation: modalIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-        
-        .hashtag { color: #f87171; font-weight: 600; }
-        .loader { border-top-color: #2563eb; animation: spinner 0.8s linear infinite; }
-        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
+
+        /* ===================== NOTIF (KOTAK MASUK) ===================== */
+        .notif-mark-row { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+        .btn-mark-read { font-size: 0.7rem; font-weight: 700; color: var(--blue-2); background: rgba(32,84,232,0.1); border: 1px solid rgba(32,84,232,0.25); padding: 8px 14px; border-radius: var(--radius-full); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; gap: 7px; }
+        .btn-mark-read:hover { background: var(--blue); color: white; }
+
+        .notif-card { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 14px; cursor: pointer; transition: var(--ease-fast); background: var(--panel); box-shadow: var(--shadow-sm); }
+        .notif-card:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: var(--shadow-md); }
+        .notif-card.unread { border-color: rgba(32,84,232,0.3); background: linear-gradient(135deg, rgba(32,84,232,0.06), var(--panel)); }
+        .notif-card.read { opacity: 0.72; }
+
+        .notif-bell { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; background: var(--panel-2); border: 1px solid var(--line); color: var(--text-dim); transition: var(--ease-fast); }
+        .notif-card.unread .notif-bell { background: rgba(32,84,232,0.14); color: var(--blue-2); border-color: rgba(32,84,232,0.3); box-shadow: 0 0 0 4px rgba(32,84,232,0.08); }
+
+        .notif-text { flex: 1; min-width: 0; }
+        .notif-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
+        .notif-title { font-weight: 700; font-size: 0.88rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-display); }
+        .notif-time { font-size: 0.64rem; color: var(--text-dim); font-family: var(--font-mono); background: var(--panel-2); padding: 3px 7px; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }
+        .notif-msg { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+        /* ===================== EMPTY STATE ===================== */
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); font-weight: 600; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+        .empty-state i { font-size: 2.4rem; margin-bottom: 12px; display: block; color: var(--text-dim); }
+        .empty-state h3 { font-weight: 700; color: var(--text-main); margin-bottom: 5px; font-family: var(--font-display); font-size: 1.05rem; }
+        .empty-state p { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; }
+
+        .loader-wrap { text-align: center; padding: 90px 20px; color: var(--text-muted); }
+        .loader-ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--line-strong); border-top-color: var(--red); border-right-color: var(--blue); animation: qrSpin 0.9s linear infinite; margin: 0 auto 14px; }
+        @keyframes qrSpin { to { transform: rotate(360deg); } }
+
+        .error-box { text-align: center; color: var(--red-2); background: rgba(225,39,46,0.08); border: 1px solid rgba(225,39,46,0.25); border-radius: var(--radius-lg); padding: 24px; font-weight: 700; font-size: 0.85rem; }
+
+        .hidden { display: none !important; }
+
+        /* ===================== MODAL STATUS TRANSAKSI ===================== */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 18px; opacity: 0; visibility: hidden; transition: var(--ease); }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-box { background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); width: 100%; max-width: 380px; box-shadow: var(--shadow-lg); transform: scale(0.94) translateY(14px); transition: var(--ease); overflow: hidden; }
+        .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+
+        .modal-head { background: linear-gradient(135deg, var(--red), var(--blue)); padding: 20px; display: flex; align-items: center; gap: 14px; color: white; position: relative; }
+        .modal-head-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.18); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
+        .modal-head-title { font-weight: 700; font-size: 0.9rem; font-family: var(--font-display); letter-spacing: 0.2px; }
+        .modal-head-sub { font-size: 0.68rem; font-family: var(--font-mono); opacity: 0.85; margin-top: 3px; }
+
+        .modal-body { padding: 22px; }
+        .modal-info-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; line-height: 1.6; }
+        .modal-info-box b { color: var(--text-main); }
+
+        .modal-actions { display: flex; gap: 10px; }
+        .btn-modal { flex: 1; padding: 13px; border-radius: var(--radius-md); font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: var(--ease-fast); text-align: center; }
+        .btn-modal-primary { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; box-shadow: var(--shadow-sm); }
+        .btn-modal-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); filter: brightness(1.08); }
+        .btn-modal-secondary { background: var(--panel-2); color: var(--text-muted); border: 1px solid var(--line); }
+        .btn-modal-secondary:hover { border-color: var(--line-strong); color: var(--text-main); }
+
+        .otp-code-box { background: rgba(34,197,94,0.08); border: 1px dashed rgba(34,197,94,0.35); border-radius: var(--radius-md); padding: 12px; text-align: center; font-family: var(--font-mono); font-size: 1.4rem; font-weight: 800; color: var(--success); letter-spacing: 4px; margin-top: 10px; }
+
+        @media (max-width: 768px) {
+            header { padding: 0 16px; }
+            .container { padding: 0 14px; }
+            .card { padding: 20px 17px; }
+            .profile-dropdown { width: calc(100vw - 32px); right: -6px; }
+            .balance-badge span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .header-title span.htxt { display: none; }
+        }
     </style>
 </head>
+<body onclick="closeAllDropdowns(event)">
 
-<body class="text-gray-800 antialiased max-w-md mx-auto relative min-h-screen bg-gray-50 shadow-xl shadow-gray-200/50">
-    
-    <header class="bg-white sticky top-0 z-40 shadow-sm border-b border-gray-100 h-[70px] flex items-center justify-between px-5">
-        <div class="flex items-center gap-4">
-            <button onclick="toggleSidebar()" class="text-gray-500 hover:text-blue-600 text-xl transition"><i class="fas fa-bars"></i></button>
-            <div class="font-black text-lg text-blue-600 tracking-tight">WarungNokos</div>
+    <div id="toastNotification" class="toast-container" style="position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-110px); background:var(--black); padding:14px 20px; border-radius:var(--radius-md); box-shadow:var(--shadow-lg); display:flex; align-items:center; gap:12px; z-index:3000; opacity:0; transition:all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events:none; min-width:300px; max-width:90vw; border:1px solid var(--line-strong); border-left:3px solid transparent;">
+        <span id="toastIcon" class="toast-icon" style="font-size:1.3rem;"></span>
+        <span id="toastMessage" class="toast-message" style="font-weight:600; font-size:0.88rem; color:var(--text-main);"></span>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <button class="menu-btn" onclick="event.stopPropagation(); toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
+            <div class="header-title"><i class="fas fa-newspaper"></i> <span class="htxt">Pusat Informasi</span></div>
         </div>
-        <img src="https://uploader.june.biz.id/d69ed7.jpg" class="w-9 h-9 rounded-xl shadow-sm object-cover border border-gray-100">
+        <div class="header-right">
+            <div class="balance-badge" id="userBalance"><i class="fas fa-coins"></i> <span>Rp --</span></div>
+
+            <button class="icon-btn" onclick="toggleProfileDropdown(event)" id="btnProfile" aria-label="Menu profil"></button>
+
+            <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
+                <div class="pd-header">
+                    <button class="pd-close" onclick="closeProfileDropdown()"><i class="fas fa-times"></i></button>
+                    <img src="" alt="Avatar" class="pd-avatar" id="sidebarAvatar">
+                    <h3 class="pd-name" id="profileName">Loading...</h3>
+                    <p class="pd-email" id="profileEmail">loading@mail.com</p>
+                </div>
+                <div class="pd-body">
+                    <a href="/profile" class="pd-item"><i class="fas fa-user-cog"></i> Edit Profil</a>
+
+                    <div class="pd-item pd-theme" onclick="toggleTheme()">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-circle-half-stroke" id="themeIcon"></i>
+                            <span id="themeText">Mode Standar</span>
+                        </div>
+                        <div class="pd-theme-toggle"></div>
+                    </div>
+
+                    <div class="pd-divider"></div>
+
+                    <button class="pd-item pd-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
+                </div>
+            </div>
+        </div>
     </header>
 
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-    <aside class="sidebar-left" id="sidebar" onclick="event.stopPropagation()">
+    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
+
+    <aside class="sidebar-left" id="sidebarLeft" onclick="event.stopPropagation()">
         <div class="sidebar-header">
-            <div style="display:flex; align-items:center; gap:10px; font-weight:900; color:var(--primary-blue); font-size:1.3rem; letter-spacing: -0.5px;">
-                <img src="https://uploader.june.biz.id/d69ed7.jpg" style="width:38px; border-radius:10px;"> Menu
+            <div class="brand">
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> Menu
             </div>
-            <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+            <button class="sidebar-close" onclick="closeAllPanels()"><i class="fas fa-times"></i></button>
         </div>
         <ul class="sidebar-menu">
-            <li><a href="/dashboard"><i class="fas fa-home ic-dash"></i> Dashboard</a></li>
-            <li><a href="/orderotp"><i class="fas fa-shopping-cart ic-order"></i> Order OTP Utama</a></li>
-            <li><a href="/orderotp2"><i class="fas fa-bolt ic-order"></i> Order OTP Kedua</a></li>
-            <li><a href="/deposit"><i class="fas fa-wallet ic-depo"></i> Deposit Saldo</a></li>
-            <li><a href="/transfer"><i class="fas fa-exchange-alt ic-trf"></i> Transfer Saldo</a></li>
-            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar ic-mutasi"></i> Mutasi Saldo</a></li>
-            <li><a href="/riwayat"><i class="fas fa-history ic-hist"></i> Riwayat Transaksi</a></li>
-            <li><a href="/daftarharga"><i class="fas fa-tags ic-price"></i> Daftar Harga</a></li>
-            <li><a href="/informasi" class="active"><i class="fas fa-newspaper ic-info"></i> Pusat Informasi</a></li>
-            <li><a href="/faq"><i class="fas fa-question-circle ic-faq"></i> Bantuan (FAQ)</a></li>
-            <li><a href="/documentaci"><i class="fas fa-code ic-api"></i> Docs Server1</a></li>
-            <li><a href="/documentaci2"><i class="fas fa-terminal ic-api2"></i> Docs Server2</a></li>
+            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
+            <li><a href="/orderotp2"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
+            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
+            <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
+            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
+            <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Pesanan</a></li>
+            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
+            <li><a href="/informasi" class="active"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
+            <li><a href="/documentaci"><i class="fas fa-code"></i> Docs Server1</a></li>
+            <li><a href="/documentaci2"><i class="fas fa-terminal"></i> Docs Server2</a></li>
         </ul>
+        <div class="sidebar-footer">© 2026 Platform System</div>
     </aside>
 
-    <div class="bg-blue-600 text-white shadow-md relative z-30">
-        <div class="p-4 pb-1 flex justify-between items-center">
-            <h1 class="font-bold text-lg tracking-tight">Update Terkini</h1>
-            <div id="syncIndicator" class="text-[10px] text-blue-200 font-mono hidden flex items-center gap-1 bg-blue-700/50 px-2 py-1 rounded-md">
-                Sync <i class="fas fa-sync fa-spin"></i>
-            </div>
-        </div>
-        <div class="flex mt-1 px-4 border-b border-white/20">
-            <button onclick="switchMainTab('informasi')" id="tabInfoMaster" class="top-tab active flex-1 py-3.5 text-sm text-center text-white/90 hover:text-white transition cursor-pointer font-medium tracking-wide">PENGUMUMAN</button>
-            <button onclick="switchMainTab('notifikasi')" id="tabNotifMaster" class="top-tab flex-1 py-3.5 text-sm text-center text-white/70 hover:text-white transition cursor-pointer font-medium tracking-wide">KOTAK MASUK</button>
-        </div>
-    </div>
+    <main class="container">
 
-    <div id="viewInformasi" class="block">
-        <div class="flex overflow-x-auto no-scrollbar border-b border-gray-100 px-4 py-3.5 gap-2 bg-white sticky top-[70px] z-20 shadow-sm">
-            <button onclick="changeType('Semua', this)" class="tab-btn active px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Semua</button>
-            <button onclick="changeType('info', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Informasi</button>
-            <button onclick="changeType('promo', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Promo</button>
-            <button onclick="changeType('urgent', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Penting</button>
-        </div>
-
-        <div class="p-4 space-y-4" id="infoContainer">
-            <div class="text-center py-20 text-gray-400">
-                <i class="fas fa-circle-notch fa-spin text-3xl mb-3 text-blue-600"></i>
-                <p class="text-sm font-medium">Menarik Data...</p>
-            </div>
-        </div>
-    </div>
-
-    <div id="viewNotifikasi" class="hidden">
-        <div class="flex overflow-x-auto no-scrollbar border-b border-gray-100 px-4 py-3.5 gap-2 bg-white sticky top-[70px] z-20 shadow-sm">
-            <button onclick="filterNotifStatus('semua', this)" class="tab-btn active px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Semua</button>
-            <button onclick="filterNotifStatus('belum', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Belum dibaca</button>
-            <button onclick="filterNotifStatus('sudah', this)" class="tab-btn px-4 py-1.5 text-xs text-gray-500 font-bold border border-gray-200 rounded-full hover:bg-gray-50 shadow-sm">Sudah dibaca</button>
-        </div>
-        
-        <div class="p-4" id="notifHistoryContainer"></div>
-    </div>
-
-    <div id="trxDetailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm" onclick="closeTrxModal()"></div>
-        <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl relative z-10 modal-enter border border-gray-100">
-            
-            <div class="bg-blue-600 p-5 flex items-center gap-4 text-white">
-                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-lg shadow-inner"><i class="fas fa-receipt"></i></div>
+        <div class="card anim-card" style="margin-bottom:16px;">
+            <div class="card-title-row" style="margin-bottom:16px; padding-bottom:14px;">
                 <div>
-                    <h3 class="font-bold text-sm uppercase tracking-wider" id="modalTrxTitle">Status Order</h3>
-                    <p class="text-[10px] text-blue-200 font-mono mt-0.5" id="modalTrxDate">...</p>
+                    <div class="card-title"><i class="fas fa-bullhorn" style="color:var(--red-2);"></i> Update Terkini</div>
+                    <div class="card-subtitle" style="margin-bottom:0;">Pantau pengumuman resmi dan status transaksi Anda di sini.</div>
+                </div>
+                <div class="sync-pill" id="syncIndicator" style="display:none;">Sync <i class="fas fa-sync fa-spin"></i></div>
+            </div>
+
+            <div class="top-tabs-bar">
+                <div class="top-tab active" id="tabInfoMaster" onclick="switchMainTab('informasi')">PENGUMUMAN</div>
+                <div class="top-tab" id="tabNotifMaster" onclick="switchMainTab('notifikasi')">KOTAK MASUK</div>
+            </div>
+
+            <div id="viewInformasi" class="block">
+                <div class="filter-bar no-scrollbar">
+                    <div class="filter-tab active" onclick="changeType('Semua', this)">Semua</div>
+                    <div class="filter-tab" onclick="changeType('info', this)">Informasi</div>
+                    <div class="filter-tab" onclick="changeType('promo', this)">Promo</div>
+                    <div class="filter-tab" onclick="changeType('urgent', this)">Penting</div>
+                </div>
+
+                <div id="infoContainer">
+                    <div class="loader-wrap">
+                        <div class="loader-ring"></div>
+                        <p style="font-size:0.85rem; font-weight:600;">Menarik Data...</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="p-6 text-center">
-                <div id="modalTrxBody" class="text-sm text-gray-700 leading-relaxed font-medium bg-blue-50 p-5 rounded-2xl border border-blue-100 mb-6 text-left break-words shadow-sm">
-                    </div>
+            <div id="viewNotifikasi" class="hidden">
+                <div class="filter-bar no-scrollbar">
+                    <div class="filter-tab active" onclick="filterNotifStatus('semua', this)">Semua</div>
+                    <div class="filter-tab" onclick="filterNotifStatus('belum', this)">Belum dibaca</div>
+                    <div class="filter-tab" onclick="filterNotifStatus('sudah', this)">Sudah dibaca</div>
+                </div>
 
-                <div class="flex gap-3">
-                    <button onclick="window.location.href='/riwayat'" class="flex-1 bg-blue-600 text-white hover:bg-blue-700 py-3.5 rounded-xl text-xs font-black transition uppercase tracking-wider shadow-lg shadow-blue-200">
-                        Ke Riwayat
-                    </button>
-                    <button onclick="closeTrxModal()" class="flex-1 bg-gray-100 text-gray-600 hover:bg-gray-200 py-3.5 rounded-xl text-xs font-black transition uppercase tracking-wider">
-                        Tutup
-                    </button>
+                <div id="notifHistoryContainer"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ===================== MODAL STATUS TRANSAKSI ===================== -->
+    <div class="modal-overlay" id="trxDetailModal" onclick="closeTrxModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <div class="modal-head">
+                <div class="modal-head-icon"><i class="fas fa-receipt"></i></div>
+                <div>
+                    <div class="modal-head-title" id="modalTrxTitle">Status Order</div>
+                    <div class="modal-head-sub" id="modalTrxDate">...</div>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info-box" id="modalTrxBody"></div>
+                <div class="modal-actions">
+                    <div class="btn-modal btn-modal-primary" onclick="window.location.href='/riwayat'">Ke Riwayat</div>
+                    <div class="btn-modal btn-modal-secondary" onclick="closeTrxModal()">Tutup</div>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        // --- INISIALISASI ---
+        // ==========================================================
+        // LOGO & FAVICON DINAMIS — identik orderotp2.html
+        // ==========================================================
+        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
+        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+
+        function applyUISettings(data) {
+            if (!data) return;
+            const { main_logo, favicon } = data;
+            if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
+            if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
+        }
+        function loadCachedUISettings() {
+            try {
+                const cached = localStorage.getItem(UI_CACHE_KEY);
+                if (cached) applyUISettings(JSON.parse(cached));
+            } catch (e) {}
+        }
+        async function fetchDynamicUISettings() {
+            try {
+                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json.success && json.data) {
+                        applyUISettings(json.data);
+                        try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
+                    }
+                }
+            } catch (err) {}
+        }
+        loadCachedUISettings();
+
+        // ==========================================================
+        // SESSION & TOKEN (dipertahankan dari informasi.html lama)
+        // ==========================================================
         const token = localStorage.getItem('wn_token');
-        if(!token) window.location.href = '/login';
+        let currentUsername = localStorage.getItem('wn_username') || "User";
+        if (!token) window.location.href = '/login';
+
+        let myBalance = 0;
 
         let allInfos = [];
         let currentInfoFilter = 'Semua';
-        
+
         let allNotifHistory = [];
         let currentNotifFilter = 'semua';
-        
+
         let interactedInfos = JSON.parse(localStorage.getItem('wn_interacted_infos') || '{}');
         let viewedInfos = JSON.parse(localStorage.getItem('wn_viewed_infos') || '[]');
         let readNotifTrx = JSON.parse(localStorage.getItem('wn_read_notif_trx') || '[]');
         let syncInterval;
 
         document.addEventListener("DOMContentLoaded", () => {
+            fetchDynamicUISettings();
+            fetchProfileAndBalance();
+            initTheme();
             fetchInfo(false);
             syncInterval = setInterval(() => { fetchInfo(true) }, 10000);
         });
 
-        function toggleSidebar() { 
-            document.getElementById('sidebar').classList.toggle('active'); 
-            document.getElementById('overlay').classList.toggle('active'); 
+        // ===================== PANEL CONTROL (identik orderotp2.html) =====================
+        function toggleLeftSidebar() {
+            closeProfileDropdown();
+            document.getElementById('sidebarLeft').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
         }
+
+        function toggleProfileDropdown(e) {
+            e.stopPropagation();
+            const dd = document.getElementById('profileDropdown');
+            const btn = document.getElementById('btnProfile');
+            const isOpen = dd.classList.contains('active');
+
+            document.getElementById('sidebarLeft').classList.remove('active');
+
+            if (isOpen) {
+                closeProfileDropdown();
+            } else {
+                dd.classList.add('active');
+                btn.classList.add('active');
+                document.getElementById('overlay').classList.add('active');
+            }
+        }
+
+        function closeProfileDropdown() {
+            document.getElementById('profileDropdown').classList.remove('active');
+            document.getElementById('btnProfile').classList.remove('active');
+            if (!document.getElementById('sidebarLeft').classList.contains('active')) {
+                document.getElementById('overlay').classList.remove('active');
+            }
+        }
+
+        function closeAllPanels() {
+            document.getElementById('sidebarLeft').classList.remove('active');
+            closeProfileDropdown();
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        function closeAllDropdowns() {}
+
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('profileDropdown');
+            if (dd.classList.contains('active') && !dd.contains(e.target) && e.target.id !== 'btnProfile') {
+                closeProfileDropdown();
+            }
+        });
+
+        // ===================== THEME (identik orderotp2.html) =====================
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('wn_theme', isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+        }
+        function initTheme() {
+            const isDark = localStorage.getItem('wn_theme') === 'dark';
+            if (isDark) document.body.classList.add('dark-mode');
+            updateThemeUI(isDark);
+        }
+        function updateThemeUI(isDark) {
+            document.getElementById('themeText').innerText = isDark ? "Mode Pekat" : "Mode Standar";
+            document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-circle-half-stroke';
+        }
+
+        function logout() {
+            localStorage.removeItem('wn_token');
+            localStorage.removeItem('wn_username');
+            sessionStorage.removeItem('wn_seen_inbox');
+            window.location.href = '/login';
+        }
+
+        // ===================== TOAST (custom, identik orderotp2.html) =====================
+        let toastTimeoutShow = null, toastTimeoutHide = null;
+        function showToast(message, type) {
+            const toast = document.getElementById('toastNotification');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+
+            clearTimeout(toastTimeoutShow);
+            clearTimeout(toastTimeoutHide);
+
+            toast.style.borderLeftColor = 'transparent';
+            if (type === 'success') { toast.style.borderLeftColor = 'var(--blue)'; toastIcon.style.color = 'var(--blue-2)'; toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>'; }
+            else if (type === 'error') { toast.style.borderLeftColor = 'var(--red)'; toastIcon.style.color = 'var(--red-2)'; toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>'; }
+            else { toast.style.borderLeftColor = 'var(--amber)'; toastIcon.style.color = 'var(--amber)'; toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>'; }
+
+            toastMessage.innerText = message;
+            toast.classList.remove('show');
+            toast.style.transform = 'translateX(-50%) translateY(-110px)';
+            toast.style.opacity = '0';
+            toastTimeoutShow = setTimeout(() => { toast.style.transform = 'translateX(-50%) translateY(0)'; toast.style.opacity = '1'; }, 50);
+            toastTimeoutHide = setTimeout(() => { toast.style.transform = 'translateX(-50%) translateY(-110px)'; toast.style.opacity = '0'; }, 3200);
+        }
+
+        // ===================== PROFILE & BALANCE (identik orderotp2.html) =====================
+        async function fetchProfileAndBalance() {
+            try {
+                const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if (data.success) {
+                    currentUsername = data.data.username;
+                    myBalance = data.data.balance;
+                    document.querySelector('#userBalance span').innerText = `Rp ${myBalance.toLocaleString('id-ID')}`;
+
+                    document.getElementById('profileName').innerText = currentUsername;
+                    document.getElementById('profileEmail').innerText = data.data.email;
+
+                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${currentUsername}&backgroundColor=18181e`;
+                    document.getElementById('sidebarAvatar').src = avatarUrl;
+                    document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
+                }
+            } catch (err) {}
+        }
+        function fetchBalance() { fetchProfileAndBalance(); }
 
         // --- SISTEM SWITCH TAB UTAMA ---
         function switchMainTab(tab) {
-            document.getElementById('tabInfoMaster').classList.remove('active', 'border-bottom', 'font-bold', 'text-white');
-            document.getElementById('tabInfoMaster').classList.add('text-white/70');
-            
-            document.getElementById('tabNotifMaster').classList.remove('active', 'border-bottom', 'font-bold', 'text-white');
-            document.getElementById('tabNotifMaster').classList.add('text-white/70');
+            document.getElementById('tabInfoMaster').classList.remove('active');
+            document.getElementById('tabNotifMaster').classList.remove('active');
 
             document.getElementById('viewInformasi').classList.add('hidden');
             document.getElementById('viewNotifikasi').classList.add('hidden');
 
-            if(tab === 'informasi') {
-                document.getElementById('tabInfoMaster').classList.add('active', 'font-bold', 'text-white');
-                document.getElementById('tabInfoMaster').classList.remove('text-white/70');
+            if (tab === 'informasi') {
+                document.getElementById('tabInfoMaster').classList.add('active');
                 document.getElementById('viewInformasi').classList.remove('hidden');
                 renderInfo();
             } else {
-                document.getElementById('tabNotifMaster').classList.add('active', 'font-bold', 'text-white');
-                document.getElementById('tabNotifMaster').classList.remove('text-white/70');
+                document.getElementById('tabNotifMaster').classList.add('active');
                 document.getElementById('viewNotifikasi').classList.remove('hidden');
                 fetchNotifHistory();
             }
         }
 
-        // --- FETCH DATA PENGUMUMAN DARI BACKEND WARUNGNOKOS ---
+        // --- FETCH DATA PENGUMUMAN DARI BACKEND WARUNGNOKOS (dipertahankan) ---
         function isImageUrl(url) { return /\.(jpeg|jpg|gif|png|webp)$/i.test(url); }
         function formatHashtags(text) { return text.replace(/#(\w+)/g, '<span class="hashtag">#$1</span>'); }
         function isToday(dateString) {
@@ -246,12 +648,12 @@
         }
 
         async function fetchInfo(isSilent = false) {
-            if(!isSilent) document.getElementById('syncIndicator').classList.remove('hidden');
-            
+            if (!isSilent) document.getElementById('syncIndicator').style.display = 'flex';
+
             try {
                 const res = await axios.get('/api/user/notifications', { headers: { 'Authorization': `Bearer ${token}` } });
-                
-                if(res.data.success) {
+
+                if (res.data.success) {
                     allInfos = res.data.data.map(item => ({
                         _id: item._id,
                         type: item.category || 'info',
@@ -263,46 +665,43 @@
                         likes: Math.floor(Math.random() * 20) + 5,
                         fire_count: Math.floor(Math.random() * 10) + 2
                     }));
-                    
-                    if(!document.getElementById('viewInformasi').classList.contains('hidden')) {
+
+                    if (!document.getElementById('viewInformasi').classList.contains('hidden')) {
                         renderInfo();
                     }
                 }
             } catch (e) {
-                if(!isSilent && allInfos.length === 0) {
-                    document.getElementById('infoContainer').innerHTML = `<p class="text-center text-red-500 py-10 text-sm font-bold">Gagal terhubung ke pusat informasi.</p>`;
+                if (!isSilent && allInfos.length === 0) {
+                    document.getElementById('infoContainer').innerHTML = `<div class="error-box"><i class="fas fa-exclamation-triangle" style="display:block; font-size:1.6rem; margin-bottom:8px;"></i>Gagal terhubung ke pusat informasi.</div>`;
                 }
             } finally {
-                setTimeout(()=> document.getElementById('syncIndicator').classList.add('hidden'), 500);
+                setTimeout(() => { document.getElementById('syncIndicator').style.display = 'none'; }, 500);
             }
         }
 
         function changeType(type, el) {
             const container = el.parentElement;
-            container.querySelectorAll('.tab-btn').forEach(b => {
-                b.classList.remove('active', 'bg-blue-600', 'text-white', 'border-transparent');
-                b.classList.add('bg-white', 'text-gray-500', 'border-gray-200');
-            });
-            el.classList.remove('bg-white', 'text-gray-500', 'border-gray-200');
-            el.classList.add('active', 'bg-blue-600', 'text-white', 'border-transparent');
-            
+            container.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+
             currentInfoFilter = type;
             renderInfo();
         }
 
         function renderInfo() {
             const container = document.getElementById('infoContainer');
-            
+
             let filtered = allInfos;
-            if(currentInfoFilter !== 'Semua') {
+            if (currentInfoFilter !== 'Semua') {
                 filtered = allInfos.filter(i => i.type === currentInfoFilter);
             }
 
-            if(filtered.length === 0) {
+            if (filtered.length === 0) {
                 container.innerHTML = `
-                <div class="text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-sm mt-2">
-                    <i class="far fa-folder-open text-5xl text-gray-200 mb-4 block"></i>
-                    <p class="text-gray-500 text-sm font-bold">Belum ada pengumuman ${currentInfoFilter !== 'Semua' ? currentInfoFilter : ''}.</p>
+                <div class="empty-state">
+                    <i class="far fa-folder-open"></i>
+                    <h3>Belum Ada Pengumuman</h3>
+                    <p>${currentInfoFilter !== 'Semua' ? 'Kategori ' + currentInfoFilter + ' masih kosong.' : 'Nantikan update berikutnya di sini.'}</p>
                 </div>`;
                 return;
             }
@@ -311,60 +710,53 @@
                 const dateObj = new Date(item.created_at);
                 const timeStr = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                 const dateStr = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-                
+
                 const userActions = interactedInfos[item._id] || [];
                 const hasLiked = userActions.includes('like');
                 const hasFired = userActions.includes('fire');
-                
-                const showNewBadge = isToday(item.created_at) ? `<span class="bg-red-500 text-white text-[9px] font-black px-2 py-0.5 rounded shadow-sm ml-auto animate-pulse uppercase tracking-wider">Baru</span>` : '';
-                
-                // Pisahkan logika jika isi message adalah URL gambar murni
-                const isImg = isImageUrl(item.message);
-                const contentHtml = isImg 
-                    ? `<div class="mb-2 mt-2"><img src="${item.message}" class="w-full h-auto rounded-xl border border-gray-100 shadow-sm object-contain bg-gray-50"></div>` 
-                    : `<p class="text-[13.5px] text-gray-700 leading-relaxed whitespace-pre-wrap font-medium">${formatHashtags(item.message)}</p>`;
 
-                let catLabel = item.type;
-                let bgIcon = "bg-blue-50 text-blue-500 border-blue-100";
-                
-                if(item.type === 'urgent') bgIcon = "bg-red-50 text-red-500 border-red-100";
-                if(item.type === 'promo') bgIcon = "bg-yellow-50 text-yellow-600 border-yellow-200";
+                const showNewBadge = isToday(item.created_at) ? `<span class="badge-new">Baru</span>` : '';
+
+                const isImg = isImageUrl(item.message);
+                const contentHtml = isImg
+                    ? `<div class="ii-body"><img src="${item.message}"></div>`
+                    : `<div class="ii-body"><p>${formatHashtags(item.message)}</p></div>`;
+
+                let typeClass = 'type-info';
+                let iconEmoji = item.icon || '📢';
+                if (item.type === 'urgent') typeClass = 'type-urgent';
+                if (item.type === 'promo') typeClass = 'type-promo';
 
                 return `
-                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 relative overflow-hidden transition hover:shadow-md hover:border-blue-200">
-                    <div class="flex items-center justify-between mb-4 border-b border-gray-50 pb-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl ${bgIcon} flex items-center justify-center text-xl shadow-inner border shrink-0">
-                                ${item.icon || '📢'}
-                            </div>
-                            <div>
-                                <h4 class="font-extrabold text-gray-800 text-[14.5px] leading-tight">${item.title}</h4>
-                                <div class="flex items-center gap-2 mt-1.5">
-                                    <span class="text-[9px] font-black text-gray-500 uppercase bg-gray-100 border border-gray-200 px-1.5 py-0.5 rounded tracking-wider">${catLabel}</span>
-                                    <span class="text-[9px] text-gray-400 font-mono"><i class="far fa-clock"></i> ${dateStr}, ${timeStr} WIB</span>
+                <div class="info-item-card anim-card">
+                    <div class="ii-head">
+                        <div class="ii-left">
+                            <div class="ii-icon ${typeClass}">${iconEmoji}</div>
+                            <div class="ii-text">
+                                <div class="ii-title">${item.title}</div>
+                                <div class="ii-meta">
+                                    <span class="ii-cat">${item.type}</span>
+                                    <span class="ii-date"><i class="far fa-clock"></i> ${dateStr}, ${timeStr} WIB</span>
                                 </div>
                             </div>
                         </div>
                         ${showNewBadge}
                     </div>
 
-                    <div>
-                        ${contentHtml}
-                    </div>
+                    ${contentHtml}
 
-                    <div class="mt-4 pt-3 border-t border-gray-50 flex items-center justify-between text-gray-400">
-                        <div class="text-[10px] font-bold bg-gray-50 px-2 py-1 rounded-lg border border-gray-100"><i class="fas fa-eye text-blue-400 mr-1"></i> <span id="view-${item._id}">${item.views}</span></div>
-                        
-                        <div class="flex gap-4">
-                            <button onclick="interact('${item._id}', 'like', this)" class="transition ${hasLiked ? 'text-red-500' : 'hover:text-red-400'} flex items-center gap-1.5">
-                                <i class="${hasLiked ? 'fas' : 'far'} fa-heart text-base"></i> 
-                                <span id="like-${item._id}" class="text-xs font-bold">${item.likes}</span>
-                            </button>
-                            
-                            <button onclick="interact('${item._id}', 'fire', this)" class="transition ${hasFired ? 'text-orange-500' : 'text-gray-300 hover:text-orange-400'} flex items-center gap-1.5">
-                                <i class="fas fa-fire text-base"></i> 
-                                <span id="fire-${item._id}" class="text-xs font-bold ${hasFired ? 'text-orange-500' : 'text-gray-400'}">${item.fire_count}</span>
-                            </button>
+                    <div class="ii-footer">
+                        <div class="ii-views"><i class="fas fa-eye"></i> <span id="view-${item._id}">${item.views}</span></div>
+
+                        <div class="ii-actions">
+                            <div class="ii-action-btn ${hasLiked ? 'liked' : ''}" onclick="interact('${item._id}', 'like', this)">
+                                <i class="${hasLiked ? 'fas' : 'far'} fa-heart"></i>
+                                <span id="like-${item._id}">${item.likes}</span>
+                            </div>
+                            <div class="ii-action-btn ${hasFired ? 'fired' : ''}" onclick="interact('${item._id}', 'fire', this)">
+                                <i class="fas fa-fire"></i>
+                                <span id="fire-${item._id}">${item.fire_count}</span>
+                            </div>
                         </div>
                     </div>
                 </div>`;
@@ -373,40 +765,34 @@
 
         async function interact(id, type, btnElement) {
             let actions = interactedInfos[id] || [];
-            if(actions.includes(type)) return;
+            if (actions.includes(type)) return;
 
             const icon = btnElement.querySelector('i');
             const span = document.getElementById(`${type}-${id}`);
-            
+
             if (type === 'like') {
-                icon.classList.remove('far'); icon.classList.add('fas', 'text-red-500');
-                btnElement.classList.add('text-red-500');
+                icon.classList.remove('far'); icon.classList.add('fas');
+                btnElement.classList.add('liked');
             } else {
-                icon.classList.remove('text-gray-300'); icon.classList.add('text-orange-500');
-                btnElement.classList.remove('text-gray-300'); btnElement.classList.add('text-orange-500');
-                span.classList.replace('text-gray-400', 'text-orange-500');
+                btnElement.classList.add('fired');
             }
-            
+
             let currentNum = parseInt(span.innerText);
             span.innerText = currentNum + 1;
             span.classList.add('number-bump');
-            setTimeout(()=> span.classList.remove('number-bump'), 300);
+            setTimeout(() => span.classList.remove('number-bump'), 300);
 
             actions.push(type);
             interactedInfos[id] = actions;
             localStorage.setItem('wn_interacted_infos', JSON.stringify(interactedInfos));
         }
 
-        // --- LOGIC KOTAK MASUK (TRANSAKSI) ---
+        // --- LOGIC KOTAK MASUK (TRANSAKSI) — dipertahankan ---
         function filterNotifStatus(type, el) {
             const container = el.parentElement;
-            container.querySelectorAll('.tab-btn').forEach(b => {
-                b.classList.remove('active', 'bg-blue-600', 'text-white', 'border-transparent');
-                b.classList.add('bg-white', 'text-gray-500', 'border-gray-200');
-            });
-            el.classList.remove('bg-white', 'text-gray-500', 'border-gray-200');
-            el.classList.add('active', 'bg-blue-600', 'text-white', 'border-transparent');
-            
+            container.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+
             currentNotifFilter = type;
             renderNotifHistory();
         }
@@ -414,19 +800,18 @@
         async function fetchNotifHistory() {
             const container = document.getElementById('notifHistoryContainer');
             try {
-                // Endpoint WarungNokos
                 const res = await axios.get('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
-                if(res.data.success) {
+                if (res.data.success) {
                     allNotifHistory = res.data.data;
                     renderNotifHistory();
                 }
             } catch (e) {
-                container.innerHTML = `<p class="text-center text-red-500 bg-red-50 border border-red-100 rounded-xl py-6 text-sm font-bold mx-4 mt-4">Gagal memuat riwayat.</p>`;
+                container.innerHTML = `<div class="error-box">Gagal memuat riwayat.</div>`;
             }
         }
 
         function markAllAsRead() {
-            if(allNotifHistory.length > 0) {
+            if (allNotifHistory.length > 0) {
                 const allIds = allNotifHistory.map(t => t.trxId);
                 localStorage.setItem('wn_read_notif_trx', JSON.stringify(allIds));
                 readNotifTrx = allIds;
@@ -436,7 +821,7 @@
 
         function renderNotifHistory() {
             const container = document.getElementById('notifHistoryContainer');
-            
+
             let filtered = allNotifHistory;
             if (currentNotifFilter === 'sudah') {
                 filtered = allNotifHistory.filter(t => readNotifTrx.includes(t.trxId));
@@ -444,47 +829,46 @@
                 filtered = allNotifHistory.filter(t => !readNotifTrx.includes(t.trxId));
             }
 
-            if(filtered.length === 0) {
+            if (filtered.length === 0) {
                 container.innerHTML = `
-                <div class="text-center py-16 bg-white rounded-3xl border border-gray-100 shadow-sm mt-2">
-                    <i class="fas fa-inbox text-5xl text-gray-200 mb-4 block"></i>
-                    <p class="text-gray-500 text-sm font-bold">Kotak Masuk Kosong</p>
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>Kotak Masuk Kosong</h3>
+                    <p>Notifikasi transaksi Anda akan tampil di sini.</p>
                 </div>`;
                 return;
             }
 
             let markHtml = '';
-            if(currentNotifFilter !== 'sudah' && filtered.length > 0) {
-                markHtml = `<div class="flex justify-end mb-4"><button onclick="markAllAsRead()" class="text-[10px] text-blue-600 bg-blue-50 px-3 py-1.5 rounded-full font-bold hover:bg-blue-100 transition border border-blue-100 shadow-sm">Tandai semua dibaca <i class="fas fa-check-double ml-1"></i></button></div>`;
+            if (currentNotifFilter !== 'sudah' && filtered.length > 0) {
+                markHtml = `<div class="notif-mark-row"><div class="btn-mark-read" onclick="markAllAsRead()">Tandai semua dibaca <i class="fas fa-check-double"></i></div></div>`;
             }
 
             container.innerHTML = markHtml + filtered.map(trx => {
                 const dateObj = new Date(trx.createdAt);
                 const timeStr = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                 const dateStr = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-                
+
                 const isRead = readNotifTrx.includes(trx.trxId);
-                const bgClass = isRead ? 'bg-white border-gray-100 opacity-80' : 'bg-blue-50 border-blue-200 shadow-sm';
-                const iconBell = isRead ? 'fa-bell text-gray-300' : 'fa-bell text-blue-600 ring-4 ring-blue-100 rounded-full bg-white';
-                
+                const stateClass = isRead ? 'read' : 'unread';
+                const iconBell = isRead ? 'fa-bell' : 'fa-bell';
+
                 let title = trx.type === 'deposit' ? `Topup Saldo Rp${trx.amount.toLocaleString('id-ID')}` : `Order OTP ${trx.serviceName}`;
                 let msgStatus = trx.status.toUpperCase();
-                
+
                 let msgBody = `Status Transaksi #${trx.trxId.substring(0,8)} saat ini adalah: ${msgStatus}.`;
-                if(trx.status === 'success' || trx.status === 'completed') msgBody = `Alhamdulillah, transaksi Anda telah BERHASIL diproses.`;
-                else if(trx.status === 'canceled' || trx.status === 'failed') msgBody = `Mohon maaf, transaksi GAGAL. Saldo Anda telah dikembalikan.`;
+                if (trx.status === 'success' || trx.status === 'completed') msgBody = `Alhamdulillah, transaksi Anda telah BERHASIL diproses.`;
+                else if (trx.status === 'canceled' || trx.status === 'failed') msgBody = `Mohon maaf, transaksi GAGAL. Saldo Anda telah dikembalikan.`;
 
                 return `
-                <div class="${bgClass} rounded-2xl border p-4 mb-3 flex items-start gap-4 cursor-pointer transition hover:-translate-y-1 hover:shadow-md group" onclick="showTrxModal('${trx.trxId}')">
-                    <div class="mt-1 shrink-0">
-                        <i class="far ${iconBell} text-lg w-8 h-8 flex items-center justify-center transition group-hover:scale-110"></i>
-                    </div>
-                    <div class="flex-1 overflow-hidden">
-                        <div class="flex justify-between items-start mb-1.5">
-                            <h4 class="font-extrabold text-gray-800 text-sm truncate pr-2">${title}</h4>
-                            <span class="text-[9px] text-gray-500 shrink-0 font-mono bg-white px-1.5 py-0.5 rounded border border-gray-200 shadow-sm">${dateStr} ${timeStr}</span>
+                <div class="notif-card ${stateClass}" onclick="showTrxModal('${trx.trxId}')">
+                    <div class="notif-bell"><i class="far ${iconBell}"></i></div>
+                    <div class="notif-text">
+                        <div class="notif-head-row">
+                            <div class="notif-title">${title}</div>
+                            <span class="notif-time">${dateStr} ${timeStr}</span>
                         </div>
-                        <p class="text-[11.5px] text-gray-600 leading-snug font-medium line-clamp-2">${msgBody}</p>
+                        <p class="notif-msg">${msgBody}</p>
                     </div>
                 </div>`;
             }).join('');
@@ -492,7 +876,7 @@
 
         // --- MODAL STATUS TRANSAKSI ---
         async function showTrxModal(refId) {
-            if(!readNotifTrx.includes(refId)) {
+            if (!readNotifTrx.includes(refId)) {
                 readNotifTrx.push(refId);
                 localStorage.setItem('wn_read_notif_trx', JSON.stringify(readNotifTrx));
                 renderNotifHistory();
@@ -505,42 +889,41 @@
 
             title.innerText = `Status ID #${refId.substring(0,8)}`;
             date.innerText = 'Syncing...';
-            body.innerHTML = `<div class="text-center py-6"><div class="loader w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full mx-auto animate-spin"></div><p class="text-xs text-gray-500 mt-3 font-bold">Mengecek data...</p></div>`;
-            modal.classList.remove('hidden');
+            body.innerHTML = `<div style="text-align:center; padding:10px 0;"><div class="loader-ring" style="width:28px; height:28px; margin:0 auto 10px;"></div><p style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">Mengecek data...</p></div>`;
+            modal.classList.add('active');
 
             try {
-                // Cek dari array lokal cache kita
                 const trx = allNotifHistory.find(t => t.trxId === refId);
-                if(trx) {
+                if (trx) {
                     const dateObj = new Date(trx.createdAt);
                     date.innerText = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' + dateObj.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
-                    
+
                     let msgStatus = trx.status.toUpperCase();
                     let titleType = trx.type === 'deposit' ? 'Isi Saldo' : trx.serviceName;
-                    
-                    let finalBody = `<div class="mb-3 border-b border-blue-100 pb-3">Transaksi <b>${titleType}</b> senilai <b class="text-blue-600">Rp${trx.amount.toLocaleString('id-ID')}</b>.</div>`;
-                    
-                    if(trx.status === 'success' || trx.status === 'completed') {
-                        finalBody += `<div class="text-green-600 font-black text-sm mb-2"><i class="fas fa-check-circle"></i> TRANSAKSI BERHASIL</div>`;
-                        if(trx.otp_code && trx.otp_code !== '-') finalBody += `Kode OTP: <div class="bg-green-100 text-green-700 px-3 py-2 rounded-lg font-black tracking-[0.3em] text-xl mt-1 text-center border border-green-200">${trx.otp_code}</div>`;
+
+                    let finalBody = `<div style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px dashed var(--line-strong);">Transaksi <b>${titleType}</b> senilai <b style="color:var(--blue-2);">Rp${trx.amount.toLocaleString('id-ID')}</b>.</div>`;
+
+                    if (trx.status === 'success' || trx.status === 'completed') {
+                        finalBody += `<div style="color:var(--success); font-weight:800; font-size:0.85rem;"><i class="fas fa-check-circle"></i> TRANSAKSI BERHASIL</div>`;
+                        if (trx.otp_code && trx.otp_code !== '-') finalBody += `<div style="margin-top:8px; font-size:0.75rem; color:var(--text-dim); font-weight:700;">Kode OTP:</div><div class="otp-code-box">${trx.otp_code}</div>`;
                     }
-                    else if(trx.status === 'canceled' || trx.status === 'failed') {
-                        finalBody += `<div class="text-red-500 font-black text-sm"><i class="fas fa-times-circle"></i> TRANSAKSI DIBATALKAN</div><p class="text-xs text-gray-500 mt-1">Saldo telah dikembalikan ke akun Anda.</p>`;
+                    else if (trx.status === 'canceled' || trx.status === 'failed') {
+                        finalBody += `<div style="color:var(--red-2); font-weight:800; font-size:0.85rem;"><i class="fas fa-times-circle"></i> TRANSAKSI DIBATALKAN</div><p style="font-size:0.75rem; color:var(--text-dim); margin-top:5px;">Saldo telah dikembalikan ke akun Anda.</p>`;
                     }
                     else {
-                        finalBody += `<div class="text-yellow-600 font-black text-sm"><i class="fas fa-clock"></i> SEDANG DIPROSES</div><p class="text-xs text-gray-500 mt-1">Harap tunggu beberapa saat...</p>`;
+                        finalBody += `<div style="color:var(--amber); font-weight:800; font-size:0.85rem;"><i class="fas fa-clock"></i> SEDANG DIPROSES</div><p style="font-size:0.75rem; color:var(--text-dim); margin-top:5px;">Harap tunggu beberapa saat...</p>`;
                     }
-                    
+
                     body.innerHTML = finalBody;
                 } else {
-                    body.innerHTML = `<p class="text-red-500 text-center font-bold">Detail tidak ditemukan.</p>`;
+                    body.innerHTML = `<p style="text-align:center; color:var(--red-2); font-weight:700;">Detail tidak ditemukan.</p>`;
                 }
             } catch (error) {
-                body.innerHTML = `<p class="text-red-500 text-center font-bold">Gagal memuat status.</p>`;
+                body.innerHTML = `<p style="text-align:center; color:var(--red-2); font-weight:700;">Gagal memuat status.</p>`;
             }
         }
 
-        function closeTrxModal() { document.getElementById('trxDetailModal').classList.add('hidden'); }
+        function closeTrxModal() { document.getElementById('trxDetailModal').classList.remove('active'); }
     </script>
 </body>
 </html>
