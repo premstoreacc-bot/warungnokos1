@@ -2,252 +2,400 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Transfer Saldo - WarungNokos</title>
-    <link rel="icon" href="https://uploader.june.biz.id/2ed8a5.png">
+
+    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
-        
-        /* --- CSS VARIABLES (LIGHT & DARK MODE) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
         :root {
-            --bg-color: #f8fafc;
-            --card-bg: rgba(255, 255, 255, 0.95);
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --primary: #3b82f6;
-            --primary-dark: #2563eb;
-            --border-color: rgba(226, 232, 240, 0.8);
-            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --black: #0a0a0c;
+            --bg: #121216;
+            --panel: #18181e;
+            --panel-2: #1e1e26;
+            --panel-3: #24242c;
+
+            --text-main: #f5f5f7;
+            --text-muted: #a8a8b3;
+            --text-dim: #77777f;
+
+            --red: #e1272e;
+            --red-2: #ff4b52;
+            --red-dim: #7a1519;
+            --blue: #2054e8;
+            --blue-2: #4d79ff;
+            --blue-dim: #12308c;
+            --amber: #ffb020;
+            --success: #22c55e;
+
+            --line: rgba(245, 245, 247, 0.08);
+            --line-strong: rgba(245, 245, 247, 0.14);
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 999px;
+
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
+            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
+            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
+
+            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+
+            --font-display: 'Space Grotesk', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
         }
 
         .dark-mode {
-            --bg-color: #0f172a;
-            --card-bg: rgba(30, 41, 59, 0.85);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #60a5fa;
-            --primary-dark: #3b82f6;
-            --border-color: rgba(51, 65, 85, 0.8);
-            --glass-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+            --bg: #000000;
+            --panel: #0d0d10;
+            --panel-2: #131317;
+            --panel-3: #18181d;
+            --line: rgba(245, 245, 247, 0.06);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
-        body { background-color: var(--bg-color); color: var(--text-main); transition: var(--transition); overflow-x: hidden; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 50px; overflow-x: hidden; line-height: 1.6; }
         a { text-decoration: none; color: inherit; }
+        h1, h2, h3 { font-family: var(--font-display); }
+        button { outline: none; border: none; font-family: inherit; background: none; cursor: pointer; }
+        ::selection { background: var(--red); color: white; }
 
-        /* --- HEADER NAVBAR --- */
-        header {
-            position: fixed; top: 0; left: 0; width: 100%; height: 75px;
-            background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 20px; border-bottom: 1px solid var(--border-color); z-index: 1000;
-            transition: var(--transition);
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
         }
-        
-        .header-left { display: flex; align-items: center; gap: 15px; }
-        .menu-btn { background: var(--bg-color); border: 1px solid var(--border-color); width: 42px; height: 42px; border-radius: 12px; font-size: 1.2rem; color: var(--primary); cursor: pointer; transition: var(--transition); display: flex; align-items: center; justify-content: center;}
-        .menu-btn:hover { background: var(--primary); color: white; transform: scale(1.05); }
-        
-        .header-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--text-main); letter-spacing: -0.5px; }
-        .logo-img { width: 34px; height: 34px; border-radius: 10px; object-fit: contain; }
 
-        .header-right { display: flex; align-items: center; gap: 15px; }
-        .icon-btn { background: var(--bg-color); border: 1px solid var(--border-color); width: 42px; height: 42px; border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 1.2rem; cursor: pointer; color: var(--text-muted); transition: var(--transition); overflow: hidden;}
-        .icon-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(59,130,246,0.1); }
-        .icon-btn img { width: 100%; height: 100%; object-fit: cover;}
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 68px;
+            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000;
+        }
 
-        /* --- STYLING MENU SIDEBAR --- */
-        .sidebar-left { position: fixed; top: 0; left: -280px; width: 280px; height: 100vh; background: var(--card-bg); border-right: 1px solid var(--border-color); transition: var(--transition); z-index: 99999; display: flex; flex-direction: column; box-shadow: 10px 0 30px rgba(0,0,0,0.05); }
+        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
+
+        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-title i { color: var(--red-2); font-size: 0.95rem; flex-shrink: 0; }
+
+        .header-right { display: flex; align-items: center; gap: 10px; position: relative; flex-shrink: 0; }
+
+        .balance-badge { background: var(--panel); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; box-shadow: var(--shadow-sm); font-family: var(--font-mono); }
+        .balance-badge i { color: var(--blue-2); font-size: 0.85rem; }
+
+        .icon-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.05rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); overflow: hidden; padding: 0; }
+        .icon-btn:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
+        .icon-btn img { width: 100%; height: 100%; object-fit: cover; }
+        .icon-btn.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,39,46,0.15); }
+
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 998; }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        .sidebar-left { position: fixed; top: 0; left: -290px; width: 275px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
         .sidebar-left.active { left: 0; }
-        .sidebar-header { padding: 25px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
-        
-        .sidebar-menu { list-style: none; padding: 20px 10px; overflow-y: auto; flex: 1; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 18px; font-weight: 600; color: var(--text-main); text-decoration: none; transition: var(--transition); border-radius: 14px; margin-bottom: 8px; }
-        .sidebar-menu a:hover, .sidebar-menu a.active { background: var(--bg-color); color: var(--primary); transform: translateX(5px);}
-        
-        .sidebar-menu a i { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.1rem; transition: var(--transition);}
-        
-        /* Warna Dasar Icon (Sama dengan Dashboard) */
-        .ic-dash { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
-        .ic-order { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-        .ic-depo { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
-        .ic-trf { background: rgba(99, 102, 241, 0.15); color: #6366f1; } /* Warna khusus Transfer */
-        .ic-mutasi { background: rgba(20, 184, 166, 0.15); color: #14b8a6; }
-        .ic-hist { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-        .ic-price { background: rgba(14, 165, 233, 0.15); color: #0ea5e9; }
-        .ic-info { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
-        .ic-faq { background: rgba(100, 116, 139, 0.15); color: #64748b; }
-        .ic-api { background: rgba(30, 41, 59, 0.15); color: #1e293b; }
-        .dark-mode .ic-api { background: rgba(248, 250, 252, 0.15); color: #f8fafc; }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); font-size: 1.05rem; font-family: var(--font-display); letter-spacing: -0.3px; }
+        .sidebar-header .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
+        .sidebar-close { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); font-size: 0.95rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
+        .sidebar-close:hover { background: var(--red); border-color: var(--red); color: white; }
 
-        /* Efek Menyala (Glowing) Sesuai Halaman Aktif */
-        .sidebar-menu a.active .ic-trf { background: #6366f1; color: white; box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);}
+        .sidebar-menu { list-style: none; padding: 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 13px; font-weight: 600; font-size: 0.87rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
+        .sidebar-menu a:hover { background: rgba(225,39,46,0.08); color: var(--red-2); transform: translateX(3px); }
+        .sidebar-menu a.active { background: linear-gradient(90deg, rgba(225,39,46,0.16), rgba(32,84,232,0.1)); color: var(--text-main); }
 
-        /* --- SIDEBAR KANAN (PROFIL & THEME) --- */
-        .sidebar-right { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: var(--card-bg); border-left: 1px solid var(--border-color); transition: var(--transition); z-index: 1001; padding: 25px; display: flex; flex-direction: column; box-shadow: -20px 0 40px rgba(0,0,0,0.05); }
-        .sidebar-right.active { right: 0; }
-        
-        .profile-header { text-align: center; margin-bottom: 25px; padding-bottom: 25px; border-bottom: 1px dashed var(--border-color); }
-        .profile-avatar { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 15px; border: 3px solid var(--primary); padding: 2px; box-shadow: 0 10px 20px rgba(59,130,246,0.2); object-fit: cover; }
-        .profile-name { font-weight: 900; font-size: 1.2rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.5px;}
-        .profile-email { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; }
-        
-        .theme-toggle { display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); padding: 15px 20px; border-radius: 16px; margin-bottom: 20px; border: 1px solid var(--border-color); cursor: pointer; transition: var(--transition); }
-        .theme-toggle:hover { border-color: var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .theme-icon { font-size: 1.2rem; background: var(--card-bg); width: 35px; height: 35px; border-radius: 10px; display: flex; justify-content: center; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .sidebar-menu a i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.9rem; transition: var(--ease-fast); flex-shrink: 0; background: var(--panel-2); color: var(--text-dim); }
+        .sidebar-menu a:hover i { color: var(--red-2); background: rgba(225,39,46,0.14); }
+        .sidebar-menu a.active i { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; }
+        .sidebar-menu li:nth-child(even) a:hover i { color: var(--blue-2); background: rgba(32,84,232,0.14); }
 
-        .btn-logout { width: 100%; padding: 16px; background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 16px; font-weight: 800; cursor: pointer; transition: var(--transition); margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1rem;}
-        .btn-logout:hover { background: #ef4444; color: white; box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
+        .sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
 
-        /* --- KONTEN MAINTENANCE --- */
-        .main-content { padding: 100px 20px 40px; max-width: 1000px; margin: 0 auto; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); min-height: 100vh; display: flex; align-items: center; justify-content: center;}
-        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .maintenance-card { background: var(--card-bg); padding: 50px 30px; border-radius: 32px; border: 1px solid var(--border-color); box-shadow: var(--glass-shadow); text-align: center; max-width: 500px; width: 100%; display: flex; flex-direction: column; align-items: center;}
-        
-        /* Animasi Ikon Dinamis, Mulus, Tanpa Lag */
-        .gear-wrapper { position: relative; width: 130px; height: 130px; margin-bottom: 35px; display: flex; justify-content: center; align-items: center; }
-        
-        .glow-bg { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0) 70%); border-radius: 50%; animation: pulse 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1); }
-        
-        /* Menggunakan will-change agar di-render oleh GPU HP */
-        .gear-primary { font-size: 4.5rem; color: var(--primary); position: absolute; top: 15px; left: 15px; animation: spinRight 8s linear infinite; will-change: transform; text-shadow: 0 10px 20px rgba(59,130,246,0.2);}
-        .gear-secondary { font-size: 2.8rem; color: #f59e0b; position: absolute; bottom: 12px; right: 12px; animation: spinLeft 6s linear infinite; will-change: transform; text-shadow: 0 10px 20px rgba(245,158,11,0.2);}
-        
+        .profile-dropdown {
+            position: absolute; top: 50px; right: 0; width: 270px;
+            background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); z-index: 1001;
+            opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96); transform-origin: top right;
+            transition: opacity 0.18s cubic-bezier(0.16,1,0.3,1), transform 0.18s cubic-bezier(0.16,1,0.3,1), visibility 0.18s;
+            overflow: hidden;
+        }
+        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        .pd-header { position: relative; padding: 18px 16px 14px; text-align: center; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+        .pd-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
+        .pd-close { position: absolute; top: 9px; right: 9px; background: var(--panel-3); border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
+        .pd-close:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
+
+        .pd-avatar { width: 52px; height: 52px; border-radius: 50%; margin: 2px auto 9px; border: 2px solid var(--panel); box-shadow: var(--shadow-sm); object-fit: cover; display: block; background: var(--panel-3); }
+        .pd-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.2px; }
+        .pd-email { color: var(--text-muted); font-size: 0.74rem; font-weight: 500; }
+
+        .pd-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+        .pd-item {
+            display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+            border-radius: var(--radius-sm); font-weight: 600; font-size: 0.83rem; color: var(--text-main);
+            transition: var(--ease-fast); cursor: pointer; border: 1px solid transparent; background: none; width: 100%; text-align: left;
+        }
+        .pd-item:hover { background: var(--panel-2); border-color: var(--line); }
+        .pd-item i { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.78rem; background: rgba(32,84,232,0.14); color: var(--blue-2); flex-shrink: 0; }
+
+        .pd-theme { justify-content: space-between; }
+        .pd-theme-toggle { width: 36px; height: 20px; border-radius: 999px; background: var(--panel-3); position: relative; transition: var(--ease-fast); flex-shrink: 0; }
+        .pd-theme-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: var(--ease-fast); }
+        .dark-mode .pd-theme-toggle { background: rgba(32,84,232,0.35); }
+        .dark-mode .pd-theme-toggle::after { transform: translateX(16px); background: var(--blue-2); }
+
+        .pd-divider { height: 1px; background: var(--line); margin: 4px 11px; }
+
+        .pd-logout { color: var(--red-2); }
+        .pd-logout i { background: rgba(225,39,46,0.14); color: var(--red-2); }
+        .pd-logout:hover { background: rgba(225,39,46,0.08); border-color: rgba(225,39,46,0.25); }
+
+        .container { max-width: 560px; margin: 0 auto; padding: 0 18px; }
+
+        .anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
+        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+
+        .main-content { min-height: calc(100vh - 134px); display: flex; align-items: center; justify-content: center; padding: 20px 0; }
+
+        .maintenance-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 46px 28px; box-shadow: var(--shadow-sm); text-align: center; width: 100%; display: flex; flex-direction: column; align-items: center; }
+        .maintenance-card:hover { border-color: var(--line-strong); }
+
+        .gear-wrapper { position: relative; width: 120px; height: 120px; margin-bottom: 30px; display: flex; justify-content: center; align-items: center; }
+
+        .glow-bg { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle, rgba(32, 84, 232, 0.18) 0%, rgba(32, 84, 232, 0) 70%); border-radius: 50%; animation: pulseGlow 2.5s infinite cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .gear-primary { font-size: 4.2rem; background: linear-gradient(135deg, var(--red), var(--blue)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; position: absolute; top: 12px; left: 12px; animation: spinRight 8s linear infinite; will-change: transform; filter: drop-shadow(0 10px 18px rgba(32,84,232,0.25)); }
+        .gear-secondary { font-size: 2.6rem; color: var(--amber); position: absolute; bottom: 10px; right: 10px; animation: spinLeft 6s linear infinite; will-change: transform; filter: drop-shadow(0 8px 14px rgba(255,176,32,0.25)); }
+
         @keyframes spinRight { 100% { transform: rotate(360deg); } }
         @keyframes spinLeft { 100% { transform: rotate(-360deg); } }
-        @keyframes pulse { 0% { transform: scale(0.85); opacity: 0.6; } 50% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(0.85); opacity: 0.6; } }
+        @keyframes pulseGlow { 0% { transform: scale(0.85); opacity: 0.55; } 50% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(0.85); opacity: 0.55; } }
 
-        .maintenance-title { font-size: 1.8rem; font-weight: 900; color: var(--text-main); margin-bottom: 12px; letter-spacing: -0.5px; line-height: 1.3;}
-        .maintenance-desc { font-size: 1rem; color: var(--text-muted); font-weight: 500; line-height: 1.6; margin-bottom: 35px;}
-        
-        .btn-back { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: 16px 32px; border-radius: 18px; font-weight: 800; font-size: 1.05rem; display: inline-flex; align-items: center; gap: 10px; transition: var(--transition); box-shadow: 0 12px 25px -5px rgba(59, 130, 246, 0.4); border: none; cursor: pointer;}
-        .btn-back:hover { transform: translateY(-3px); box-shadow: 0 18px 35px -5px rgba(59, 130, 246, 0.5); }
+        .maintenance-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,176,32,0.1); color: var(--amber); border: 1px solid rgba(255,176,32,0.25); padding: 6px 14px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 18px; }
+        .maintenance-badge .dot { width: 6px; height: 6px; background: var(--amber); border-radius: 50%; animation: pulseDot 1.4s infinite; }
+        @keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(255,176,32,0.5); } 70% { box-shadow: 0 0 0 6px rgba(255,176,32,0); } 100% { box-shadow: 0 0 0 0 rgba(255,176,32,0); } }
+
+        .maintenance-title { font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px; letter-spacing: -0.3px; line-height: 1.3; font-family: var(--font-display); }
+        .maintenance-desc { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; line-height: 1.7; margin-bottom: 32px; max-width: 380px; }
+        .maintenance-desc strong { color: var(--text-main); font-weight: 700; }
+
+        .btn-back { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; padding: 15px 30px; border-radius: var(--radius-md); font-weight: 800; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 10px; transition: var(--ease-fast); box-shadow: var(--shadow-red); border: none; cursor: pointer; letter-spacing: 0.2px; }
+        .btn-back:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); filter: brightness(1.08); }
         .btn-back i { transition: transform 0.3s ease; }
         .btn-back:hover i { transform: translateX(-4px); }
 
-        .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); z-index: 1000; opacity: 0; visibility: hidden; transition: var(--transition); }
-        .overlay.active { opacity: 1; visibility: visible; }
-
         @media (max-width: 768px) {
-            .header-center { font-size: 1.1rem; }
-            .main-content { padding: 90px 20px 30px; }
-            .maintenance-card { padding: 40px 20px; }
-            .maintenance-title { font-size: 1.5rem; }
-            .gear-wrapper { width: 110px; height: 110px; }
-            .gear-primary { font-size: 4rem; top: 10px; left: 10px;}
-            .gear-secondary { font-size: 2.2rem; bottom: 8px; right: 8px;}
+            header { padding: 0 16px; }
+            .container { padding: 0 14px; }
+            .profile-dropdown { width: calc(100vw - 32px); right: -6px; }
+            .balance-badge span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .header-title span.htxt { display: none; }
+            .maintenance-card { padding: 36px 20px; }
+            .maintenance-title { font-size: 1.3rem; }
+            .gear-wrapper { width: 100px; height: 100px; }
+            .gear-primary { font-size: 3.7rem; top: 10px; left: 10px; }
+            .gear-secondary { font-size: 2.1rem; bottom: 8px; right: 8px; }
         }
     </style>
 </head>
-<body>
+<body onclick="closeAllDropdowns(event)">
+
+    <div id="toastNotification" class="toast-container" style="position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-110px); background:var(--black); padding:14px 20px; border-radius:var(--radius-md); box-shadow:var(--shadow-lg); display:flex; align-items:center; gap:12px; z-index:3000; opacity:0; transition:all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events:none; min-width:300px; max-width:90vw; border:1px solid var(--line-strong); border-left:3px solid transparent;">
+        <span id="toastIcon" class="toast-icon" style="font-size:1.3rem;"></span>
+        <span id="toastMessage" class="toast-message" style="font-weight:600; font-size:0.88rem; color:var(--text-main);"></span>
+    </div>
 
     <header>
         <div class="header-left">
-            <button class="menu-btn" onclick="toggleSidebar('left')"><i class="fas fa-bars"></i></button>
+            <button class="menu-btn" onclick="event.stopPropagation(); toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
+            <div class="header-title"><i class="fas fa-newspaper"></i> <span class="htxt">DaftarHarga</span></div>
         </div>
-        
-        <div class="header-center">
-            <img src="https://uploader.june.biz.id/2ed8a5.png" alt="Logo" class="logo-img">
-            WarungNokos
-        </div>
-
         <div class="header-right">
-            <button class="icon-btn" onclick="toggleSidebar('right')" id="btnProfile">
-                <i class="fas fa-user"></i>
-            </button>
+            <div class="balance-badge" id="userBalance"><i class="fas fa-coins"></i> <span>Rp --</span></div>
+
+            <button class="icon-btn" onclick="toggleProfileDropdown(event)" id="btnProfile" aria-label="Menu profil"></button>
+
+            <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
+                <div class="pd-header">
+                    <button class="pd-close" onclick="closeProfileDropdown()"><i class="fas fa-times"></i></button>
+                    <img src="" alt="Avatar" class="pd-avatar" id="sidebarAvatar">
+                    <h3 class="pd-name" id="profileName">Loading...</h3>
+                    <p class="pd-email" id="profileEmail">loading@mail.com</p>
+                </div>
+                <div class="pd-body">
+                    <a href="/profile" class="pd-item"><i class="fas fa-user-cog"></i> Edit Profil</a>
+
+                    <div class="pd-item pd-theme" onclick="toggleTheme()">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-circle-half-stroke" id="themeIcon"></i>
+                            <span id="themeText">Mode Standar</span>
+                        </div>
+                        <div class="pd-theme-toggle"></div>
+                    </div>
+
+                    <div class="pd-divider"></div>
+
+                    <button class="pd-item pd-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <div class="overlay" id="overlay" onclick="closeAllSidebars()"></div>
+    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
 
-    <aside class="sidebar-left" id="sidebarLeft">
+    <aside class="sidebar-left" id="sidebarLeft" onclick="event.stopPropagation()">
         <div class="sidebar-header">
-            <div style="display:flex; align-items:center; gap:10px; font-weight:900; color:var(--primary); font-size:1.3rem; letter-spacing: -0.5px;">
-                <img src="https://uploader.june.biz.id/d69ed7.jpg" style="width:38px; border-radius:10px;"> Menu
+            <div class="brand">
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> Menu
             </div>
-            <button class="menu-btn" onclick="closeAllSidebars()"><i class="fas fa-times"></i></button>
+            <button class="sidebar-close" onclick="closeAllPanels()"><i class="fas fa-times"></i></button>
         </div>
         <ul class="sidebar-menu">
-            <li><a href="/dashboard"><i class="fas fa-home ic-dash"></i> Dashboard</a></li>
-            <li><a href="/orderotp"><i class="fas fa-shopping-cart ic-order"></i> Order OTP Utama</a></li>
-            <li><a href="/orderotp2"><i class="fas fa-bolt ic-order"></i> Order OTP Kedua</a></li>
-            <li><a href="/deposit"><i class="fas fa-wallet ic-depo"></i> Deposit Saldo</a></li>
-            <li><a href="/transfer" class="active"><i class="fas fa-exchange-alt ic-trf"></i> Transfer Saldo</a></li>
-            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar ic-mutasi"></i> Mutasi Saldo</a></li>
-            <li><a href="/riwayat"><i class="fas fa-history ic-hist"></i> Riwayat Transaksi</a></li>
-            <li><a href="/daftarharga"><i class="fas fa-tags ic-price"></i> Daftar Harga</a></li>
-            <li><a href="/informasi"><i class="fas fa-newspaper ic-info"></i> Pusat Informasi</a></li>
-            <li><a href="/faq"><i class="fas fa-question-circle ic-faq"></i> Bantuan (FAQ)</a></li>
-            <li><a href="/documentaci"><i class="fas fa-code ic-api"></i> API Developer</a></li>
+            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
+            <li><a href="/orderotp2"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
+            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
+            <li><a href="/transfer" class="active"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
+            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
+            <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Pesanan</a></li>
+            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
+            <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
+            <li><a href="/documentaci"><i class="fas fa-code"></i> Docs Server1</a></li>
+            <li><a href="/documentaci2"><i class="fas fa-terminal"></i> Docs Server2</a></li>
         </ul>
+        <div class="sidebar-footer">© 2026 Platform System</div>
     </aside>
 
-    <aside class="sidebar-right" id="sidebarRight">
-        <div class="profile-header">
-            <img src="" alt="Avatar" class="profile-avatar" id="sidebarAvatar">
-            <h3 class="profile-name" id="profileName">Loading...</h3>
-            <p class="profile-email" id="profileEmail">loading@mail.com</p>
-        </div>
+    <main class="container">
+        <div class="main-content">
+            <div class="maintenance-card anim-card">
 
-        <div style="flex: 1;">
-            <a href="/profile" style="display: flex; align-items: center; gap: 12px; padding: 15px 20px; background: var(--bg-color); border-radius: 16px; margin-bottom: 20px; font-weight: 700; border: 1px solid var(--border-color); transition: var(--transition);">
-                <div class="theme-icon"><i class="fas fa-cog"></i></div> Edit Profil
-            </a>
-            
-            <div class="theme-toggle" onclick="toggleTheme()">
-                <div>
-                    <strong id="themeText" style="display: block; margin-bottom: 2px;">Mode Terang</strong>
-                    <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Ubah tampilan warna</span>
+                <div class="maintenance-badge"><div class="dot"></div> Sedang Perbaikan</div>
+
+                <div class="gear-wrapper">
+                    <div class="glow-bg"></div>
+                    <i class="fas fa-cog gear-primary"></i>
+                    <i class="fas fa-cog gear-secondary"></i>
                 </div>
-                <div class="theme-icon" id="themeIcon"><i class="fas fa-sun"></i></div>
-            </div>
-        </div>
 
-        <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
-    </aside>
+                <h2 class="maintenance-title">Fitur Sedang Dalam Perbaikan</h2>
 
-    <main class="main-content">
-        <div class="maintenance-card">
-            
-            <div class="gear-wrapper">
-                <div class="glow-bg"></div>
-                <i class="fas fa-cog gear-primary"></i>
-                <i class="fas fa-cog gear-secondary"></i>
+                <p class="maintenance-desc">
+                    Halaman <strong>Transfer Saldo</strong> saat ini sedang mengalami kendala teknis. Tim kami sedang bekerja keras memperbaiki masalah ini secepatnya. Mohon maaf atas ketidaknyamanan ini.
+                </p>
+
+                <button onclick="window.location.href='/dashboard'" class="btn-back">
+                    <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+                </button>
+
             </div>
-            
-            <h2 class="maintenance-title">Fitur Sedang Dalam Perbaikan</h2>
-            
-            <p class="maintenance-desc">
-                Halaman <strong>Transfer Saldo</strong> saat ini sedang mengalami kendala teknis. Tim kami sedang bekerja keras memperbaiki masalah ini secepatnya. Mohon maaf atas ketidaknyamanan ini.
-            </p>
-            
-            <button onclick="window.location.href='/dashboard'" class="btn-back">
-                <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
-            </button>
-            
         </div>
     </main>
 
     <script>
-        // --- 1. INISIALISASI DASAR ---
+        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
+        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+
+        function applyUISettings(data) {
+            if (!data) return;
+            const { main_logo, favicon } = data;
+            if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
+            if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
+        }
+        function loadCachedUISettings() {
+            try {
+                const cached = localStorage.getItem(UI_CACHE_KEY);
+                if (cached) applyUISettings(JSON.parse(cached));
+            } catch (e) {}
+        }
+        async function fetchDynamicUISettings() {
+            try {
+                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json.success && json.data) {
+                        applyUISettings(json.data);
+                        try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
+                    }
+                }
+            } catch (err) {}
+        }
+        loadCachedUISettings();
+
         const token = localStorage.getItem('wn_token');
         let currentUsername = localStorage.getItem('wn_username') || "User";
+        if (!token) window.location.href = '/login';
 
-        // Redirect jika belum login
-        if (!token) {
-            window.location.href = '/login';
-        }
+        let myBalance = 0;
 
-        document.addEventListener("DOMContentLoaded", () => {
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDynamicUISettings();
+            fetchProfileAndBalance();
             initTheme();
-            loadProfileBasic();
         });
 
-        // --- 2. LOGIKA TEMA & SIDEBAR ---
+        function toggleLeftSidebar() {
+            closeProfileDropdown();
+            document.getElementById('sidebarLeft').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function toggleProfileDropdown(e) {
+            e.stopPropagation();
+            const dd = document.getElementById('profileDropdown');
+            const btn = document.getElementById('btnProfile');
+            const isOpen = dd.classList.contains('active');
+
+            document.getElementById('sidebarLeft').classList.remove('active');
+
+            if (isOpen) {
+                closeProfileDropdown();
+            } else {
+                dd.classList.add('active');
+                btn.classList.add('active');
+                document.getElementById('overlay').classList.add('active');
+            }
+        }
+
+        function closeProfileDropdown() {
+            document.getElementById('profileDropdown').classList.remove('active');
+            document.getElementById('btnProfile').classList.remove('active');
+            if (!document.getElementById('sidebarLeft').classList.contains('active')) {
+                document.getElementById('overlay').classList.remove('active');
+            }
+        }
+
+        function closeAllPanels() {
+            document.getElementById('sidebarLeft').classList.remove('active');
+            closeProfileDropdown();
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        function closeAllDropdowns() {}
+
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('profileDropdown');
+            if (dd.classList.contains('active') && !dd.contains(e.target) && e.target.id !== 'btnProfile') {
+                closeProfileDropdown();
+            }
+        });
+
         function toggleTheme() {
             const body = document.body;
             body.classList.toggle('dark-mode');
@@ -255,68 +403,66 @@
             localStorage.setItem('wn_theme', isDark ? 'dark' : 'light');
             updateThemeUI(isDark);
         }
-
         function initTheme() {
             const isDark = localStorage.getItem('wn_theme') === 'dark';
-            if(isDark) document.body.classList.add('dark-mode');
+            if (isDark) document.body.classList.add('dark-mode');
             updateThemeUI(isDark);
         }
-
         function updateThemeUI(isDark) {
-            document.getElementById('themeText').innerText = isDark ? "Mode Gelap" : "Mode Terang";
-            document.getElementById('themeIcon').innerHTML = isDark ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-        }
-
-        function toggleSidebar(side) {
-            const sidebar = document.getElementById(side === 'left' ? 'sidebarLeft' : 'sidebarRight');
-            const overlay = document.getElementById('overlay');
-            sidebar.classList.toggle('active');
-            overlay.classList.toggle('active');
-        }
-
-        function closeAllSidebars() {
-            document.getElementById('sidebarLeft').classList.remove('active');
-            document.getElementById('sidebarRight').classList.remove('active');
-            document.getElementById('overlay').classList.remove('active');
+            document.getElementById('themeText').innerText = isDark ? "Mode Pekat" : "Mode Standar";
+            document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-circle-half-stroke';
         }
 
         function logout() {
             localStorage.removeItem('wn_token');
             localStorage.removeItem('wn_username');
-            sessionStorage.removeItem('wn_seen_inbox'); 
+            sessionStorage.removeItem('wn_seen_inbox');
             window.location.href = '/login';
         }
 
-        // --- 3. AMBIL DATA PROFIL UNTUK SIDEBAR KANAN ---
-        async function loadProfileBasic() {
+        let toastTimeoutShow = null, toastTimeoutHide = null;
+        function showToast(message, type) {
+            const toast = document.getElementById('toastNotification');
+            const toastIcon = document.getElementById('toastIcon');
+            const toastMessage = document.getElementById('toastMessage');
+
+            clearTimeout(toastTimeoutShow);
+            clearTimeout(toastTimeoutHide);
+
+            toast.style.borderLeftColor = 'transparent';
+            if (type === 'success') { toast.style.borderLeftColor = 'var(--blue)'; toastIcon.style.color = 'var(--blue-2)'; toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>'; }
+            else if (type === 'error') { toast.style.borderLeftColor = 'var(--red)'; toastIcon.style.color = 'var(--red-2)'; toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>'; }
+            else { toast.style.borderLeftColor = 'var(--amber)'; toastIcon.style.color = 'var(--amber)'; toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>'; }
+
+            toastMessage.innerText = message;
+            toast.style.transform = 'translateX(-50%) translateY(-110px)';
+            toast.style.opacity = '0';
+            toastTimeoutShow = setTimeout(() => { toast.style.transform = 'translateX(-50%) translateY(0)'; toast.style.opacity = '1'; }, 50);
+            toastTimeoutHide = setTimeout(() => { toast.style.transform = 'translateX(-50%) translateY(-110px)'; toast.style.opacity = '0'; }, 3200);
+        }
+
+        async function fetchProfileAndBalance() {
             try {
-                // Gunakan Dicebear untuk Avatar sementara agar UI tidak kosong sambil nunggu API
-                const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${currentUsername}&backgroundColor=eff6ff`;
-                document.getElementById('sidebarAvatar').src = avatarUrl;
-                document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
-                
-                const resProfile = await fetch('/api/user/profile', { 
-                    headers: { 'Authorization': `Bearer ${token}` } 
-                });
-                
-                if(resProfile.ok) {
-                    const dataProfile = await resProfile.json();
-                    if(dataProfile.success) {
-                        document.getElementById('profileName').innerText = dataProfile.data.username;
-                        document.getElementById('profileEmail').innerText = dataProfile.data.email;
-                        
-                        // Update avatar jika username dari API beda
-                        const newAvatar = `https://api.dicebear.com/7.x/notionists/svg?seed=${dataProfile.data.username}&backgroundColor=eff6ff`;
-                        document.getElementById('sidebarAvatar').src = newAvatar;
-                        document.getElementById('btnProfile').innerHTML = `<img src="${newAvatar}" alt="Profile">`;
-                    }
+                const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if (data.success) {
+                    currentUsername = data.data.username;
+                    myBalance = data.data.balance;
+                    document.querySelector('#userBalance span').innerText = `Rp ${myBalance.toLocaleString('id-ID')}`;
+
+                    document.getElementById('profileName').innerText = currentUsername;
+                    document.getElementById('profileEmail').innerText = data.data.email;
+
+                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${currentUsername}&backgroundColor=18181e`;
+                    document.getElementById('sidebarAvatar').src = avatarUrl;
+                    document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
                 }
-            } catch (error) {
-                // Jika API error (misal karena jaringan), setidaknya nama dari localStorage tetap tampil
+            } catch (err) {
                 document.getElementById('profileName').innerText = currentUsername;
                 document.getElementById('profileEmail').innerText = "-";
             }
         }
+        function fetchBalance() { fetchProfileAndBalance(); }
     </script>
 </body>
 </html>
