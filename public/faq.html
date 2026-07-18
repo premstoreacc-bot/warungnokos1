@@ -1,513 +1,666 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Pusat Bantuan & Kebijakan - WarungNokos</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pusat Bantuan & Kebijakan - WarungNokos</title>
 
-<link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-<link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
-:root {
-    --black: #0a0a0c;
-    --bg: #121216;
-    --panel: #18181e;
-    --panel-2: #1e1e26;
-    --panel-3: #24242c;
+        /* ==========================================================
+           PALET IDENTIK ORDEROTP2.HTML: hitam / merah / biru saja.
+        ========================================================== */
+        :root {
+            --black: #0a0a0c;
+            --bg: #121216;
+            --panel: #18181e;
+            --panel-2: #1e1e26;
+            --panel-3: #24242c;
 
-    --text-main: #f5f5f7;
-    --text-muted: #a8a8b3;
-    --text-dim: #77777f;
+            --text-main: #f5f5f7;
+            --text-muted: #a8a8b3;
+            --text-dim: #77777f;
 
-    --red: #e1272e;
-    --red-2: #ff4b52;
-    --red-dim: #7a1519;
-    --blue: #2054e8;
-    --blue-2: #4d79ff;
-    --blue-dim: #12308c;
-    --amber: #ffb020;
-    --success: #22c55e;
+            --red: #e1272e;
+            --red-2: #ff4b52;
+            --red-dim: #7a1519;
+            --blue: #2054e8;
+            --blue-2: #4d79ff;
+            --blue-dim: #12308c;
+            --amber: #ffb020;
+            --success: #22c55e;
 
-    --line: rgba(245, 245, 247, 0.08);
-    --line-strong: rgba(245, 245, 247, 0.14);
+            --line: rgba(245, 245, 247, 0.08);
+            --line-strong: rgba(245, 245, 247, 0.14);
 
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --radius-full: 999px;
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-full: 999px;
 
-    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
-    --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
-    --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
+            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
+            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
 
-    --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-}
+            --font-display: 'Space Grotesk', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
 
-.dark-mode {
-    --bg: #000000;
-    --panel: #0d0d10;
-    --panel-2: #131317;
-    --panel-3: #18181d;
-    --line: rgba(245, 245, 247, 0.06);
-}
+        .dark-mode {
+            --bg: #000000;
+            --panel: #0d0d10;
+            --panel-2: #131317;
+            --panel-3: #18181d;
+            --line: rgba(245, 245, 247, 0.06);
+        }
 
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
-body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 60px; overflow-x: hidden; line-height: 1.6; }
-a { text-decoration: none; color: inherit; }
-h1, h2, h3 { font-family: var(--font-display); }
-button { outline: none; border: none; font-family: inherit; background: none; cursor: pointer; }
-::selection { background: var(--red); color: white; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 60px; overflow-x: hidden; line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        h1, h2, h3 { font-family: var(--font-display); }
+        button { outline: none; border: none; font-family: inherit; background: none; cursor: pointer; }
+        ::selection { background: var(--red); color: white; }
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: var(--red); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-}
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+        }
 
-/* ===================== HEADER (identik orderotp2.html) ===================== */
-header {
-    position: fixed; top: 0; left: 0; width: 100%; height: 68px;
-    background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000;
-}
+        /* ===================== HEADER (identik orderotp2.html) ===================== */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: 68px;
+            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000;
+        }
 
-.header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
+        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
 
-.header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.header-title img { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .header-title i { color: var(--red-2); font-size: 0.95rem; flex-shrink: 0; }
 
-.header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+        .header-right { display: flex; align-items: center; gap: 10px; position: relative; flex-shrink: 0; }
 
-/* ===================== OVERLAY ===================== */
-.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 998; }
-.overlay.active { opacity: 1; visibility: visible; }
+        .balance-badge { background: var(--panel); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; box-shadow: var(--shadow-sm); font-family: var(--font-mono); }
+        .balance-badge i { color: var(--blue-2); font-size: 0.85rem; }
 
-/* ===================== SIDEBAR KIRI (identik orderotp2.html) ===================== */
-.sidebar-left { position: fixed; top: 0; left: -290px; width: 275px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
-.sidebar-left.active { left: 0; }
-.sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-.sidebar-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); font-size: 1.05rem; font-family: var(--font-display); letter-spacing: -0.3px; }
-.sidebar-header .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
-.sidebar-close { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); font-size: 0.95rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
-.sidebar-close:hover { background: var(--red); border-color: var(--red); color: white; }
+        .icon-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.05rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); overflow: hidden; padding: 0; }
+        .icon-btn:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
+        .icon-btn img { width: 100%; height: 100%; object-fit: cover; }
+        .icon-btn.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,39,46,0.15); }
 
-.sidebar-menu { list-style: none; padding: 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-.sidebar-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 13px; font-weight: 600; font-size: 0.87rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
-.sidebar-menu a:hover { background: rgba(225,39,46,0.08); color: var(--red-2); transform: translateX(3px); }
-.sidebar-menu a.active { background: linear-gradient(90deg, rgba(225,39,46,0.16), rgba(32,84,232,0.1)); color: var(--text-main); }
+        /* ===================== OVERLAY ===================== */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 998; }
+        .overlay.active { opacity: 1; visibility: visible; }
 
-.sidebar-menu a i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.9rem; transition: var(--ease-fast); flex-shrink: 0; background: var(--panel-2); color: var(--text-dim); }
-.sidebar-menu a:hover i { color: var(--red-2); background: rgba(225,39,46,0.14); }
-.sidebar-menu a.active i { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; }
-.sidebar-menu li:nth-child(even) a:hover i { color: var(--blue-2); background: rgba(32,84,232,0.14); }
+        /* ===================== SIDEBAR KIRI (identik orderotp2.html) ===================== */
+        .sidebar-left { position: fixed; top: 0; left: -290px; width: 275px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
+        .sidebar-left.active { left: 0; }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); font-size: 1.05rem; font-family: var(--font-display); letter-spacing: -0.3px; }
+        .sidebar-header .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
+        .sidebar-close { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); font-size: 0.95rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
+        .sidebar-close:hover { background: var(--red); border-color: var(--red); color: white; }
 
-.sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
+        .sidebar-menu { list-style: none; padding: 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 13px; font-weight: 600; font-size: 0.87rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
+        .sidebar-menu a:hover { background: rgba(225,39,46,0.08); color: var(--red-2); transform: translateX(3px); }
+        .sidebar-menu a.active { background: linear-gradient(90deg, rgba(225,39,46,0.16), rgba(32,84,232,0.1)); color: var(--text-main); }
 
-/* ===================== MAIN CONTAINER ===================== */
-.container { max-width: 860px; margin: 0 auto; padding: 0 18px; }
+        .sidebar-menu a i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.9rem; transition: var(--ease-fast); flex-shrink: 0; background: var(--panel-2); color: var(--text-dim); }
+        .sidebar-menu a:hover i { color: var(--red-2); background: rgba(225,39,46,0.14); }
+        .sidebar-menu a.active i { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; }
+        .sidebar-menu li:nth-child(even) a:hover i { color: var(--blue-2); background: rgba(32,84,232,0.14); }
 
-.anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
-@keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+        .sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
 
-.page-header { margin-bottom: 26px; text-align: center; }
-.page-title { font-size: 1.7rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-display); }
-.page-title i { color: white; background: linear-gradient(135deg, var(--red), var(--blue)); padding: 11px; border-radius: var(--radius-md); font-size: 1.15rem; box-shadow: var(--shadow-red); width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
-.page-desc { font-size: 0.92rem; color: var(--text-muted); font-weight: 500; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+        /* ===================== DROPDOWN PROFIL (identik orderotp2.html) ===================== */
+        .profile-dropdown {
+            position: absolute; top: 50px; right: 0; width: 270px;
+            background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); z-index: 1001;
+            opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96); transform-origin: top right;
+            transition: opacity 0.18s cubic-bezier(0.16,1,0.3,1), transform 0.18s cubic-bezier(0.16,1,0.3,1), visibility 0.18s;
+            overflow: hidden;
+        }
+        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 
-/* ===================== SEARCH BOX ===================== */
-.search-box { position: relative; margin-bottom: 22px; }
-.search-box i { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 1.05rem; }
-.search-input { width: 100%; padding: 16px 18px 16px 52px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: 0.95rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--ease-fast); box-shadow: var(--shadow-sm); }
-.search-input:focus { border-color: var(--blue); background: rgba(32,84,232,0.06); box-shadow: 0 0 0 3px rgba(32,84,232,0.12); }
-.search-input::placeholder { color: var(--text-dim); font-weight: 500; }
+        .pd-header { position: relative; padding: 18px 16px 14px; text-align: center; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+        .pd-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
+        .pd-close { position: absolute; top: 9px; right: 9px; background: var(--panel-3); border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
+        .pd-close:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
 
-/* ===================== KATEGORI CHIPS ===================== */
-.category-wrapper { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 26px; scrollbar-width: none; }
-.category-wrapper::-webkit-scrollbar { display: none; }
-.cat-chip { padding: 10px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); white-space: nowrap; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 8px; }
-.cat-chip i { font-size: 0.9rem; }
-.cat-chip:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
-.cat-chip.active { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; border-color: transparent; box-shadow: var(--shadow-red); transform: translateY(-1px); }
+        .pd-avatar { width: 52px; height: 52px; border-radius: 50%; margin: 2px auto 9px; border: 2px solid var(--panel); box-shadow: var(--shadow-sm); object-fit: cover; display: block; background: var(--panel-3); }
+        .pd-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.2px; }
+        .pd-email { color: var(--text-muted); font-size: 0.74rem; font-weight: 500; }
 
-/* ===================== POLICY SECTION / TABLE ===================== */
-.policy-section { margin-bottom: 32px; }
-.policy-header { font-size: 1.02rem; font-weight: 700; color: var(--text-main); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-family: var(--font-display); letter-spacing: -0.2px; }
-.policy-header::before { content: ''; width: 6px; height: 18px; background: linear-gradient(180deg, var(--red), var(--blue)); border-radius: 10px; display: inline-block; flex-shrink: 0; }
-.policy-header i { color: var(--blue-2); font-size: 0.95rem; }
+        .pd-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+        .pd-item {
+            display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+            border-radius: var(--radius-sm); font-weight: 600; font-size: 0.83rem; color: var(--text-main);
+            transition: var(--ease-fast); cursor: pointer; border: 1px solid transparent; background: none; width: 100%; text-align: left;
+        }
+        .pd-item:hover { background: var(--panel-2); border-color: var(--line); }
+        .pd-item i { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.78rem; background: rgba(32,84,232,0.14); color: var(--blue-2); flex-shrink: 0; }
 
-.premium-table { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--ease-fast); }
-.premium-table:hover { border-color: var(--line-strong); }
+        .pd-theme { justify-content: space-between; }
+        .pd-theme-toggle { width: 36px; height: 20px; border-radius: 999px; background: var(--panel-3); position: relative; transition: var(--ease-fast); flex-shrink: 0; }
+        .pd-theme-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: var(--ease-fast); }
+        .dark-mode .pd-theme-toggle { background: rgba(32,84,232,0.35); }
+        .dark-mode .pd-theme-toggle::after { transform: translateX(16px); background: var(--blue-2); }
 
-.table-row { display: grid; grid-template-columns: 240px 1fr; border-bottom: 1px solid var(--line); transition: var(--ease-fast); }
-.table-row:last-child { border-bottom: none; }
-.table-row:hover { background: rgba(32,84,232,0.04); }
+        .pd-divider { height: 1px; background: var(--line); margin: 4px 11px; }
 
-.row-title { padding: 20px 22px; font-weight: 700; color: var(--text-main); font-size: 0.9rem; border-right: 1px solid var(--line); display: flex; align-items: center; background: var(--panel-2); gap: 10px; }
-.row-title::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--red-2); flex-shrink: 0; }
+        .pd-logout { color: var(--red-2); }
+        .pd-logout i { background: rgba(225,39,46,0.14); color: var(--red-2); }
+        .pd-logout:hover { background: rgba(225,39,46,0.08); border-color: rgba(225,39,46,0.25); }
 
-.row-desc { padding: 20px 22px; color: var(--text-muted); font-size: 0.87rem; font-weight: 500; line-height: 1.75; display: flex; flex-direction: column; justify-content: center; }
-.row-desc b { color: var(--text-main); font-weight: 700; }
-.row-desc ul { margin-left: 20px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-.row-desc li { color: var(--text-main); font-weight: 600; }
+        /* ===================== MAIN CONTAINER ===================== */
+        .container { max-width: 900px; margin: 0 auto; padding: 0 18px; }
 
-/* ===================== EMPTY STATE ===================== */
-.empty-state { text-align: center; padding: 56px 20px; background: var(--panel); border-radius: var(--radius-lg); border: 1px dashed var(--line-strong); display: none; }
-.empty-state i { font-size: 2.4rem; margin-bottom: 14px; display: block; color: var(--text-dim); }
-.empty-state h3 { font-weight: 700; color: var(--text-main); font-size: 1.05rem; margin-bottom: 6px; font-family: var(--font-display); }
-.empty-state p { color: var(--text-muted); font-weight: 500; font-size: 0.85rem; }
+        .anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
+        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
 
-/* ===================== CONTACT BOX ===================== */
-.contact-box { margin-top: 44px; background: linear-gradient(135deg, var(--red) 0%, var(--blue) 100%); border-radius: var(--radius-lg); padding: 38px 28px; text-align: center; color: white; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
-.contact-box::after { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, transparent 70%); border-radius: 50%; animation: floatGlow 8s ease-in-out infinite; }
-@keyframes floatGlow { 0%, 100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-20px, 20px) scale(1.1); } }
-.contact-box h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 9px; letter-spacing: -0.4px; position: relative; z-index: 2; }
-.contact-box p { font-size: 0.9rem; opacity: 0.92; margin-bottom: 22px; font-weight: 500; max-width: 460px; margin-left: auto; margin-right: auto; position: relative; z-index: 2; }
-.btn-cs { background: white; color: var(--black); padding: 14px 28px; border-radius: var(--radius-full); text-decoration: none; font-weight: 800; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 10px; transition: var(--ease-fast); box-shadow: 0 8px 20px rgba(0,0,0,0.25); position: relative; z-index: 2; }
-.btn-cs:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
-.btn-cs i { color: var(--blue); }
+        .page-header { margin-bottom: 28px; text-align: center; }
+        .page-title { font-size: 1.9rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: var(--font-display); }
+        .page-title i { color: var(--red-2); }
+        .page-desc { font-size: 0.95rem; color: var(--text-muted); font-weight: 500; max-width: 600px; margin: 0 auto; }
 
-/* ===================== TOAST ===================== */
-.toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-110px); background: var(--black); padding: 14px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; min-width: 280px; max-width: 90vw; border: 1px solid var(--line-strong); border-left: 3px solid transparent; }
-.toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-.toast-icon { font-size: 1.25rem; }
-.toast-message { font-weight: 600; font-size: 0.86rem; color: var(--text-main); }
-.toast-success { border-left-color: var(--blue); }
-.toast-success .toast-icon { color: var(--blue-2); }
-.toast-error { border-left-color: var(--red); }
-.toast-error .toast-icon { color: var(--red-2); }
-.toast-info { border-left-color: var(--amber); }
-.toast-info .toast-icon { color: var(--amber); }
+        /* Live Search Bar */
+        .search-box { position: relative; margin-bottom: 22px; }
+        .search-box i { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 1.05rem; }
+        .search-input { width: 100%; padding: 16px 18px 16px 50px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md); font-size: 0.95rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--ease-fast); box-shadow: var(--shadow-sm); }
+        .search-input:focus { border-color: var(--blue); background: rgba(32,84,232,0.06); }
+        .search-input::placeholder { color: var(--text-dim); font-weight: 500; }
 
-@media (max-width: 768px) {
-    header { padding: 0 16px; }
-    .container { padding: 0 14px; }
+        /* Kategori Chips */
+        .category-wrapper { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 24px; scrollbar-width: none; }
+        .category-wrapper::-webkit-scrollbar { display: none; }
+        .cat-chip { padding: 10px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-full); font-weight: 700; font-size: 0.85rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); white-space: nowrap; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 8px; }
+        .cat-chip i { font-size: 0.95rem; }
+        .cat-chip:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
+        .cat-chip.active { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; border-color: transparent; box-shadow: var(--shadow-red); transform: translateY(-1px); }
 
-    .table-row { grid-template-columns: 1fr; }
-    .row-title { border-right: none; border-bottom: 1px solid var(--line); padding: 16px 18px; font-size: 0.87rem; }
-    .row-desc { padding: 16px 18px; font-size: 0.84rem; }
+        /* --- CARD-STYLE TABLE (mengikuti bahasa desain .card orderotp2) --- */
+        .policy-section { margin-bottom: 30px; }
+        .policy-header { font-size: 1.02rem; font-weight: 700; color: var(--text-main); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; font-family: var(--font-display); letter-spacing: -0.2px; }
+        .policy-header i { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; background: linear-gradient(135deg, var(--red), var(--blue)); color: white; flex-shrink: 0; }
 
-    .page-title { font-size: 1.4rem; }
-    .search-input { padding: 14px 16px 14px 48px; font-size: 0.9rem; }
+        .premium-table { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--ease-fast); }
+        .premium-table:hover { border-color: var(--line-strong); }
 
-    .contact-box { padding: 28px 20px; }
-}
-</style>
+        .table-row { display: grid; grid-template-columns: 260px 1fr; border-bottom: 1px solid var(--line); transition: var(--ease-fast); }
+        .table-row:last-child { border-bottom: none; }
+        .table-row:hover { background: rgba(32,84,232,0.04); }
+
+        .row-title { padding: 20px 22px; font-weight: 700; color: var(--text-main); font-size: 0.92rem; border-right: 1px solid var(--line); display: flex; align-items: center; background: var(--panel-2); font-family: var(--font-display); letter-spacing: -0.1px; }
+
+        .row-desc { padding: 20px 22px; color: var(--text-muted); font-size: 0.88rem; font-weight: 500; line-height: 1.7; display: flex; flex-direction: column; justify-content: center; }
+        .row-desc b { color: var(--text-main); font-weight: 700; }
+        .row-desc ul { margin-left: 20px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+        .row-desc li { color: var(--text-main); font-weight: 600; }
+
+        /* --- EMPTY STATE --- */
+        .empty-state { text-align: center; padding: 60px 20px; background: var(--panel); border-radius: var(--radius-lg); border: 1px dashed var(--line-strong); display: none; }
+        .empty-state i { font-size: 2.4rem; margin-bottom: 14px; color: var(--text-dim); display: block; }
+        .empty-state h3 { font-weight: 700; color: var(--text-main); font-size: 1.05rem; margin-bottom: 5px; font-family: var(--font-display); }
+        .empty-state p { color: var(--text-muted); font-weight: 500; font-size: 0.85rem; }
+
+        /* --- CONTACT BOX --- */
+        .contact-box { margin-top: 40px; background: linear-gradient(135deg, var(--red) 0%, var(--blue) 100%); border-radius: var(--radius-lg); padding: 36px 28px; text-align: center; color: white; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+        .contact-box::after { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%); border-radius: 50%; }
+        .contact-box h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.3px; font-family: var(--font-display); }
+        .contact-box p { font-size: 0.9rem; opacity: 0.92; margin-bottom: 22px; font-weight: 500; max-width: 480px; margin-left: auto; margin-right: auto; }
+        .btn-cs { background: white; color: var(--black); padding: 14px 28px; border-radius: var(--radius-full); text-decoration: none; font-weight: 800; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 10px; transition: var(--ease-fast); box-shadow: 0 4px 15px rgba(0,0,0,0.2); position: relative; z-index: 2; }
+        .btn-cs:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+
+        @media (max-width: 768px) {
+            header { padding: 0 16px; }
+            .container { padding: 0 14px; }
+            .profile-dropdown { width: calc(100vw - 32px); right: -6px; }
+            .balance-badge span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .header-title span.htxt { display: none; }
+
+            .table-row { grid-template-columns: 1fr; }
+            .row-title { border-right: none; border-bottom: 1px solid var(--line); padding: 16px 18px; font-size: 0.9rem; }
+            .row-desc { padding: 16px 18px; font-size: 0.85rem; }
+
+            .page-title { font-size: 1.5rem; }
+            .search-input { padding: 14px 18px 14px 46px; font-size: 0.9rem; }
+
+            .contact-box { padding: 28px 18px; }
+        }
+    </style>
 </head>
-<body onclick="closeAllPanelsOutside(event)">
+<body onclick="closeAllDropdowns(event)">
 
-<div id="toastNotification" class="toast-container">
-    <span id="toastIcon" class="toast-icon"></span>
-    <span id="toastMessage" class="toast-message"></span>
-</div>
-
-<header>
-    <div class="header-left">
-        <button class="menu-btn" onclick="event.stopPropagation(); toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
-        <div class="header-title"><img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" alt="Logo"> <span class="htxt">Bantuan & Kebijakan</span></div>
-    </div>
-    <div class="header-right"></div>
-</header>
-
-<div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
-
-<aside class="sidebar-left" id="sidebarLeft" onclick="event.stopPropagation()">
-    <div class="sidebar-header">
-        <div class="brand">
-            <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> Menu
+    <header>
+        <div class="header-left">
+            <button class="menu-btn" onclick="event.stopPropagation(); toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
+            <div class="header-title"><i class="fas fa-question-circle"></i> <span class="htxt">Bantuan & Kebijakan</span></div>
         </div>
-        <button class="sidebar-close" onclick="closeAllPanels()"><i class="fas fa-times"></i></button>
-    </div>
-    <ul class="sidebar-menu">
-        <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
-        <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
-        <li><a href="/orderotp2"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
-        <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
-        <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
-        <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
-        <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Pesanan</a></li>
-        <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
-        <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
-        <li><a href="/faq" class="active"><i class="fas fa-question-circle"></i> Bantuan & Kebijakan</a></li>
-        <li><a href="/documentaci"><i class="fas fa-code"></i> Docs Server1</a></li>
-        <li><a href="/documentaci2"><i class="fas fa-terminal"></i> Docs Server2</a></li>
-    </ul>
-    <div class="sidebar-footer">© 2026 Platform System</div>
-</aside>
+        <div class="header-right">
+            <div class="balance-badge" id="userBalance"><i class="fas fa-coins"></i> <span>Rp --</span></div>
 
-<main class="container">
+            <button class="icon-btn" onclick="toggleProfileDropdown(event)" id="btnProfile" aria-label="Menu profil"></button>
 
-    <div class="page-header anim-card">
-        <h1 class="page-title"><i class="fas fa-book-open"></i> Pusat Kebijakan</h1>
-        <p class="page-desc">Informasi lengkap mengenai cara penggunaan layanan, pengembalian dana, serta syarat dan ketentuan yang berlaku.</p>
-    </div>
-
-    <div class="search-box anim-card">
-        <i class="fas fa-search"></i>
-        <input type="text" class="search-input" id="searchInput" placeholder="Cari topik atau informasi..." onkeyup="filterFAQ()">
-    </div>
-
-    <div class="category-wrapper anim-card">
-        <div class="cat-chip active" onclick="filterCategory('all', this)"><i class="fas fa-layer-group"></i> Semua Topik</div>
-        <div class="cat-chip" onclick="filterCategory('order', this)"><i class="fas fa-shopping-cart"></i> Cara Order OTP</div>
-        <div class="cat-chip" onclick="filterCategory('refund', this)"><i class="fas fa-undo-alt"></i> Kebijakan Refund</div>
-        <div class="cat-chip" onclick="filterCategory('tos', this)"><i class="fas fa-file-contract"></i> Ketentuan Layanan</div>
-        <div class="cat-chip" onclick="filterCategory('privacy', this)"><i class="fas fa-shield-alt"></i> Kebijakan Privasi</div>
-    </div>
-
-    <div id="faqList">
-
-        <!-- SECTION 1: CARA ORDER -->
-        <div class="policy-section anim-card" data-category="order">
-            <div class="policy-header"><i class="fas fa-shopping-cart"></i> Cara Order OTP (Server 1 & 2)</div>
-            <div class="premium-table">
-                <div class="table-row">
-                    <div class="row-title">Langkah 1: Pilih Server & Layanan</div>
-                    <div class="row-desc">Buka menu Order OTP di dashboard Anda. Pilih Server (Server 1 / Server 2 / dst). Jika Server 1 sedang gangguan atau stok kosong, silakan coba Server 2. Selanjutnya, pilih <b>Negara tujuan</b> (contoh: Indonesia) dan <b>Layanan aplikasi</b> yang Anda butuhkan (contoh: WhatsApp, Telegram, dll).</div>
+            <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
+                <div class="pd-header">
+                    <button class="pd-close" onclick="closeProfileDropdown()"><i class="fas fa-times"></i></button>
+                    <img src="" alt="Avatar" class="pd-avatar" id="sidebarAvatar">
+                    <h3 class="pd-name" id="profileName">Loading...</h3>
+                    <p class="pd-email" id="profileEmail">loading@mail.com</p>
                 </div>
-                <div class="table-row">
-                    <div class="row-title">Langkah 2: Proses Pembelian</div>
-                    <div class="row-desc">Cek harga layanan yang tertera dan pastikan saldo Anda mencukupi. Klik tombol <b>"Beli"</b> atau <b>"Order"</b>. Saldo Anda akan otomatis dipotong dan sistem akan mencarikan nomor untuk Anda seketika.</div>
-                </div>
-                <div class="table-row">
-                    <div class="row-title">Langkah 3: Penggunaan Nomor</div>
-                    <div class="row-desc">Nomor telepon akan muncul di layar. Salin nomor tersebut dan masukkan ke aplikasi yang ingin Anda daftarkan. Tekan minta kode/kirim SMS di aplikasi tersebut, lalu tunggu beberapa saat di dashboard WarungNokos hingga Kode OTP muncul.</div>
-                </div>
-                <div class="table-row">
-                    <div class="row-title">Langkah 4: Selesai / Batal</div>
-                    <div class="row-desc">Jika OTP masuk, status akan menjadi <b>"Sukses/Completed"</b>. Jika dalam waktu beberapa menit OTP tidak masuk, Anda bisa menekan tombol <b>"Cancel/Batal"</b>. Jika dibatalkan, saldo Anda akan otomatis dikembalikan (Refund) 100%.</div>
+                <div class="pd-body">
+                    <a href="/profile" class="pd-item"><i class="fas fa-user-cog"></i> Edit Profil</a>
+
+                    <div class="pd-item pd-theme" onclick="toggleTheme()">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <i class="fas fa-circle-half-stroke" id="themeIcon"></i>
+                            <span id="themeText">Mode Standar</span>
+                        </div>
+                        <div class="pd-theme-toggle"></div>
+                    </div>
+
+                    <div class="pd-divider"></div>
+
+                    <button class="pd-item pd-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
                 </div>
             </div>
         </div>
+    </header>
 
-        <!-- SECTION 2: REFUND -->
-        <div class="policy-section anim-card" data-category="refund">
-            <div class="policy-header"><i class="fas fa-undo-alt"></i> Kebijakan Pengembalian Dana (Refund)</div>
-            <div class="premium-table">
-                <div class="table-row">
-                    <div class="row-title">Refund Saldo Order OTP</div>
-                    <div class="row-desc">Jika nomor yang Anda pesan tidak menerima SMS/Kode OTP, Anda dapat membatalkan pesanan (Cancel). Sistem kami juga memiliki fitur Auto-Sweep; jika OTP nyangkut lebih dari 16 menit, transaksi akan dibatalkan otomatis. Saldo pesanan yang batal akan <b>dikembalikan 100%</b> secara otomatis ke akun Anda.</div>
-                </div>
-                <div class="table-row">
-                    <div class="row-title">Saldo Akun & Deposit</div>
-                    <div class="row-desc">Saldo yang sudah berhasil masuk ke akun WarungNokos <b>TIDAK DAPAT</b> ditarik kembali ke rekening bank atau e-Wallet (Non-refundable). Deposit yang dibatalkan oleh sistem (kedaluwarsa 30 menit) tidak dapat di-refund karena dana memang belum masuk ke sistem. Pastikan transfer hanya pada invoice aktif.</div>
-                </div>
+    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
+
+    <aside class="sidebar-left" id="sidebarLeft" onclick="event.stopPropagation()">
+        <div class="sidebar-header">
+            <div class="brand">
+                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> Menu
             </div>
+            <button class="sidebar-close" onclick="closeAllPanels()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
+            <li><a href="/orderotp2"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
+            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
+            <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
+            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
+            <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Pesanan</a></li>
+            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
+            <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
+            <li><a href="/faq" class="active"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
+            <li><a href="/documentaci"><i class="fas fa-code"></i> Docs Server1</a></li>
+            <li><a href="/documentaci2"><i class="fas fa-terminal"></i> Docs Server2</a></li>
+        </ul>
+        <div class="sidebar-footer">© 2026 Platform System</div>
+    </aside>
+
+    <main class="container">
+
+        <div class="page-header anim-card">
+            <h1 class="page-title"><i class="fas fa-book-open"></i> Pusat Kebijakan</h1>
+            <p class="page-desc">Informasi lengkap mengenai cara penggunaan layanan, pengembalian dana, serta syarat dan ketentuan yang berlaku.</p>
         </div>
 
-        <!-- SECTION 3: TOS -->
-        <div class="policy-section anim-card" data-category="tos">
-            <div class="policy-header"><i class="fas fa-file-contract"></i> Ketentuan Layanan (Terms of Service)</div>
-            <div class="premium-table">
-                <div class="table-row">
-                    <div class="row-title">1. Penggunaan Layanan</div>
-                    <div class="row-desc">Anda dilarang keras menggunakan layanan WarungNokos untuk tindakan yang melanggar hukum, penipuan (scam/phishing), atau aktivitas kriminal lainnya. Segala bentuk penyalahgunaan adalah tanggung jawab penuh pengguna.</div>
-                </div>
-                <div class="table-row">
-                    <div class="row-title">2. Keamanan Akun</div>
-                    <div class="row-desc">Anda bertanggung jawab penuh untuk menjaga kerahasiaan kata sandi dan API Key Anda. WarungNokos tidak bertanggung jawab atas kerugian yang timbul akibat kelalaian Anda dalam menjaga data kredensial.</div>
-                </div>
-                <div class="table-row">
-                    <div class="row-title">3. Sistem Pemblokiran</div>
-                    <div class="row-desc">Sistem keamanan kami (Firewall) berhak melakukan pemblokiran IP dan Akun secara permanen sepihak jika mendeteksi adanya aktivitas mencurigakan, tindakan spam, atau serangan siber (DDoS) ke server kami.</div>
-                </div>
-                <div class="table-row">
-                    <div class="row-title">4. Perubahan Harga</div>
-                    <div class="row-desc">Harga layanan OTP di dalam sistem bersifat fluktuatif dan dapat berubah sewaktu-waktu tanpa pemberitahuan sebelumnya, mengikuti kebijakan provider pusat dan biaya operasional server.</div>
-                </div>
-            </div>
+        <div class="search-box anim-card">
+            <i class="fas fa-search"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Cari topik atau informasi..." onkeyup="filterFAQ()">
         </div>
 
-        <!-- SECTION 4: PRIVACY POLICY -->
-        <div class="policy-section anim-card" data-category="privacy">
-            <div class="policy-header"><i class="fas fa-shield-alt"></i> Kebijakan Privasi (Privacy Policy)</div>
-            <div class="premium-table">
-                <div class="table-row">
-                    <div class="row-title">Pengumpulan Data</div>
-                    <div class="row-desc">Kami hanya mengumpulkan data esensial yang diperlukan untuk operasional layanan, seperti Username, Email, dan Alamat IP saat Anda mendaftar atau masuk ke sistem.</div>
-                </div>
-                <div class="table-row">
-                    <div class="row-title">Penggunaan Data IP</div>
-                    <div class="row-desc">Alamat IP Anda dicatat semata-mata untuk keperluan keamanan, mencegah pendaftaran ganda yang merugikan ekosistem, dan memblokir akses dari jaringan peretas (hacker) yang berpotensi merusak server.</div>
-                </div>
-                <div class="table-row">
-                    <div class="row-title">Kerahasiaan Pesan OTP</div>
-                    <div class="row-desc">Pesan SMS atau Kode OTP yang masuk melalui sistem kami dijamin privasinya dan tidak akan kami sebarluaskan atau berikan kepada pihak ketiga manapun selain Anda sebagai pemilik pesanan.</div>
-                </div>
-                <div class="table-row">
-                    <div class="row-title">Penghapusan Data</div>
-                    <div class="row-desc">Anda memiliki hak penuh atas data Anda. Jika Anda ingin menghapus akun dan seluruh riwayat transaksi secara permanen dari server kami, silakan hubungi tim Support/Admin.</div>
-                </div>
-            </div>
+        <div class="category-wrapper anim-card">
+            <div class="cat-chip active" onclick="filterCategory('all', this)"><i class="fas fa-layer-group"></i> Semua Topik</div>
+            <div class="cat-chip" onclick="filterCategory('order', this)"><i class="fas fa-shopping-cart"></i> Cara Order OTP</div>
+            <div class="cat-chip" onclick="filterCategory('refund', this)"><i class="fas fa-undo-alt"></i> Kebijakan Refund</div>
+            <div class="cat-chip" onclick="filterCategory('tos', this)"><i class="fas fa-file-contract"></i> Ketentuan Layanan</div>
+            <div class="cat-chip" onclick="filterCategory('privacy', this)"><i class="fas fa-shield-alt"></i> Kebijakan Privasi</div>
         </div>
 
-    </div>
+        <div id="faqList">
 
-    <div class="empty-state" id="emptySearch">
-        <i class="fas fa-search"></i>
-        <h3>Topik tidak ditemukan</h3>
-        <p>Coba gunakan kata kunci yang berbeda atau periksa ejaan Anda.</p>
-    </div>
+            <!-- SECTION 1: CARA ORDER -->
+            <div class="policy-section anim-card" data-category="order">
+                <div class="policy-header"><i class="fas fa-shopping-cart"></i> Cara Order OTP (Server 1 & 2)</div>
+                <div class="premium-table">
+                    <div class="table-row">
+                        <div class="row-title">Langkah 1 — Pilih Server & Layanan</div>
+                        <div class="row-desc">
+                            Buka menu <b>Order OTP</b> di dashboard Anda, lalu pilih Server (Server 1 / Server 2 / dst). Jika Server 1 sedang gangguan atau stok kosong, silakan coba Server 2. Selanjutnya pilih <b>Negara tujuan</b> (contoh: Indonesia) dan <b>Layanan aplikasi</b> yang dibutuhkan (contoh: WhatsApp, Telegram, dll).
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">Langkah 2 — Proses Pembelian</div>
+                        <div class="row-desc">
+                            Cek harga layanan yang tertera dan pastikan saldo Anda mencukupi. Klik tombol <b>"Beli"</b> atau <b>"Order"</b>. Saldo Anda akan otomatis dipotong dan sistem akan mencarikan nomor untuk Anda seketika.
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">Langkah 3 — Penggunaan Nomor</div>
+                        <div class="row-desc">
+                            Nomor telepon akan muncul di layar. Salin nomor tersebut dan masukkan ke aplikasi yang ingin Anda daftarkan. Tekan minta kode/kirim SMS di aplikasi tersebut, lalu tunggu beberapa saat di dashboard WarungNokos hingga Kode OTP muncul.
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">Langkah 4 — Selesai / Batal</div>
+                        <div class="row-desc">
+                            Jika OTP masuk, status akan menjadi <b>"Sukses/Completed"</b>. Jika dalam waktu beberapa menit OTP tidak masuk, Anda bisa menekan tombol <b>"Cancel/Batal"</b>. Jika dibatalkan, saldo Anda akan otomatis dikembalikan (Refund) 100%.
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <div class="contact-box anim-card">
-        <h3>Masih Butuh Bantuan?</h3>
-        <p>Tim Customer Service kami selalu siap sedia membantu Anda. Jangan ragu untuk menghubungi kami jika kendala berlanjut.</p>
-        <a href="https://t.me/cswarungnokos" target="_blank" class="btn-cs">
-            <i class="fab fa-telegram-plane" style="font-size:1.15rem;"></i> Hubungi CS Telegram
-        </a>
-    </div>
+            <!-- SECTION 2: REFUND -->
+            <div class="policy-section anim-card" data-category="refund">
+                <div class="policy-header"><i class="fas fa-undo-alt"></i> Kebijakan Pengembalian Dana (Refund)</div>
+                <div class="premium-table">
+                    <div class="table-row">
+                        <div class="row-title">Refund Saldo Order OTP</div>
+                        <div class="row-desc">
+                            Jika nomor yang Anda pesan tidak menerima SMS/Kode OTP, Anda dapat membatalkan pesanan (Cancel). Sistem kami juga memiliki fitur Auto-Sweep; jika OTP nyangkut lebih dari 16 menit, transaksi akan dibatalkan otomatis. Saldo pesanan yang batal akan <b>dikembalikan 100%</b> secara otomatis ke akun Anda.
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">Saldo Akun & Deposit</div>
+                        <div class="row-desc">
+                            Saldo yang sudah berhasil masuk ke akun WarungNokos <b>TIDAK DAPAT</b> ditarik kembali ke rekening bank atau e-Wallet (Non-refundable). Deposit yang dibatalkan oleh sistem (kedaluwarsa 30 menit) tidak dapat di-refund karena dana memang belum masuk ke sistem. Pastikan transfer hanya pada invoice aktif.
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-</main>
+            <!-- SECTION 3: TOS -->
+            <div class="policy-section anim-card" data-category="tos">
+                <div class="policy-header"><i class="fas fa-file-contract"></i> Ketentuan Layanan (Terms of Service)</div>
+                <div class="premium-table">
+                    <div class="table-row">
+                        <div class="row-title">1. Penggunaan Layanan</div>
+                        <div class="row-desc">
+                            Anda dilarang keras menggunakan layanan WarungNokos untuk tindakan yang melanggar hukum, penipuan (scam/phishing), atau aktivitas kriminal lainnya. Segala bentuk penyalahgunaan adalah tanggung jawab penuh pengguna.
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">2. Keamanan Akun</div>
+                        <div class="row-desc">
+                            Anda bertanggung jawab penuh untuk menjaga kerahasiaan kata sandi dan API Key Anda. WarungNokos tidak bertanggung jawab atas kerugian yang timbul akibat kelalaian Anda dalam menjaga data kredensial.
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">3. Sistem Pemblokiran</div>
+                        <div class="row-desc">
+                            Sistem keamanan kami (Firewall) berhak melakukan pemblokiran IP dan Akun secara permanen sepihak jika mendeteksi adanya aktivitas mencurigakan, tindakan spam, atau serangan siber (DDoS) ke server kami.
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">4. Perubahan Harga</div>
+                        <div class="row-desc">
+                            Harga layanan OTP di dalam sistem bersifat fluktuatif dan dapat berubah sewaktu-waktu tanpa pemberitahuan sebelumnya, mengikuti kebijakan provider pusat dan biaya operasional server.
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-<script>
-// ==========================================================
-// LOGO & FAVICON DINAMIS — identik orderotp2.html
-// ==========================================================
-const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
-const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+            <!-- SECTION 4: PRIVACY POLICY -->
+            <div class="policy-section anim-card" data-category="privacy">
+                <div class="policy-header"><i class="fas fa-shield-alt"></i> Kebijakan Privasi (Privacy Policy)</div>
+                <div class="premium-table">
+                    <div class="table-row">
+                        <div class="row-title">Pengumpulan Data</div>
+                        <div class="row-desc">
+                            Kami hanya mengumpulkan data esensial yang diperlukan untuk operasional layanan, seperti Username, Email, dan Alamat IP saat Anda mendaftar atau masuk ke sistem.
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">Penggunaan Data IP</div>
+                        <div class="row-desc">
+                            Alamat IP Anda dicatat semata-mata untuk keperluan keamanan, mencegah pendaftaran ganda yang merugikan ekosistem, dan memblokir akses dari jaringan peretas (hacker) yang berpotensi merusak server.
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">Kerahasiaan Pesan OTP</div>
+                        <div class="row-desc">
+                            Pesan SMS atau Kode OTP yang masuk melalui sistem kami dijamin privasinya dan tidak akan kami sebarluaskan atau berikan kepada pihak ketiga manapun selain Anda sebagai pemilik pesanan.
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="row-title">Penghapusan Data</div>
+                        <div class="row-desc">
+                            Anda memiliki hak penuh atas data Anda. Jika Anda ingin menghapus akun dan seluruh riwayat transaksi secara permanen dari server kami, silakan hubungi tim Support/Admin.
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-function applyUISettings(data) {
-    if (!data) return;
-    const { main_logo, favicon } = data;
-    if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
-    if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
-}
-function loadCachedUISettings() {
-    try {
-        const cached = localStorage.getItem(UI_CACHE_KEY);
-        if (cached) applyUISettings(JSON.parse(cached));
-    } catch (e) {}
-}
-async function fetchDynamicUISettings() {
-    try {
-        const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
-        if (res.ok) {
-            const json = await res.json();
-            if (json.success && json.data) {
-                applyUISettings(json.data);
-                try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
+        </div>
+
+        <div class="empty-state" id="emptySearch">
+            <i class="fas fa-search"></i>
+            <h3>Topik tidak ditemukan</h3>
+            <p>Coba gunakan kata kunci yang berbeda atau periksa ejaan Anda.</p>
+        </div>
+
+        <div class="contact-box anim-card">
+            <h3>Masih Butuh Bantuan?</h3>
+            <p>Tim Customer Service kami selalu siap sedia membantu Anda. Jangan ragu untuk menghubungi kami jika kendala berlanjut.</p>
+            <a href="https://t.me/cswarungnokos" target="_blank" class="btn-cs">
+                <i class="fab fa-telegram-plane" style="font-size:1.15rem;"></i> Hubungi CS Telegram
+            </a>
+        </div>
+
+    </main>
+
+    <script>
+        // ==========================================================
+        // LOGO & FAVICON DINAMIS — identik orderotp2.html
+        // ==========================================================
+        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
+        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+
+        function applyUISettings(data) {
+            if (!data) return;
+            const { main_logo, favicon } = data;
+            if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
+            if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
+        }
+        function loadCachedUISettings() {
+            try {
+                const cached = localStorage.getItem(UI_CACHE_KEY);
+                if (cached) applyUISettings(JSON.parse(cached));
+            } catch (e) {}
+        }
+        async function fetchDynamicUISettings() {
+            try {
+                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json.success && json.data) {
+                        applyUISettings(json.data);
+                        try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
+                    }
+                }
+            } catch (err) {}
+        }
+        loadCachedUISettings();
+
+        // ==========================================================
+        // SESSION
+        // ==========================================================
+        const token = localStorage.getItem('wn_token');
+        let currentUsername = localStorage.getItem('wn_username') || "User";
+        if (!token) window.location.href = '/login';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDynamicUISettings();
+            fetchProfileAndBalance();
+            initTheme();
+        });
+
+        // ===================== PANEL CONTROL (identik orderotp2.html) =====================
+        function toggleLeftSidebar() {
+            closeProfileDropdown();
+            document.getElementById('sidebarLeft').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function toggleProfileDropdown(e) {
+            e.stopPropagation();
+            const dd = document.getElementById('profileDropdown');
+            const btn = document.getElementById('btnProfile');
+            const isOpen = dd.classList.contains('active');
+
+            document.getElementById('sidebarLeft').classList.remove('active');
+
+            if (isOpen) {
+                closeProfileDropdown();
+            } else {
+                dd.classList.add('active');
+                btn.classList.add('active');
+                document.getElementById('overlay').classList.add('active');
             }
         }
-    } catch (err) {}
-}
-loadCachedUISettings();
 
-// ==========================================================
-// SESSION (backend dipertahankan)
-// ==========================================================
-const token = localStorage.getItem('wn_token');
-if (!token) window.location.href = '/login';
+        function closeProfileDropdown() {
+            document.getElementById('profileDropdown').classList.remove('active');
+            document.getElementById('btnProfile').classList.remove('active');
+            if (!document.getElementById('sidebarLeft').classList.contains('active')) {
+                document.getElementById('overlay').classList.remove('active');
+            }
+        }
 
-document.addEventListener('DOMContentLoaded', () => {
-    fetchDynamicUISettings();
-    initTheme();
-});
+        function closeAllPanels() {
+            document.getElementById('sidebarLeft').classList.remove('active');
+            closeProfileDropdown();
+            document.getElementById('overlay').classList.remove('active');
+        }
 
-// ===================== THEME (identik orderotp2.html) =====================
-function initTheme() {
-    const isDark = localStorage.getItem('wn_theme') === 'dark';
-    if (isDark) document.body.classList.add('dark-mode');
-}
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('profileDropdown');
+            if (dd.classList.contains('active') && !dd.contains(e.target) && e.target.id !== 'btnProfile') {
+                closeProfileDropdown();
+            }
+        });
 
-// ===================== PANEL CONTROL (identik orderotp2.html) =====================
-function toggleLeftSidebar() {
-    document.getElementById('sidebarLeft').classList.toggle('active');
-    document.getElementById('overlay').classList.toggle('active');
-}
-function closeAllPanels() {
-    document.getElementById('sidebarLeft').classList.remove('active');
-    document.getElementById('overlay').classList.remove('active');
-}
-function closeAllPanelsOutside(e) {
-    const sb = document.getElementById('sidebarLeft');
-    if (sb.classList.contains('active') && !sb.contains(e.target)) closeAllPanels();
-}
+        function closeAllDropdowns() {
+            // Placeholder agar konsisten dengan pola orderotp2.html (tidak ada custom-select di halaman ini)
+        }
 
-// ===================== TOAST (identik orderotp2.html) =====================
-let toastTimeoutShow = null, toastTimeoutHide = null;
-function showToast(message, type) {
-    const toast = document.getElementById('toastNotification');
-    const toastIcon = document.getElementById('toastIcon');
-    const toastMessage = document.getElementById('toastMessage');
+        // ===================== THEME (identik orderotp2.html) =====================
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('wn_theme', isDark ? 'dark' : 'light');
+            updateThemeUI(isDark);
+        }
+        function initTheme() {
+            const isDark = localStorage.getItem('wn_theme') === 'dark';
+            if (isDark) document.body.classList.add('dark-mode');
+            updateThemeUI(isDark);
+        }
+        function updateThemeUI(isDark) {
+            document.getElementById('themeText').innerText = isDark ? "Mode Pekat" : "Mode Standar";
+            document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-circle-half-stroke';
+        }
 
-    clearTimeout(toastTimeoutShow);
-    clearTimeout(toastTimeoutHide);
+        function logout() {
+            localStorage.removeItem('wn_token');
+            localStorage.removeItem('wn_username');
+            sessionStorage.removeItem('wn_seen_inbox');
+            window.location.href = '/login';
+        }
 
-    toast.className = 'toast-container';
-    if (type === 'success') { toast.classList.add('toast-success'); toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>'; }
-    else if (type === 'error') { toast.classList.add('toast-error'); toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>'; }
-    else { toast.classList.add('toast-info'); toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>'; }
+        // ===================== PROFIL & SALDO (identik orderotp2.html) =====================
+        async function fetchProfileAndBalance() {
+            try {
+                const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
+                const data = await res.json();
+                if (data.success) {
+                    currentUsername = data.data.username;
+                    const myBalance = data.data.balance;
+                    document.querySelector('#userBalance span').innerText = `Rp ${myBalance.toLocaleString('id-ID')}`;
 
-    toastMessage.innerText = message;
-    toast.classList.remove('show');
-    toastTimeoutShow = setTimeout(() => { toast.classList.add('show'); }, 50);
-    toastTimeoutHide = setTimeout(() => { toast.classList.remove('show'); }, 3200);
-}
+                    document.getElementById('profileName').innerText = currentUsername;
+                    document.getElementById('profileEmail').innerText = data.data.email;
 
-// ===================== FILTER KATEGORI (backend/logika dipertahankan) =====================
-let currentCat = 'all';
-function filterCategory(category, btnElement) {
-    document.querySelectorAll('.cat-chip').forEach(btn => btn.classList.remove('active'));
-    btnElement.classList.add('active');
+                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${currentUsername}&backgroundColor=18181e`;
+                    document.getElementById('sidebarAvatar').src = avatarUrl;
+                    document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
+                }
+            } catch (err) {}
+        }
 
-    currentCat = category;
-    runFilter();
-}
+        // ===================== FUNGSI BACKEND LAMA FAQ (dipertahankan) =====================
 
-function filterFAQ() {
-    runFilter();
-}
+        // Fitur Filter Kategori
+        let currentCat = 'all';
+        function filterCategory(category, btnElement) {
+            document.querySelectorAll('.cat-chip').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
 
-function runFilter() {
-    const keyword = document.getElementById('searchInput').value.toLowerCase();
-    const sections = document.querySelectorAll('.policy-section');
-    let hasVisible = false;
+            currentCat = category;
+            runFilter();
+        }
 
-    sections.forEach(section => {
-        const sectionCat = section.getAttribute('data-category');
-        const rows = section.querySelectorAll('.table-row');
-        let sectionHasVisibleRow = false;
+        // Fitur Pencarian Real-Time
+        function filterFAQ() {
+            runFilter();
+        }
 
-        const matchCat = (currentCat === 'all' || sectionCat === currentCat);
+        // Core Logika Filter
+        function runFilter() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const sections = document.querySelectorAll('.policy-section');
+            let hasVisible = false;
 
-        if (matchCat) {
-            rows.forEach(row => {
-                const text = row.innerText.toLowerCase();
-                if (text.includes(keyword)) {
-                    row.style.display = 'grid';
-                    sectionHasVisibleRow = true;
+            sections.forEach(section => {
+                const sectionCat = section.getAttribute('data-category');
+                const rows = section.querySelectorAll('.table-row');
+                let sectionHasVisibleRow = false;
+
+                // Cek kecocokan kategori utama
+                const matchCat = (currentCat === 'all' || sectionCat === currentCat);
+
+                if (matchCat) {
+                    // Jika kategori cocok, kita filter baris di dalamnya berdasarkan pencarian
+                    rows.forEach(row => {
+                        const text = row.innerText.toLowerCase();
+                        if (text.includes(keyword)) {
+                            row.style.display = 'grid'; // Grid layout untuk premium-table
+                            sectionHasVisibleRow = true;
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                }
+
+                // Tampilkan section hanya jika kategori cocok DAN ada baris yang lolos pencarian
+                if (matchCat && sectionHasVisibleRow) {
+                    section.style.display = 'block';
+                    hasVisible = true;
                 } else {
-                    row.style.display = 'none';
+                    section.style.display = 'none';
                 }
             });
-        }
 
-        if (matchCat && sectionHasVisibleRow) {
-            section.style.display = 'block';
-            hasVisible = true;
-        } else {
-            section.style.display = 'none';
+            // Tampilkan Empty State
+            document.getElementById('emptySearch').style.display = hasVisible ? 'none' : 'block';
         }
-    });
-
-    document.getElementById('emptySearch').style.display = hasVisible ? 'none' : 'block';
-}
-</script>
+    </script>
 </body>
 </html>
