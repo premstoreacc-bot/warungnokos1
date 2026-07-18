@@ -206,6 +206,50 @@ const counterSchema = new mongoose.Schema({
 });
 const Counter = mongoose.models.Counter || mongoose.model('Counter', counterSchema);
 
+// ==========================================
+// SCHEMA: SESSION TRACKING
+// ==========================================
+const sessionSchema = new mongoose.Schema({
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    sessionId: { type: String, required: true, unique: true },
+    ipAddress: { type: String, default: 'Unknown IP' },
+    userAgent: { type: String, default: 'Unknown Browser' },
+    deviceName: { type: String, default: 'Unknown Device' },
+    createdAt: { type: Date, default: Date.now },
+    lastActive: { type: Date, default: Date.now }
+});
+const Session = mongoose.models.Session || mongoose.model('Session', sessionSchema);
+
+
+// Fungsi Helper untuk Membuat Session & Token Baru
+async function createSessionAndToken(userId, req) {
+    const sessionId = crypto.randomBytes(16).toString('hex');
+    const userAgent = req.headers['user-agent'] || '';
+    const ipAddress = req.headers['x-forwarded-for']?.split(',')[0] || req.socket.remoteAddress || 'Unknown IP';
+
+    // Deteksi Perangkat Sederhana
+    let deviceName = 'Perangkat Tidak Dikenal';
+    if (userAgent.includes('Android')) deviceName = 'Android Mobile';
+    else if (userAgent.includes('iPhone')) deviceName = 'Apple iPhone';
+    else if (userAgent.includes('iPad')) deviceName = 'Apple iPad';
+    else if (userAgent.includes('Windows')) deviceName = 'Windows PC';
+    else if (userAgent.includes('Macintosh')) deviceName = 'MacBook / Mac OS';
+    else if (userAgent.includes('Linux')) deviceName = 'Linux Desktop';
+
+    // Simpan ke Database
+    await Session.create({
+        userId,
+        sessionId,
+        ipAddress,
+        userAgent,
+        deviceName
+    });
+
+    // Sign JWT dengan menyematkan sessionId
+    return jwt.sign({ id: userId, sessionId }, process.env.JWT_SECRET, { expiresIn: '7d' });
+}
+
+
 // Fungsi Pintar Pen-generate ID Anti-Tabrakan
 async function getNextTrxId() {
     // 1. Inisialisasi awal (Hanya berjalan 1x seumur hidup jika counter belum dibuat)
@@ -302,6 +346,19 @@ const protect = async (req, res, next) => {
             // 🔥 JALUR WEBSITE BROWSER (JWT)
             if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET belum diatur!");
             const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            
+            if (decoded.sessionId) {
+    const activeSession = await Session.findOne({ sessionId: decoded.sessionId });
+    
+    // Jika sesi tidak ditemukan di database, berarti sudah dihapus (Revoked)
+    if (!activeSession) {
+        return res.status(401).json({ success: false, message: 'Sesi telah dihentikan dari perangkat lain. Silakan login ulang.' });
+    }
+
+    // Update waktu aktif terakhir (Opsional)
+    activeSession.lastActive = Date.now();
+    await activeSession.save();
+}
 
             const user = await User.findById(decoded.id).select('-password');
             if (!user) return res.status(401).json({ success: false, message: 'Pengguna tidak ditemukan.' });
@@ -982,7 +1039,7 @@ app.post('/api/auth/login', async (req, res) => {
             console.error("Gagal update IP:", ipErr.message);
         }
 
-        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+        const token = await createSessionAndToken(user._id, req);
         res.json({ success: true, token, user: { username: user.username, email: user.email } });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
@@ -3446,6 +3503,64 @@ app.post('/api/smscode/mark-done', protect, async (req, res) => {
         res.json({ success: true, message: 'Order disembunyikan dari daftar aktif.' });
     } catch (err) {
         res.status(500).json({ success: false, message: 'Gagal memproses permintaan.' });
+    }
+});
+
+// ==========================================
+// ENDPOINT: MANAJEMEN SESI (DEVICES)
+// ==========================================
+
+// Ambil daftar perangkat yang sedang login
+app.get('/api/user/sessions', protect, async (req, res) => {
+    try {
+        const token = req.headers.authorization.split(' ')[1];
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        const sessions = await Session.find({ userId: req.user._id }).sort({ lastActive: -1 });
+
+        const data = sessions.map(s => ({
+            id: s.sessionId,
+            deviceName: s.deviceName,
+            userAgent: s.userAgent,
+            ip: s.ipAddress,
+            lastActive: s.lastActive,
+            isCurrent: s.sessionId === decoded.sessionId
+        }));
+
+        res.json({ success: true, data });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memuat riwayat perangkat.' });
+    }
+});
+
+// Hapus (Revoke) sesi perangkat tertentu atau semua perangkat lain
+app.post('/api/user/sessions/revoke', protect, async (req, res) => {
+    try {
+        const { sessionId, revokeAllOthers } = req.body;
+        const token = req.headers.authorization.split(' ')[1];
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        // Jika user memilih "Keluarkan Semua Perangkat Lain"
+        if (revokeAllOthers) {
+            await Session.deleteMany({ 
+                userId: req.user._id, 
+                sessionId: { $ne: decoded.sessionId } 
+            });
+            return res.json({ success: true, message: 'Semua perangkat lain telah dikeluarkan.' });
+        }
+
+        // Jika user menghapus 1 perangkat spesifik
+        if (sessionId) {
+            if (sessionId === decoded.sessionId) {
+                return res.status(400).json({ success: false, message: 'Tidak bisa menghapus sesi yang sedang digunakan.' });
+            }
+            await Session.findOneAndDelete({ userId: req.user._id, sessionId });
+            return res.json({ success: true, message: 'Akses perangkat berhasil dicabut.' });
+        }
+
+        res.status(400).json({ success: false, message: 'Parameter tidak lengkap.' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal mencabut akses perangkat.' });
     }
 });
 
