@@ -244,8 +244,11 @@
 
         .active-orders-wrapper { display: flex; flex-direction: column; gap: 16px; }
 
-        .order-item-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm); position: relative; transition: var(--ease-fast); }
+        .order-item-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm); position: relative; transition: var(--ease-fast); overflow: hidden; }
         .order-item-card:hover { border-color: var(--line-strong); }
+        .order-item-card.is-success { border-color: rgba(34,197,94,0.28); }
+        .order-item-card.is-removing { animation: cardOut 0.32s cubic-bezier(0.4,0,1,1) forwards; }
+        @keyframes cardOut { to { opacity: 0; transform: translateY(-8px) scale(0.98); margin-bottom: -16px; padding-top: 0; padding-bottom: 0; max-height: 0; } }
 
         .oi-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); gap: 10px; flex-wrap: wrap; }
         .oi-app-info { display: flex; align-items: center; gap: 11px; min-width: 0; }
@@ -265,6 +268,22 @@
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,176,32,0.45); } 70% { box-shadow: 0 0 0 6px rgba(255,176,32,0); } 100% { box-shadow: 0 0 0 0 rgba(255,176,32,0); } }
         .badge-success { background: rgba(34,197,94,0.1); color: var(--success); border-color: rgba(34,197,94,0.22); }
         .badge-success .dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; }
+
+        /* Timer expired pending (20 menit) */
+        .oi-expiry-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 12px; }
+        .oi-expiry-label { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        .oi-expiry-label i { color: var(--amber); font-size: 0.78rem; }
+        .oi-expiry-value { font-family: var(--font-mono); font-weight: 800; font-size: 0.92rem; color: var(--text-main); letter-spacing: 0.5px; }
+        .oi-expiry-value.is-low { color: var(--red-2); }
+        .oi-progress-track { height: 4px; border-radius: 999px; background: var(--panel-3); overflow: hidden; margin-top: 8px; }
+        .oi-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--amber)); transition: width 1s linear; }
+        .oi-progress-fill.is-low { background: linear-gradient(90deg, var(--amber), var(--red)); }
+
+        /* Timer auto-hapus sukses (2 menit) */
+        .oi-success-timer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.2); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; }
+        .oi-success-timer-label { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
+        .oi-success-timer-label i { color: var(--success); font-size: 0.78rem; }
+        .oi-success-timer-value { font-family: var(--font-mono); font-weight: 800; font-size: 0.92rem; color: var(--success); }
 
         .oi-number-box { background: var(--panel-2); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 12px; cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .oi-number-box:hover { border-color: var(--blue); background: rgba(32,84,232,0.06); }
@@ -551,11 +570,46 @@
         let maxQty = 1;
 
         // activeOrders sekarang bisa berisi 2 status tampilan: 'waiting' (pending, masih di-poll)
-        // dan 'success' (OTP sudah masuk, tetap tampil di list sampai 20 menit habis / klik Done).
+        // dan 'success' (OTP sudah masuk, tetap tampil di list sampai 2 menit habis / klik Done).
         // Order dengan status server canceled/cancel/expired TIDAK pernah masuk ke sini.
         let activeOrders = [];
         let globalPollingInterval = null;
         let apiServiceLogos = {};
+
+        // ==========================================================
+        // 🆕 PERSISTENSI LOKAL UNTUK CARD YANG SUDAH DI-"HAPUS PERMANEN"
+        // Menyimpan trxId yang sudah di-Done / auto-expired 2 menit / auto-cancel 20 menit
+        // agar TIDAK PERNAH tampil lagi walau halaman di-refresh berkali-kali, karena
+        // server tetap mengirim datanya selama beberapa saat setelah status berubah.
+        // ==========================================================
+        const DISMISSED_KEY = 'wn_otp2_dismissed_trx';
+        const DISMISS_TTL_MS = 24 * 60 * 60 * 1000; // simpan jejak dismiss selama 24 jam agar storage tidak membengkak
+
+        function loadDismissedMap() {
+            try {
+                const raw = localStorage.getItem(DISMISSED_KEY);
+                const map = raw ? JSON.parse(raw) : {};
+                const now = Date.now();
+                let changed = false;
+                Object.keys(map).forEach(id => {
+                    if (!map[id] || (now - map[id]) > DISMISS_TTL_MS) { delete map[id]; changed = true; }
+                });
+                if (changed) saveDismissedMap(map);
+                return map;
+            } catch (e) { return {}; }
+        }
+        function saveDismissedMap(map) {
+            try { localStorage.setItem(DISMISSED_KEY, JSON.stringify(map)); } catch (e) {}
+        }
+        function markDismissedPermanently(trxId) {
+            const map = loadDismissedMap();
+            map[trxId] = Date.now();
+            saveDismissedMap(map);
+        }
+        function isDismissedPermanently(trxId) {
+            const map = loadDismissedMap();
+            return !!map[trxId];
+        }
 
         document.addEventListener('DOMContentLoaded', async () => {
             fetchDynamicUISettings();
@@ -1040,9 +1094,13 @@
         // 'waiting' (pending) di server. Order yang statusnya sudah
         // success/completed TIDAK di-hit lagi ke server (tidak dipoll),
         // tapi tetap ditampilkan di list lokal (activeOrders) beserta
-        // kode OTP-nya sampai timer lokal 20 menit habis atau user klik Done.
+        // kode OTP-nya sampai timer lokal 2 menit habis atau user klik Done.
         // Order dengan status canceled/cancel/expired difilter keluar
         // sepenuhnya (tidak pernah tampil / tidak pernah di-hit lagi).
+        // Order yang trxId-nya sudah tercatat "dismissed permanen" (via Done,
+        // auto-expired 20 menit, atau auto-hilang 2 menit) TIDAK PERNAH
+        // dimasukkan lagi ke activeOrders walau server masih mengirim datanya —
+        // sehingga refresh berkali-kali tidak akan memunculkannya kembali.
         // ==========================================================
         async function refreshActiveOrdersFromServer(silentOpenCheck = false) {
             try {
@@ -1054,7 +1112,10 @@
                         .map(o => ({ raw: o, status: normalizeStatus(o.status) }))
                         // Hanya order pending (waiting) atau baru saja sukses yang diambil dari server.
                         // Order expired/canceled dari server tidak pernah dimasukkan ke daftar aktif.
-                        .filter(o => o.status === 'waiting' || o.status === 'completed');
+                        .filter(o => o.status === 'waiting' || o.status === 'completed')
+                        // Buang total trxId yang sudah pernah di-dismiss permanen (Done / auto 2 menit / auto 20 menit),
+                        // supaya tidak muncul lagi walau di-refresh berkali-kali.
+                        .filter(o => !isDismissedPermanently(o.raw.trxId));
 
                     serverOrders.forEach(({ raw: o, status }) => {
                         const existing = activeOrders.find(x => x.trxId === o.trxId);
@@ -1070,7 +1131,7 @@
                         } else if (status === 'completed') {
                             if (existing) {
                                 // Order lokal yang sebelumnya pending kini sukses: isi OTP-nya,
-                                // catat waktu sukses untuk mulai hitung mundur 20 menit tampil,
+                                // catat waktu sukses untuk mulai hitung mundur 2 menit tampil,
                                 // dan hentikan polling untuk trxId ini (lihat startGlobalPolling).
                                 if (existing.status !== 'success') {
                                     existing.status = 'success';
@@ -1080,11 +1141,19 @@
                             } else {
                                 // Order sukses yang belum ada sama sekali di list lokal (mis. baru dimuat
                                 // ulang halamannya) -> tetap ditampilkan agar OTP tidak "hilang" dari user,
-                                // dengan waktu sukses diperkirakan dari createdAt agar timer 20 menit tetap konsisten.
+                                // dengan waktu sukses diperkirakan dari createdAt agar timer 2 menit tetap konsisten.
                                 const newOrder = buildLocalOrder(o, 'success');
                                 newOrder.otpCode = o.otp_code || '';
                                 newOrder.successAt = o.createdAt || new Date().toISOString();
-                                activeOrders.push(newOrder);
+
+                                // Jika perkiraan waktu sukses sudah melewati 2 menit (mis. baru refresh setelah lama),
+                                // langsung dismiss permanen tanpa perlu ditampilkan sama sekali.
+                                const elapsedSinceSuccess = Date.now() - new Date(newOrder.successAt).getTime();
+                                if (elapsedSinceSuccess >= 120000) {
+                                    markDismissedPermanently(o.trxId);
+                                } else {
+                                    activeOrders.push(newOrder);
+                                }
                             }
                         }
                     });
@@ -1093,6 +1162,10 @@
                     // (artinya sudah dibatalkan/expired di server tanpa sempat kita tangkap statusnya).
                     const serverTrxIds = new Set(serverOrders.map(x => x.raw.trxId));
                     activeOrders = activeOrders.filter(o => o.status === 'success' || serverTrxIds.has(o.trxId));
+
+                    // Safety-net tambahan: buang juga entri lokal mana pun yang trxId-nya kebetulan
+                    // sudah masuk daftar dismissed permanen (mis. akibat race antar-tab).
+                    activeOrders = activeOrders.filter(o => !isDismissedPermanently(o.trxId));
 
                     renderActiveOrders();
                     updateSectionVisibility();
@@ -1194,7 +1267,11 @@
                             </div>
                             <i class="far fa-copy oi-copy-icon-success"></i>
                         </div>
-                        <div class="oi-otp-msg success-msg">Kode berhasil diterima. Riwayat ini otomatis hilang dalam <span id="successTimer_${data.trxId}">20:00</span> atau tekan Done.</div>
+                        <div class="oi-success-timer-row">
+                            <div class="oi-success-timer-label"><i class="fas fa-hourglass-half"></i> Hilang otomatis dalam</div>
+                            <span class="oi-success-timer-value" id="successTimer_${data.trxId}">2:00</span>
+                        </div>
+                        <div class="oi-otp-msg success-msg">Kode berhasil diterima. Tekan Done untuk menghapus riwayat ini sekarang.</div>
                     `;
                     actionsHtml = `
                         <div class="oi-actions">
@@ -1206,6 +1283,13 @@
                 } else {
                     bodyHtml = `
                         ${numberBoxHtml}
+                        <div class="oi-expiry-row">
+                            <div>
+                                <div class="oi-expiry-label"><i class="fas fa-clock"></i> Sisa Waktu Order</div>
+                                <div class="oi-progress-track"><div class="oi-progress-fill" id="expiryBar_${data.trxId}" style="width:100%;"></div></div>
+                            </div>
+                            <span class="oi-expiry-value" id="expiryTimer_${data.trxId}">20:00</span>
+                        </div>
                         <div class="oi-otp-msg">Sistem sedang memantau pesan masuk secara berkala.</div>
                     `;
                     actionsHtml = `
@@ -1221,7 +1305,7 @@
                 }
 
                 return `
-                <div class="order-item-card anim-card" id="card_${data.trxId}">
+                <div class="order-item-card anim-card${isSuccess ? ' is-success' : ''}" id="card_${data.trxId}">
                     <div class="oi-head">
                         <div class="oi-app-info">
                             ${iconHtml}
@@ -1252,11 +1336,11 @@
         }
 
         // Global Polling:
-        // - Order berstatus 'waiting' (pending): dipoll ke server tiap ~5 detik, dan auto-expired
-        //   (dibatalkan) kalau sudah 20 menit sejak dibuat tanpa OTP masuk.
+        // - Order berstatus 'waiting' (pending): dipoll ke server tiap ~5 detik, dan auto-dibatalkan
+        //   + dihapus permanen dari list kalau sudah 20 menit sejak dibuat tanpa OTP masuk.
         // - Order berstatus 'success': TIDAK di-hit/di-poll ke server sama sekali lagi.
-        //   Hanya dihitung mundur 20 menit lokal sejak sukses, lalu otomatis dihapus dari list
-        //   (atau dihapus lebih cepat kalau user klik tombol Done).
+        //   Hanya dihitung mundur 2 menit lokal sejak sukses, lalu otomatis dihapus PERMANEN
+        //   dari list (atau dihapus lebih cepat & permanen kalau user klik tombol Done).
         function startGlobalPolling() {
             if (globalPollingInterval) clearInterval(globalPollingInterval);
 
@@ -1272,12 +1356,12 @@
 
                 activeOrders.slice().forEach(order => {
                     if (order.status === 'success') {
-                        // Hitung mundur 20 menit sejak OTP sukses diterima, tanpa hit API sama sekali.
+                        // Hitung mundur 2 menit sejak OTP sukses diterima, tanpa hit API sama sekali.
                         const successTime = new Date(order.successAt).getTime();
-                        const remaining = 1200000 - (now - successTime); // 20 menit
+                        const remaining = 120000 - (now - successTime); // 2 menit
 
                         if (remaining <= 0) {
-                            removeOrderFromList(order.trxId);
+                            dismissOrderPermanently(order.trxId);
                             needRerender = true;
                         } else {
                             const timerEl = document.getElementById(`successTimer_${order.trxId}`);
@@ -1296,20 +1380,40 @@
 
                     const createdTime = new Date(order.createdAt).getTime();
                     const elapsed = now - createdTime;
-                    const remainingOrderTime = 1200000 - elapsed; // 20 Menit Max (waktu expired nomor pending)
+                    const totalOrderWindow = 20 * 60 * 1000; // 20 Menit Max (waktu expired order pending)
+                    const remainingOrderTime = totalOrderWindow - elapsed;
 
                     if (remainingOrderTime <= 0) {
-                        cancelSpecificOrder(order.trxId, true); // Expired otomatis -> batal & hilang dari list
+                        cancelSpecificOrder(order.trxId, true); // Expired otomatis -> batal & hilang permanen dari list
                     } else {
-                        const remainingLock = Math.ceil((120000 - elapsed) / 1000); // 2 Menit lock tombol batal
+                        // Update tampilan hitung mundur expired 20 menit + progress bar
+                        const expiryEl = document.getElementById(`expiryTimer_${order.trxId}`);
+                        const barEl = document.getElementById(`expiryBar_${order.trxId}`);
+                        if (expiryEl) {
+                            const totalSec = Math.ceil(remainingOrderTime / 1000);
+                            const m = Math.floor(totalSec / 60);
+                            const s = totalSec % 60;
+                            expiryEl.innerText = `${m}:${String(s).padStart(2, '0')}`;
+                            const isLow = remainingOrderTime <= 120000; // highlight merah di 2 menit terakhir
+                            expiryEl.classList.toggle('is-low', isLow);
+                            if (barEl) {
+                                const pct = Math.max(0, Math.min(100, (remainingOrderTime / totalOrderWindow) * 100));
+                                barEl.style.width = `${pct}%`;
+                                barEl.classList.toggle('is-low', isLow);
+                            }
+                        }
+
+                        // Lock tombol batal 2 menit pertama sejak order dibuat
+                        const remainingLock = 120000 - elapsed;
                         const btnCnl = document.getElementById(`btnCancel_${order.trxId}`);
                         const lockTxt = document.getElementById(`lockTxt_${order.trxId}`);
 
                         if (btnCnl && lockTxt) {
                             if (remainingLock > 0) {
                                 btnCnl.disabled = true;
-                                let m = Math.floor(remainingLock / 60);
-                                let s = remainingLock % 60;
+                                const lockSec = Math.ceil(remainingLock / 1000);
+                                let m = Math.floor(lockSec / 60);
+                                let s = lockSec % 60;
                                 lockTxt.innerText = `(${m}:${String(s).padStart(2, '0')})`;
                             } else {
                                 btnCnl.disabled = false;
@@ -1335,18 +1439,44 @@
             activeOrders = activeOrders.filter(o => o.trxId !== trxId);
         }
 
-        // Tombol "Done" di card OTP sukses: langsung hapus riwayat dari list (tanpa hit API status lagi).
-        function markOrderDone(trxId) {
+        // Menghapus order dari list SEKALIGUS menandainya sebagai "dismissed permanen"
+        // sehingga tidak akan pernah dimunculkan lagi walau di-refresh berkali-kali,
+        // karena data trxId tersebut disaring keluar sejak refreshActiveOrdersFromServer().
+        function dismissOrderPermanently(trxId) {
+            markDismissedPermanently(trxId);
             removeOrderFromList(trxId);
-            renderActiveOrders();
-            updateSectionVisibility();
+        }
+
+        // Animasi keluar halus sebelum benar-benar dihapus dari DOM/array,
+        // dipakai untuk aksi yang dipicu langsung oleh interaksi user (klik Done/Batal).
+        function dismissOrderWithAnimation(trxId, afterRemove) {
+            const card = document.getElementById(`card_${trxId}`);
+            if (card) {
+                card.classList.add('is-removing');
+                setTimeout(() => {
+                    afterRemove();
+                    renderActiveOrders();
+                    updateSectionVisibility();
+                }, 260);
+            } else {
+                afterRemove();
+                renderActiveOrders();
+                updateSectionVisibility();
+            }
+        }
+
+        // Tombol "Done" di card OTP sukses: langsung hapus riwayat dari list secara PERMANEN
+        // (tanpa hit API status lagi), dan tidak akan muncul lagi meski halaman di-refresh berkali-kali.
+        function markOrderDone(trxId) {
+            dismissOrderWithAnimation(trxId, () => dismissOrderPermanently(trxId));
             showToast("Riwayat OTP ditandai selesai.", "success");
         }
 
         // Cek status HANYA dipanggil untuk trxId yang masih berstatus 'waiting' di activeOrders.
         // Begitu status berubah jadi completed, order tetap ada di list (berubah jadi tampilan
         // sukses dengan kode OTP) tapi tidak akan pernah di-hit ke server lagi setelahnya.
-        // Begitu status berubah jadi canceled/expired, order langsung dikeluarkan dari activeOrders.
+        // Begitu status berubah jadi canceled/expired, order langsung dikeluarkan dari activeOrders
+        // secara permanen (tidak akan muncul lagi walau di-refresh berkali-kali).
         async function manualCheckSpecific(trxId, showToastUser = true) {
             const orderIndex = activeOrders.findIndex(o => o.trxId === trxId && o.status === 'waiting');
             if (orderIndex === -1) return; // Sudah bukan pending (sukses/hilang), jangan hit lagi
@@ -1361,7 +1491,7 @@
                 if (result.success) {
                     if (result.status === 'completed' || result.status === 'success') {
                         // Order sukses: JANGAN dikeluarkan dari list. Tampilkan kode OTP-nya,
-                        // mulai hitung mundur 20 menit lokal, dan hentikan polling untuk trxId ini.
+                        // mulai hitung mundur 2 menit lokal, dan hentikan polling untuk trxId ini.
                         const order = activeOrders[orderIndex];
                         order.status = 'success';
                         order.otpCode = result.otp_code || order.otpCode || '';
@@ -1374,9 +1504,7 @@
                         if (navigator.vibrate) try { navigator.vibrate([200, 100, 200]); } catch (e) {}
                     }
                     else if (result.status === 'canceled' || result.status === 'cancel' || result.status === 'expired') {
-                        removeOrderFromList(trxId);
-                        renderActiveOrders();
-                        updateSectionVisibility();
+                        dismissOrderWithAnimation(trxId, () => dismissOrderPermanently(trxId));
                         fetchBalance();
                         if (showToastUser) showToast("Pesanan kedaluwarsa/batal. Saldo dikembalikan.", "error");
                     }
@@ -1396,6 +1524,9 @@
             }, 400);
         }
 
+        // Membatalkan order pending — dipakai baik untuk klik manual tombol Batal
+        // maupun auto-cancel saat 20 menit habis (isAuto = true). Order yang dibatalkan
+        // selalu dihapus PERMANEN dari list (tidak akan muncul lagi meski di-refresh berkali-kali).
         async function cancelSpecificOrder(trxId, isAuto = false) {
             const btn = document.getElementById(`btnCancel_${trxId}`);
             if (btn) { btn.disabled = true; btn.innerHTML = `<div class="spinner"></div>`; }
@@ -1410,11 +1541,9 @@
 
                 if (result.success || (result.message && result.message.includes('batal'))) {
                     if (!isAuto) showToast("Nomor dibatalkan. Saldo dikembalikan.", "error");
-                    else showToast("Waktu OTP habis, pesanan dibatalkan otomatis.", "info");
+                    else showToast("Waktu order 20 menit habis, pesanan dibatalkan otomatis.", "info");
 
-                    removeOrderFromList(trxId);
-                    renderActiveOrders();
-                    updateSectionVisibility();
+                    dismissOrderWithAnimation(trxId, () => dismissOrderPermanently(trxId));
                     fetchBalance();
                 } else {
                     if (!isAuto) showToast(result.message || "Gagal membatalkan pesanan.", "error");
