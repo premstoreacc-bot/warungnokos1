@@ -96,7 +96,7 @@
 
         .thread { height: 2px; background: linear-gradient(90deg, var(--red), var(--blue)); }
 
-        /* ===================== HEADER (identik mutasi.html) ===================== */
+        /* ===================== HEADER ===================== */
         header {
             position: fixed; top: 0; left: 0; width: 100%; height: 68px;
             background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -111,7 +111,7 @@
         .menu-btn {
             background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md);
             font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast);
-            display: none; justify-content: center; align-items: center; flex-shrink: 0;
+            display: flex; justify-content: center; align-items: center; flex-shrink: 0;
         }
         .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
 
@@ -122,30 +122,105 @@
             background: var(--panel);
         }
 
-        .header-right { display: flex; gap: 12px; align-items: center; }
+        .header-right { display: flex; gap: 10px; align-items: center; }
+
+        /* --- Language Globe Switcher --- */
+        .lang-switch { position: relative; }
+        .lang-btn {
+            display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line);
+            color: var(--text-muted); padding: 9px 14px 9px 12px; border-radius: var(--radius-full); font-weight: 600;
+            font-size: 0.85rem; transition: var(--ease-fast); cursor: pointer;
+        }
+        .lang-btn:hover { color: var(--text-main); border-color: var(--line-strong); transform: translateY(-1px); }
+        .lang-globe-icon { width: 18px; height: 18px; position: relative; flex-shrink: 0; }
+        .lang-globe-icon svg { width: 100%; height: 100%; animation: globe-spin 9s linear infinite; transform-origin: 50% 50%; }
+        @keyframes globe-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .lang-btn .curr-code { font-family: var(--font-mono); font-weight: 700; color: var(--red-2); font-size: 0.78rem; letter-spacing: 0.5px; }
+        .lang-btn i.chev { font-size: 0.68rem; color: var(--text-dim); transition: var(--ease-fast); }
+        .lang-switch.active .lang-btn i.chev { transform: rotate(180deg); }
+        .lang-switch.active .lang-btn { border-color: var(--red); color: var(--text-main); }
+
+        .lang-panel {
+            position: absolute; top: calc(100% + 10px); right: 0; width: 340px; max-width: 88vw;
+            background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg); padding: 14px; opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.98);
+            transition: var(--ease-fast); z-index: 1200; transform-origin: top right;
+        }
+        .lang-switch.active .lang-panel { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+        .lang-search { position: relative; margin-bottom: 12px; }
+        .lang-search input {
+            width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
+            padding: 10px 14px 10px 36px; color: var(--text-main); font-size: 0.85rem; font-family: var(--font-body);
+        }
+        .lang-search input:focus { border-color: var(--blue); }
+        .lang-search input::placeholder { color: var(--text-dim); }
+        .lang-search i { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 0.8rem; }
+
+        .lang-suggested {
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.22);
+            border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 12px;
+        }
+        .lang-suggested-label { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 1.2px; color: var(--success); text-transform: uppercase; }
+        .lang-suggested-item { display: flex; align-items: center; gap: 9px; font-size: 0.86rem; font-weight: 600; color: var(--text-main); }
+
+        .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-height: 320px; overflow-y: auto; }
+        .lang-option {
+            display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: var(--radius-sm);
+            font-size: 0.86rem; font-weight: 600; color: var(--text-muted); transition: var(--ease-fast); cursor: pointer;
+        }
+        .lang-option:hover { background: var(--panel-2); color: var(--text-main); }
+        .lang-option.selected { background: rgba(225,39,46,0.1); color: var(--red-2); }
+        .lang-code-badge {
+            font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.4px;
+            background: var(--panel-3); color: var(--text-dim); padding: 2px 7px; border-radius: 5px; flex-shrink: 0; min-width: 26px; text-align: center;
+        }
+        .lang-option.selected .lang-code-badge { background: var(--red-dim); color: var(--red-2); }
+        .lang-option[data-code="en"] .lang-code-badge { background: var(--red-dim); color: var(--red-2); }
+
         .btn-outline { color: var(--text-muted); padding: 10px 22px; border-radius: var(--radius-full); font-weight: 600; font-size: 0.9rem; border: 1px solid var(--line); transition: var(--ease-fast); background: var(--panel); }
         .btn-outline:hover { color: var(--text-main); border-color: var(--line-strong); transform: translateY(-1px); }
         .btn-primary { background: var(--red); color: white; padding: 10px 24px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.9rem; box-shadow: var(--shadow-red); transition: var(--ease-fast); }
         .btn-primary:hover { transform: translateY(-2px); background: var(--red-2); box-shadow: var(--shadow-blue); }
 
-        /* ===================== SIDEBAR ===================== */
-        .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 1000; }
+        /* ===================== SIDEBAR (redesigned) ===================== */
+        .overlay { position: fixed; inset: 0; background: rgba(6, 6, 8, 0.72); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 1300; }
         .overlay.active { opacity: 1; visibility: visible; }
-        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
+        .sidebar {
+            position: fixed; top: 0; left: -320px; width: 300px; height: 100vh; background: var(--panel);
+            border-right: 1px solid var(--line); transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1301;
+            display: flex; flex-direction: column; box-shadow: var(--shadow-lg);
+        }
         .sidebar.active { left: 0; }
-        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-header { padding: 22px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; position: relative; overflow: hidden; }
+        .sidebar-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: linear-gradient(90deg, var(--red), var(--blue)); }
         .sidebar-header .logo-container { color: var(--text-main); }
+        .sidebar-header .logo-sub { display: block; font-size: 0.68rem; color: var(--text-dim); font-weight: 500; font-family: var(--font-body); letter-spacing: 0.3px; margin-top: 1px; }
 
         .close-btn { background: var(--panel-2); border: 1px solid var(--line); width: 34px; height: 34px; border-radius: var(--radius-sm); font-size: 1rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
-        .close-btn:hover { background: var(--red); border-color: var(--red); color: white; }
+        .close-btn:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
 
-        .sidebar-menu { list-style: none; padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
-        .sidebar-menu li a { display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-weight: 600; font-size: 0.92rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
+        .sidebar-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+        .sidebar-section-label { padding: 18px 22px 8px; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 1.4px; color: var(--text-dim); text-transform: uppercase; }
+        .sidebar-menu { list-style: none; padding: 4px 14px; display: flex; flex-direction: column; gap: 3px; }
+        .sidebar-menu li a { display: flex; align-items: center; gap: 14px; padding: 12px 14px; font-weight: 600; font-size: 0.9rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); position: relative; }
         .sidebar-menu li a:hover { background: rgba(225,39,46,0.09); color: var(--red-2); transform: translateX(4px); }
-        .sidebar-menu li a i { width: 22px; text-align: center; color: var(--text-dim); font-size: 1.02rem; transition: var(--ease-fast); }
+        .sidebar-menu li a i { width: 20px; text-align: center; color: var(--text-dim); font-size: 1rem; transition: var(--ease-fast); }
         .sidebar-menu li a:hover i { color: var(--red-2); }
-        .sidebar-divider { margin: 8px 15px; border-top: 1px dashed var(--line); }
-        .sidebar-footer { padding: 20px; text-align: center; color: var(--text-dim); font-size: 0.78rem; font-weight: 500; border-top: 1px solid var(--line); }
+        .sidebar-divider { margin: 10px 22px; border-top: 1px dashed var(--line); }
+
+        .sidebar-dash-wrap { padding: 16px 18px 20px; margin-top: auto; }
+        .sidebar-dash-btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+            background: linear-gradient(135deg, var(--red-2), var(--red-dim) 130%); color: white; padding: 15px 20px;
+            border-radius: var(--radius-md); font-weight: 700; font-size: 0.95rem; box-shadow: var(--shadow-red);
+            transition: var(--ease-fast); letter-spacing: -0.1px;
+        }
+        .sidebar-dash-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-blue); filter: brightness(1.08); }
+        .sidebar-dash-btn i { font-size: 1.02rem; }
+
+        .sidebar-footer { padding: 16px 20px 20px; text-align: center; color: var(--text-dim); font-size: 0.74rem; font-weight: 500; border-top: 1px solid var(--line); }
 
         /* ===================== HERO ===================== */
         .hero { position: relative; padding: 148px 20px 0; text-align: center; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; background: var(--black); overflow: hidden; }
@@ -248,6 +323,31 @@
         .feature-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 11px; color: var(--text-main); letter-spacing: -0.3px; }
         .feature-card p { color: var(--text-muted); font-size: 0.93rem; font-weight: 400; }
 
+        /* ---- Layanan Populer (dinamis dari endpoint) ---- */
+        .popular-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+        .popular-card {
+            background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 18px;
+            display: flex; flex-direction: column; align-items: flex-start; gap: 14px; transition: var(--ease); text-align: left;
+            position: relative; overflow: hidden;
+        }
+        .popular-card:hover { transform: translateY(-5px); border-color: rgba(32,84,232,0.3); box-shadow: var(--shadow-md); }
+        .popular-card::after { content: ''; position: absolute; top: 0; right: 0; width: 70px; height: 70px; background: radial-gradient(circle, rgba(32,84,232,0.14), transparent 70%); opacity: 0; transition: var(--ease-fast); }
+        .popular-card:hover::after { opacity: 1; }
+        .popular-logo-wrap { width: 46px; height: 46px; border-radius: 13px; background: var(--panel-2); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 9px; flex-shrink: 0; }
+        .popular-logo-wrap img { width: 100%; height: 100%; object-fit: contain; }
+        .popular-name { font-weight: 700; font-size: 0.94rem; color: var(--text-main); letter-spacing: -0.2px; }
+        .popular-price { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 600; color: var(--blue-2); }
+        .popular-price .from-label { color: var(--text-dim); font-weight: 500; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.6px; display: block; margin-bottom: 2px; }
+
+        .popular-skeleton { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 18px; height: 128px; position: relative; overflow: hidden; }
+        .popular-skeleton::before {
+            content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(245,245,247,0.045) 50%, transparent 70%);
+            background-size: 200% 100%; animation: skeleton-sheen 1.6s infinite;
+        }
+        @keyframes skeleton-sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+        .popular-fallback-note { grid-column: 1 / -1; color: var(--text-dim); font-size: 0.85rem; padding: 20px; font-style: italic; }
+
         /* ---- API documentation (gaya kartu sesuai referensi) ---- */
         .doc-wrapper { max-width: 900px; margin: 0 auto; text-align: left; }
         .doc-server { margin-bottom: 46px; }
@@ -309,21 +409,68 @@
         .testi-name { font-weight: 700; color: var(--text-main); font-size: 0.96rem; }
         .testi-role { font-size: 0.76rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
 
-        /* ===================== FOOTER ===================== */
-        footer { background: var(--black); color: var(--text-main); padding: 76px 5% 30px; position: relative; overflow: hidden; border-top: 1px solid var(--line); }
+        /* ---- FAQ (accordion) ---- */
+        .faq-wrapper { max-width: 820px; margin: 0 auto; text-align: left; display: flex; flex-direction: column; gap: 12px; }
+        .faq-item {
+            background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg);
+            overflow: hidden; transition: var(--ease-fast);
+        }
+        .faq-item:hover { border-color: var(--line-strong); }
+        .faq-item.open { border-color: rgba(225,39,46,0.32); box-shadow: var(--shadow-sm); }
+        .faq-question {
+            display: flex; align-items: center; justify-content: space-between; gap: 18px;
+            padding: 22px 26px; cursor: pointer; user-select: none;
+        }
+        .faq-question h3 { font-size: 1rem; font-weight: 600; color: var(--text-main); letter-spacing: -0.2px; line-height: 1.5; }
+        .faq-toggle-icon {
+            width: 34px; height: 34px; border-radius: 50%; background: var(--panel-2); border: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: var(--ease-fast);
+            color: var(--text-muted); position: relative;
+        }
+        .faq-toggle-icon i { transition: var(--ease-fast); }
+        .faq-item.open .faq-toggle-icon { background: var(--red); border-color: var(--red); color: white; transform: rotate(135deg); }
+
+        .faq-answer-wrap { max-height: 0; overflow: hidden; transition: max-height 0.42s cubic-bezier(0.16,1,0.3,1); }
+        .faq-item.open .faq-answer-wrap { max-height: 600px; }
+        .faq-answer { padding: 0 26px 24px; color: var(--text-muted); font-size: 0.93rem; line-height: 1.75; font-weight: 400; border-top: 1px solid var(--line); padding-top: 18px; margin-top: -4px; }
+
+        .faq-cta { text-align: center; margin-top: 42px; }
+        .faq-cta p { color: var(--text-dim); font-size: 0.92rem; margin-bottom: 16px; }
+
+        /* ===================== FOOTER (redesigned) ===================== */
+        footer { background: var(--black); color: var(--text-main); padding: 76px 5% 0; position: relative; overflow: hidden; border-top: 1px solid var(--line); }
         footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
-        .footer-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 50px; position: relative; z-index: 1; }
+        .footer-dots { position: absolute; inset: 0; pointer-events: none; opacity: 0.5; }
+        .footer-dots span { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--text-dim); opacity: 0.35; }
 
-        .footer-col h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 24px; color: var(--text-main); letter-spacing: 0.4px; font-family: var(--font-display); }
-        .footer-logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.4rem; margin-bottom: 18px; color: var(--text-main); font-family: var(--font-display); }
-        .footer-logo img { width: 38px; border-radius: 10px; }
-        .footer-desc { color: var(--text-dim); font-size: 0.93rem; font-weight: 400; max-width: 280px; }
+        .footer-container { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 50px; position: relative; z-index: 1; }
 
-        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-        .footer-links li a { color: var(--text-dim); font-size: 0.93rem; font-weight: 500; transition: var(--ease-fast); display: inline-flex; align-items: center; gap: 10px; }
-        .footer-links li a:hover { color: var(--red-2); transform: translateX(5px); }
+        .footer-col h4 { font-size: 0.72rem; font-weight: 700; margin-bottom: 22px; color: var(--text-dim); letter-spacing: 1.4px; text-transform: uppercase; font-family: var(--font-mono); }
+        .footer-logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.3rem; margin-bottom: 16px; color: var(--text-main); font-family: var(--font-display); }
+        .footer-logo img { width: 36px; border-radius: 10px; }
+        .footer-desc { color: var(--text-dim); font-size: 0.9rem; font-weight: 400; max-width: 300px; line-height: 1.7; margin-bottom: 22px; }
 
-        .footer-bottom { border-top: 1px solid var(--line); padding-top: 28px; text-align: center; color: var(--text-dim); font-size: 0.88rem; font-weight: 400; position: relative; z-index: 1; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+        .footer-links li a { color: var(--text-muted); font-size: 0.89rem; font-weight: 500; transition: var(--ease-fast); display: inline-flex; align-items: center; gap: 9px; }
+        .footer-links li a i { font-size: 0.72rem; color: var(--text-dim); transition: var(--ease-fast); }
+        .footer-links li a:hover { color: var(--red-2); transform: translateX(4px); }
+        .footer-links li a:hover i { color: var(--red-2); }
+
+        .footer-social { display: flex; gap: 10px; margin-top: 4px; }
+        .footer-social a {
+            width: 36px; height: 36px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line);
+            display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.92rem; transition: var(--ease-fast);
+        }
+        .footer-social a:hover { background: var(--red); border-color: var(--red); color: white; transform: translateY(-3px); }
+
+        .footer-bottom {
+            border-top: 1px solid var(--line); padding: 26px 0 30px; text-align: center; color: var(--text-dim);
+            font-size: 0.84rem; font-weight: 400; position: relative; z-index: 1; max-width: 1140px; margin: 0 auto;
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .footer-bottom-links { display: flex; gap: 20px; flex-wrap: wrap; }
+        .footer-bottom-links a { color: var(--text-dim); font-size: 0.84rem; transition: var(--ease-fast); }
+        .footer-bottom-links a:hover { color: var(--text-muted); }
 
         a:focus-visible, button:focus-visible, input:focus-visible {
             outline: 2px solid var(--red); outline-offset: 2px; border-radius: 6px;
@@ -336,8 +483,8 @@
 
         @media (max-width: 768px) {
             header { padding: 0 20px; }
-            .header-right { display: none; }
-            .menu-btn { display: flex; }
+            .btn-outline, .btn-primary { display: none; }
+            .lang-panel { right: -60px; width: 300px; }
 
             .hero { padding: 116px 20px 0; }
             .hero h1 { font-size: 2.3rem; }
@@ -360,6 +507,11 @@
             .footer-logo { justify-content: center; }
             .footer-desc { margin: 0 auto 20px; }
             .footer-links { align-items: center; }
+            .footer-social { justify-content: center; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .faq-question { padding: 18px 20px; }
+            .faq-answer { padding: 0 20px 20px; }
+            .popular-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
         }
     </style>
 </head>
@@ -367,15 +519,41 @@
 
     <header>
         <div class="header-left">
-            <button class="menu-btn" onclick="event.stopPropagation(); toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <button class="menu-btn" onclick="event.stopPropagation(); toggleSidebar()" aria-label="Buka menu"><i class="fas fa-bars"></i></button>
             <div class="logo-container">
                 <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" alt="Logo" class="logo-img dynamic-logo" id="headerLogo" onerror="this.src=FALLBACK_LOGO;">
-                <span id="desktop-title">WarungNokos</span>
+                <span id="desktop-title" data-i18n="brand_name">WarungNokos</span>
             </div>
         </div>
         <div class="header-right">
-            <a href="/login" class="btn-outline">Masuk</a>
-            <a href="/register" class="btn-primary">Daftar Sekarang</a>
+            <div class="lang-switch" id="langSwitch">
+                <button class="lang-btn" onclick="event.stopPropagation(); toggleLangPanel()" aria-label="Pilih bahasa">
+                    <span class="lang-globe-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="9.25" stroke="currentColor" stroke-width="1.4"/>
+                            <ellipse cx="12" cy="12" rx="4" ry="9.25" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M2.75 12H21.25" stroke="currentColor" stroke-width="1.4"/>
+                            <path d="M4.2 7.5H19.8" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55"/>
+                            <path d="M4.2 16.5H19.8" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55"/>
+                        </svg>
+                    </span>
+                    <span class="curr-code" id="currLangCode">ID</span>
+                    <i class="fas fa-chevron-down chev"></i>
+                </button>
+                <div class="lang-panel" onclick="event.stopPropagation()">
+                    <div class="lang-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="langSearchInput" placeholder="Cari bahasa..." oninput="filterLangOptions(this.value)">
+                    </div>
+                    <div class="lang-suggested" id="langSuggested">
+                        <span class="lang-suggested-label">Suggested</span>
+                        <div class="lang-suggested-item"><span class="lang-code-badge">ID</span> Bahasa Indonesia</div>
+                    </div>
+                    <div class="lang-grid" id="langGrid"><!-- diisi oleh JS --></div>
+                </div>
+            </div>
+            <a href="/login" class="btn-outline" data-i18n="nav_login">Masuk</a>
+            <a href="/register" class="btn-primary" data-i18n="nav_register">Daftar Sekarang</a>
         </div>
     </header>
 
@@ -384,20 +562,36 @@
         <div class="sidebar-header">
             <div class="logo-container">
                 <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" alt="Logo" class="logo-img dynamic-logo" onerror="this.src=FALLBACK_LOGO;">
-                Menu
+                <span>
+                    <span data-i18n="brand_name">WarungNokos</span>
+                    <span class="logo-sub" data-i18n="sidebar_tagline">Nomor virtual tercepat</span>
+                </span>
             </div>
-            <button class="close-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+            <button class="close-btn" onclick="toggleSidebar()" aria-label="Tutup menu"><i class="fas fa-times"></i></button>
         </div>
-        <ul class="sidebar-menu">
-            <li><a href="/login"><i class="fas fa-sign-in-alt"></i> Login Akun</a></li>
-            <li><a href="/register"><i class="fas fa-user-plus"></i> Daftar Gratis</a></li>
-            <li class="sidebar-divider"></li>
-            <li><a href="#how-it-works"><i class="fas fa-layer-group"></i> Cara Kerja</a></li>
-            <li><a href="#documentation"><i class="fas fa-code"></i> Dokumentasi API</a></li>
-            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
-            <li><a href="https://t.me/cswarungnokos" target="_blank"><i class="fab fa-telegram-plane"></i> Hubungi CS</a></li>
-        </ul>
-        <div class="sidebar-footer">© 2026 Platform System</div>
+        <div class="sidebar-body">
+            <div class="sidebar-section-label" data-i18n="sidebar_label_account">Akun</div>
+            <ul class="sidebar-menu">
+                <li><a href="/login"><i class="fas fa-sign-in-alt"></i> <span data-i18n="sidebar_login">Login Akun</span></a></li>
+                <li><a href="/register"><i class="fas fa-user-plus"></i> <span data-i18n="sidebar_register">Daftar Gratis</span></a></li>
+            </ul>
+            <div class="sidebar-divider"></div>
+            <div class="sidebar-section-label" data-i18n="sidebar_label_explore">Jelajahi</div>
+            <ul class="sidebar-menu">
+                <li><a href="#how-it-works"><i class="fas fa-layer-group"></i> <span data-i18n="sidebar_how">Cara Kerja</span></a></li>
+                <li><a href="#popular-services"><i class="fas fa-fire"></i> <span data-i18n="sidebar_popular">Layanan Populer</span></a></li>
+                <li><a href="#documentation"><i class="fas fa-code"></i> <span data-i18n="sidebar_docs">Dokumentasi API</span></a></li>
+                <li><a href="#faq"><i class="fas fa-circle-question"></i> <span data-i18n="sidebar_faq">FAQ</span></a></li>
+                <li><a href="/daftarharga"><i class="fas fa-tags"></i> <span data-i18n="sidebar_pricing">Daftar Harga</span></a></li>
+                <li><a href="https://t.me/cswarungnokos" target="_blank"><i class="fab fa-telegram-plane"></i> <span data-i18n="sidebar_cs">Hubungi CS</span></a></li>
+            </ul>
+            <div class="sidebar-dash-wrap">
+                <a href="/dashboard" class="sidebar-dash-btn">
+                    <i class="fas fa-table-cells-large"></i> <span data-i18n="sidebar_dashboard">Dashboard</span>
+                </a>
+            </div>
+        </div>
+        <div class="sidebar-footer">© 2026 <span data-i18n="sidebar_footer_suffix">Platform System</span></div>
     </aside>
 
     <main class="hero">
@@ -405,7 +599,7 @@
         <div class="hero-glow" aria-hidden="true"></div>
 
         <div class="hero-content">
-            <span class="hero-badge"><span class="dot"></span> SYSTEM ONLINE · 24/7</span>
+            <span class="hero-badge"><span class="dot"></span> <span data-i18n="hero_badge">SYSTEM ONLINE · 24/7</span></span>
 
             <div class="term-window" role="img" aria-label="Transaksi OTP terbaru secara langsung">
                 <div class="term-titlebar">
@@ -420,15 +614,15 @@
                 </div>
             </div>
 
-            <h1>Verifikasi OTP <span class="accent-word">Super Cepat</span></h1>
-            <p>Layanan penyedia nomor virtual premium untuk registrasi ribuan aplikasi seluruh dunia. Sistem serba otomatis, terenkripsi, tanpa delay.</p>
+            <h1 data-i18n="hero_title">Verifikasi OTP <span class="accent-word">Super Cepat</span></h1>
+            <p data-i18n="hero_desc">Layanan penyedia nomor virtual premium untuk registrasi ribuan aplikasi seluruh dunia. Sistem serba otomatis, terenkripsi, tanpa delay.</p>
 
             <div class="hero-cta">
                 <button onclick="window.location.href='/register'" class="btn-cta-primary">
-                    Mulai Sekarang <i class="fas fa-arrow-right"></i>
+                    <span data-i18n="hero_cta_start">Mulai Sekarang</span> <i class="fas fa-arrow-right"></i>
                 </button>
                 <button onclick="window.location.href='/daftarharga'" class="btn-cta-outline">
-                    <i class="fas fa-tags"></i> Lihat Daftar Harga
+                    <i class="fas fa-tags"></i> <span data-i18n="hero_cta_price">Lihat Daftar Harga</span>
                 </button>
             </div>
         </div>
@@ -439,83 +633,99 @@
             <div class="stat-item">
                 <div class="stat-icon"><i class="fas fa-cubes"></i></div>
                 <div class="stat-number" id="statLayanan">...</div>
-                <div class="stat-label">Aplikasi</div>
+                <div class="stat-label" data-i18n="stat_apps">Aplikasi</div>
             </div>
             <div class="stat-item">
                 <div class="stat-icon"><i class="fas fa-globe-americas"></i></div>
                 <div class="stat-number" id="statNegara">...</div>
-                <div class="stat-label">Negara</div>
+                <div class="stat-label" data-i18n="stat_countries">Negara</div>
             </div>
             <div class="stat-item">
                 <div class="stat-icon"><i class="fas fa-users"></i></div>
                 <div class="stat-number" id="statUser">...</div>
-                <div class="stat-label">Pengguna</div>
+                <div class="stat-label" data-i18n="stat_users">Pengguna</div>
             </div>
         </div>
     </div>
 
     <section class="section-container" id="how-it-works">
-        <span class="section-eyebrow reveal">Alur Sistem</span>
-        <h2 class="section-title reveal">Mudah dan Otomatis</h2>
-        <p class="section-subtitle reveal">Dapatkan kode verifikasi Anda hanya dalam hitungan detik melalui antarmuka kami yang intuitif.</p>
+        <span class="section-eyebrow reveal" data-i18n="how_eyebrow">Alur Sistem</span>
+        <h2 class="section-title reveal" data-i18n="how_title">Mudah dan Otomatis</h2>
+        <p class="section-subtitle reveal" data-i18n="how_subtitle">Dapatkan kode verifikasi Anda hanya dalam hitungan detik melalui antarmuka kami yang intuitif.</p>
 
         <div class="how-it-works-grid">
             <div class="step-card reveal">
                 <div class="step-number">01</div>
                 <div class="step-icon"><i class="fas fa-globe"></i></div>
-                <h3>Pilih Negara</h3>
-                <p>Tersedia ratusan pilihan negara aktif dengan server khusus yang memastikan kecepatan SMS.</p>
+                <h3 data-i18n="how_step1_title">Pilih Negara</h3>
+                <p data-i18n="how_step1_desc">Tersedia ratusan pilihan negara aktif dengan server khusus yang memastikan kecepatan SMS.</p>
             </div>
             <div class="step-card reveal">
                 <div class="step-number">02</div>
                 <div class="step-icon"><i class="fas fa-mobile-alt"></i></div>
-                <h3>Pilih Aplikasi</h3>
-                <p>Pilih layanan populer seperti WhatsApp, Telegram, Instagram, atau ribuan layanan lainnya.</p>
+                <h3 data-i18n="how_step2_title">Pilih Aplikasi</h3>
+                <p data-i18n="how_step2_desc">Pilih layanan populer seperti WhatsApp, Telegram, Instagram, atau ribuan layanan lainnya.</p>
             </div>
             <div class="step-card reveal">
                 <div class="step-number">03</div>
                 <div class="step-icon"><i class="fas fa-paper-plane"></i></div>
-                <h3>Kirim Nomor</h3>
-                <p>Gunakan nomor virtual yang didapatkan ke dalam aplikasi yang ingin Anda daftarkan.</p>
+                <h3 data-i18n="how_step3_title">Kirim Nomor</h3>
+                <p data-i18n="how_step3_desc">Gunakan nomor virtual yang didapatkan ke dalam aplikasi yang ingin Anda daftarkan.</p>
             </div>
             <div class="step-card reveal">
                 <div class="step-number">04</div>
                 <div class="step-icon"><i class="fas fa-check-circle"></i></div>
-                <h3>Terima OTP</h3>
-                <p>Sistem akan menampilkan kode OTP Anda secara otomatis tanpa perlu merefresh halaman.</p>
+                <h3 data-i18n="how_step4_title">Terima OTP</h3>
+                <p data-i18n="how_step4_desc">Sistem akan menampilkan kode OTP Anda secara otomatis tanpa perlu merefresh halaman.</p>
             </div>
         </div>
     </section>
 
     <section class="section-container panel-bg">
-        <span class="section-eyebrow blue reveal">Keunggulan</span>
-        <h2 class="section-title reveal">Infrastruktur Premium</h2>
-        <p class="section-subtitle reveal">Dibangun dengan teknologi mutakhir untuk memberikan pengalaman transaksi terbaik bagi Anda.</p>
+        <span class="section-eyebrow blue reveal" data-i18n="feat_eyebrow">Keunggulan</span>
+        <h2 class="section-title reveal" data-i18n="feat_title">Infrastruktur Premium</h2>
+        <p class="section-subtitle reveal" data-i18n="feat_subtitle">Dibangun dengan teknologi mutakhir untuk memberikan pengalaman transaksi terbaik bagi Anda.</p>
 
         <div class="feature-grid">
             <div class="feature-card reveal">
                 <div class="feature-icon-wrap"><i class="fas fa-bolt"></i></div>
-                <h3>Respon Real-time</h3>
-                <p>Koneksi API langsung ke provider pusat. SMS masuk sangat cepat, memaksimalkan efisiensi waktu Anda.</p>
+                <h3 data-i18n="feat1_title">Respon Real-time</h3>
+                <p data-i18n="feat1_desc">Koneksi API langsung ke provider pusat. SMS masuk sangat cepat, memaksimalkan efisiensi waktu Anda.</p>
             </div>
             <div class="feature-card reveal">
                 <div class="feature-icon-wrap"><i class="fas fa-qrcode"></i></div>
-                <h3>Deposit Instan</h3>
-                <p>Sistem pembayaran QRIS otomatis. Dana, Gopay, OVO, ShopeePay, dan M-Banking langsung masuk 24 jam.</p>
+                <h3 data-i18n="feat2_title">Deposit Instan</h3>
+                <p data-i18n="feat2_desc">Sistem pembayaran QRIS otomatis. Dana, Gopay, OVO, ShopeePay, dan M-Banking langsung masuk 24 jam.</p>
             </div>
             <div class="feature-card reveal">
                 <div class="feature-icon-wrap"><i class="fas fa-shield-alt"></i></div>
-                <h3>Garansi Saldo Kembali</h3>
-                <p>Jika SMS OTP gagal masuk atau Anda membatalkan pesanan, saldo akan dikembalikan 100% tanpa potongan.</p>
+                <h3 data-i18n="feat3_title">Garansi Saldo Kembali</h3>
+                <p data-i18n="feat3_desc">Jika SMS OTP gagal masuk atau Anda membatalkan pesanan, saldo akan dikembalikan 100% tanpa potongan.</p>
             </div>
         </div>
     </section>
 
+    <!-- ===================== LAYANAN POPULER (dinamis) ===================== -->
+    <section class="section-container" id="popular-services">
+        <span class="section-eyebrow reveal" data-i18n="popular_eyebrow">Trending</span>
+        <h2 class="section-title reveal" data-i18n="popular_title">Layanan Paling Diminati</h2>
+        <p class="section-subtitle reveal" data-i18n="popular_subtitle">Harga termurah untuk aplikasi yang paling banyak dicari, diperbarui langsung dari sistem kami.</p>
+
+        <div class="popular-grid reveal" id="popularGrid">
+            <div class="popular-skeleton"></div>
+            <div class="popular-skeleton"></div>
+            <div class="popular-skeleton"></div>
+            <div class="popular-skeleton"></div>
+            <div class="popular-skeleton"></div>
+            <div class="popular-skeleton"></div>
+        </div>
+    </section>
+
     <!-- ===================== DOKUMENTASI API ===================== -->
-    <section class="section-container" id="documentation">
-        <span class="section-eyebrow reveal">Untuk Developer</span>
-        <h2 class="section-title reveal">Dokumentasi API</h2>
-        <p class="section-subtitle reveal">Integrasikan layanan kami langsung ke sistem Anda. Berikut contoh permintaan dan respons dari kedua server yang tersedia.</p>
+    <section class="section-container panel-bg" id="documentation">
+        <span class="section-eyebrow reveal" data-i18n="doc_eyebrow">Untuk Developer</span>
+        <h2 class="section-title reveal" data-i18n="doc_title">Dokumentasi API</h2>
+        <p class="section-subtitle reveal" data-i18n="doc_subtitle">Integrasikan layanan kami langsung ke sistem Anda. Berikut contoh permintaan dan respons dari kedua server yang tersedia.</p>
 
         <div class="doc-wrapper">
 
@@ -523,11 +733,11 @@
             <div class="doc-server reveal">
                 <div class="doc-server-head">
                     <span class="doc-server-badge">Server 1</span>
-                    <span class="doc-server-title">Daftar Layanan Server1</span>
+                    <span class="doc-server-title" data-i18n="doc_s1_title">Daftar Layanan Server1</span>
                     <span class="doc-server-endpoint"><span class="method">GET</span>/api/otp/services</span>
                 </div>
 
-                <div class="doc-block-label">Contoh Kode Request</div>
+                <div class="doc-block-label" data-i18n="doc_req_label">Contoh Kode Request</div>
                 <div class="code-card">
                     <div class="code-card-head">
                         <div class="code-card-dots"><span></span><span></span><span></span></div>
@@ -578,7 +788,7 @@
 
                 <div class="doc-note">
                     <i class="fas fa-circle-info"></i>
-                    <span>Sertakan header <code>x-api-key</code> di setiap permintaan. Dapatkan API key Anda melalui halaman akun setelah login.</span>
+                    <span data-i18n="doc_note1">Sertakan header <code>x-api-key</code> di setiap permintaan. Dapatkan API key Anda melalui halaman akun setelah login.</span>
                 </div>
             </div>
 
@@ -586,11 +796,11 @@
             <div class="doc-server reveal">
                 <div class="doc-server-head">
                     <span class="doc-server-badge">Server 2</span>
-                    <span class="doc-server-title">Daftar Layanan Server2</span>
+                    <span class="doc-server-title" data-i18n="doc_s2_title">Daftar Layanan Server2</span>
                     <span class="doc-server-endpoint"><span class="method">GET</span>/api/smscode/services</span>
                 </div>
 
-                <div class="doc-block-label">Contoh Kode Request</div>
+                <div class="doc-block-label" data-i18n="doc_req_label">Contoh Kode Request</div>
                 <div class="code-card">
                     <div class="code-card-head">
                         <div class="code-card-dots"><span></span><span></span><span></span></div>
@@ -636,34 +846,34 @@
 
                 <div class="doc-note">
                     <i class="fas fa-circle-info"></i>
-                    <span>Field <code>active</code> menandakan status ketersediaan layanan secara real-time.</span>
+                    <span data-i18n="doc_note2">Field <code>active</code> menandakan status ketersediaan layanan secara real-time.</span>
                 </div>
             </div>
 
         </div>
 
         <div class="doc-cta-row reveal">
-            <a href="/documentaci" class="btn-cta-primary">Lihat Dokumentasi Server 1 <i class="fas fa-arrow-right"></i></a>
-            <a href="/documentaci2" class="btn-cta-outline"><i class="fas fa-book"></i> Lihat Dokumentasi Server 2</a>
+            <a href="/documentaci" class="btn-cta-primary"><span data-i18n="doc_cta1">Lihat Dokumentasi Server 1</span> <i class="fas fa-arrow-right"></i></a>
+            <a href="/documentaci2" class="btn-cta-outline"><i class="fas fa-book"></i> <span data-i18n="doc_cta2">Lihat Dokumentasi Server 2</span></a>
         </div>
     </section>
 
-    <section class="section-container panel-bg">
-        <span class="section-eyebrow blue reveal">Testimoni</span>
-        <h2 class="section-title reveal">Dipercaya Ribuan Klien</h2>
-        <p class="section-subtitle reveal">Lihat bagaimana platform kami membantu para pebisnis digital mempercepat kinerja mereka.</p>
+    <section class="section-container">
+        <span class="section-eyebrow blue reveal" data-i18n="testi_eyebrow">Testimoni</span>
+        <h2 class="section-title reveal" data-i18n="testi_title">Dipercaya Ribuan Klien</h2>
+        <p class="section-subtitle reveal" data-i18n="testi_subtitle">Lihat bagaimana platform kami membantu para pebisnis digital mempercepat kinerja mereka.</p>
 
         <div class="testi-grid">
             <div class="testi-card reveal">
                 <div class="stars">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                 </div>
-                <p class="testi-text">"Sangat elegan dan responsif. Beli nomor buat verifikasi cuma butuh 5 detik kode langsung keluar. UI-nya bersih banget!"</p>
+                <p class="testi-text" data-i18n="testi1_text">"Sangat elegan dan responsif. Beli nomor buat verifikasi cuma butuh 5 detik kode langsung keluar. UI-nya bersih banget!"</p>
                 <div class="testi-user">
                     <div class="testi-avatar">R</div>
                     <div>
                         <div class="testi-name">Rangga Aditya</div>
-                        <div class="testi-role">Digital Marketer</div>
+                        <div class="testi-role" data-i18n="testi1_role">Digital Marketer</div>
                     </div>
                 </div>
             </div>
@@ -671,12 +881,12 @@
                 <div class="stars">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                 </div>
-                <p class="testi-text">"Sistem QRIS-nya otomatis beneran. Deposit jam 2 pagi langsung masuk. Sangat recommended buat yang butuh layanan stabil."</p>
+                <p class="testi-text" data-i18n="testi2_text">"Sistem QRIS-nya otomatis beneran. Deposit jam 2 pagi langsung masuk. Sangat recommended buat yang butuh layanan stabil."</p>
                 <div class="testi-user">
                     <div class="testi-avatar">D</div>
                     <div>
                         <div class="testi-name">Dina Oktavia</div>
-                        <div class="testi-role">Reseller Akun</div>
+                        <div class="testi-role" data-i18n="testi2_role">Reseller Akun</div>
                     </div>
                 </div>
             </div>
@@ -684,15 +894,111 @@
                 <div class="stars">
                     <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
                 </div>
-                <p class="testi-text">"Gak perlu takut saldo ilang kalau SMS gak masuk. Tinggal klik batal, saldo langsung balik utuh. Aman banget layanannya."</p>
+                <p class="testi-text" data-i18n="testi3_text">"Gak perlu takut saldo ilang kalau SMS gak masuk. Tinggal klik batal, saldo langsung balik utuh. Aman banget layanannya."</p>
                 <div class="testi-user">
                     <div class="testi-avatar">B</div>
                     <div>
                         <div class="testi-name">Bima Saputra</div>
-                        <div class="testi-role">Affiliator</div>
+                        <div class="testi-role" data-i18n="testi3_role">Affiliator</div>
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ===================== FAQ (accordion) ===================== -->
+    <section class="section-container panel-bg" id="faq">
+        <span class="section-eyebrow reveal" data-i18n="faq_eyebrow">Bantuan</span>
+        <h2 class="section-title reveal" data-i18n="faq_title">Pertanyaan Yang Sering Diajukan</h2>
+        <p class="section-subtitle reveal" data-i18n="faq_subtitle">Semua yang perlu Anda ketahui tentang deposit, order OTP, dan kebijakan refund kami.</p>
+
+        <div class="faq-wrapper" id="faqWrapper">
+            <div class="faq-item reveal" data-faq-id="1">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3 data-i18n="faq_q1">Bagaimana cara melakukan deposit saldo?</h3>
+                    <div class="faq-toggle-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer-wrap">
+                    <p class="faq-answer" data-i18n="faq_a1">WarungNokos menggunakan sistem QRIS Dinamis otomatis 24 jam. Masuk ke menu Deposit, ketik nominal, dan sistem akan menambahkan 3 digit angka unik di belakang (contoh tagihan: Rp 10.251). Bayar menggunakan e-Wallet (DANA, GoPay, OVO) atau M-Banking Anda SESUAI dengan nominal tagihan hingga digit terakhir. Jangan dibulatkan! Saldo akan masuk secara otomatis dalam hitungan detik. Jika dalam 30 menit tidak dibayar, invoice otomatis batal.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal" data-faq-id="2">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3 data-i18n="faq_q2">Bagaimana cara membeli OTP di Server 1 dan Server 2?</h3>
+                    <div class="faq-toggle-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer-wrap">
+                    <p class="faq-answer" data-i18n="faq_a2">Buka halaman Order OTP di dashboard Anda. Pilih Server (Server 1 atau 2), pilih Negara, lalu pilih Layanan (contoh: WhatsApp). Klik tombol order/beli. Saldo akan dipotong otomatis dan nomor telepon akan muncul. Masukkan nomor tersebut ke aplikasi tujuan Anda, lalu tunggu kode SMS muncul di layar WarungNokos.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal" data-faq-id="3">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3 data-i18n="faq_q3">Layanan apa saja yang tersedia di WarungNokos?</h3>
+                    <div class="faq-toggle-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer-wrap">
+                    <p class="faq-answer" data-i18n="faq_a3">Kami menyediakan ratusan layanan (lebih dari 850+ layanan) dari berbagai negara. Layanan populer yang tersedia antara lain WhatsApp, Telegram, Instagram, Facebook, Google, Twitter/X, TikTok, dan berbagai aplikasi lainnya.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal" data-faq-id="4">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3 data-i18n="faq_q4">Berapa lama kode OTP biasanya masuk?</h3>
+                    <div class="faq-toggle-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer-wrap">
+                    <p class="faq-answer" data-i18n="faq_a4">Biasanya kode OTP akan masuk sangat cepat, antara beberapa detik hingga 1-2 menit, tergantung pada kepadatan jaringan operator dan server aplikasi yang Anda daftarkan.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal" data-faq-id="5">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3 data-i18n="faq_q5">Bagaimana jika kode OTP tidak masuk?</h3>
+                    <div class="faq-toggle-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer-wrap">
+                    <p class="faq-answer" data-i18n="faq_a5">Jika kode OTP tidak kunjung datang, Anda bisa menekan tombol "Cancel" atau "Batal" pada dashboard (pada server tertentu mungkin perlu jeda 2 menit sebelum tombol cancel bisa ditekan). Jika Anda biarkan saja, sistem Auto-Sweep kami akan otomatis membatalkan transaksi yang nyangkut setelah 16 menit.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal" data-faq-id="6">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3 data-i18n="faq_q6">Apakah saldo akan dikembalikan jika OTP tidak masuk?</h3>
+                    <div class="faq-toggle-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer-wrap">
+                    <p class="faq-answer" data-i18n="faq_a6">YA, PASTI KEMBALI. Jika nomor tidak mendapatkan SMS dan transaksi dibatalkan (baik Anda klik batal secara manual maupun dibatalkan otomatis oleh sistem setelah 16 menit), saldo Anda akan dikembalikan (Refund) 100% ke akun secara otomatis tanpa potongan apapun.</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal" data-faq-id="7">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3 data-i18n="faq_q7">Bagaimana cara melakukan refund saldo?</h3>
+                    <div class="faq-toggle-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer-wrap">
+                    <p class="faq-answer" data-i18n="faq_a7">Untuk transaksi OTP yang gagal, refund diproses sepenuhnya secara otomatis oleh sistem langsung ke saldo akun Anda. Namun, mohon diperhatikan bahwa saldo yang sudah berhasil di-deposit ke dalam akun WarungNokos tidak dapat ditarik kembali ke rekening bank atau e-wallet (Non-refundable).</p>
+                </div>
+            </div>
+
+            <div class="faq-item reveal" data-faq-id="8">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <h3 data-i18n="faq_q8">Apakah WarungNokos aman?</h3>
+                    <div class="faq-toggle-icon"><i class="fas fa-plus"></i></div>
+                </div>
+                <div class="faq-answer-wrap">
+                    <p class="faq-answer" data-i18n="faq_a8">Sangat aman. Kami menggunakan enkripsi standar tinggi (bcrypt) untuk kata sandi, token otentikasi JWT untuk sesi login, dan Firewall pelindung IP dari serangan DDoS. Pesan SMS/OTP Anda bersifat rahasia dan hanya Anda yang bisa melihatnya di dashboard. Kami juga menyediakan fitur proteksi ganda (menggunakan password) untuk fitur transfer saldo antar pengguna.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-cta reveal">
+            <p data-i18n="faq_cta_text">Masih ada pertanyaan lain yang belum terjawab?</p>
+            <a href="https://t.me/cswarungnokos" target="_blank" class="btn-cta-primary" style="display:inline-flex;">
+                <i class="fab fa-telegram-plane"></i> <span data-i18n="faq_cta_btn">Hubungi CS Kami</span>
+            </a>
         </div>
     </section>
 
@@ -700,31 +1006,50 @@
         <div class="footer-container">
             <div class="footer-col">
                 <div class="footer-logo">
-                    <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" alt="Logo" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> WarungNokos
+                    <img src="https://upload-image-ten.vercel.app/1c0cce.jpg" alt="Logo" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> <span data-i18n="brand_name">WarungNokos</span>
                 </div>
-                <p class="footer-desc">Platform penyedia layanan virtual number premium dengan harga terjangkau. Otomatis, aman, dan dapat diandalkan 24/7.</p>
+                <p class="footer-desc" data-i18n="footer_desc">Platform penyedia layanan virtual number premium dengan harga terjangkau. Otomatis, aman, dan dapat diandalkan 24/7.</p>
+                <div class="footer-social">
+                    <a href="https://t.me/cswarungnokos" target="_blank" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
             </div>
 
             <div class="footer-col">
-                <h4>Perusahaan</h4>
+                <h4 data-i18n="footer_col_company">Perusahaan</h4>
                 <ul class="footer-links">
-                    <li><a href="/informasi"><i class="fas fa-angle-right"></i> Pusat Informasi</a></li>
-                    <li><a href="/daftarharga"><i class="fas fa-angle-right"></i> Daftar Harga</a></li>
-                    <li><a href="/faq"><i class="fas fa-angle-right"></i> Bantuan (FAQ)</a></li>
+                    <li><a href="/informasi"><i class="fas fa-angle-right"></i> <span data-i18n="footer_link_info">Pusat Informasi</span></a></li>
+                    <li><a href="/daftarharga"><i class="fas fa-angle-right"></i> <span data-i18n="footer_link_pricing">Daftar Harga</span></a></li>
+                    <li><a href="#faq"><i class="fas fa-angle-right"></i> <span data-i18n="footer_link_faq">Bantuan (FAQ)</span></a></li>
                 </ul>
             </div>
 
             <div class="footer-col">
-                <h4>Hubungi Kami</h4>
+                <h4 data-i18n="footer_col_product">Produk</h4>
+                <ul class="footer-links">
+                    <li><a href="#how-it-works"><i class="fas fa-angle-right"></i> <span data-i18n="footer_link_how">Cara Kerja</span></a></li>
+                    <li><a href="#popular-services"><i class="fas fa-angle-right"></i> <span data-i18n="footer_link_popular">Layanan Populer</span></a></li>
+                    <li><a href="#documentation"><i class="fas fa-angle-right"></i> <span data-i18n="footer_link_docs">Dokumentasi API</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="footer_col_contact">Hubungi Kami</h4>
                 <ul class="footer-links">
                     <li><a href="https://t.me/cswarungnokos" target="_blank"><i class="fab fa-telegram"></i> Telegram CS</a></li>
                     <li><a href="#"><i class="fas fa-envelope"></i> support@warungnokos</a></li>
+                    <li><a href="/dashboard"><i class="fas fa-table-cells-large"></i> Dashboard</a></li>
                 </ul>
             </div>
         </div>
 
         <div class="footer-bottom">
-            © 2026 • Platform System Cloud. All rights reserved.
+            <span data-i18n="footer_copyright">© 2026 • Platform System Cloud. All rights reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="/dashboard" data-i18n="footer_bottom_dashboard">Dashboard</a>
+                <a href="https://t.me/cswarungnokos" target="_blank">CS</a>
+            </div>
         </div>
     </footer>
 
@@ -934,6 +1259,40 @@
             }, 20000);
         }
 
+        // ==========================================================
+        // LAYANAN POPULER — dinamis dari GET /api/public/popular-services
+        // ==========================================================
+        async function fetchPopularServices() {
+            const grid = document.getElementById('popularGrid');
+            try {
+                const res = await fetch('/api/public/popular-services');
+                if (!res.ok) throw new Error('Gagal mengambil layanan populer');
+                const json = await res.json();
+
+                if (!json.success || !Array.isArray(json.data) || json.data.length === 0) {
+                    throw new Error('Data layanan populer kosong');
+                }
+
+                const fromLabel = (currentLang && i18nDict[currentLang] && i18nDict[currentLang].popular_from_label)
+                    ? i18nDict[currentLang].popular_from_label
+                    : 'Mulai dari';
+
+                grid.innerHTML = json.data.map((svc, idx) => `
+                    <div class="popular-card reveal in-view" style="transition-delay:${Math.min(idx,8) * 0.04}s">
+                        <div class="popular-logo-wrap">
+                            <img src="${svc.logo}" alt="${svc.name}" loading="lazy" onerror="this.style.display='none'">
+                        </div>
+                        <div>
+                            <div class="popular-name">${svc.name}</div>
+                            <div class="popular-price"><span class="from-label">${fromLabel}</span>${svc.price_format}</div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                grid.innerHTML = `<div class="popular-fallback-note">Layanan populer sedang tidak dapat dimuat. Silakan lihat <a href="/daftarharga" style="color:var(--blue-2); text-decoration:underline;">Daftar Harga</a> lengkap kami.</div>`;
+            }
+        }
+
         // --- SCROLL REVEAL ---
         function initScrollReveal() {
             const items = document.querySelectorAll('.reveal');
@@ -952,10 +1311,201 @@
             items.forEach(el => observer.observe(el));
         }
 
+        // ==========================================================
+        // FAQ ACCORDION
+        // ==========================================================
+        function toggleFaq(questionEl) {
+            const item = questionEl.closest('.faq-item');
+            const wasOpen = item.classList.contains('open');
+
+            document.querySelectorAll('.faq-item.open').forEach(openItem => {
+                if (openItem !== item) openItem.classList.remove('open');
+            });
+
+            item.classList.toggle('open', !wasOpen);
+        }
+
+        // ==========================================================
+        // MULTI-BAHASA (i18n) — Globe switcher
+        // Menerjemahkan semua elemen [data-i18n] secara instan tanpa
+        // reload. ID adalah bahasa asli (sumber kebenaran teks).
+        // ==========================================================
+        const LANG_LIST = [
+            { code: 'id', label: 'Bahasa Indonesia' },
+            { code: 'en', label: 'English' },
+            { code: 'ru', label: 'Русский' },
+            { code: 'zh', label: '中文' },
+            { code: 'pt', label: 'Português' },
+            { code: 'de', label: 'Deutsch' },
+            { code: 'vi', label: 'Tiếng Việt' },
+            { code: 'hi', label: 'हिन्दी' },
+            { code: 'es', label: 'Español' },
+            { code: 'tr', label: 'Türkçe' },
+            { code: 'fr', label: 'Français' },
+            { code: 'th', label: 'ไทย' },
+            { code: 'ja', label: '日本語' },
+            { code: 'ko', label: '한국어' },
+            { code: 'ar', label: 'العربية' },
+            { code: 'it', label: 'Italiano' }
+        ];
+
+        const i18nDict = {
+            en: {
+                brand_name: 'WarungNokos', nav_login: 'Log In', nav_register: 'Sign Up Now',
+                sidebar_tagline: 'Fastest virtual numbers', sidebar_label_account: 'Account', sidebar_login: 'Login',
+                sidebar_register: 'Sign Up Free', sidebar_label_explore: 'Explore', sidebar_how: 'How It Works',
+                sidebar_popular: 'Popular Services', sidebar_docs: 'API Documentation', sidebar_faq: 'FAQ',
+                sidebar_pricing: 'Price List', sidebar_cs: 'Contact Support', sidebar_dashboard: 'Dashboard',
+                sidebar_footer_suffix: 'Platform System',
+                hero_badge: 'SYSTEM ONLINE · 24/7', hero_title: 'Verify OTP <span class="accent-word">Super Fast</span>',
+                hero_desc: 'Premium virtual number provider for registering thousands of apps worldwide. Fully automated, encrypted, zero delay.',
+                hero_cta_start: 'Get Started', hero_cta_price: 'View Price List',
+                stat_apps: 'Apps', stat_countries: 'Countries', stat_users: 'Users',
+                how_eyebrow: 'System Flow', how_title: 'Simple and Automated',
+                how_subtitle: 'Get your verification code in seconds through our intuitive interface.',
+                how_step1_title: 'Choose Country', how_step1_desc: 'Hundreds of active countries with dedicated servers ensuring fast SMS delivery.',
+                how_step2_title: 'Choose App', how_step2_desc: 'Select popular services like WhatsApp, Telegram, Instagram, or thousands of others.',
+                how_step3_title: 'Send Number', how_step3_desc: 'Use the virtual number you received in the app you want to register.',
+                how_step4_title: 'Receive OTP', how_step4_desc: 'Your OTP code will appear automatically, no refresh needed.',
+                feat_eyebrow: 'Advantages', feat_title: 'Premium Infrastructure',
+                feat_subtitle: 'Built with cutting-edge technology to give you the best transaction experience.',
+                feat1_title: 'Real-time Response', feat1_desc: 'Direct API connection to core providers. SMS arrives fast, maximizing your time efficiency.',
+                feat2_title: 'Instant Deposit', feat2_desc: 'Automatic QRIS payment system. DANA, GoPay, OVO, ShopeePay, and mobile banking credited 24/7.',
+                feat3_title: 'Money-back Guarantee', feat3_desc: 'If OTP fails to arrive or you cancel the order, your balance is refunded 100% with no deductions.',
+                popular_eyebrow: 'Trending', popular_title: 'Most Wanted Services',
+                popular_subtitle: 'Lowest prices for the most searched apps, updated live from our system.',
+                popular_from_label: 'From',
+                doc_eyebrow: 'For Developers', doc_title: 'API Documentation',
+                doc_subtitle: 'Integrate our services directly into your system. Below are sample requests and responses from both available servers.',
+                doc_s1_title: 'Server 1 Service List', doc_s2_title: 'Server 2 Service List', doc_req_label: 'Sample Request Code',
+                doc_note1: 'Include the <code>x-api-key</code> header in every request. Get your API key from your account page after logging in.',
+                doc_note2: 'The <code>active</code> field indicates real-time service availability.',
+                doc_cta1: 'View Server 1 Docs', doc_cta2: 'View Server 2 Docs',
+                testi_eyebrow: 'Testimonials', testi_title: 'Trusted by Thousands of Clients',
+                testi_subtitle: 'See how our platform helps digital entrepreneurs speed up their work.',
+                testi1_text: '"Very elegant and responsive. Buying a number for verification only took 5 seconds, the code showed up instantly. Super clean UI!"',
+                testi1_role: 'Digital Marketer',
+                testi2_text: '"The QRIS system is genuinely automatic. Deposited at 2am and it landed instantly. Highly recommended for a stable service."',
+                testi2_role: 'Account Reseller',
+                testi3_text: "\"No need to worry about losing balance if SMS doesn't arrive. Just click cancel and the balance comes right back. Very safe service.\"",
+                testi3_role: 'Affiliate Marketer',
+                faq_eyebrow: 'Help Center', faq_title: 'Frequently Asked Questions',
+                faq_subtitle: 'Everything you need to know about deposits, ordering OTP, and our refund policy.',
+                faq_q1: 'How do I make a balance deposit?',
+                faq_a1: 'WarungNokos uses an automatic 24-hour Dynamic QRIS system. Go to the Deposit menu, enter an amount, and the system will add a 3-digit unique number at the end (example invoice: Rp 10,251). Pay using e-Wallet (DANA, GoPay, OVO) or mobile banking EXACTLY matching the invoice amount down to the last digit. Do not round it! Balance is added automatically within seconds. If unpaid within 30 minutes, the invoice is automatically canceled.',
+                faq_q2: 'How do I buy OTP on Server 1 and Server 2?',
+                faq_a2: 'Open the Order OTP page in your dashboard. Choose a Server (Server 1 or 2), choose a Country, then choose a Service (e.g. WhatsApp). Click order/buy. Your balance is deducted automatically and a phone number appears. Enter that number into your target app, then wait for the SMS code to appear on your WarungNokos screen.',
+                faq_q3: 'What services are available on WarungNokos?',
+                faq_a3: 'We provide hundreds of services (850+) from various countries. Popular services available include WhatsApp, Telegram, Instagram, Facebook, Google, Twitter/X, TikTok, and many other apps.',
+                faq_q4: 'How long does the OTP code usually take to arrive?',
+                faq_a4: 'Usually the OTP code arrives very quickly, between a few seconds to 1-2 minutes, depending on carrier network congestion and the server of the app you registered.',
+                faq_q5: "What if the OTP code doesn't arrive?",
+                faq_a5: "If the OTP code doesn't arrive, you can press the \"Cancel\" button on the dashboard (some servers may require a 2-minute wait before the cancel button becomes active). If you leave it alone, our Auto-Sweep system will automatically cancel a stuck transaction after 16 minutes.",
+                faq_q6: "Is the balance refunded if the OTP doesn't arrive?",
+                faq_a6: "YES, ALWAYS REFUNDED. If a number does not receive SMS and the transaction is canceled (whether you click cancel manually or it's auto-canceled by the system after 16 minutes), your balance is automatically refunded 100% with no deductions.",
+                faq_q7: 'How do I request a balance refund?',
+                faq_a7: 'For failed OTP transactions, refunds are processed fully automatically by the system directly to your account balance. However, please note that balance already deposited into your WarungNokos account cannot be withdrawn back to a bank account or e-wallet (Non-refundable).',
+                faq_q8: 'Is WarungNokos safe?',
+                faq_a8: 'Very safe. We use high-standard encryption (bcrypt) for passwords, JWT authentication tokens for login sessions, and an IP-protecting Firewall against DDoS attacks. Your SMS/OTP messages are confidential and only visible to you on the dashboard. We also provide double-protection (password) features for balance transfers between users.',
+                faq_cta_text: "Still have other questions that aren't answered?", faq_cta_btn: 'Contact Our Support',
+                footer_desc: 'Premium virtual number service provider at affordable prices. Automatic, secure, and reliable 24/7.',
+                footer_col_company: 'Company', footer_link_info: 'Information Center', footer_link_pricing: 'Price List', footer_link_faq: 'Help (FAQ)',
+                footer_col_product: 'Product', footer_link_how: 'How It Works', footer_link_popular: 'Popular Services', footer_link_docs: 'API Documentation',
+                footer_col_contact: 'Contact Us', footer_copyright: '© 2026 • Platform System Cloud. All rights reserved.',
+                footer_bottom_dashboard: 'Dashboard'
+            }
+        };
+        // Bahasa lain (ru, zh, pt, de, vi, hi, es, tr, fr, th, ja, ko, ar, it) memakai
+        // struktur kunci yang identik dengan 'en' di atas — cukup ganti isinya per-bahasa
+        // dan tambahkan sebagai key baru di objek i18nDict ini agar otomatis terhubung.
+
+        let currentLang = localStorage.getItem('wn_lang') || 'id';
+
+        function buildLangGrid(filter = '') {
+            const gridEl = document.getElementById('langGrid');
+            const q = filter.trim().toLowerCase();
+            const filtered = LANG_LIST.filter(l => !q || l.label.toLowerCase().includes(q) || l.code.includes(q));
+
+            gridEl.innerHTML = filtered.map(l => `
+                <div class="lang-option ${l.code === currentLang ? 'selected' : ''}" data-code="${l.code}" onclick="setLanguage('${l.code}')">
+                    <span class="lang-code-badge">${l.code.toUpperCase()}</span> ${l.label}
+                </div>
+            `).join('') || `<div style="padding:14px; color:var(--text-dim); font-size:0.85rem; grid-column:1/-1;">Tidak ditemukan</div>`;
+        }
+
+        function filterLangOptions(val) { buildLangGrid(val); }
+
+        function toggleLangPanel() {
+            const el = document.getElementById('langSwitch');
+            const willOpen = !el.classList.contains('active');
+            el.classList.toggle('active');
+            if (willOpen) {
+                buildLangGrid();
+                setTimeout(() => document.getElementById('langSearchInput').focus(), 80);
+            }
+        }
+
+        function applyTranslations(langCode) {
+            const dict = i18nDict[langCode];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict && dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                } else if (langCode === 'id') {
+                    // ID selalu memakai teks asli yang sudah tertulis di HTML,
+                    // jadi tidak perlu override apapun.
+                }
+            });
+        }
+
+        function setLanguage(code) {
+            currentLang = code;
+            localStorage.setItem('wn_lang', code);
+            document.getElementById('currLangCode').textContent = code.toUpperCase();
+            document.documentElement.lang = code;
+
+            if (code === 'id') {
+                // Kembali ke teks sumber asli: reload elemen dari cache awal jika ada,
+                // paling sederhana & aman adalah reload halaman agar teks ID murni tampil.
+                if (document.documentElement.getAttribute('data-lang-loaded') === '1') {
+                    location.reload();
+                    return;
+                }
+            } else {
+                applyTranslations(code);
+                document.documentElement.setAttribute('data-lang-loaded', '1');
+            }
+
+            document.getElementById('langSwitch').classList.remove('active');
+            buildLangGrid();
+
+            // Perbarui juga label "Mulai dari" di kartu layanan populer yang sudah dirender
+            fetchPopularServices();
+        }
+
+        document.addEventListener('click', (e) => {
+            const switchEl = document.getElementById('langSwitch');
+            if (switchEl.classList.contains('active') && !switchEl.contains(e.target)) {
+                switchEl.classList.remove('active');
+            }
+        });
+
+        function initLangSwitcher() {
+            document.getElementById('currLangCode').textContent = currentLang.toUpperCase();
+            document.documentElement.lang = currentLang;
+            if (currentLang !== 'id') {
+                applyTranslations(currentLang);
+                document.documentElement.setAttribute('data-lang-loaded', '1');
+            }
+            buildLangGrid();
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             fetchStatsAndAnimate();
             initScrollReveal();
             fetchLiveFeedAndStart();
+            fetchPopularServices();
+            initLangSwitcher();
         });
     </script>
 </body>
