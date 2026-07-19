@@ -3603,6 +3603,116 @@ app.get('/api/public/successful-otps', async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT PUBLIC: LAYANAN POPULER SERVER 2 (SMSCODE) UNTUK INDEX.HTML
+// ==========================================
+app.get('/api/public/popular-services', async (req, res) => {
+    try {
+        await connectDB();
+
+        // 1. Ambil Settingan Markup dari Database untuk Harga Final
+        const appSet = await getAppSettings();
+        const persen = appSet.otp_markup_percent || 0;
+
+        // 2. Daftar Layanan Populer yang diincar
+        const popularTargets = ['whatsapp', 'facebook', 'twitter', 'x', 'instagram', 'threads', 'dana', 'gopay', 'shopee', 'ovo', 'capcut', 'akulaku', 'telegram'];
+
+        // 3. Tarik data dari SMSCode (Gunakan Country ID 7 = Indonesia sebagai sampel harga dasar yang valid/termurah)
+        const response = await axios.get('https://api.smscode.gg/v1/catalog/products?country_id=7', {
+            headers: {
+                'Authorization': `Bearer ${process.env.SMSCODE_API_TOKEN}`,
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (!response.data.success || !response.data.data) {
+            return res.status(500).json({ success: false, message: 'Gagal mengambil data dari provider' });
+        }
+
+        const allProducts = response.data.data;
+        const groupedServices = {};
+
+        // 4. Filter & Cari Harga untuk setiap layanan populer
+        allProducts.forEach(product => {
+            const nameLower = product.name.toLowerCase();
+
+            // Cek apakah produk ini termasuk dalam daftar populer
+            const isPopular = popularTargets.some(target => nameLower.includes(target));
+
+            if (isPopular) {
+                // Bersihkan penamaan agar rapi di frontend
+                let cleanName = product.name.replace(/indonesia|vietnam|malaysia|usa/gi, '').trim();
+
+                // Pengelompokan & Penamaan Rapih
+                if (nameLower.includes('whatsapp')) cleanName = 'WhatsApp';
+                else if (nameLower.includes('telegram')) cleanName = 'Telegram';
+                else if (nameLower.includes('instagram') || nameLower.includes('threads')) cleanName = 'Instagram';
+                else if (nameLower.includes('facebook')) cleanName = 'Facebook';
+                else if (nameLower.includes('twitter') || nameLower.includes(' x ')) cleanName = 'X / Twitter';
+                else if (nameLower.includes('dana')) cleanName = 'DANA';
+                else if (nameLower.includes('gopay')) cleanName = 'GoPay';
+                else if (nameLower.includes('shopee')) cleanName = 'Shopee';
+                else if (nameLower.includes('ovo')) cleanName = 'OVO';
+                else if (nameLower.includes('capcut')) cleanName = 'CapCut';
+                else if (nameLower.includes('akulaku')) cleanName = 'Akulaku';
+
+                // Hitung Harga Final (Modal + Persentase Markup)
+                const modal = parseFloat(product.price);
+                const finalPrice = Math.ceil(modal + (modal * (persen / 100)));
+
+                // Simpan yang harganya paling murah sebagai sampel ke Publik
+                if (!groupedServices[cleanName] || finalPrice < groupedServices[cleanName].price) {
+                    groupedServices[cleanName] = {
+                        name: cleanName,
+                        price: finalPrice,
+                        price_format: `Rp ${finalPrice.toLocaleString('id-ID')}`
+                    };
+                }
+            }
+        });
+
+        // 5. Format hasil akhir beserta pembuatan Logo Dinamis
+        const finalData = Object.values(groupedServices).map(service => {
+            let logoUrl = '';
+            const n = service.name.toLowerCase();
+            
+            // Hardcode logo untuk aplikasi super populer agar lebih elegan
+            if (n.includes('whatsapp')) logoUrl = 'https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png';
+            else if (n.includes('telegram')) logoUrl = 'https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg';
+            else if (n.includes('instagram')) logoUrl = 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg';
+            else if (n.includes('facebook')) logoUrl = 'https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png';
+            else if (n.includes('x / twitter')) logoUrl = 'https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg';
+            else if (n.includes('shopee')) logoUrl = 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg';
+            else if (n.includes('dana')) logoUrl = 'https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg';
+            else if (n.includes('gopay')) logoUrl = 'https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg';
+            else if (n.includes('ovo')) logoUrl = 'https://upload.wikimedia.org/wikipedia/commons/e/e1/OVO_logo.svg';
+            else {
+                // 🔥 LOGIKA LOGO INISIAL 2 HURUF (Misal: Akulaku -> AK)
+                // Menggunakan API UI-Avatars, dengan warna background gelap (12161f) dan teks biru (3b82f6)
+                const letters = service.name.replace(/[^a-zA-Z]/g, '').substring(0, 2).toUpperCase();
+                logoUrl = `https://ui-avatars.com/api/?name=${letters}&background=12161f&color=3b82f6&rounded=true&bold=true&font-size=0.4`;
+            }
+
+            return {
+                name: service.name,
+                price: service.price,
+                price_format: service.price_format,
+                logo: logoUrl
+            };
+        });
+
+        // Urutkan berdasarkan harga termurah
+        finalData.sort((a, b) => a.price - b.price);
+
+        res.json({ success: true, count: finalData.length, data: finalData });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem' });
+    }
+});
+
+
 
 
 
