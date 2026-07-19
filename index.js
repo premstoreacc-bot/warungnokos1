@@ -3564,6 +3564,44 @@ app.post('/api/user/sessions/revoke', protect, async (req, res) => {
     }
 });
 
+// ==========================================
+// ENDPOINT PUBLIC: RIWAYAT OTP SUKSES (LIVE DATA UNTUK INDEX.HTML)
+// ==========================================
+app.get('/api/public/successful-otps', async (req, res) => {
+    try {
+        // Hapus fungsi protect agar bisa diakses tanpa login
+        await connectDB();
+        
+        // Ambil data transaksi OTP yang sukses
+        const otps = await Transaction.find({
+            status: { $in: ['success', 'completed'] }, 
+            type: { $in: ['order_otp', 'order_otp_jasaotp'] } 
+        })
+        .select('phoneNumber otp_code serviceName createdAt -_id') 
+        .sort({ createdAt: -1 }) // 🔥 UBAH KE -1 (TERBARU) AGAR LIVE!
+        .limit(20); // Ambil 20 data terbaru saja agar web sangat ringan
+
+        // Sensor nomor HP demi privasi keamanan publik
+        const safeData = otps.map(trx => {
+            let maskedPhone = trx.phoneNumber || "-";
+            if (maskedPhone.length >= 10) {
+                const firstPart = maskedPhone.slice(0, 4); // Misal: 6285
+                const lastPart = maskedPhone.slice(-3);    // Misal: 123
+                maskedPhone = firstPart + "****" + lastPart; // Hasil: 6285****123
+            }
+
+            return {
+                phone: maskedPhone,
+                otp: trx.otp_code,
+                service: trx.serviceName || 'Layanan'
+            };
+        });
+
+        res.json({ success: true, count: safeData.length, data: safeData });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal mengambil data.' });
+    }
+});
 
 
 
