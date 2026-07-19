@@ -27,22 +27,19 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
+        /* ==========================================================
+           PALET IDENTIK MUTASI.HTML: hitam / merah / biru saja.
+        ========================================================== */
         :root {
-            /* --- Palet inti: hitam / merah / biru saja --- */
             --black: #0a0a0c;
-            --black-soft: #121216;
-            --panel: #17171c;
-            --panel-2: #1d1d23;
+            --bg: #121216;
+            --panel: #18181e;
+            --panel-2: #1e1e26;
+            --panel-3: #24242c;
 
-            --surface: #ffffff;
-            --surface-alt: #f4f4f6;
-            --text-main: #0a0a0c;
-            --text-muted: #5c5c66;
-            --text-dim: #8c8c96;
-
-            --white: #f5f5f7;
-            --off: #b8b8c2;
-            --off-dim: #6b6b76;
+            --text-main: #f5f5f7;
+            --text-muted: #a8a8b3;
+            --text-dim: #77777f;
 
             --red: #e1272e;
             --red-2: #ff4b52;
@@ -50,23 +47,25 @@
             --blue: #2054e8;
             --blue-2: #4d79ff;
             --blue-dim: #12308c;
+            --amber: #ffb020;
+            --success: #22c55e;
 
-            --line: rgba(10, 10, 12, 0.1);
-            --line-dark: rgba(245, 245, 247, 0.09);
+            --line: rgba(245, 245, 247, 0.08);
+            --line-strong: rgba(245, 245, 247, 0.14);
 
             --radius-sm: 8px;
             --radius-md: 14px;
             --radius-lg: 20px;
             --radius-full: 999px;
 
-            --shadow-sm: 0 2px 10px rgba(10, 10, 12, 0.05);
-            --shadow-md: 0 14px 34px rgba(10, 10, 12, 0.08);
-            --shadow-lg: 0 30px 60px rgba(10, 10, 12, 0.14);
-            --shadow-red: 0 16px 32px -12px rgba(225, 39, 46, 0.45);
-            --shadow-blue: 0 16px 32px -12px rgba(32, 84, 232, 0.4);
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
+            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
+            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
 
-            --ease: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-fast: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 
             --font-display: 'Space Grotesk', system-ui, sans-serif;
             --font-body: 'Inter', system-ui, sans-serif;
@@ -75,7 +74,7 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         html { scroll-behavior: smooth; }
-        body { font-family: var(--font-body); background-color: var(--surface-alt); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
+        body { font-family: var(--font-body); background-color: var(--bg); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
         a { text-decoration: none; color: inherit; transition: var(--ease-fast); }
         img { max-width: 100%; display: block; }
         button { font-family: inherit; outline: none; border: none; cursor: pointer; background: none; }
@@ -88,69 +87,69 @@
         ::selection { background: var(--red); color: white; }
 
         ::-webkit-scrollbar { width: 9px; }
-        ::-webkit-scrollbar-track { background: var(--surface-alt); }
-        ::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
         .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
         .reveal.in-view { opacity: 1; transform: translateY(0); }
 
-        /* --- Brand thread: garis tipis merah->biru dipakai konsisten sebagai signature --- */
         .thread { height: 2px; background: linear-gradient(90deg, var(--red), var(--blue)); }
 
-        /* ===================== HEADER ===================== */
+        /* ===================== HEADER (identik mutasi.html) ===================== */
         header {
-            position: fixed; top: 0; left: 0; width: 100%; height: 72px;
-            background: rgba(10, 10, 12, 0.78); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            position: fixed; top: 0; left: 0; width: 100%; height: 68px;
+            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
             display: flex; align-items: center; justify-content: space-between;
             padding: 0 5%; z-index: 1000;
-            border-bottom: 1px solid var(--line-dark);
+            border-bottom: 1px solid var(--line);
             transition: var(--ease-fast);
         }
 
         .header-left { display: flex; align-items: center; gap: 14px; }
 
         .menu-btn {
-            font-size: 1.25rem; color: var(--off); cursor: pointer;
-            transition: var(--ease-fast); display: none; justify-content: center; align-items: center;
+            background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md);
+            font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast);
+            display: none; justify-content: center; align-items: center; flex-shrink: 0;
         }
-        .menu-btn:hover { color: var(--red-2); }
+        .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
 
-        .logo-container { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--white); letter-spacing: -0.3px; font-family: var(--font-display); }
+        .logo-container { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--text-main); letter-spacing: -0.3px; font-family: var(--font-display); }
         .logo-img {
             width: 34px; height: 34px; object-fit: cover; border-radius: 9px;
-            box-shadow: var(--shadow-sm); border: 1px solid var(--line-dark);
+            box-shadow: var(--shadow-sm); border: 1px solid var(--line);
             background: var(--panel);
         }
 
         .header-right { display: flex; gap: 12px; align-items: center; }
-        .btn-outline { color: var(--off); padding: 10px 22px; border-radius: var(--radius-full); font-weight: 600; font-size: 0.9rem; border: 1px solid var(--line-dark); transition: var(--ease-fast); }
-        .btn-outline:hover { background: rgba(245,245,247,0.05); color: var(--white); border-color: rgba(245,245,247,0.25); }
+        .btn-outline { color: var(--text-muted); padding: 10px 22px; border-radius: var(--radius-full); font-weight: 600; font-size: 0.9rem; border: 1px solid var(--line); transition: var(--ease-fast); background: var(--panel); }
+        .btn-outline:hover { color: var(--text-main); border-color: var(--line-strong); transform: translateY(-1px); }
         .btn-primary { background: var(--red); color: white; padding: 10px 24px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.9rem; box-shadow: var(--shadow-red); transition: var(--ease-fast); }
         .btn-primary:hover { transform: translateY(-2px); background: var(--red-2); box-shadow: var(--shadow-blue); }
 
         /* ===================== SIDEBAR ===================== */
-        .overlay { position: fixed; inset: 0; background: rgba(10, 10, 12, 0.65); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 1000; }
+        .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 1000; }
         .overlay.active { opacity: 1; visibility: visible; }
-        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background: var(--black-soft); border-right: 1px solid var(--line-dark); transition: 0.45s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
+        .sidebar { position: fixed; top: 0; left: -300px; width: 280px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
         .sidebar.active { left: 0; }
-        .sidebar-header { padding: 24px 20px; border-bottom: 1px solid var(--line-dark); display: flex; justify-content: space-between; align-items: center; }
-        .sidebar-header .logo-container { color: var(--white); }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar-header .logo-container { color: var(--text-main); }
 
-        .close-btn { background: rgba(245,245,247,0.05); width: 34px; height: 34px; border-radius: var(--radius-sm); font-size: 1rem; cursor: pointer; color: var(--off); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
-        .close-btn:hover { background: var(--red); color: white; }
+        .close-btn { background: var(--panel-2); border: 1px solid var(--line); width: 34px; height: 34px; border-radius: var(--radius-sm); font-size: 1rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
+        .close-btn:hover { background: var(--red); border-color: var(--red); color: white; }
 
         .sidebar-menu { list-style: none; padding: 18px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
-        .sidebar-menu li a { display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-weight: 600; font-size: 0.92rem; color: var(--off); transition: var(--ease-fast); border-radius: var(--radius-md); }
+        .sidebar-menu li a { display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-weight: 600; font-size: 0.92rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
         .sidebar-menu li a:hover { background: rgba(225,39,46,0.09); color: var(--red-2); transform: translateX(4px); }
-        .sidebar-menu li a i { width: 22px; text-align: center; color: var(--off-dim); font-size: 1.02rem; transition: var(--ease-fast); }
+        .sidebar-menu li a i { width: 22px; text-align: center; color: var(--text-dim); font-size: 1.02rem; transition: var(--ease-fast); }
         .sidebar-menu li a:hover i { color: var(--red-2); }
-        .sidebar-divider { margin: 8px 15px; border-top: 1px dashed var(--line-dark); }
-        .sidebar-footer { padding: 20px; text-align: center; color: var(--off-dim); font-size: 0.78rem; font-weight: 500; }
+        .sidebar-divider { margin: 8px 15px; border-top: 1px dashed var(--line); }
+        .sidebar-footer { padding: 20px; text-align: center; color: var(--text-dim); font-size: 0.78rem; font-weight: 500; border-top: 1px solid var(--line); }
 
         /* ===================== HERO ===================== */
         .hero { position: relative; padding: 148px 20px 0; text-align: center; max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; background: var(--black); overflow: hidden; }
-        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 120px; background: linear-gradient(var(--black), var(--surface-alt)); pointer-events: none; }
+        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 120px; background: linear-gradient(var(--black), var(--bg)); pointer-events: none; }
 
         .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(245,245,247,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(245,245,247,0.035) 1px, transparent 1px); background-size: 46px 46px; mask-image: radial-gradient(ellipse 70% 60% at 50% 10%, black 40%, transparent 90%); pointer-events: none; }
         .hero-glow { position: absolute; top: -120px; left: 50%; transform: translateX(-50%); width: 900px; max-width: 200vw; height: 500px; background: radial-gradient(ellipse at center, rgba(225,39,46,0.16), rgba(32,84,232,0.14) 45%, transparent 72%); filter: blur(10px); pointer-events: none; }
@@ -165,73 +164,70 @@
         .hero-content .hero-cta { animation-delay: 0.58s; }
         @keyframes item-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
-        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,245,247,0.05); color: var(--off); border: 1px solid var(--line-dark); border-radius: var(--radius-full); padding: 6px 16px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 30px; font-family: var(--font-mono); }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--panel); color: var(--text-muted); border: 1px solid var(--line); border-radius: var(--radius-full); padding: 6px 16px; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 30px; font-family: var(--font-mono); }
         .hero-badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); animation: pulse-dot 1.6s infinite; }
         @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(225,39,46,0.5); } 50% { opacity: 0.5; transform: scale(1.25); box-shadow: 0 0 0 4px rgba(225,39,46,0); } }
 
-        /* --- Terminal: signature element, dibuat lebih hidup & premium --- */
-        .term-window { width: 100%; max-width: 480px; margin: 0 auto 36px; background: var(--panel); border-radius: 14px; box-shadow: 0 30px 70px -18px rgba(0,0,0,0.65), 0 0 0 1px var(--line-dark); text-align: left; overflow: hidden; }
-        .term-titlebar { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; background: var(--panel-2); border-bottom: 1px solid var(--line-dark); }
+        /* --- Terminal: live carousel dari endpoint OTP publik --- */
+        .term-window { width: 100%; max-width: 480px; margin: 0 auto 36px; background: var(--panel); border-radius: var(--radius-md); box-shadow: 0 30px 70px -18px rgba(0,0,0,0.65), 0 0 0 1px var(--line); text-align: left; overflow: hidden; }
+        .term-titlebar { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
         .term-dots { display: flex; gap: 6px; }
         .term-dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
         .term-dots span:nth-child(1) { background: var(--red); }
-        .term-dots span:nth-child(2) { background: var(--off-dim); }
+        .term-dots span:nth-child(2) { background: var(--text-dim); }
         .term-dots span:nth-child(3) { background: var(--blue); }
-        .term-titlebar-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--off-dim); letter-spacing: 0.5px; display: flex; align-items: center; gap: 7px; }
+        .term-titlebar-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.5px; display: flex; align-items: center; gap: 7px; }
         .term-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue-2); animation: pulse-dot-blue 1.8s infinite; }
         @keyframes pulse-dot-blue { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
 
         .term-body { padding: 18px 20px 20px; font-family: var(--font-mono); font-size: 0.83rem; line-height: 1.9; min-height: 186px; }
-        .term-line { color: var(--off); white-space: pre-wrap; }
+        .term-line { color: var(--text-muted); white-space: pre-wrap; }
         .term-prompt { color: var(--blue-2); font-weight: 600; }
         .term-ok { color: var(--blue-2); }
         .term-otp { color: var(--red-2); font-weight: 700; letter-spacing: 3px; }
-        .term-muted { color: var(--off-dim); }
+        .term-muted { color: var(--text-dim); }
         .term-cursor { display: inline-block; width: 7px; height: 15px; background: var(--red); margin-left: 2px; vertical-align: middle; animation: blink 1s step-end infinite; }
         @keyframes blink { 50% { opacity: 0; } }
 
-        .hero h1 { font-size: clamp(2.05rem, 5vw, 3.5rem); color: var(--white); margin-bottom: 20px; line-height: 1.14; font-weight: 700; letter-spacing: -1.2px; }
+        .hero h1 { font-size: clamp(2.05rem, 5vw, 3.5rem); color: var(--text-main); margin-bottom: 20px; line-height: 1.14; font-weight: 700; letter-spacing: -1.2px; }
         .hero h1 .accent-word { color: var(--red-2); }
 
-        .hero p { color: var(--off); font-size: clamp(1rem, 2vw, 1.1rem); line-height: 1.7; margin-bottom: 38px; font-weight: 400; max-width: 560px; }
+        .hero p { color: var(--text-muted); font-size: clamp(1rem, 2vw, 1.1rem); line-height: 1.7; margin-bottom: 38px; font-weight: 400; max-width: 560px; }
 
         .hero-cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; width: 100%; }
         .btn-cta-primary { padding: 15px 34px; font-size: 1rem; border-radius: var(--radius-full); font-weight: 700; background: var(--red); color: white; box-shadow: var(--shadow-red); transition: var(--ease-fast); display: flex; align-items: center; gap: 10px; }
         .btn-cta-primary:hover { transform: translateY(-3px); background: var(--red-2); box-shadow: var(--shadow-blue); }
 
-        .btn-cta-outline { padding: 15px 34px; font-size: 1rem; border-radius: var(--radius-full); font-weight: 600; background: rgba(245,245,247,0.03); color: var(--off); border: 1px solid var(--line-dark); transition: var(--ease-fast); display: flex; align-items: center; gap: 10px; }
-        .btn-cta-outline:hover { transform: translateY(-3px); background: rgba(245,245,247,0.07); border-color: rgba(245,245,247,0.3); color: var(--white); }
+        .btn-cta-outline { padding: 15px 34px; font-size: 1rem; border-radius: var(--radius-full); font-weight: 600; background: var(--panel); color: var(--text-muted); border: 1px solid var(--line); transition: var(--ease-fast); display: flex; align-items: center; gap: 10px; }
+        .btn-cta-outline:hover { transform: translateY(-3px); border-color: var(--line-strong); color: var(--text-main); }
 
         /* ===================== STATS ===================== */
-        .stats-wrapper { position: relative; z-index: 2; background: var(--surface); padding: 46px 20px; border-bottom: 1px solid var(--line); }
+        .stats-wrapper { position: relative; z-index: 2; background: var(--bg); padding: 46px 20px; border-bottom: 1px solid var(--line); }
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
         .stat-item { padding: 16px 10px; position: relative; }
         .stat-item:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 1px; height: 60%; background: var(--line); }
-        .stat-icon { font-size: 1.5rem; color: var(--red); margin-bottom: 10px; }
+        .stat-icon { font-size: 1.5rem; color: var(--red-2); margin-bottom: 10px; }
         .stat-number { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700; color: var(--text-main); margin-bottom: 4px; letter-spacing: -1px; font-family: var(--font-display); }
-        .stat-label { color: var(--text-muted); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; }
+        .stat-label { color: var(--text-dim); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; }
 
         /* ===================== SECTIONS ===================== */
-        .section-container { padding: 100px 5%; background: var(--surface-alt); text-align: center; }
-        .section-container.surface-bg { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .section-container.dark-bg { background: var(--black); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+        .section-container { padding: 100px 5%; background: var(--bg); text-align: center; }
+        .section-container.panel-bg { background: var(--black); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
-        .section-eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--red-dim); text-transform: uppercase; letter-spacing: 1.8px; margin-bottom: 16px; background: rgba(225,39,46,0.08); padding: 6px 16px; border-radius: var(--radius-full); font-family: var(--font-mono); }
-        .dark-bg .section-eyebrow { color: var(--blue-2); background: rgba(32,84,232,0.12); }
+        .section-eyebrow { display: inline-block; font-size: 0.72rem; font-weight: 700; color: var(--red-2); text-transform: uppercase; letter-spacing: 1.8px; margin-bottom: 16px; background: rgba(225,39,46,0.1); padding: 6px 16px; border-radius: var(--radius-full); font-family: var(--font-mono); }
+        .section-eyebrow.blue { color: var(--blue-2); background: rgba(32,84,232,0.12); }
         .section-title { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 700; margin-bottom: 15px; color: var(--text-main); letter-spacing: -0.6px; }
-        .dark-bg .section-title { color: var(--white); }
         .section-subtitle { color: var(--text-muted); font-size: 1.02rem; font-weight: 400; margin-bottom: 56px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.65; }
-        .dark-bg .section-subtitle { color: var(--off); }
 
         /* ---- How it works ---- */
         .how-it-works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; max-width: 1100px; margin: 0 auto; text-align: left; position: relative; }
-        .step-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px 26px; transition: var(--ease); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
-        .step-card:hover { border-color: rgba(225,39,46,0.28); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .step-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px 26px; transition: var(--ease); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+        .step-card:hover { border-color: rgba(225,39,46,0.3); transform: translateY(-6px); box-shadow: var(--shadow-lg); }
         .step-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); opacity: 0; transition: var(--ease-fast); }
         .step-card:hover::before { opacity: 1; }
 
         .step-number { position: absolute; top: 18px; right: 22px; font-size: 0.76rem; font-weight: 600; color: var(--text-dim); font-family: var(--font-mono); letter-spacing: 1px; }
-        .step-icon { width: 54px; height: 54px; background: rgba(225,39,46,0.08); color: var(--red-dim); border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.3rem; margin-bottom: 22px; transition: var(--ease-fast); }
+        .step-icon { width: 54px; height: 54px; background: rgba(225,39,46,0.1); color: var(--red-2); border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.3rem; margin-bottom: 22px; transition: var(--ease-fast); }
         .step-card:hover .step-icon { background: var(--red); color: white; }
 
         .step-card h3 { font-size: 1.12rem; font-weight: 600; margin-bottom: 9px; color: var(--text-main); }
@@ -243,92 +239,91 @@
 
         /* ---- Feature grid ---- */
         .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 1100px; margin: 0 auto; text-align: left; }
-        .feature-card { background: var(--surface-alt); padding: 34px; border-radius: var(--radius-lg); transition: var(--ease); border: 1px solid transparent; }
-        .feature-card:hover { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow-md); transform: translateY(-4px); }
+        .feature-card { background: var(--panel); padding: 34px; border-radius: var(--radius-lg); transition: var(--ease); border: 1px solid var(--line); }
+        .feature-card:hover { background: var(--panel-2); border-color: var(--line-strong); box-shadow: var(--shadow-md); transform: translateY(-4px); }
 
-        .feature-icon-wrap { width: 52px; height: 52px; background: white; color: var(--text-main); border-radius: 14px; display: flex; justify-content: center; align-items: center; font-size: 1.35rem; margin-bottom: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--line); transition: var(--ease-fast); }
+        .feature-icon-wrap { width: 52px; height: 52px; background: var(--panel-2); color: var(--text-main); border-radius: 14px; display: flex; justify-content: center; align-items: center; font-size: 1.35rem; margin-bottom: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--line); transition: var(--ease-fast); }
         .feature-card:hover .feature-icon-wrap { background: var(--blue); color: white; border-color: transparent; }
 
         .feature-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 11px; color: var(--text-main); letter-spacing: -0.3px; }
         .feature-card p { color: var(--text-muted); font-size: 0.93rem; font-weight: 400; }
 
-        /* ---- API documentation ---- */
-        .doc-wrapper { max-width: 1100px; margin: 0 auto; text-align: left; }
+        /* ---- API documentation (gaya kartu sesuai referensi) ---- */
+        .doc-wrapper { max-width: 900px; margin: 0 auto; text-align: left; }
         .doc-server { margin-bottom: 46px; }
         .doc-server:last-child { margin-bottom: 0; }
         .doc-server-head { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; flex-wrap: wrap; }
-        .doc-server-badge { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: var(--radius-full); background: rgba(32,84,232,0.12); color: var(--blue); }
-        .doc-server-title { font-size: 1.2rem; font-weight: 700; color: var(--white); font-family: var(--font-display); }
-        .doc-server-endpoint { font-family: var(--font-mono); font-size: 0.82rem; color: var(--off); background: rgba(245,245,247,0.05); padding: 5px 12px; border-radius: var(--radius-sm); border: 1px solid var(--line-dark); }
+        .doc-server-badge { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: var(--radius-full); background: rgba(32,84,232,0.14); color: var(--blue-2); }
+        .doc-server-title { font-size: 1.2rem; font-weight: 700; color: var(--text-main); font-family: var(--font-display); }
+        .doc-server-endpoint { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); background: var(--panel); padding: 6px 14px; border-radius: var(--radius-sm); border: 1px solid var(--line); }
         .doc-server-endpoint .method { color: var(--blue-2); font-weight: 700; margin-right: 8px; }
 
-        .doc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .doc-block-label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin: 26px 0 14px; display: flex; align-items: center; gap: 10px; }
+        .doc-block-label::before { content: ''; width: 4px; height: 16px; border-radius: 3px; background: linear-gradient(180deg, var(--red), var(--blue)); flex-shrink: 0; }
 
-        .code-card { background: var(--panel); border: 1px solid var(--line-dark); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-md); }
-        .code-card-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; background: var(--panel-2); border-bottom: 1px solid var(--line-dark); }
-        .code-card-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--off-dim); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
-        .code-card-label i { color: var(--red-2); font-size: 0.85rem; }
-        .code-card-label.response i { color: var(--blue-2); }
-        .copy-btn { font-family: var(--font-mono); font-size: 0.7rem; color: var(--off); background: rgba(245,245,247,0.06); border: 1px solid var(--line-dark); padding: 5px 11px; border-radius: var(--radius-sm); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; gap: 6px; }
+        .code-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); margin-bottom: 4px; }
+        .code-card-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+        .code-card-dots { display: flex; gap: 6px; margin-right: 6px; }
+        .code-card-dots span { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .code-card-dots span:nth-child(1) { background: var(--red); }
+        .code-card-dots span:nth-child(2) { background: var(--amber); }
+        .code-card-dots span:nth-child(3) { background: var(--success); }
+        .code-card-label { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 10px; }
+        .copy-btn { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); background: var(--panel-3); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; }
         .copy-btn:hover { background: rgba(225,39,46,0.14); color: var(--red-2); border-color: rgba(225,39,46,0.3); }
         .copy-btn.copied { background: rgba(32,84,232,0.16); color: var(--blue-2); border-color: rgba(32,84,232,0.35); }
 
-        .code-card pre { margin: 0; padding: 20px; overflow-x: auto; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.7; color: var(--off); }
-        .code-card code { font-family: var(--font-mono); }
+        .code-card-body { display: flex; overflow-x: auto; }
+        .code-lines { flex-shrink: 0; padding: 20px 12px; text-align: right; color: var(--text-dim); font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.8; user-select: none; border-right: 1px solid var(--line); }
+        .code-card pre { margin: 0; padding: 20px; font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.8; color: var(--text-muted); flex: 1; }
+        .code-card code { font-family: var(--font-mono); white-space: pre; }
 
-        /* Sintaks warna sederhana, konsisten merah/biru/putih-abu */
         .tok-key { color: var(--blue-2); }
-        .tok-str { color: var(--red-2); }
-        .tok-punc { color: var(--off-dim); }
-        .tok-bool { color: var(--blue-2); font-weight: 600; }
+        .tok-str { color: var(--success); }
+        .tok-link { color: var(--blue-2); text-decoration: underline; }
+        .tok-punc { color: var(--text-dim); }
+        .tok-bool { color: var(--amber); font-weight: 600; }
         .tok-num { color: var(--red-2); }
-        .tok-comment { color: var(--off-dim); font-style: italic; }
-        .tok-fn { color: var(--white); }
+        .tok-comment { color: var(--text-dim); font-style: italic; }
+        .tok-fn { color: var(--text-main); }
 
-        .doc-note { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding: 12px 16px; background: rgba(32,84,232,0.08); border: 1px solid rgba(32,84,232,0.2); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--off); }
+        .doc-note { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding: 12px 16px; background: rgba(32,84,232,0.08); border: 1px solid rgba(32,84,232,0.2); border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--text-muted); }
         .doc-note i { color: var(--blue-2); }
         .doc-note code { font-family: var(--font-mono); color: var(--red-2); background: rgba(225,39,46,0.08); padding: 2px 7px; border-radius: 4px; }
 
         .doc-cta-row { display: flex; gap: 14px; justify-content: center; margin-top: 50px; flex-wrap: wrap; }
 
-        @media (max-width: 900px) {
-            .doc-grid { grid-template-columns: 1fr; }
+        @media (max-width: 600px) {
+            .code-lines { padding: 20px 8px; }
         }
 
         /* ---- Testimonials ---- */
         .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 1100px; margin: 0 auto; text-align: left; }
-        .testi-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm); transition: var(--ease); }
-        .testi-card:hover { border-color: rgba(32,84,232,0.28); transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .testi-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm); transition: var(--ease); }
+        .testi-card:hover { border-color: rgba(32,84,232,0.3); transform: translateY(-5px); box-shadow: var(--shadow-md); }
 
-        .stars { color: var(--red); font-size: 0.95rem; margin-bottom: 15px; display: flex; gap: 4px; }
+        .stars { color: var(--amber); font-size: 0.95rem; margin-bottom: 15px; display: flex; gap: 4px; }
         .testi-text { color: var(--text-main); font-size: 0.98rem; line-height: 1.65; margin-bottom: 24px; font-weight: 400; font-style: italic; }
         .testi-user { display: flex; align-items: center; gap: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
-        .testi-avatar { width: 42px; height: 42px; border-radius: 50%; background: rgba(32,84,232,0.1); color: var(--blue); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; font-family: var(--font-display); }
+        .testi-avatar { width: 42px; height: 42px; border-radius: 50%; background: rgba(32,84,232,0.14); color: var(--blue-2); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.1rem; font-family: var(--font-display); }
         .testi-name { font-weight: 700; color: var(--text-main); font-size: 0.96rem; }
         .testi-role { font-size: 0.76rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
 
         /* ===================== FOOTER ===================== */
-        footer { background: var(--black); color: white; padding: 76px 5% 30px; position: relative; overflow: hidden; }
+        footer { background: var(--black); color: var(--text-main); padding: 76px 5% 30px; position: relative; overflow: hidden; border-top: 1px solid var(--line); }
         footer::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
-        .footer-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 50px; position: relative; z-index: 1; }
+        .footer-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 50px; position: relative; z-index: 1; }
 
-        .footer-col h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 24px; color: white; letter-spacing: 0.4px; font-family: var(--font-display); }
-        .footer-logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.4rem; margin-bottom: 18px; color: white; font-family: var(--font-display); }
+        .footer-col h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 24px; color: var(--text-main); letter-spacing: 0.4px; font-family: var(--font-display); }
+        .footer-logo { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.4rem; margin-bottom: 18px; color: var(--text-main); font-family: var(--font-display); }
         .footer-logo img { width: 38px; border-radius: 10px; }
-        .footer-desc { color: var(--off-dim); font-size: 0.93rem; font-weight: 400; max-width: 280px; }
+        .footer-desc { color: var(--text-dim); font-size: 0.93rem; font-weight: 400; max-width: 280px; }
 
         .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
-        .footer-links li a { color: var(--off-dim); font-size: 0.93rem; font-weight: 500; transition: var(--ease-fast); display: inline-flex; align-items: center; gap: 10px; }
+        .footer-links li a { color: var(--text-dim); font-size: 0.93rem; font-weight: 500; transition: var(--ease-fast); display: inline-flex; align-items: center; gap: 10px; }
         .footer-links li a:hover { color: var(--red-2); transform: translateX(5px); }
 
-        .newsletter-form { display: flex; flex-direction: column; gap: 11px; margin-top: 14px; }
-        .newsletter-input { padding: 14px 18px; border-radius: var(--radius-md); border: 1px solid var(--line-dark); background: rgba(245,245,247,0.04); color: white; outline: none; font-size: 0.93rem; transition: var(--ease-fast); }
-        .newsletter-input::placeholder { color: var(--off-dim); }
-        .newsletter-input:focus { border-color: var(--blue); background: rgba(245,245,247,0.07); }
-        .newsletter-btn { padding: 14px; background: var(--red); color: white; border-radius: var(--radius-md); font-weight: 700; transition: var(--ease-fast); font-size: 0.93rem; }
-        .newsletter-btn:hover { transform: translateY(-2px); background: var(--red-2); }
-
-        .footer-bottom { border-top: 1px solid var(--line-dark); padding-top: 28px; text-align: center; color: var(--off-dim); font-size: 0.88rem; font-weight: 400; position: relative; z-index: 1; }
+        .footer-bottom { border-top: 1px solid var(--line); padding-top: 28px; text-align: center; color: var(--text-dim); font-size: 0.88rem; font-weight: 400; position: relative; z-index: 1; }
 
         a:focus-visible, button:focus-visible, input:focus-visible {
             outline: 2px solid var(--red); outline-offset: 2px; border-radius: 6px;
@@ -412,7 +407,7 @@
         <div class="hero-content">
             <span class="hero-badge"><span class="dot"></span> SYSTEM ONLINE · 24/7</span>
 
-            <div class="term-window" role="img" aria-label="Simulasi terminal menerima kode OTP otomatis">
+            <div class="term-window" role="img" aria-label="Transaksi OTP terbaru secara langsung">
                 <div class="term-titlebar">
                     <div class="term-dots"><span></span><span></span><span></span></div>
                     <div class="term-titlebar-label"><span class="term-status-dot"></span> nokos@warung: ~/otp-listener</div>
@@ -492,8 +487,8 @@
         </div>
     </section>
 
-    <section class="section-container surface-bg">
-        <span class="section-eyebrow reveal">Keunggulan</span>
+    <section class="section-container panel-bg">
+        <span class="section-eyebrow blue reveal">Keunggulan</span>
         <h2 class="section-title reveal">Infrastruktur Premium</h2>
         <p class="section-subtitle reveal">Dibangun dengan teknologi mutakhir untuk memberikan pengalaman transaksi terbaik bagi Anda.</p>
 
@@ -517,7 +512,7 @@
     </section>
 
     <!-- ===================== DOKUMENTASI API ===================== -->
-    <section class="section-container dark-bg" id="documentation">
+    <section class="section-container" id="documentation">
         <span class="section-eyebrow reveal">Untuk Developer</span>
         <h2 class="section-title reveal">Dokumentasi API</h2>
         <p class="section-subtitle reveal">Integrasikan layanan kami langsung ke sistem Anda. Berikut contoh permintaan dan respons dari kedua server yang tersedia.</p>
@@ -532,15 +527,18 @@
                     <span class="doc-server-endpoint"><span class="method">GET</span>/api/otp/services</span>
                 </div>
 
-                <div class="doc-grid">
-                    <div class="code-card">
-                        <div class="code-card-head">
-                            <span class="code-card-label"><i class="fas fa-terminal"></i> Request — Node.js (axios)</span>
-                            <button class="copy-btn" onclick="copyCode(this, 'code-s1-req')"><i class="fas fa-copy"></i> Copy</button>
-                        </div>
+                <div class="doc-block-label">Contoh Kode Request</div>
+                <div class="code-card">
+                    <div class="code-card-head">
+                        <div class="code-card-dots"><span></span><span></span><span></span></div>
+                        <span class="code-card-label">services.js</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code-s1-req')" aria-label="Salin kode"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <div class="code-card-body">
+                        <div class="code-lines">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10</div>
                         <pre id="code-s1-req"><code><span class="tok-key">const</span> options = {
     method: <span class="tok-str">'GET'</span>,
-    url: <span class="tok-str">'https://warungnokos.web.id/api/otp/services'</span>,
+    url: <span class="tok-link">'https://warungnokos.web.id/api/otp/services'</span>,
     headers: {
         <span class="tok-str">'x-api-key'</span>: <span class="tok-str">'YOUR_API_KEY_HERE'</span>,
         <span class="tok-str">'Accept'</span>: <span class="tok-str">'application/json'</span>
@@ -549,12 +547,17 @@
 
 <span class="tok-key">const</span> response = <span class="tok-key">await</span> <span class="tok-fn">axios</span>(options);</code></pre>
                     </div>
+                </div>
 
-                    <div class="code-card">
-                        <div class="code-card-head">
-                            <span class="code-card-label response"><i class="fas fa-reply"></i> Response — 200 OK</span>
-                            <button class="copy-btn" onclick="copyCode(this, 'code-s1-res')"><i class="fas fa-copy"></i> Copy</button>
-                        </div>
+                <div class="doc-block-label">Success Response (V2 Format)</div>
+                <div class="code-card">
+                    <div class="code-card-head">
+                        <div class="code-card-dots"><span></span><span></span><span></span></div>
+                        <span class="code-card-label">services.json</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code-s1-res')" aria-label="Salin kode"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <div class="code-card-body">
+                        <div class="code-lines">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15</div>
                         <pre id="code-s1-res"><code>{
     <span class="tok-key">"success"</span>: <span class="tok-bool">true</span>,
     <span class="tok-key">"data"</span>: [
@@ -587,28 +590,36 @@
                     <span class="doc-server-endpoint"><span class="method">GET</span>/api/smscode/services</span>
                 </div>
 
-                <div class="doc-grid">
-                    <div class="code-card">
-                        <div class="code-card-head">
-                            <span class="code-card-label"><i class="fas fa-terminal"></i> Request — Node.js (axios)</span>
-                            <button class="copy-btn" onclick="copyCode(this, 'code-s2-req')"><i class="fas fa-copy"></i> Copy</button>
-                        </div>
+                <div class="doc-block-label">Contoh Kode Request</div>
+                <div class="code-card">
+                    <div class="code-card-head">
+                        <div class="code-card-dots"><span></span><span></span><span></span></div>
+                        <span class="code-card-label">services.js</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code-s2-req')" aria-label="Salin kode"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <div class="code-card-body">
+                        <div class="code-lines">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8</div>
                         <pre id="code-s2-req"><code><span class="tok-key">const</span> axios = <span class="tok-fn">require</span>(<span class="tok-str">'axios'</span>);
 
 <span class="tok-key">const</span> options = {
   method: <span class="tok-str">'GET'</span>,
-  url: <span class="tok-str">'https://warungnokos.web.id/api/smscode/services'</span>,
+  url: <span class="tok-link">'https://warungnokos.web.id/api/smscode/services'</span>,
   headers: { <span class="tok-str">'x-api-key'</span>: <span class="tok-str">'YOUR_API_KEY_HERE'</span> }
 };
 
 <span class="tok-fn">axios</span>(options).<span class="tok-fn">then</span>(res => console.<span class="tok-fn">log</span>(res.data));</code></pre>
                     </div>
+                </div>
 
-                    <div class="code-card">
-                        <div class="code-card-head">
-                            <span class="code-card-label response"><i class="fas fa-reply"></i> Response — 200 OK</span>
-                            <button class="copy-btn" onclick="copyCode(this, 'code-s2-res')"><i class="fas fa-copy"></i> Copy</button>
-                        </div>
+                <div class="doc-block-label">Success Response (V2 Format)</div>
+                <div class="code-card">
+                    <div class="code-card-head">
+                        <div class="code-card-dots"><span></span><span></span><span></span></div>
+                        <span class="code-card-label">services.json</span>
+                        <button class="copy-btn" onclick="copyCode(this, 'code-s2-res')" aria-label="Salin kode"><i class="fas fa-copy"></i></button>
+                    </div>
+                    <div class="code-card-body">
+                        <div class="code-lines">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9</div>
                         <pre id="code-s2-res"><code>{
   <span class="tok-key">"success"</span>: <span class="tok-bool">true</span>,
   <span class="tok-key">"data"</span>: [
@@ -637,8 +648,8 @@
         </div>
     </section>
 
-    <section class="section-container">
-        <span class="section-eyebrow reveal">Testimoni</span>
+    <section class="section-container panel-bg">
+        <span class="section-eyebrow blue reveal">Testimoni</span>
         <h2 class="section-title reveal">Dipercaya Ribuan Klien</h2>
         <p class="section-subtitle reveal">Lihat bagaimana platform kami membantu para pebisnis digital mempercepat kinerja mereka.</p>
 
@@ -710,15 +721,6 @@
                     <li><a href="#"><i class="fas fa-envelope"></i> support@warungnokos</a></li>
                 </ul>
             </div>
-
-            <div class="footer-col">
-                <h4>Berlangganan</h4>
-                <p class="footer-desc" style="font-size:0.85rem;">Dapatkan info promo dan update server terbaru ke email Anda.</p>
-                <div class="newsletter-form">
-                    <input type="email" placeholder="Alamat email Anda" class="newsletter-input">
-                    <button class="newsletter-btn">Subscribe</button>
-                </div>
-            </div>
         </div>
 
         <div class="footer-bottom">
@@ -728,12 +730,7 @@
 
     <script>
         // ==========================================================
-        // LOGO & FAVICON DINAMIS — versi stabil, tidak hilang saat refresh
-        // Root cause bug lama: elemen sempat tanpa src valid saat menunggu
-        // fetch API, dan tidak ada cache sehingga reload berikutnya "blank"
-        // sesaat. Solusi: simpan hasil fetch ke localStorage sebagai cache,
-        // terapkan cache SEBELUM fetch berjalan, lalu perbarui diam-diam
-        // begitu data server terbaru datang. Fallback tetap disediakan.
+        // LOGO & FAVICON DINAMIS — identik mutasi.html
         // ==========================================================
         const FALLBACK_LOGO = 'https://upload-image-ten.vercel.app/1c0cce.jpg';
         const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
@@ -773,9 +770,7 @@
             }
         }
 
-        // 1) Terapkan cache instan (mencegah logo "kosong" sesaat saat refresh)
         loadCachedUISettings();
-        // 2) Perbarui dari server begitu DOM siap
         document.addEventListener("DOMContentLoaded", fetchDynamicUISettings);
 
         // --- LOGIKA SIDEBAR ---
@@ -793,7 +788,7 @@
             const text = codeEl.innerText;
             navigator.clipboard.writeText(text).then(() => {
                 const original = btn.innerHTML;
-                btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+                btn.innerHTML = '<i class="fas fa-check"></i>';
                 btn.classList.add('copied');
                 setTimeout(() => {
                     btn.innerHTML = original;
@@ -816,7 +811,7 @@
                 if (progress < 1) {
                     window.requestAnimationFrame(step);
                 } else {
-                    obj.innerHTML = end.toLocaleString('id-ID') + '<span style="color:var(--red); font-size: 1.4rem;">+</span>';
+                    obj.innerHTML = end.toLocaleString('id-ID') + '<span style="color:var(--red-2); font-size: 1.4rem;">+</span>';
                 }
             };
             window.requestAnimationFrame(step);
@@ -842,64 +837,101 @@
             }
         }
 
-        // --- TERMINAL TYPING LOOP (lebih dinamis: multi-skenario acak) ---
-        function initTerminal() {
-            const line1 = document.getElementById('termTypedLine');
-            const line2 = document.getElementById('termLine2');
-            const line3 = document.getElementById('termLine3');
-            const line4 = document.getElementById('termLine4');
-            const cursor = document.getElementById('termCursor');
+        // ==========================================================
+        // TERMINAL LIVE CAROUSEL — 20 Transaksi Terbaru dari
+        // GET /api/public/successful-otps, diputar terus tanpa henti.
+        // Jika data kosong (belum ada orderan hari itu), fallback ke
+        // skenario demo statis supaya terminal tetap "hidup".
+        // ==========================================================
+        const line1 = () => document.getElementById('termTypedLine');
+        const line2 = () => document.getElementById('termLine2');
+        const line3 = () => document.getElementById('termLine3');
+        const line4 = () => document.getElementById('termLine4');
+        const cursorEl = () => document.getElementById('termCursor');
 
-            const scripts = [
-                { cmd: 'listen --number +62 831-xxxx-xx', app: 'WhatsApp', code: '482016' },
-                { cmd: 'listen --number +1 954-xxx-xxxx', app: 'Telegram', code: '719284' },
-                { cmd: 'listen --number +44 7700-xxxxxx', app: 'Instagram', code: '305567' },
-                { cmd: 'listen --number +65 8123-xxxx', app: 'Discord', code: '638450' }
-            ];
-            let idx = 0;
+        let liveFeed = [];
+        let feedIdx = 0;
 
-            function typeText(el, text, speed, done) {
-                el.textContent = '';
-                let i = 0;
-                const t = setInterval(() => {
-                    el.textContent += text.charAt(i);
-                    i++;
-                    if (i >= text.length) { clearInterval(t); if (done) done(); }
-                }, speed);
-            }
+        const fallbackScripts = [
+            { phone: '6285****123', service: 'WhatsApp', otp: '482016' },
+            { phone: '1954****876', service: 'Telegram', otp: '719284' },
+            { phone: '4477****045', service: 'Instagram', otp: '305567' },
+            { phone: '6581****230', service: 'Discord', otp: '638450' }
+        ];
 
-            function runScript() {
-                const s = scripts[idx % scripts.length];
-                idx++;
+        function typeText(el, text, speed, done) {
+            el.textContent = '';
+            let i = 0;
+            const t = setInterval(() => {
+                el.textContent += text.charAt(i);
+                i++;
+                if (i >= text.length) { clearInterval(t); if (done) done(); }
+            }, speed);
+        }
 
-                line1.textContent = '';
-                line2.style.opacity = 0; line2.innerHTML = '';
-                line3.style.opacity = 0; line3.innerHTML = '';
-                line4.style.opacity = 0; line4.innerHTML = '';
-                cursor.style.display = 'inline-block';
+        function runTerminalStep() {
+            const source = liveFeed.length > 0 ? liveFeed : fallbackScripts;
+            const item = source[feedIdx % source.length];
+            feedIdx++;
 
-                typeText(line1, s.cmd, 26, () => {
+            const cmd = `listen --number ${item.phone}`;
+
+            const l1 = line1(), l2 = line2(), l3 = line3(), l4 = line4(), cur = cursorEl();
+
+            l1.textContent = '';
+            l2.style.opacity = 0; l2.innerHTML = '';
+            l3.style.opacity = 0; l3.innerHTML = '';
+            l4.style.opacity = 0; l4.innerHTML = '';
+            cur.style.display = 'inline-block';
+
+            typeText(l1, cmd, 24, () => {
+                setTimeout(() => {
+                    cur.style.display = 'none';
+                    l2.innerHTML = `<span class="term-ok">✓ connected</span> <span class="term-muted">// menunggu sms masuk...</span>`;
+                    l2.style.opacity = 1;
+
                     setTimeout(() => {
-                        cursor.style.display = 'none';
-                        line2.innerHTML = `<span class="term-ok">✓ connected</span> <span class="term-muted">// menunggu sms masuk...</span>`;
-                        line2.style.opacity = 1;
+                        l3.innerHTML = `<span class="term-muted">[${item.service}]</span> kode verifikasi masuk`;
+                        l3.style.opacity = 1;
 
                         setTimeout(() => {
-                            line3.innerHTML = `<span class="term-muted">[${s.app}]</span> kode verifikasi masuk`;
-                            line3.style.opacity = 1;
+                            l4.innerHTML = `<span class="term-prompt">&gt;</span> OTP: <span class="term-otp">${item.otp}</span>`;
+                            l4.style.opacity = 1;
 
-                            setTimeout(() => {
-                                line4.innerHTML = `<span class="term-prompt">&gt;</span> OTP: <span class="term-otp">${s.code}</span>`;
-                                line4.style.opacity = 1;
+                            setTimeout(runTerminalStep, 3200);
+                        }, 700);
+                    }, 900);
+                }, 480);
+            });
+        }
 
-                                setTimeout(runScript, 3200);
-                            }, 700);
-                        }, 900);
-                    }, 480);
-                });
+        async function fetchLiveFeedAndStart() {
+            try {
+                const res = await fetch('/api/public/successful-otps');
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+                        liveFeed = json.data.slice(0, 20);
+                    }
+                }
+            } catch (err) {
+                // Gagal ambil data live — tetap jalan dengan skenario demo
             }
+            runTerminalStep();
 
-            runScript();
+            // Perbarui feed diam-diam tiap 20 detik agar transaksi baru ikut masuk
+            // ke dalam putaran komidi putar tanpa mengganggu animasi berjalan.
+            setInterval(async () => {
+                try {
+                    const res = await fetch('/api/public/successful-otps');
+                    if (res.ok) {
+                        const json = await res.json();
+                        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+                            liveFeed = json.data.slice(0, 20);
+                        }
+                    }
+                } catch (err) {}
+            }, 20000);
         }
 
         // --- SCROLL REVEAL ---
@@ -923,7 +955,7 @@
         document.addEventListener("DOMContentLoaded", () => {
             fetchStatsAndAnimate();
             initScrollReveal();
-            initTerminal();
+            fetchLiveFeedAndStart();
         });
     </script>
 </body>
