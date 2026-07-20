@@ -3825,6 +3825,7 @@ app.get('/riwayat/:trxId', (req, res) => {
     // Akan me-render file bernama riwayat_detail.html yang ada di folder public
     res.sendFile(path.join(__dirname, 'public', 'riwayat_detail.html'));
 });
+app.get('/register/ketentuan_privasi_dan_layanan', (req, res) => res.sendFile(path.join(__dirname, 'public', 'ketentuan_privasi_dan_layanan.html')));
 
 //===================\\
 
