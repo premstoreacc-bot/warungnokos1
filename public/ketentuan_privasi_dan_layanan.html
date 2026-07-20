@@ -328,10 +328,8 @@
                 <a href="#bab-1">01 · Pendaftaran & Keamanan Akun</a>
                 <a href="#bab-2">02 · Deposit & Saldo</a>
                 <a href="#bab-3">03 · Order OTP & Refund</a>
-                <a href="#bab-4">04 · Transfer Saldo P2P</a>
-                <a href="#bab-5">05 · Jalur API Developer</a>
-                <a href="#bab-6">06 · Program Referral</a>
-                <a href="#bab-7">07 · Hak Admin</a>
+                <a href="#bab-4">04 · Jalur API Developer</a>
+                <a href="#bab-5">05 · Hak Admin</a>
             </nav>
 
             <!-- TOC: Kebijakan Privasi -->
@@ -353,7 +351,7 @@
                         <h2>Pendaftaran dan Keamanan Akun</h2>
                     </div>
                     <ol class="clause-list">
-                        <li><span class="clause-num">1.1</span><div class="clause-body"><strong>Autentikasi.</strong> Pengguna dapat mendaftar menggunakan Email/Username secara manual, atau menggunakan layanan pihak ketiga (Google OAuth & GitHub OAuth).</div></li>
+                        <li><span class="clause-num">1.1</span><div class="clause-body"><strong>Autentikasi.</strong> Pengguna dapat mendaftar menggunakan Email/Username secara manual, atau menggunakan layanan pihak ketiga GitHub OAuth.</div></li>
                         <li><span class="clause-num">1.2</span><div class="clause-body"><strong>Keamanan Kredensial.</strong> Anda wajib menjaga kerahasiaan Kata Sandi dan API Key (Kunci API) milik Anda. Segala kerugian akibat kebocoran akses akun adalah tanggung jawab pengguna.</div></li>
                         <li><span class="clause-num">1.3</span><div class="clause-body"><strong>Verifikasi.</strong> Tautan verifikasi pendaftaran akun via email memiliki batas waktu kedaluwarsa 5 menit. Jika lewat dari batas tersebut, sistem akan menghapus data pendaftaran Anda dari memori.</div></li>
                         <li><span class="clause-num">1.4</span><div class="clause-body"><strong>Keamanan Sistem & IP.</strong> Sistem kami dilengkapi pendeteksi Alamat IP asli (Real IP / X-Forwarded-For) dan Firewall Keamanan (Anti-DDoS). Kami berhak memblokir IP Anda secara permanen (403 Forbidden) tanpa pemberitahuan jika terdeteksi melakukan serangan siber, eksploitasi bug, atau pelanggaran berat.</div></li>
@@ -380,64 +378,43 @@
                         <h2>Ketentuan Order OTP & Pengembalian Dana (Refund)</h2>
                     </div>
                     <ol class="clause-list">
-                        <li><span class="clause-num">3.1</span><div class="clause-body"><strong>Provider & Markup Harga.</strong> Layanan OTP disuplai oleh pihak ketiga (RumahOTP, JasaOTP, SMSCode). Harga yang ditampilkan di dashboard adalah harga final yang telah dikenakan persentase penambahan harga (markup) oleh sistem kami.</div></li>
+                        <li><span class="clause-num">3.1</span><div class="clause-body"><strong>Markup Harga.</strong> Layanan OTP Harga yang ditampilkan di dashboard adalah harga final yang telah dikenakan persentase penambahan harga (markup) oleh sistem kami.</div></li>
                         <li><span class="clause-num">3.2</span><div class="clause-body"><strong>Pemotongan Saldo.</strong> Saat Anda menekan tombol order, saldo akan dipotong di awal.</div></li>
                         <li><span class="clause-num">3.3</span>
                             <div class="clause-body">
                                 <strong>Sistem Pengembalian Dana (Auto-Refund).</strong>
                                 <ol class="sub-list">
                                     <li>Jika dalam waktu 16 menit pesanan OTP berstatus "waiting" dan tidak mendapatkan SMS, sistem Auto-Sweep kami akan otomatis membatalkan transaksi dan mengembalikan saldo Anda 100%.</li>
-                                    <li>Jika penyedia (provider) mengirimkan status Canceled, Expired, atau Refunded, sistem kami akan langsung menyinkronkan data dan mengembalikan saldo Anda.</li>
+                                    <li>Jika WarungNokos mengirimkan status Canceled, Expired, atau Refunded, sistem kami akan langsung menyinkronkan data dan mengembalikan saldo Anda.</li>
                                 </ol>
                             </div>
                         </li>
-                        <li><span class="clause-num">3.4</span><div class="clause-body"><strong>Batas Waktu Pembatalan (SMSCode).</strong> Untuk layanan dari provider SMSCode, pengguna diwajibkan menunggu setidaknya 2 menit (cancel too early) sebelum tombol batal (cancel) dapat dieksekusi.</div></li>
+                        <li><span class="clause-num">3.4</span><div class="clause-body"><strong>Batas Waktu Pembatalan.</strong> Untuk layanan dari server 2, pengguna diwajibkan menunggu setidaknya 2 menit (cancel too early) sebelum tombol batal (cancel) dapat dieksekusi.</div></li>
                         <li><span class="clause-num">3.5</span><div class="clause-body"><strong>Koreksi Transaksi.</strong> Jika admin menemukan indikasi kesalahan sistem atau salah klik (misalnya transaksi batal namun diubah menjadi sukses oleh admin), sistem secara otomatis akan memotong atau menambahkan kembali saldo Anda sesuai harga transaksi guna menghindari kerugian sepihak.</div></li>
                     </ol>
                 </div>
 
+
                 <div class="doc-card" id="bab-4">
                     <div class="card-head">
                         <span class="badge-num">BAB 04</span>
-                        <h2>Transfer Saldo Antar Pengguna (P2P)</h2>
+                        <h2>Jalur API Developer (H2H)</h2>
                     </div>
                     <ol class="clause-list">
-                        <li><span class="clause-num">4.1</span><div class="clause-body">Fitur transfer saldo wajib disertai dengan kata sandi (password) pengirim sebagai bentuk verifikasi lapis ganda.</div></li>
-                        <li><span class="clause-num">4.2</span><div class="clause-body">Batas minimum transfer adalah Rp 1. Anda tidak dapat mentransfer saldo ke username Anda sendiri.</div></li>
-                        <li><span class="clause-num">4.3</span><div class="clause-body">Seluruh transaksi transfer yang berhasil bersifat final, mutlak, dan tidak dapat ditarik kembali oleh pengirim dengan alasan salah ketik username.</div></li>
+                        <li><span class="clause-num">4.1</span><div class="clause-body">WarungNokos menyediakan fitur pembuatan API Key acak untuk para pengembang.</div></li>
+                        <li><span class="clause-num">4.2</span><div class="clause-body">Anda dapat menonaktifkan atau memperbarui (generate ulang) API Key Anda kapan saja di pengaturan.</div></li>
+                        <li><span class="clause-num">4.3</span><div class="clause-body">Jika IP server pengembang Anda diblokir, maka seluruh akses endpoint menggunakan API Key Anda akan otomatis ditolak (403).</div></li>
                     </ol>
                 </div>
+
 
                 <div class="doc-card" id="bab-5">
                     <div class="card-head">
                         <span class="badge-num">BAB 05</span>
-                        <h2>Jalur API Developer (H2H)</h2>
-                    </div>
-                    <ol class="clause-list">
-                        <li><span class="clause-num">5.1</span><div class="clause-body">WarungNokos menyediakan fitur pembuatan API Key acak untuk para pengembang.</div></li>
-                        <li><span class="clause-num">5.2</span><div class="clause-body">Anda dapat menonaktifkan atau memperbarui (generate ulang) API Key Anda kapan saja di pengaturan.</div></li>
-                        <li><span class="clause-num">5.3</span><div class="clause-body">Jika IP server pengembang Anda diblokir, maka seluruh akses endpoint menggunakan API Key Anda akan otomatis ditolak (403).</div></li>
-                    </ol>
-                </div>
-
-                <div class="doc-card" id="bab-6">
-                    <div class="card-head">
-                        <span class="badge-num">BAB 06</span>
-                        <h2>Program Referral</h2>
-                    </div>
-                    <ol class="clause-list">
-                        <li><span class="clause-num">6.1</span><div class="clause-body">Setiap pengguna mendapatkan kode referral acak (contoh: <span class="inline-code">AJJUWO1</span>).</div></li>
-                        <li><span class="clause-num">6.2</span><div class="clause-body">Anda berhak mendapatkan komisi saldo secara otomatis yang diambil dari persentase keuntungan admin setiap kali bawahan (downline) Anda melakukan transaksi yang sukses.</div></li>
-                    </ol>
-                </div>
-
-                <div class="doc-card" id="bab-7">
-                    <div class="card-head">
-                        <span class="badge-num">BAB 07</span>
                         <h2>Penyelesaian Masalah & Hak Admin</h2>
                     </div>
                     <ol class="clause-list">
-                        <li><span class="clause-num">7.1</span>
+                        <li><span class="clause-num">5.1</span>
                             <div class="clause-body">
                                 <strong>Admin dan SuperAdmin memiliki hak absolut untuk:</strong>
                                 <ol class="sub-list">
@@ -448,7 +425,7 @@
                                 </ol>
                             </div>
                         </li>
-                        <li><span class="clause-num">7.2</span><div class="clause-body">Segala bentuk pelanggaran seperti pemanfaatan layanan OTP untuk tindakan peretasan, penipuan, atau pelanggaran hukum akan mengakibatkan pemblokiran sepihak tanpa pengembalian sisa saldo.</div></li>
+                        <li><span class="clause-num">5.2</span><div class="clause-body">Segala bentuk pelanggaran seperti pemanfaatan layanan OTP untuk tindakan peretasan, penipuan, atau pelanggaran hukum akan mengakibatkan pemblokiran sepihak tanpa pengembalian sisa saldo.</div></li>
                     </ol>
                 </div>
 
@@ -498,7 +475,7 @@
                         <li><span class="clause-num">3.1</span><div class="clause-body">Seluruh kode OTP yang Anda terima bersifat privat dan diamankan menggunakan sesi <span class="inline-code">JWT</span> (JSON Web Token) yang hanya bisa diakses oleh akun Anda.</div></li>
                         <li><span class="clause-num">3.2</span>
                             <div class="clause-body">
-                                <strong>Pemantauan Kualitas.</strong> Sistem kami terhubung dengan Bot Telegram internal milik manajemen (Owner/Admin). Saat OTP atau Deposit berhasil, sistem akan mengirimkan notifikasi ke Telegram Admin dengan format pengamanan:
+                                <strong>Pemantauan Kualitas.</strong> Sistem kami terhubung dengan Bot Telegram internal milik manajemen (Owner/Admin). Saat OTP atau Deposit berhasil, sistem akan mengirimkan notifikasi ke Telegram channel dengan format pengamanan:
                                 <ul class="sub-list-dash">
                                     <li>Nomor telepon Anda akan disensor secara otomatis (contoh: +62***365).</li>
                                     <li>Nama layanan dan harga akan dicatat untuk keperluan pembukuan omset.</li>
@@ -517,7 +494,7 @@
                     </div>
                     <ol class="clause-list">
                         <li><span class="clause-num">4.1</span><div class="clause-body">Jika Anda sudah tidak ingin menggunakan layanan WarungNokos, Anda berhak meminta penghapusan akun kepada Admin.</div></li>
-                        <li><span class="clause-num">4.2</span><div class="clause-body">Jika akun dihapus (baik atas permintaan maupun akibat pelanggaran), sistem database kami (<span class="inline-code">MongoDB</span>) akan memusnahkan Username, Email, Kata Sandi, serta seluruh Riwayat Transaksi Anda secara permanen untuk memastikan tidak ada rekam jejak yang tertinggal.</div></li>
+                        <li><span class="clause-num">4.2</span><div class="clause-body">Jika akun dihapus (baik atas permintaan maupun akibat pelanggaran), sistem database kami akan memusnahkan Username, Email, Kata Sandi, serta seluruh Riwayat Transaksi Anda secara permanen untuk memastikan tidak ada rekam jejak yang tertinggal.</div></li>
                     </ol>
                 </div>
 
