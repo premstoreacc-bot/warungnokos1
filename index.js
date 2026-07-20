@@ -371,6 +371,24 @@ const protect = async (req, res, next) => {
     }
 };
 
+const otpStore = {};
+
+const OTP_TTL_MS = 5 * 60 * 1000;       // 5 menit masa berlaku OTP
+const OTP_RESEND_COOLDOWN_MS = 60 * 1000; // 60 detik jeda minimum antar kirim ulang
+const OTP_MAX_ATTEMPTS = 5;              // maksimal percobaan verifikasi salah sebelum OTP dicabut
+
+function hashOtp(otp, email) {
+    // Disalt dengan email supaya hash antar-user tidak bisa disamakan/dicocokkan silang
+    return crypto.createHash('sha256').update(`${email}:${otp}`).digest('hex');
+}
+
+function cleanupExpiredOtp() {
+    const now = Date.now();
+    for (const key of Object.keys(otpStore)) {
+        if (otpStore[key].expiredAt <= now) delete otpStore[key];
+    }
+}
+
 // Tambahkan import ini di baris paling atas index.js bersama import lainnya
 const { OAuth2Client } = require('google-auth-library');
 
@@ -1046,25 +1064,43 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
-// --- FITUR LUPA PASSWORD (NODEMAILER) ---
-
-// Simpan OTP di memori sementara (untuk produksi sebaiknya di MongoDB dengan TTL)
-const otpStore = {}; 
-
 app.post('/api/auth/forgot-password', async (req, res) => {
     const { email } = req.body;
+
+    if (!email || typeof email !== 'string') {
+        return res.status(400).json({ success: false, message: 'Email tidak valid' });
+    }
+
     try {
         await connectDB();
         const user = await User.findOne({ email });
-        if (!user) return res.status(404).json({ success: false, message: 'Email tidak ditemukan' });
 
-        // Buat OTP 6 digit
-        const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+        // Jangan bocorkan apakah email terdaftar atau tidak (anti user-enumeration).
+        // Selalu balas sukses secara generik, tapi hanya benar-benar kirim email jika user ada.
+        if (!user) {
+            return res.json({ success: true, message: 'Jika email terdaftar, OTP telah dikirim.' });
+        }
 
-        // Simpan OTP dengan batas waktu 5 menit
-        otpStore[email] = { code: otpCode, expiredAt: Date.now() + 5 * 60 * 1000 };
+        cleanupExpiredOtp();
 
-        // Konfigurasi Nodemailer (Gunakan data dari file settings.js / Environment Vercel)
+        // Cegah spam kirim ulang terlalu cepat
+        const existing = otpStore[email];
+        if (existing && existing.lastSentAt && (Date.now() - existing.lastSentAt) < OTP_RESEND_COOLDOWN_MS) {
+            const waitSec = Math.ceil((OTP_RESEND_COOLDOWN_MS - (Date.now() - existing.lastSentAt)) / 1000);
+            return res.status(429).json({ success: false, message: `Mohon tunggu ${waitSec} detik sebelum meminta OTP baru.` });
+        }
+
+        // Buat OTP 6 digit acak (crypto-safe)
+        const otpCode = crypto.randomInt(100000, 1000000).toString();
+
+        // Simpan HASH-nya saja — bukan OTP asli — di memori/DB
+        otpStore[email] = {
+            hash: hashOtp(otpCode, email),
+            expiredAt: Date.now() + OTP_TTL_MS,
+            attempts: 0,
+            lastSentAt: Date.now()
+        };
+
         const transporter = nodemailer.createTransport({
             host: process.env.SMTP_HOST || 'smtp.gmail.com',
             port: process.env.SMTP_PORT || 465,
@@ -1082,11 +1118,16 @@ app.post('/api/auth/forgot-password', async (req, res) => {
             html: `<h3>Permintaan Reset Password</h3>
                    <p>Halo ${user.username},</p>
                    <p>Kode OTP Anda adalah: <b><span style="font-size:24px; color:#3b82f6;">${otpCode}</span></b></p>
-                   <p>Kode ini hanya berlaku selama 5 menit. Jika Anda tidak meminta reset password, abaikan email ini.</p>`
+                   <p>Kode ini hanya berlaku selama 5 menit dan hanya bisa dicoba maksimal ${OTP_MAX_ATTEMPTS} kali. Jika Anda tidak meminta reset password, abaikan email ini.</p>`
         };
 
         await transporter.sendMail(mailOptions);
-        res.json({ success: true, message: 'OTP dikirim ke email' });
+
+        res.json({
+            success: true,
+            message: 'OTP dikirim ke email',
+            expires_in_seconds: OTP_TTL_MS / 1000
+        });
 
     } catch (err) {
         console.error("Nodemailer Error:", err);
@@ -1096,28 +1137,64 @@ app.post('/api/auth/forgot-password', async (req, res) => {
 
 app.post('/api/auth/reset-password', async (req, res) => {
     const { email, otp, newPassword } = req.body;
+
+    if (!email || !otp || !newPassword) {
+        return res.status(400).json({ success: false, message: 'Data tidak lengkap' });
+    }
+    if (newPassword.length < 6) {
+        return res.status(400).json({ success: false, message: 'Password minimal 6 karakter' });
+    }
+
     try {
+        cleanupExpiredOtp();
         const storedOtp = otpStore[email];
 
-        // Validasi OTP
-        if (!storedOtp) return res.status(400).json({ success: false, message: 'Silakan minta OTP terlebih dahulu' });
-        if (Date.now() > storedOtp.expiredAt) return res.status(400).json({ success: false, message: 'OTP kedaluwarsa' });
-        if (storedOtp.code !== otp) return res.status(400).json({ success: false, message: 'Kode OTP salah' });
+        // Tidak ada request OTP sebelumnya / sudah dibersihkan
+        if (!storedOtp) {
+            return res.status(400).json({ success: false, message: 'Silakan minta OTP terlebih dahulu' });
+        }
+
+        // Kedaluwarsa
+        if (Date.now() > storedOtp.expiredAt) {
+            delete otpStore[email];
+            return res.status(400).json({ success: false, message: 'OTP kedaluwarsa, silakan minta kode baru' });
+        }
+
+        // Batas percobaan salah — mencegah brute-force 6 digit (000000-999999)
+        if (storedOtp.attempts >= OTP_MAX_ATTEMPTS) {
+            delete otpStore[email];
+            return res.status(429).json({ success: false, message: 'Terlalu banyak percobaan salah. Silakan minta OTP baru.' });
+        }
+
+        // Cocokkan HASH, bukan plaintext — dan hanya OTP milik email ini yang bisa lolos
+        const inputHash = hashOtp(String(otp).trim(), email);
+        if (storedOtp.hash !== inputHash) {
+            storedOtp.attempts += 1;
+            const remaining = OTP_MAX_ATTEMPTS - storedOtp.attempts;
+            return res.status(400).json({
+                success: false,
+                message: remaining > 0 ? `Kode OTP salah. Sisa percobaan: ${remaining}` : 'Kode OTP salah. Silakan minta OTP baru.'
+            });
+        }
 
         await connectDB();
         const user = await User.findOne({ email });
+        if (!user) {
+            delete otpStore[email];
+            return res.status(404).json({ success: false, message: 'Akun tidak ditemukan' });
+        }
 
-        // Hash password baru
         const hashedPassword = await bcrypt.hash(newPassword, 10);
         user.password = hashedPassword;
         await user.save();
 
-        // Hapus OTP dari memori setelah digunakan
+        // OTP sekali pakai — hapus segera setelah berhasil dipakai
         delete otpStore[email];
 
         res.json({ success: true, message: 'Password berhasil diubah' });
     } catch (err) {
-        res.status(500).json({ success: false, message: err.message });
+        console.error("Reset Password Error:", err);
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan server' });
     }
 });
 
