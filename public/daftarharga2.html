@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Daftar Harga Server 2 - WarungNokos</title>
+    <title>Daftar Harga S2 - WarungNokos</title>
     <link rel="icon" href="https://uploader.june.biz.id/d69ed7.jpg">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     
@@ -19,12 +19,15 @@
             --text-main: #f8fafc;
             --text-muted: #8b9bb4;
             --border-color: rgba(255, 255, 255, 0.08);
+            
             --primary: #3b82f6; 
             --primary-light: rgba(59, 130, 246, 0.15);
+            --primary-hover: #2563eb;
             
             --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
+            --success-light: rgba(16, 185, 129, 0.15);
+            
+            --badge-gray: rgba(255, 255, 255, 0.06);
 
             --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             --radius-sm: 8px;
@@ -53,7 +56,6 @@
         .sidebar-header img { width: 35px; border-radius: 8px;}
         .sidebar-title { font-weight: 800; font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 10px;}
         .close-btn { background: transparent; color: var(--text-muted); border: none; font-size: 1.2rem; cursor: pointer; transition: var(--transition); }
-        .close-btn:hover { color: var(--danger); }
 
         .sidebar-menu { list-style: none; padding: 20px 15px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 5px;}
         .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; font-weight: 600; font-size: 0.95rem; color: var(--text-muted); text-decoration: none; transition: var(--transition); border-radius: 10px; }
@@ -62,96 +64,107 @@
         .sidebar-menu a i { width: 20px; text-align: center; font-size: 1.1rem; }
 
         /* --- MAIN CONTAINER --- */
-        .container { max-width: 800px; margin: 0 auto; padding: 0 20px; animation: fadeIn 0.5s ease; }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 15px; animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .page-header { text-align: center; margin-bottom: 30px; }
-        .page-title { font-size: 1.8rem; font-weight: 900; color: var(--text-main); letter-spacing: -0.5px; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 10px;}
-        .page-desc { font-size: 0.95rem; color: var(--text-muted); font-weight: 500; }
-
-        /* --- SEARCH BOXES --- */
-        .search-container { position: relative; margin-bottom: 20px; z-index: 10;}
+        /* --- SEARCH BOX GLOBAL --- */
+        .search-container { position: relative; margin-bottom: 20px; }
         .search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem; }
-        .search-input { width: 100%; background: var(--bg-surface); border: 2px solid var(--border-color); border-radius: var(--radius-md); padding: 16px 20px 16px 50px; font-size: 1rem; font-weight: 600; color: var(--text-main); outline: none; transition: var(--transition); box-shadow: 0 4px 20px rgba(0,0,0,0.1);}
+        .search-input { width: 100%; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 16px 20px 16px 50px; font-size: 1rem; font-weight: 500; color: var(--text-main); outline: none; transition: var(--transition); }
         .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
-        .search-input::placeholder { color: var(--text-muted); font-weight: 500; }
+        .search-input::placeholder { color: var(--text-muted); }
 
-        /* --- DROPDOWN SERVICES --- */
-        .service-dropdown { position: absolute; top: 110%; left: 0; width: 100%; max-height: 300px; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: none; flex-direction: column; z-index: 100;}
-        .service-dropdown.show { display: flex; animation: slideDown 0.2s ease forwards; }
-        @keyframes slideDown { from{opacity:0; transform:translateY(-10px);} to{opacity:1; transform:translateY(0);} }
-        
-        .service-item { padding: 14px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: var(--transition); border-bottom: 1px solid rgba(255,255,255,0.03); font-weight: 600; font-size: 0.95rem;}
-        .service-item:hover { background: var(--bg-surface-hover); color: var(--primary); padding-left: 25px;}
-        .service-icon { width: 30px; height: 30px; border-radius: 8px; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--text-main);}
+        /* --- VIEW 1: GRID APLIKASI --- */
+        #viewApps { display: block; }
+        .section-title { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin: 25px 0 15px 0; }
+        .section-title i { color: #f97316; } /* Orange fire icon */
+        .section-title.all-apps i { color: #8b5cf6; } /* Purple icon */
 
-        /* --- SELECTED INFO --- */
-        .selected-info { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-card) 100%); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; margin-bottom: 25px; display: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2);}
-        .sel-left { display: flex; align-items: center; gap: 15px; }
-        .sel-icon { width: 45px; height: 45px; border-radius: 12px; background: var(--primary-light); color: var(--primary); display: flex; justify-content: center; align-items: center; font-size: 1.5rem;}
-        .sel-details h3 { font-size: 1.2rem; font-weight: 800; color: var(--text-main); margin-bottom: 4px;}
-        .sel-details p { font-size: 0.85rem; color: var(--success); font-weight: 600;}
+        .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 15px; }
+        .app-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px 10px; display: flex; flex-direction: column; align-items: center; gap: 12px; cursor: pointer; transition: var(--transition); text-align: center;}
+        .app-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: 0 8px 20px rgba(0,0,0,0.2); background: var(--bg-surface-hover);}
+        .app-logo { width: 50px; height: 50px; border-radius: 12px; object-fit: contain; }
+        .app-name { font-size: 0.9rem; font-weight: 700; color: var(--text-main); line-height: 1.3;}
 
-        /* --- COUNTRY ACCORDION LIST --- */
+        /* --- VIEW 2: DAFTAR NEGARA --- */
+        #viewCountries { display: none; }
+
+        /* Header App Terpilih (Seperti di Mockup) */
+        .selected-app-header { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; cursor: pointer; transition: var(--transition);}
+        .selected-app-header:hover { border-color: var(--primary); background: var(--bg-surface-hover); }
+        .sah-left { display: flex; align-items: center; gap: 15px; }
+        .sah-logo { width: 45px; height: 45px; border-radius: 10px; object-fit: contain; background: #fff; padding: 2px;}
+        .sah-info { display: flex; flex-direction: column; gap: 2px; }
+        .sah-name { font-size: 1.1rem; font-weight: 800; color: var(--text-main); }
+        .sah-desc { font-size: 0.8rem; color: var(--primary); font-weight: 500; }
+        .sah-right i { color: var(--text-muted); font-size: 1.2rem; }
+
+        /* Tabs Mockup (Visual) */
+        .tabs-wrapper { display: flex; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-sm); margin-bottom: 20px; padding: 4px;}
+        .tab-btn { flex: 1; text-align: center; padding: 10px; font-size: 0.9rem; font-weight: 700; color: var(--text-muted); border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;}
+        .tab-btn.active { background: var(--bg-body); color: var(--primary); box-shadow: 0 2px 5px rgba(0,0,0,0.2);}
+
+        /* Country List & Accordion */
         .country-list { display: flex; flex-direction: column; gap: 12px; }
         
         .country-card { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; transition: var(--transition); }
-        .country-card:hover { border-color: rgba(255,255,255,0.15); box-shadow: 0 5px 20px rgba(0,0,0,0.15); transform: translateY(-2px);}
-        .country-card.active { border-color: var(--primary); box-shadow: 0 5px 25px var(--primary-light); transform: translateY(0);}
+        .country-card.active { border-color: var(--primary); }
 
-        /* Row Header */
-        .country-header { padding: 18px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
-        .ch-left { display: flex; align-items: center; gap: 12px; }
-        .emoji-box { font-size: 1.6rem; line-height: 1; }
-        .ch-info { display: flex; flex-direction: column; gap: 4px; }
+        /* Header Negara */
+        .country-header { padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
+        .ch-left { display: flex; align-items: center; gap: 15px; }
+        .c-flag { font-size: 1.8rem; line-height: 1; }
         .c-name { font-weight: 700; font-size: 1.05rem; color: var(--text-main); }
-        .c-meta { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; font-family: 'JetBrains Mono', monospace; color: var(--text-muted); }
-        .c-code { background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px; }
         
-        .ch-right { display: flex; align-items: center; gap: 15px; text-align: right; }
-        .c-price { display: flex; flex-direction: column; }
-        .price-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;}
-        .price-val { font-size: 1.1rem; font-weight: 800; color: var(--success); font-family: 'JetBrains Mono', monospace;}
+        .ch-right { display: flex; align-items: center; gap: 12px; }
+        .c-badges { display: flex; gap: 6px; }
+        .badge-dial { background: var(--primary-light); color: var(--primary); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; font-family: 'JetBrains Mono', monospace;}
+        .badge-code { background: var(--badge-gray); color: var(--text-muted); padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+        
+        .c-price-start { color: var(--primary); font-weight: 700; font-size: 0.95rem; }
         .toggle-icon { font-size: 1rem; color: var(--text-muted); transition: transform 0.3s ease; }
         .country-card.active .toggle-icon { transform: rotate(180deg); color: var(--primary); }
 
-        /* Row Body (Servers) */
-        .country-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0, 1, 0, 1); background: rgba(0,0,0,0.2); }
-        .country-card.active .country-body { max-height: 1000px; } /* Sufficiently large */
-        .server-container { padding: 15px 20px 20px 20px; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 10px; opacity: 0; transition: opacity 0.3s ease 0.1s;}
-        .country-card.active .server-container { opacity: 1; }
+        /* Body (Daftar Server) */
+        .country-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0, 1, 0, 1); background: var(--bg-body); }
+        .country-card.active .country-body { max-height: 2000px; } 
+        .server-container { padding: 15px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border-color);}
 
-        .server-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
-        .srv-left { display: flex; flex-direction: column; gap: 6px; }
-        .srv-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); display: flex; align-items: center; gap: 8px;}
-        .srv-stock { font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 50px; background: rgba(59, 130, 246, 0.1); color: var(--primary); }
+        /* Item Server (Mirip Mockup) */
+        .server-item { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; display: flex; justify-content: space-between; align-items: center; transition: var(--transition);}
+        .server-item:hover { border-color: rgba(255,255,255,0.15); }
         
-        .srv-meta { display: grid; grid-template-columns: 1fr 1fr; gap: x 10px; font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-weight: 500;}
-        .srv-meta span { display: flex; gap: 5px; }
-        .srv-meta b { color: var(--text-main); }
-
-        .srv-right { text-align: right; }
-        .srv-price { font-size: 1.05rem; font-weight: 800; color: var(--text-main); font-family: 'JetBrains Mono', monospace;}
+        .srv-left { display: flex; flex-direction: column; gap: 5px; }
+        .srv-title { font-weight: 800; font-size: 0.95rem; color: var(--text-main); display: flex; align-items: center; gap: 8px;}
+        .srv-title i { color: var(--primary); }
+        
+        .srv-meta { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; }
+        .srv-id { color: var(--text-muted); }
+        .srv-stock { background: var(--success-light); color: var(--success); padding: 2px 8px; border-radius: 6px; font-weight: 700; display: flex; align-items: center; gap: 4px;}
+        
+        .srv-right { display: flex; align-items: center; gap: 15px; }
+        .srv-price { font-size: 1.1rem; font-weight: 800; color: var(--primary); font-family: 'JetBrains Mono', monospace;}
+        .btn-order { background: var(--primary); color: white; border: none; padding: 8px 18px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: var(--transition); box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);}
+        .btn-order:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 6px 15px rgba(59, 130, 246, 0.4);}
 
         /* --- UTILITIES --- */
-        .loader { width: 40px; height: 40px; border: 3px solid var(--border-color); border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 40px auto; display: none;}
+        .loader { width: 40px; height: 40px; border: 3px solid var(--border-color); border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 50px auto; display: none;}
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        .empty-state { text-align: center; padding: 50px 20px; background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px dashed var(--border-color); display: none;}
-        .empty-state i { font-size: 3rem; color: var(--border-color); margin-bottom: 15px; }
-        .empty-state h3 { font-weight: 800; color: var(--text-main); margin-bottom: 5px;}
+        .empty-state { text-align: center; padding: 50px 20px; display: none;}
+        .empty-state i { font-size: 3.5rem; color: var(--border-color); margin-bottom: 15px; }
+        .empty-state h3 { font-weight: 800; color: var(--text-main); margin-bottom: 5px; font-size: 1.2rem;}
         .empty-state p { color: var(--text-muted); font-size: 0.9rem; font-weight: 500;}
 
         @media (max-width: 768px) {
             header { padding: 0 20px; }
             .logo-center span { display: none; }
-            .country-header { padding: 15px; }
             .ch-left { gap: 10px; }
-            .emoji-box { font-size: 1.4rem; }
-            .c-name { font-size: 0.95rem; }
-            .price-val { font-size: 1rem; }
-            .server-item { flex-direction: column; align-items: flex-start; gap: 12px;}
-            .srv-right { text-align: left; width: 100%; border-top: 1px dashed var(--border-color); padding-top: 10px;}
+            .c-badges { display: none; } /* Sembunyikan badge di HP agar tidak sempit */
+            .srv-right { flex-direction: column; align-items: flex-end; gap: 8px;}
+            .btn-order { width: 100%; justify-content: center; padding: 10px;}
+            .server-item { align-items: flex-start; }
+            .c-price-start { font-size: 0.9rem; }
         }
     </style>
 </head>
@@ -192,81 +205,101 @@
     </aside>
 
     <main class="container">
-        
-        <div class="page-header">
-            <h1 class="page-title"><i class="fas fa-bolt" style="color: var(--warning);"></i> Harga Server 2</h1>
-            <p class="page-desc">Cari aplikasi dan temukan harga termurah dari seluruh dunia.</p>
-        </div>
 
-        <!-- 1. Search Box untuk Aplikasi/Layanan -->
-        <div class="search-container">
-            <i class="fas fa-search search-icon"></i>
-            <input type="text" class="search-input" id="searchAppInput" placeholder="Ketik nama aplikasi (misal: WhatsApp)..." autocomplete="off">
+        <!-- ================= VIEW 1: PILIH APLIKASI ================= -->
+        <div id="viewApps">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchAppInput" placeholder="Cari nama aplikasi..." onkeyup="filterApps()">
+            </div>
+
+            <div class="section-title"><i class="fas fa-fire"></i> Aplikasi Populer</div>
+            <div class="app-grid" id="popularAppGrid"></div>
+
+            <div class="section-title all-apps"><i class="fas fa-th-large"></i> Semua Aplikasi</div>
+            <div class="app-grid" id="allAppGrid"></div>
             
-            <div class="service-dropdown" id="serviceDropdown">
-                <!-- Dropdown item akan dimuat via JS -->
+            <div id="appLoader" class="loader" style="display: block;"></div>
+            <div class="empty-state" id="emptyApp">
+                <i class="fas fa-box-open"></i>
+                <h3>Aplikasi tidak ditemukan</h3>
+                <p>Coba gunakan kata kunci pencarian yang lain.</p>
             </div>
         </div>
 
-        <!-- Info Aplikasi Terpilih -->
-        <div class="selected-info" id="selectedInfo">
-            <div class="sel-left">
-                <div class="sel-icon"><i class="fas fa-box"></i></div>
-                <div class="sel-details">
-                    <h3 id="selAppName">Pilih Aplikasi</h3>
-                    <p id="selAppStats">Memuat data negara...</p>
+        <!-- ================= VIEW 2: DAFTAR NEGARA & SERVER ================= -->
+        <div id="viewCountries">
+            <!-- Header App Terpilih -->
+            <div class="selected-app-header" onclick="backToApps()">
+                <div class="sah-left">
+                    <img src="" alt="App" class="sah-logo" id="selectedAppLogo">
+                    <div class="sah-info">
+                        <span class="sah-name" id="selectedAppName">Nama Aplikasi</span>
+                        <span class="sah-desc">Aplikasi yang dipilih</span>
+                    </div>
                 </div>
+                <div class="sah-right"><i class="fas fa-chevron-right"></i></div>
             </div>
-            <button class="menu-btn" onclick="resetSelection()" style="color:var(--text-muted);"><i class="fas fa-times"></i></button>
-        </div>
 
-        <!-- 2. Search Box untuk Filter Negara (Muncul jika App sudah dipilih) -->
-        <div class="search-container" id="searchCountryContainer" style="display: none;">
-            <i class="fas fa-globe search-icon"></i>
-            <input type="text" class="search-input" id="searchCountryInput" placeholder="Cari negara (misal: Indonesia)..." onkeyup="filterCountries()">
-        </div>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchCountryInput" placeholder="Cari nama negara..." onkeyup="filterCountries()">
+            </div>
 
-        <div id="loader" class="loader"></div>
+            <!-- Tabs Navigasi (Visual Mockup) -->
+            <div class="tabs-wrapper">
+                <div class="tab-btn"><i class="fas fa-chart-line"></i> Rate</div>
+                <div class="tab-btn active"><i class="fas fa-tags"></i> Harga</div>
+            </div>
 
-        <!-- List Negara & Server -->
-        <div class="country-list" id="countryList">
-            <!-- Data akan dimuat via JS -->
-        </div>
+            <div id="countryLoader" class="loader"></div>
 
-        <div class="empty-state" id="emptyState">
-            <i class="fas fa-box-open"></i>
-            <h3 id="emptyTitle">Pilih Aplikasi Dahulu</h3>
-            <p id="emptyDesc">Gunakan kolom pencarian di atas untuk memilih layanan yang Anda inginkan.</p>
+            <div class="country-list" id="countryList">
+                <!-- Negara dirender disini -->
+            </div>
+
+            <div class="empty-state" id="emptyCountry">
+                <i class="fas fa-globe-americas"></i>
+                <h3>Server Tidak Tersedia</h3>
+                <p>Belum ada stok server untuk aplikasi ini di negara manapun.</p>
+            </div>
         </div>
 
     </main>
 
     <script>
-        // Token session (Opsional, jika ini private page)
         const token = localStorage.getItem('wn_token');
         if (!token) window.location.href = '/login';
 
-        // State Data
+        // --- Data Global ---
         let markupPercent = 0;
-        let countriesData = {}; // Map: country_id -> detail negara
-        let servicesData = [];  // List semua aplikasi
-        let groupedProducts = []; // List produk yang sudah dikelompokkan per negara
+        let allServices = [];
+        let countriesDict = {}; // { id: { name, emoji, dial_code, code } }
+        let currentGroupedData = []; // Data negara yang sudah dikelompokkan
+        
+        let currentSelectedApp = null;
 
-        // Elemen DOM
-        const searchAppInput = document.getElementById('searchAppInput');
-        const serviceDropdown = document.getElementById('serviceDropdown');
-        const countryList = document.getElementById('countryList');
-        const loader = document.getElementById('loader');
-        const emptyState = document.getElementById('emptyState');
+        // --- Helper: Generate Logo Inisial ---
+        function getLogoUrl(name) {
+            const n = name.toLowerCase();
+            if (n.includes('whatsapp')) return 'https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png';
+            if (n.includes('telegram')) return 'https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg';
+            if (n.includes('instagram')) return 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Instagram_logo_2016.svg';
+            if (n.includes('facebook')) return 'https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png';
+            if (n.includes('twitter') || n.includes(' x ')) return 'https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg';
+            if (n.includes('dana')) return 'https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg';
+            if (n.includes('gopay')) return 'https://upload.wikimedia.org/wikipedia/commons/8/86/Gopay_logo.svg';
+            if (n.includes('shopee')) return 'https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg';
+            if (n.includes('ovo')) return 'https://upload.wikimedia.org/wikipedia/commons/e/e1/OVO_logo.svg';
+            
+            // Inisial 2 Huruf untuk yang tidak punya logo (Warna Biru Primary)
+            let letters = name.replace(/[^a-zA-Z]/g, '').substring(0, 2).toUpperCase();
+            if(letters.length === 0) letters = 'WN';
+            return `https://ui-avatars.com/api/?name=${letters}&background=181d29&color=3b82f6&bold=true&font-size=0.4`;
+        }
 
-        // Init App
         document.addEventListener('DOMContentLoaded', async () => {
-            showEmpty("Memuat Sistem", "Sedang mengunduh data katalog pusat...");
-            await fetchMarkup();
-            await fetchCountries();
-            await fetchServices();
-            setupAppSearch();
-            showEmpty("Pilih Aplikasi", "Ketik nama aplikasi di kolom pencarian atas untuk melihat harga.");
+            await fetchInitialData();
         });
 
         function toggleSidebar() { 
@@ -274,237 +307,203 @@
             document.getElementById('overlay').classList.toggle('active'); 
         }
 
-        // 1. Fetch Markup dari Setting
-        async function fetchMarkup() {
+        // ================= DATA FETCHING =================
+        async function fetchInitialData() {
             try {
-                const res = await fetch('/api/public/fee-settings');
-                const data = await res.json();
-                if(data.success) markupPercent = parseFloat(data.otp_markup_percent) || 0;
-            } catch (err) { console.error('Gagal load markup'); }
-        }
+                // 1. Ambil Markup
+                fetch('/api/public/fee-settings').then(r=>r.json()).then(d => { if(d.success) markupPercent = parseFloat(d.otp_markup_percent)||0; });
 
-        // 2. Fetch Data Negara (Mapping)
-        async function fetchCountries() {
-            try {
-                const res = await fetch('/api/smscode/countries', { headers: { 'Authorization': `Bearer ${token}` } });
-                const json = await res.json();
-                if (json.success && json.data) {
-                    json.data.forEach(c => {
-                        countriesData[c.id] = c; // c.id, c.code, c.name, c.dial_code, c.emoji
+                // 2. Ambil Kamus Negara
+                const resC = await fetch('/api/smscode/countries', { headers: { 'Authorization': `Bearer ${token}` } });
+                const dataC = await resC.json();
+                if (dataC.success) {
+                    dataC.data.forEach(c => countriesDict[c.id] = c);
+                }
+
+                // 3. Ambil Semua Layanan
+                const resS = await fetch('/api/smscode/services', { headers: { 'Authorization': `Bearer ${token}` } });
+                const dataS = await resS.json();
+                if (dataS.success) {
+                    allServices = dataS.data.map(s => {
+                        return { ...s, logo: getLogoUrl(s.name) };
                     });
+                    renderAppGrids(allServices);
                 }
-            } catch (err) { console.error('Gagal load negara'); }
+            } catch (err) { console.error(err); }
+            finally {
+                document.getElementById('appLoader').style.display = 'none';
+            }
         }
 
-        // 3. Fetch Data Services/Apps
-        async function fetchServices() {
-            try {
-                const res = await fetch('/api/smscode/services', { headers: { 'Authorization': `Bearer ${token}` } });
-                const json = await res.json();
-                if (json.success && json.data) {
-                    servicesData = json.data; // id, name
-                }
-            } catch (err) { console.error('Gagal load services'); }
-        }
+        // ================= VIEW 1: APLIKASI =================
+        function renderAppGrids(servicesList) {
+            const popGrid = document.getElementById('popularAppGrid');
+            const allGrid = document.getElementById('allAppGrid');
+            popGrid.innerHTML = ''; allGrid.innerHTML = '';
 
-        // --- SEARCH DROPDOWN LOGIC ---
-        function setupAppSearch() {
-            searchAppInput.addEventListener('input', (e) => {
-                const val = e.target.value.toLowerCase().trim();
-                serviceDropdown.innerHTML = '';
-                
-                if (val.length < 2) {
-                    serviceDropdown.classList.remove('show');
-                    return;
-                }
+            if (servicesList.length === 0) {
+                document.getElementById('emptyApp').style.display = 'block';
+                return;
+            }
+            document.getElementById('emptyApp').style.display = 'none';
 
-                const filtered = servicesData.filter(s => s.name.toLowerCase().includes(val)).slice(0, 15); // limit 15
-                
-                if (filtered.length > 0) {
-                    filtered.forEach(srv => {
-                        const div = document.createElement('div');
-                        div.className = 'service-item';
-                        div.innerHTML = `<div class="service-icon"><i class="fas fa-layer-group"></i></div> ${srv.name}`;
-                        div.onclick = () => selectService(srv);
-                        serviceDropdown.appendChild(div);
-                    });
-                    serviceDropdown.classList.add('show');
-                } else {
-                    serviceDropdown.classList.remove('show');
-                }
-            });
-
-            // Tutup dropdown jika klik di luar
-            document.addEventListener('click', (e) => {
-                if (!searchAppInput.contains(e.target) && !serviceDropdown.contains(e.target)) {
-                    serviceDropdown.classList.remove('show');
-                }
-            });
-        }
-
-        // --- SELECT SERVICE & FETCH PRODUCTS ---
-        async function selectService(service) {
-            searchAppInput.value = '';
-            serviceDropdown.classList.remove('show');
+            // Daftar kata kunci populer
+            const popKeywords = ['whatsapp', 'telegram', 'instagram', 'facebook', 'dana', 'gopay', 'shopee'];
             
-            // Tampilkan Info Terpilih
-            document.getElementById('selAppName').innerText = service.name;
-            document.getElementById('selAppStats').innerText = "Mencari harga termurah...";
-            document.getElementById('selectedInfo').style.display = 'flex';
-            document.getElementById('searchCountryContainer').style.display = 'block';
+            servicesList.forEach(app => {
+                const card = `
+                    <div class="app-card" onclick='openCountryView(${JSON.stringify(app)})'>
+                        <img src="${app.logo}" alt="Logo" class="app-logo">
+                        <span class="app-name">${app.name}</span>
+                    </div>
+                `;
+                
+                const isPop = popKeywords.some(k => app.name.toLowerCase().includes(k));
+                if (isPop) popGrid.innerHTML += card;
+                allGrid.innerHTML += card; // Masukkan ke semua juga
+            });
+        }
+
+        function filterApps() {
+            const val = document.getElementById('searchAppInput').value.toLowerCase();
+            const filtered = allServices.filter(s => s.name.toLowerCase().includes(val));
+            renderAppGrids(filtered);
+        }
+
+        // ================= TRANSISI VIEW =================
+        function openCountryView(app) {
+            currentSelectedApp = app;
+            document.getElementById('viewApps').style.display = 'none';
+            document.getElementById('viewCountries').style.display = 'block';
+            
+            document.getElementById('selectedAppLogo').src = app.logo;
+            document.getElementById('selectedAppName').innerText = app.name;
             document.getElementById('searchCountryInput').value = '';
 
-            countryList.innerHTML = '';
-            emptyState.style.display = 'none';
+            fetchServersData(app.id);
+        }
+
+        function backToApps() {
+            document.getElementById('viewCountries').style.display = 'none';
+            document.getElementById('viewApps').style.display = 'block';
+            document.getElementById('searchAppInput').value = '';
+            renderAppGrids(allServices); // Reset pencarian
+        }
+
+        // ================= VIEW 2: NEGARA & SERVER =================
+        async function fetchServersData(platformId) {
+            const listEl = document.getElementById('countryList');
+            const loader = document.getElementById('countryLoader');
+            const empty = document.getElementById('emptyCountry');
+            
+            listEl.innerHTML = '';
+            empty.style.display = 'none';
             loader.style.display = 'block';
 
             try {
-                // Fetch Products berdasarkan platform_id
-                const res = await fetch(`/api/smscode/products?platform_id=${service.id}`, { headers: { 'Authorization': `Bearer ${token}` } });
+                const res = await fetch(`/api/smscode/products?platform_id=${platformId}`, { headers: { 'Authorization': `Bearer ${token}` } });
                 const json = await res.json();
                 
-                if (json.success && json.data) {
-                    processProductsData(json.data);
+                if (json.success && json.data && json.data.length > 0) {
+                    processAndRenderServers(json.data);
                 } else {
-                    showEmpty("Tidak Ada Data", `Belum ada server yang tersedia untuk aplikasi ${service.name}.`);
+                    empty.style.display = 'block';
                 }
             } catch (err) {
-                showEmpty("Error Jaringan", "Gagal menghubungi server pusat.");
+                empty.style.display = 'block';
             }
             loader.style.display = 'none';
         }
 
-        function resetSelection() {
-            document.getElementById('selectedInfo').style.display = 'none';
-            document.getElementById('searchCountryContainer').style.display = 'none';
-            countryList.innerHTML = '';
-            groupedProducts = [];
-            showEmpty("Pilih Aplikasi", "Ketik nama aplikasi di kolom pencarian atas untuk melihat harga.");
-        }
+        function processAndRenderServers(products) {
+            const groups = {};
 
-        // --- PENGOLAHAN HARGA & GROUPING NEGARA ---
-        function calculateFinalPrice(product) {
-            let baseModal = 0;
-            // Baca format harga SMSCode v2 (canonical_amount)
-            if (product.price && product.price.canonical_amount) {
-                baseModal = product.price.canonical_amount;
-            } 
-            // Jika backend sudah memprosesnya menjadi modal_price atau number
-            else if (product.modal_price) {
-                baseModal = product.modal_price;
-            } else if (typeof product.price === 'number') {
-                baseModal = product.price; 
-            }
-            
-            // Hitung Markup
-            return Math.ceil(baseModal + (baseModal * (markupPercent / 100)));
-        }
-
-        function processProductsData(products) {
-            if(products.length === 0) {
-                document.getElementById('selAppStats').innerText = "0 Server tersedia.";
-                showEmpty("Stok Kosong", "Tidak ada stok untuk aplikasi ini.");
-                return;
-            }
-
-            // 1. Kelompokkan berdasarkan country_id
-            const countryGroups = {};
+            // 1. Kalkulasi Harga & Kelompokkan
             products.forEach(p => {
-                const cid = p.country_id;
-                if (!countryGroups[cid]) countryGroups[cid] = [];
-                
-                p.final_price = calculateFinalPrice(p);
-                countryGroups[cid].push(p);
+                let modal = p.price?.canonical_amount || p.modal_price || p.price;
+                p.finalPrice = Math.ceil(modal + (modal * (markupPercent / 100)));
+
+                if (!groups[p.country_id]) groups[p.country_id] = [];
+                groups[p.country_id].push(p);
             });
 
-            groupedProducts = [];
+            currentGroupedData = [];
 
-            // 2. Format menjadi array dan cari harga termurah tiap negara
-            for (let cid in countryGroups) {
-                const servers = countryGroups[cid];
-                // Urutkan server dari yang termurah
-                servers.sort((a, b) => a.final_price - b.final_price);
+            for (let cid in groups) {
+                let servers = groups[cid];
                 
-                const cData = countriesData[cid] || { name: `Negara ID ${cid}`, emoji: '🌐', dial_code: '-', code: '?' };
-                const minPrice = servers[0].final_price;
+                // 👉 SORTING SERVER: HARGA TERENDAH KE TERTINGGI (ASC)
+                servers.sort((a, b) => a.finalPrice - b.finalPrice);
 
-                groupedProducts.push({
-                    country_id: cid,
-                    country_name: cData.name,
-                    country_code: cData.code,
-                    emoji: cData.emoji,
-                    dial_code: cData.dial_code,
-                    min_price: minPrice,
+                let cInfo = countriesDict[cid] || { name: `Negara ID ${cid}`, emoji: '🌐', dial_code: '-', code: '-' };
+                
+                currentGroupedData.push({
+                    country: cInfo,
+                    minPrice: servers[0].finalPrice, // Harga termurah untuk label "Mulai Rp"
                     servers: servers
                 });
             }
 
-            // 3. Urutkan Negara berdasarkan harga termurah (Ascending)
-            groupedProducts.sort((a, b) => a.min_price - b.min_price);
+            // 👉 SORTING NEGARA: HARGA TERTINGGI KE TERENDAH (DESC)
+            currentGroupedData.sort((a, b) => b.minPrice - a.minPrice);
 
-            // Update UI
-            document.getElementById('selAppStats').innerText = `${groupedProducts.length} Negara tersedia. Termurah Rp ${groupedProducts[0].min_price.toLocaleString('id-ID')}`;
-            
-            renderCountries(groupedProducts);
+            renderCountryList(currentGroupedData);
         }
 
-        // --- RENDER KE HTML ---
-        function renderCountries(dataArray) {
-            countryList.innerHTML = '';
-            if (dataArray.length === 0) {
-                showEmpty("Pencarian Kosong", "Tidak ada negara yang cocok dengan pencarian Anda.");
+        function renderCountryList(dataToRender) {
+            const listEl = document.getElementById('countryList');
+            listEl.innerHTML = '';
+
+            if(dataToRender.length === 0) {
+                document.getElementById('emptyCountry').style.display = 'block';
                 return;
             }
+            document.getElementById('emptyCountry').style.display = 'none';
 
-            emptyState.style.display = 'none';
-
-            dataArray.forEach((group, index) => {
+            dataToRender.forEach(group => {
                 const card = document.createElement('div');
                 card.className = 'country-card';
-                
-                // HEADER NEGARA
+
+                // Format Harga
+                const priceFmt = `Rp${group.minPrice.toLocaleString('id-ID')}`;
+
+                // HEADER
                 const header = document.createElement('div');
                 header.className = 'country-header';
                 header.innerHTML = `
                     <div class="ch-left">
-                        <div class="emoji-box">${group.emoji}</div>
-                        <div class="ch-info">
-                            <span class="c-name">${group.country_name}</span>
-                            <span class="c-meta">
-                                <span class="c-code">${group.country_code}</span>
-                                <span>${group.dial_code}</span>
-                            </span>
-                        </div>
+                        <div class="c-flag">${group.country.emoji}</div>
+                        <div class="c-name">${group.country.name}</div>
                     </div>
                     <div class="ch-right">
-                        <div class="c-price">
-                            <span class="price-label">Mulai Dari</span>
-                            <span class="price-val">Rp ${group.min_price.toLocaleString('id-ID')}</span>
+                        <div class="c-badges">
+                            <span class="badge-dial">${group.country.dial_code}</span>
+                            <span class="badge-code">${group.country.code}</span>
                         </div>
+                        <div class="c-price-start">Mulai ${priceFmt}</div>
                         <i class="fas fa-chevron-down toggle-icon"></i>
                     </div>
                 `;
 
-                // BODY SERVER
+                // BODY SERVER LIST
                 const body = document.createElement('div');
                 body.className = 'country-body';
                 
                 let serversHtml = `<div class="server-container">`;
                 group.servers.forEach(srv => {
+                    const srvPrice = `Rp${srv.finalPrice.toLocaleString('id-ID')}`;
                     serversHtml += `
                         <div class="server-item">
                             <div class="srv-left">
-                                <div class="srv-name">
-                                    Server ${srv.catalog_product_id}
-                                    <span class="srv-stock"><i class="fas fa-layer-group"></i> Stok: ${srv.available}</span>
-                                </div>
+                                <div class="srv-title"><i class="fas fa-server"></i> Server 2.0</div>
                                 <div class="srv-meta">
-                                    <span>ID Produk: <b>${srv.id}</b></span>
-                                    <span>Platform: <b>${srv.platform_id}</b></span>
+                                    <span class="srv-id">ID: ${srv.id}</span>
+                                    <span class="srv-stock"><i class="fas fa-box"></i> ${srv.available}</span>
                                 </div>
                             </div>
                             <div class="srv-right">
-                                <div class="srv-price">Rp ${srv.final_price.toLocaleString('id-ID')}</div>
+                                <div class="srv-price">${srvPrice}</div>
+                                <button class="btn-order" onclick="goToOrder()"><i class="fas fa-shopping-cart"></i> Order</button>
                             </div>
                         </div>
                     `;
@@ -512,38 +511,34 @@
                 serversHtml += `</div>`;
                 body.innerHTML = serversHtml;
 
-                // Toggle Logic
+                // Accordion Click
                 header.onclick = () => {
                     const isActive = card.classList.contains('active');
-                    // Tutup semua yang lain (Opsional)
                     document.querySelectorAll('.country-card').forEach(c => c.classList.remove('active'));
-                    
                     if (!isActive) card.classList.add('active');
                 };
 
                 card.appendChild(header);
                 card.appendChild(body);
-                countryList.appendChild(card);
+                listEl.appendChild(card);
             });
         }
 
-        // --- FILTER / SEARCH NEGARA ---
         function filterCountries() {
-            const val = document.getElementById('searchCountryInput').value.toLowerCase().trim();
-            const filtered = groupedProducts.filter(g => 
-                g.country_name.toLowerCase().includes(val) || 
-                g.country_code.toLowerCase().includes(val)
+            const val = document.getElementById('searchCountryInput').value.toLowerCase();
+            const filtered = currentGroupedData.filter(g => 
+                g.country.name.toLowerCase().includes(val) || 
+                g.country.code.toLowerCase().includes(val)
             );
-            renderCountries(filtered);
+            renderCountryList(filtered);
         }
 
-        // --- UTILS ---
-        function showEmpty(title, desc) {
-            countryList.innerHTML = '';
-            document.getElementById('emptyTitle').innerText = title;
-            document.getElementById('emptyDesc').innerText = desc;
-            emptyState.style.display = 'block';
+        // Tombol Order diarahkan ke halaman Order
+        function goToOrder() {
+            // Opsional: Bisa lempar parameter ID jika ingin auto-select
+            window.location.href = '/orderotp2'; 
         }
+
     </script>
 </body>
 </html>
