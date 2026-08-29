@@ -850,6 +850,23 @@ function generateDynamicQRIS(staticQRIS, amount) {
 //==========
 const pendingRegistrations = {}; 
 
+// ==========================================
+// ENDPOINTS: CEK NOMOR GETCONTACT (MY KISAH) - DENGAN ID TRXZ KHUSUS (GTCWN...)
+// ==========================================
+
+// Fungsi Generator ID Khusus GTCWN + 9 Karakter Random
+function generateGtcTrxId() {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let randomPart = '';
+    for (let i = 0; i < 9; i++) {
+        randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return `GTCWN${randomPart}`;
+}
+
+
+
+
 // ========================================================
 // 1. ROUTE REGISTER (MENYIMPAN KE MEMORI & KIRIM EMAIL)
 // ========================================================
@@ -3789,6 +3806,155 @@ app.get('/api/public/popular-services', async (req, res) => {
     }
 });
 
+// 1. BUAT PESANAN CEK NOMOR
+app.post('/api/mykisah/order', protect, async (req, res) => {
+    const { number } = req.body;
+    
+    // Validasi nomor (Wajib awalan 08, murni angka, panjang 10-15)
+    if (!number || !number.startsWith('08') || !/^\d{10,15}$/.test(number)) {
+        return res.status(400).json({ success: false, message: 'Nomor tidak valid. Gunakan format 08xxx (10-15 digit).' });
+    }
+
+    const hargaJual = 1000;
+    const profitAdmin = 500;
+    const MYKISAH_API_KEY = process.env.MYKISAH_API_KEY;
+
+    try {
+        await connectDB();
+        const user = await User.findById(req.user._id);
+
+        if (user.balance < hargaJual) {
+            return res.status(400).json({ success: false, message: `Saldo tidak cukup. Biaya cek nomor: Rp ${hargaJual.toLocaleString('id-ID')}` });
+        }
+
+        // POTONG SALDO DI AWAL (Mencegah bug double-click)
+        user.balance -= hargaJual;
+        await user.save();
+
+        try {
+            // Hit API Pusat (My Kisah)
+            const response = await axios.post('https://gtc.topupcuy.com/api/v1/check', {
+                number: number,
+                strategy: "always_live", 
+                wait: false // Background process, respon instan
+            }, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': MYKISAH_API_KEY
+                }
+            });
+
+            const providerData = response.data;
+            if (!providerData || !providerData.transaction_id) {
+                throw new Error("Format respon provider pusat tidak dikenali.");
+            }
+
+            // Generate ID Trx khusus GTCWN + 9 Random String (Terpisah dari Counter Utama)
+            let customTrxId = generateGtcTrxId();
+            
+            // Pengaman ekstra: Pastikan ID benar-benar unik di database
+            let existingTrx = await Transaction.findOne({ trxId: customTrxId });
+            while (existingTrx) {
+                customTrxId = generateGtcTrxId();
+                existingTrx = await Transaction.findOne({ trxId: customTrxId });
+            }
+
+            const newOrder = await Transaction.create({
+                userId: user._id,
+                trxId: customTrxId,
+                rumahOtpId: providerData.transaction_id, // Pinjam kolom ini untuk nyimpan ID My Kisah
+                provider: 'mykisah',
+                type: 'check_number', // Tipe khusus
+                serviceName: 'Cek Getcontact (Live)',
+                phoneNumber: number,
+                amount: hargaJual,
+                total: hargaJual,
+                fee: profitAdmin,
+                status: 'waiting'
+            });
+
+            res.json({ success: true, data: { trxId: newOrder.trxId, message: 'Proses pengecekan sedang berjalan...' } });
+
+        } catch (apiError) {
+            // JIKA API PUSAT ERROR/DOWN: Langsung Refund Saldo!
+            user.balance += hargaJual;
+            await user.save();
+            const msg = apiError.response?.data?.message || 'Gagal menghubungi server pusat. Saldo dikembalikan.';
+            res.status(500).json({ success: false, message: msg });
+        }
+
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem internal.' });
+    }
+});
+
+// 2. CEK STATUS PESANAN (POLLING BACKGROUND)
+app.get('/api/mykisah/status/:trxId', protect, async (req, res) => {
+    try {
+        await connectDB();
+        const trx = await Transaction.findOne({ trxId: req.params.trxId, userId: req.user._id, provider: 'mykisah' });
+        
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
+
+        // Jika transaksi sudah selesai/batal di DB kita, langsung kembalikan datanya (tanpa hit API lagi)
+        if (trx.status === 'completed' || trx.status === 'canceled') {
+            return res.json({ success: true, status: trx.status, data: trx.otp_code /* Kita simpan data tagar di kolom otp_code */ });
+        }
+
+        const MYKISAH_API_KEY = process.env.MYKISAH_API_KEY;
+
+        try {
+            // Polling ke API Pusat
+            const response = await axios.get(`https://gtc.topupcuy.com/api/v1/status/${trx.rumahOtpId}`, {
+                headers: { 'x-api-key': MYKISAH_API_KEY }
+            });
+
+            const providerStatus = response.data.status;
+
+            if (providerStatus === 'sukses') {
+                // Jadikan array tagar sebagai JSON string untuk disimpan di kolom otp_code
+                const tagsData = response.data.data ? JSON.stringify(response.data.data) : '[]';
+
+                const updatedTrx = await Transaction.findOneAndUpdate(
+                    { _id: trx._id, status: { $nin: ['completed', 'canceled'] } },
+                    { $set: { status: 'completed', otp_code: tagsData } },
+                    { new: true }
+                );
+
+                if (updatedTrx) {
+                    // Bagi komisi Admin Kedua (jika ada fitur tersebut)
+                    if (updatedTrx.fee > 0 && typeof distributeFeeToSubAdmin === 'function') { 
+                        await distributeFeeToSubAdmin(updatedTrx.fee); 
+                    }
+                    return res.json({ success: true, status: 'completed', data: tagsData });
+                }
+            } 
+            else if (providerStatus === 'gagal') {
+                // PUSAT GAGAL (Contoh: Limit / Captcha Expired) -> REFUND OTOMATIS
+                const updatedTrx = await Transaction.findOneAndUpdate(
+                    { _id: trx._id, status: { $nin: ['completed', 'canceled'] } },
+                    { $set: { status: 'canceled' } },
+                    { new: true }
+                );
+
+                if (updatedTrx) {
+                    await User.findByIdAndUpdate(trx.userId, { $inc: { balance: trx.amount } });
+                }
+                return res.json({ success: true, status: 'canceled', message: 'Gagal memproses nomor. Saldo 100% direfund.' });
+            }
+
+            // Jika status masih "pending" di pusat
+            return res.json({ success: true, status: 'waiting' });
+
+        } catch (apiError) {
+            // Jangan gagalkan transaksi jika hanya sekadar koneksi timeout saat polling
+            res.json({ success: true, status: 'waiting' }); 
+        }
+
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memuat status.' });
+    }
+});
 
 
 
