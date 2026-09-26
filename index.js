@@ -4156,6 +4156,25 @@ app.post('/api/kirimkode/cancel', protect, async (req, res) => {
     }
 });
 
+// Endpoint untuk menandai OTP KirimKode yang sudah dibaca (Sembunyikan dari list aktif)
+app.post('/api/kirimkode/mark-done', protect, async (req, res) => {
+    try {
+        const { trxId } = req.body;
+        if (!trxId) return res.status(400).json({ success: false, message: 'trxId wajib diisi' });
+        
+        const trx = await Transaction.findOne({ trxId, userId: req.user._id, provider: 'kirimkode' });
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
+        
+        // Halaman HTML menggunakan properti hideFromList untuk memfilter transaksi
+        trx.hideFromList = true;
+        await trx.save();
+        
+        res.json({ success: true, message: 'Order disembunyikan.' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memproses permintaan.' });
+    }
+});
+
 
 
 //===================\\
