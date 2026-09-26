@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Order Utama (KirimKode) - WarungNokos</title>
+    <title>Order Utama - WarungNokos</title>
 
     <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
     <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
@@ -400,7 +400,7 @@
         <div class="card anim-card" id="formOrderSection">
             <div class="card-title-row">
                 <div>
-                    <div class="card-title"><i class="fas fa-shopping-cart" style="color:var(--red-2);"></i> Order OTP KirimKode</div>
+                    <div class="card-title"><i class="fas fa-shopping-cart" style="color:var(--red-2);"></i> Order OTP UTAMA</div>
                     <div class="card-subtitle" style="margin-bottom:0;">Pilih API, negara, dan layanan untuk membeli nomor.</div>
                 </div>
             </div>
@@ -763,7 +763,7 @@
                         const safeName = (cty.name || '').replace(/'/g, "\\'");
                         html += `
                             <div class="option-item" data-search="${safeName}" onclick="selectCountry('${cty.id}', '${safeName}')">
-                                <span class="opt-title" style="font-weight:600;">🏳️ ${safeName}</span>
+                                <span class="opt-title" style="font-weight:600;">${safeName}</span>
                             </div>
                         `;
                     });
