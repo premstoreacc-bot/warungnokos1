@@ -389,6 +389,89 @@ function cleanupExpiredOtp() {
     }
 }
 
+
+const KIRIMKODE_BASE_URL = 'https://api.kirimkode.com/v1';
+
+// Fungsi bantuan untuk Header KirimKode
+const getKirimKodeHeader = () => {
+    return {
+        'X-API-Key': process.env.KIRIMKODE_API_KEY,
+        'Content-Type': 'application/json'
+    };
+};
+
+
+// ==========================================
+// 🚀 AUTO-CHECK SALDO PROVIDER (SMSCODE SERVER 2)
+// Berjalan otomatis setiap 20 Menit
+// ==========================================
+setInterval(async () => {
+    try {
+        const botToken = settings.telegram.bot_token;
+        const ownerId = "8439294209"; // ID Telegram Owner
+
+        // Pastikan token bot dan API SMSCode sudah terpasang
+        if (!botToken || !process.env.SMSCODE_API_TOKEN) return;
+
+        // 1. Cek Saldo ke SMSCode v2
+        const response = await axios.get('https://api.smscode.gg/v2/balance', {
+            headers: { 'Authorization': `Bearer ${process.env.SMSCODE_API_TOKEN}` },
+            timeout: 10000
+        });
+
+        const data = response.data;
+        if (data.success && data.data && data.data.balance) {
+            // Ambil saldo langsung dalam bentuk IDR (Rupiah)
+            const balanceIDR = data.data.balance.canonical_amount;
+
+            // 2. Jika Saldo <= 5000, kirim notifikasi ke Owner
+            if (balanceIDR <= 5000) {
+                // Pengaturan Waktu WIB
+                const now = new Date();
+                const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+                const wibDate = new Date(utc + (3600000 * 7));
+                
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+                const dateStr = `${String(wibDate.getDate()).padStart(2, '0')} ${months[wibDate.getMonth()]} ${wibDate.getFullYear()} • ${String(wibDate.getHours()).padStart(2, '0')}:${String(wibDate.getMinutes()).padStart(2, '0')} WIB`;
+
+                // 3. Format Pesan (Menggunakan tag <pre> agar membentuk kotak abu-abu di Telegram)
+                const textMessage = `⚠️ <b>LOW BALANCE ALERT</b> ⚠️\n\n` +
+                    `<pre>PROVIDER : SMSCode (Server 2)\n` +
+                    `STATUS   : Kritis / Perlu Topup\n` +
+                    `SISA     : Rp ${balanceIDR.toLocaleString('id-ID')}\n` +
+                    `WAKTU    : ${dateStr}</pre>\n\n` +
+                    `<i>Segera lakukan pengisian ulang saldo provider agar transaksi user tidak terhambat.</i>`;
+
+                // 4. Tombol Interaktif ke Halaman Deposit SMSCode
+                const replyMarkup = {
+                    inline_keyboard: [
+                        [
+                            { text: "💳 ISI SALDO SEKARANG", url: "https://smscode.gg/deposit" }
+                        ]
+                    ]
+                };
+
+                // 5. Eksekusi Pengiriman Telegram
+                await axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    chat_id: ownerId,
+                    text: textMessage,
+                    parse_mode: 'HTML',
+                    reply_markup: replyMarkup
+                });
+                
+                console.log(`[Auto-Check] Notifikasi Saldo Rendah (Rp ${balanceIDR}) berhasil dikirim ke Owner.`);
+            }
+        }
+    } catch (error) {
+        // Tangkap error diam-diam di background agar tidak mengganggu operasional server
+        // Termasuk mengabaikan error 503 FX_RATE_UNAVAILABLE dari v2 SMSCode
+        if (error.response && error.response.status !== 503) {
+            console.error("[Auto-Check] Gagal mengecek saldo SMSCode:", error.message);
+        }
+    }
+}, 20 * 60 * 1000); // 20 Menit = 20 * 60 * 1000 milidetik
+
+
 // Tambahkan import ini di baris paling atas index.js bersama import lainnya
 const { OAuth2Client } = require('google-auth-library');
 
@@ -849,23 +932,6 @@ function generateDynamicQRIS(staticQRIS, amount) {
 
 //==========
 const pendingRegistrations = {}; 
-
-// ==========================================
-// ENDPOINTS: CEK NOMOR GETCONTACT (MY KISAH) - DENGAN ID TRXZ KHUSUS (GTCWN...)
-// ==========================================
-
-// Fungsi Generator ID Khusus GTCWN + 9 Karakter Random
-function generateGtcTrxId() {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let randomPart = '';
-    for (let i = 0; i < 9; i++) {
-        randomPart += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return `GTCWN${randomPart}`;
-}
-
-
-
 
 // ========================================================
 // 1. ROUTE REGISTER (MENYIMPAN KE MEMORI & KIRIM EMAIL)
@@ -2775,12 +2841,25 @@ app.post('/api/admin/transactions/update', protectAdmin, async (req, res) => {
             if ((newStatus === 'success' || newStatus === 'completed') && (trx.status === 'pending' || trx.status === 'waiting')) {
                 // Pending -> Success: Tambah saldo sesuai nominal asli (amount), BUKAN total tagihan (total)
                 user.balance += trx.amount;
+
+                // 🔥 KIRIM NOTIFIKASI TELEGRAM OTOMATIS (TAMPILAN SAMA PERSIS 100%)
+                try {
+                    await sendTelegramNotif('deposit', {
+                        trxId: trx.trxId, 
+                        username: user.username,
+                        amount: trx.amount,
+                        fee: trx.fee || 0,
+                        total: trx.total || trx.amount,
+                        method: 'QRIS Auto'
+                    });
+                } catch (notifErr) {
+                    console.error("Gagal kirim notif telegram manual update:", notifErr.message);
+                }
             } 
             else if ((newStatus === 'cancel' || newStatus === 'canceled') && (trx.status === 'success' || trx.status === 'completed')) {
                 // Success -> Cancel (Admin salah klik success, lalu dianulir): Tarik lagi saldonya
                 user.balance -= trx.amount;
             }
-            // Jika Pending -> Cancel: Tidak ada aksi ke saldo, karena uang memang belum masuk.
         } 
         
         // ----------------------------------------------------
@@ -2795,7 +2874,6 @@ app.post('/api/admin/transactions/update', protectAdmin, async (req, res) => {
                 // Cancel -> Completed (Admin salah klik cancel, lalu diubah ke success): Potong lagi saldonya
                 user.balance -= trx.amount;
             }
-            // Jika Waiting -> Completed: Tidak ada aksi ke saldo, karena uang sudah dipotong saat user order.
         }
 
         // Simpan perubahan Saldo User
@@ -3161,7 +3239,7 @@ app.get('/api/smscode/countries', protect, async (req, res) => {
         const response = await axios.get('https://api.smscode.gg/v1/catalog/countries', { headers: getSmscodeHeader() });
         res.json(response.data);
     } catch (err) {
-        res.status(500).json({ success: false, message: "Gagal mengambil data negara SMSCode." });
+        res.status(500).json({ success: false, message: "Gagal mengambil data negara Warungnokos." });
     }
 });
 
@@ -3177,7 +3255,7 @@ app.get('/api/smscode/services', protect, async (req, res) => {
         const response = await axios.get(url, { headers: getSmscodeHeader() });
         res.json(response.data);
     } catch (err) {
-        res.status(500).json({ success: false, message: "Gagal mengambil data layanan SMSCode." });
+        res.status(500).json({ success: false, message: "Gagal mengambil data layanan Warungnokos." });
     }
 });
 
@@ -3214,7 +3292,7 @@ app.get('/api/smscode/products', protect, async (req, res) => {
         }
         res.json(response.data);
     } catch (err) {
-        res.status(500).json({ success: false, message: "Gagal mengambil produk SMSCode." });
+        res.status(500).json({ success: false, message: "Gagal mengambil produk Warungnokos." });
     }
 });
 
@@ -3806,156 +3884,277 @@ app.get('/api/public/popular-services', async (req, res) => {
     }
 });
 
-// 1. BUAT PESANAN CEK NOMOR
-app.post('/api/mykisah/order', protect, async (req, res) => {
-    const { number } = req.body;
-    
-    // Validasi nomor (Wajib awalan 08, murni angka, panjang 10-15)
-    if (!number || !number.startsWith('08') || !/^\d{10,15}$/.test(number)) {
-        return res.status(400).json({ success: false, message: 'Nomor tidak valid. Gunakan format 08xxx (10-15 digit).' });
-    }
 
-    const hargaJual = 1000;
-    const profitAdmin = 500;
-    const MYKISAH_API_KEY = process.env.MYKISAH_API_KEY;
-
+// ==============================================================================
+// 1. Endpoint: Ambil Daftar Negara (Dinamis dari Provider)
+// ==============================================================================
+app.get('/api/kirimkode/countries', protect, async (req, res) => {
     try {
-        await connectDB();
-        const user = await User.findById(req.user._id);
+        // Mengambil parameter server dari query URL frontend (misal: ?server=api1)
+        // Jika frontend tidak mengirim, kita gunakan 'api1' sebagai bawaan (fallback)
+        const server = req.query.server || 'api1';
 
-        if (user.balance < hargaJual) {
-            return res.status(400).json({ success: false, message: `Saldo tidak cukup. Biaya cek nomor: Rp ${hargaJual.toLocaleString('id-ID')}` });
+        // Menembak API KirimKode untuk mengambil daftar negara
+        const response = await axios.get(`${KIRIMKODE_BASE_URL}/countries?server=${server}`, {
+            headers: getKirimKodeHeader()
+        });
+
+        if (response.data.success) {
+            // Langsung kirimkan daftar negara murni ke frontend
+            return res.json({ success: true, data: response.data.data });
         }
-
-        // POTONG SALDO DI AWAL (Mencegah bug double-click)
-        user.balance -= hargaJual;
-        await user.save();
-
-        try {
-            // Hit API Pusat (My Kisah)
-            const response = await axios.post('https://gtc.topupcuy.com/api/v1/check', {
-                number: number,
-                strategy: "always_live", 
-                wait: false // Background process, respon instan
-            }, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'x-api-key': MYKISAH_API_KEY
-                }
-            });
-
-            const providerData = response.data;
-            if (!providerData || !providerData.transaction_id) {
-                throw new Error("Format respon provider pusat tidak dikenali.");
-            }
-
-            // Generate ID Trx khusus GTCWN + 9 Random String (Terpisah dari Counter Utama)
-            let customTrxId = generateGtcTrxId();
-            
-            // Pengaman ekstra: Pastikan ID benar-benar unik di database
-            let existingTrx = await Transaction.findOne({ trxId: customTrxId });
-            while (existingTrx) {
-                customTrxId = generateGtcTrxId();
-                existingTrx = await Transaction.findOne({ trxId: customTrxId });
-            }
-
-            const newOrder = await Transaction.create({
-                userId: user._id,
-                trxId: customTrxId,
-                rumahOtpId: providerData.transaction_id, // Pinjam kolom ini untuk nyimpan ID My Kisah
-                provider: 'mykisah',
-                type: 'check_number', // Tipe khusus
-                serviceName: 'Cek Getcontact (Live)',
-                phoneNumber: number,
-                amount: hargaJual,
-                total: hargaJual,
-                fee: profitAdmin,
-                status: 'waiting'
-            });
-
-            res.json({ success: true, data: { trxId: newOrder.trxId, message: 'Proses pengecekan sedang berjalan...' } });
-
-        } catch (apiError) {
-            // JIKA API PUSAT ERROR/DOWN: Langsung Refund Saldo!
-            user.balance += hargaJual;
-            await user.save();
-            const msg = apiError.response?.data?.message || 'Gagal menghubungi server pusat. Saldo dikembalikan.';
-            res.status(500).json({ success: false, message: msg });
-        }
-
+        
+        res.status(400).json({ success: false, message: 'Gagal memuat daftar negara dari provider.' });
     } catch (err) {
-        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem internal.' });
+        console.error("Countries Error:", err.message);
+        res.status(500).json({ success: false, message: "Terjadi kesalahan sistem saat memuat negara." });
     }
 });
 
-// 2. CEK STATUS PESANAN (POLLING BACKGROUND)
-app.get('/api/mykisah/status/:trxId', protect, async (req, res) => {
+// ==============================================================================
+// 2. Endpoint: Ambil Daftar Layanan & Terapkan Markup Harga (Dinamis)
+// ==============================================================================
+app.get('/api/kirimkode/services', protect, async (req, res) => {
     try {
-        await connectDB();
-        const trx = await Transaction.findOne({ trxId: req.params.trxId, userId: req.user._id, provider: 'mykisah' });
-        
-        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
+        // Mengambil parameter dari frontend
+        const server = req.query.server || 'api1';
+        const country = req.query.country;
 
-        // Jika transaksi sudah selesai/batal di DB kita, langsung kembalikan datanya (tanpa hit API lagi)
-        if (trx.status === 'completed' || trx.status === 'canceled') {
-            return res.json({ success: true, status: trx.status, data: trx.otp_code /* Kita simpan data tagar di kolom otp_code */ });
+        // Validasi: Pastikan frontend mengirim ID negara (misal: ?country=6)
+        if (!country) {
+            return res.status(400).json({ success: false, message: "Parameter 'country' (ID Negara) wajib dikirim!" });
         }
 
-        const MYKISAH_API_KEY = process.env.MYKISAH_API_KEY;
+        // Menembak API KirimKode untuk mengambil layanan berdasarkan negara spesifik
+        const response = await axios.get(`${KIRIMKODE_BASE_URL}/services?server=${server}&country=${country}`, {
+            headers: getKirimKodeHeader()
+        });
 
-        try {
-            // Polling ke API Pusat
-            const response = await axios.get(`https://gtc.topupcuy.com/api/v1/status/${trx.rumahOtpId}`, {
-                headers: { 'x-api-key': MYKISAH_API_KEY }
+        if (response.data.success && response.data.data) {
+            // Ambil persentase profit dari database WarungNokos
+            const appSet = await getAppSettings();
+            const persen = appSet.otp_markup_percent || 0;
+
+            // Lakukan perulangan untuk menaikkan harga pada setiap layanan
+            const servicesWithMarkup = response.data.data.map(service => {
+                if (service.price) {
+                    const modal = parseFloat(service.price);
+                    const finalPrice = Math.ceil(modal + (modal * (persen / 100)));
+                    
+                    return {
+                        ...service,
+                        price: finalPrice, // Harga yang sudah dinaikkan untuk user
+                        modal_price: modal, // Harga asli (untuk referensi backend)
+                        price_format: `Rp${finalPrice.toLocaleString('id-ID')}`
+                    };
+                }
+                return service; // Kembalikan data aslinya jika tidak ada harga
             });
 
-            const providerStatus = response.data.status;
+            // Kirim data yang sudah dimarkup ke frontend
+            return res.json({ success: true, data: servicesWithMarkup });
+        }
 
-            if (providerStatus === 'sukses') {
-                // Jadikan array tagar sebagai JSON string untuk disimpan di kolom otp_code
-                const tagsData = response.data.data ? JSON.stringify(response.data.data) : '[]';
+        res.json({ success: false, message: 'Layanan tidak tersedia untuk negara ini.' });
+    } catch (err) {
+        console.error("Services Error:", err.message);
+        res.status(500).json({ success: false, message: "Terjadi kesalahan saat memuat daftar layanan." });
+    }
+});
 
+
+// 2. Order Nomor OTP (Beli Nomor)
+app.post('/api/kirimkode/order', protect, async (req, res) => {
+    // Sesuaikan parameter body dengan JSON KirimKode
+    const { server, country, service, service_name } = req.body; 
+
+    try {
+        const user = await User.findById(req.user._id);
+        
+        // Cek harga modal dari KirimKode terlebih dahulu
+        const checkRes = await axios.get(`${KIRIMKODE_BASE_URL}/services?server=${server}&country=${country}`, {
+            headers: getKirimKodeHeader()
+        });
+        
+        const targetService = checkRes.data.data?.find(s => s.code === service);
+        if (!targetService) {
+            return res.status(404).json({ success: false, message: 'Layanan tidak ditemukan di provider.' });
+        }
+
+        // Kalkulasi Harga Jual & Profit Admin
+        const modalProvider = targetService.price;
+        const appSet = await getAppSettings();
+        const persen = appSet.otp_markup_percent || 0;
+        const finalPrice = Math.ceil(modalProvider + (modalProvider * (persen / 100)));
+        const keuntunganAdmin = finalPrice - modalProvider;
+
+        // Cek Saldo User
+        if (user.balance < finalPrice) {
+            return res.status(402).json({ success: false, message: `Saldo tidak cukup. Harga: Rp ${finalPrice.toLocaleString('id-ID')}` });
+        }
+
+        // 1. Eksekusi Order ke KirimKode
+        const orderRes = await axios.post(`${KIRIMKODE_BASE_URL}/order`, {
+            server: server,
+            country: parseInt(country),
+            service: service,
+            operator: "any"
+        }, {
+            headers: getKirimKodeHeader()
+        });
+
+        const d = orderRes.data;
+        if (!d.success) {
+            return res.status(400).json({ success: false, message: d.message || "Gagal melakukan pemesanan di provider." });
+        }
+
+        // 2. Potong Saldo User (Setelah dipastikan provider sukses)
+        user.balance -= finalPrice;
+        await user.save();
+
+        // 3. Simpan Transaksi ke Database WarungNokos
+        const customTrxId = await getNextTrxId();
+        const newOrder = await Transaction.create({
+            userId: user._id,
+            trxId: customTrxId,
+            rumahOtpId: d.data.id, // Menyimpan CUID KirimKode (bisa juga pakai order_id)
+            provider: 'kirimkode', // Identitas provider
+            type: 'order_otp',
+            serviceName: service_name || targetService.name,
+            phoneNumber: d.data.number,
+            amount: finalPrice,
+            total: finalPrice,
+            fee: keuntunganAdmin > 0 ? keuntunganAdmin : 0, // Profit admin
+            status: 'waiting'
+        });
+
+        res.json({
+            success: true,
+            data: {
+                trxId: newOrder.trxId,
+                serviceName: newOrder.serviceName,
+                phoneNumber: newOrder.phoneNumber,
+                amount: newOrder.amount,
+                status: newOrder.status,
+                createdAt: newOrder.createdAt
+            }
+        });
+
+    } catch (err) {
+        console.error("KirimKode Order Error:", err.message);
+        res.status(500).json({ success: false, message: err.response?.data?.error?.message || 'Gangguan server backend' });
+    }
+});
+
+// 3. Cek Status OTP & Refund Otomatis
+app.get('/api/kirimkode/status/:orderId', protect, async (req, res) => {
+    try {
+        const trx = await Transaction.findOne({ trxId: req.params.orderId, userId: req.user._id, provider: 'kirimkode' });
+        
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
+        
+        // Jika status sudah final di database kita, tidak perlu hit provider lagi
+        if (trx.status === 'completed' || trx.status === 'canceled') {
+            return res.json({ success: true, status: trx.status, otp_code: trx.otp_code });
+        }
+
+        // Cek status ke KirimKode menggunakan 'rumahOtpId' (CUID yang disimpan saat order)
+        const response = await axios.get(`${KIRIMKODE_BASE_URL}/order/${trx.rumahOtpId}/status`, {
+            headers: getKirimKodeHeader()
+        });
+
+        const d = response.data.data;
+        const currentStatus = d.status; // KirimKode mereturn: waiting | success | cancelled | timeout
+
+        // Logika jika OTP Berhasil Masuk
+        if (currentStatus === 'success' && d.code) {
+            const updatedTrx = await Transaction.findOneAndUpdate(
+                { _id: trx._id, status: { $nin: ['completed', 'canceled'] } },
+                { $set: { status: 'completed', otp_code: d.code } },
+                { new: true }
+            );
+
+            if (updatedTrx) {
+                // Bagi komisi admin jika ada
+                if (updatedTrx.fee > 0) await distributeFeeToSubAdmin(updatedTrx.fee);
+                
+                // Kirim notifikasi Telegram (Gunakan fungsi notif V2)
+                const user = await User.findById(trx.userId);
+                sendTelegramNotifSmsCode('otp', {
+                    trxId: trx.trxId,
+                    username: user.username,
+                    serviceName: trx.serviceName,
+                    phoneNumber: trx.phoneNumber,
+                    otpCode: d.code,
+                    price: trx.amount,
+                    fullSms: `[WarungNokos] Kode OTP Anda: ${d.code}`
+                });
+
+                return res.json({ success: true, status: 'completed', otp_code: d.code });
+            }
+        } 
+        // Logika jika Transaksi Batal/Timeout (Otomatis Refund)
+        else if (currentStatus === 'cancelled' || currentStatus === 'timeout') {
+            const updatedTrx = await Transaction.findOneAndUpdate(
+                { _id: trx._id, status: { $nin: ['completed', 'canceled'] } },
+                { $set: { status: 'canceled' } },
+                { new: true }
+            );
+
+            // Refund saldo ke user
+            if (updatedTrx) {
+                await User.findByIdAndUpdate(trx.userId, { $inc: { balance: trx.amount } });
+            }
+            return res.json({ success: true, status: 'canceled' });
+        }
+
+        // Jika masih 'waiting'
+        return res.json({ success: true, status: 'waiting', otp_code: null });
+
+    } catch (err) {
+        console.error("KirimKode Status Error:", err.message);
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem internal' });
+    }
+});
+
+// 4. Batalkan OTP Secara Manual
+app.post('/api/kirimkode/cancel', protect, async (req, res) => {
+    try {
+        const trx = await Transaction.findOne({ trxId: req.body.trxId, userId: req.user._id, provider: 'kirimkode' });
+        
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
+        if (trx.status === 'canceled' || trx.status === 'completed') {
+            return res.status(400).json({ success: false, message: 'Transaksi sudah selesai atau batal' });
+        }
+
+        // Eksekusi Batal ke KirimKode
+        try {
+            const response = await axios.post(`${KIRIMKODE_BASE_URL}/order/${trx.rumahOtpId}/cancel`, {}, {
+                headers: getKirimKodeHeader()
+            });
+
+            if (response.data.success) {
                 const updatedTrx = await Transaction.findOneAndUpdate(
-                    { _id: trx._id, status: { $nin: ['completed', 'canceled'] } },
-                    { $set: { status: 'completed', otp_code: tagsData } },
-                    { new: true }
-                );
-
-                if (updatedTrx) {
-                    // Bagi komisi Admin Kedua (jika ada fitur tersebut)
-                    if (updatedTrx.fee > 0 && typeof distributeFeeToSubAdmin === 'function') { 
-                        await distributeFeeToSubAdmin(updatedTrx.fee); 
-                    }
-                    return res.json({ success: true, status: 'completed', data: tagsData });
-                }
-            } 
-            else if (providerStatus === 'gagal') {
-                // PUSAT GAGAL (Contoh: Limit / Captcha Expired) -> REFUND OTOMATIS
-                const updatedTrx = await Transaction.findOneAndUpdate(
-                    { _id: trx._id, status: { $nin: ['completed', 'canceled'] } },
+                    { _id: trx._id, status: { $nin: ['canceled', 'completed'] } },
                     { $set: { status: 'canceled' } },
                     { new: true }
                 );
 
+                // Refund Saldo
                 if (updatedTrx) {
-                    await User.findByIdAndUpdate(trx.userId, { $inc: { balance: trx.amount } });
+                    await User.findByIdAndUpdate(req.user._id, { $inc: { balance: trx.amount } });
                 }
-                return res.json({ success: true, status: 'canceled', message: 'Gagal memproses nomor. Saldo 100% direfund.' });
+                return res.json({ success: true, message: 'Pesanan berhasil dibatalkan dan saldo dikembalikan.' });
             }
-
-            // Jika status masih "pending" di pusat
-            return res.json({ success: true, status: 'waiting' });
-
-        } catch (apiError) {
-            // Jangan gagalkan transaksi jika hanya sekadar koneksi timeout saat polling
-            res.json({ success: true, status: 'waiting' }); 
+        } catch (providerErr) {
+            // Tangani error khusus KirimKode (misal: belum 3 menit)
+            const errMsg = providerErr.response?.data?.error?.message || 'Gagal membatalkan di provider';
+            return res.status(400).json({ success: false, message: errMsg });
         }
-
     } catch (err) {
-        res.status(500).json({ success: false, message: 'Gagal memuat status.' });
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem internal' });
     }
 });
-
 
 
 
@@ -3963,7 +4162,6 @@ app.get('/api/mykisah/status/:trxId', protect, async (req, res) => {
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 app.get('/daftarharga', (req, res) => res.sendFile(path.join(__dirname, 'public', 'daftarharga.html')));
-app.get('/daftarharga2', (req, res) => res.sendFile(path.join(__dirname, 'public', 'daftarharga2.html')));
 app.get('/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'dashboard.html')));
 app.get('/deposit', (req, res) => res.sendFile(path.join(__dirname, 'public', 'deposit.html')));
 app.get('/faq', (req, res) => res.sendFile(path.join(__dirname, 'public', 'faq.html')));
@@ -4016,3 +4214,12 @@ app.get('/api/settings', (req, res) => { res.json({ success: true, data: setting
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`🚀 Server menyala di port ${PORT}`));
 module.exports = app;
+
+
+
+
+
+
+
+
+
