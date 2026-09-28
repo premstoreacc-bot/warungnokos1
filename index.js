@@ -4332,6 +4332,409 @@ app.get('/api/daget/winners/:code', protect, async (req, res) => {
     }
 });
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kelola Daget · Admin WarungNokos</title>
+    <link rel="icon" href="https://files.catbox.moe/281krs.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=JetBrains+Mono:wght@700&display=swap');
+
+        /* NEO-BRUTALISM COLOR PALETTE & VARIABLES */
+        :root { 
+            --bg-color: #F6F5F2; 
+            --card-bg: #FFFFFF; 
+            --text-main: #000000; 
+            --text-muted: #333333;
+            --primary: #FFDE59; 
+            --secondary: #3B82F6; 
+            --success: #00E676; 
+            --error: #FF3B30; 
+            --warning: #FF9F0A; 
+            --border-color: #000000;
+            --border-width: 3px;
+            --brutal-shadow: 4px 4px 0px #000000;
+            --brutal-shadow-hover: 2px 2px 0px #000000;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; width: 100vw; min-height: 100vh; overflow-x: hidden; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); border-left: var(--border-width) solid var(--border-color); }
+        ::-webkit-scrollbar-thumb { background: var(--text-main); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; background: var(--card-bg); border-right: var(--border-width) solid var(--border-color); height: 100vh; position: fixed; top: 0; left: 0; z-index: 100; transition: var(--transition); display: flex; flex-direction: column;}
+        .sb-header { padding: 25px 20px; border-bottom: var(--border-width) solid var(--border-color); display: flex; align-items: center; gap: 12px; background: var(--primary);}
+        .sb-header img { width: 40px; height: 40px; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px var(--border-color); object-fit: cover;}
+        .sb-header div { font-weight: 900; font-size: 1.2rem; color: var(--text-main); line-height: 1.2; text-transform: uppercase;}
+        .sb-header div span { display: block; font-size: 0.75rem; color: var(--text-main); font-weight: 700;}
+        
+        .sidebar-menu { padding: 20px 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; list-style: none;}
+        .sidebar-menu li { width: 100%; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-main); text-decoration: none; font-weight: 700; font-size: 0.95rem; border-radius: 8px; border: 2px solid transparent; transition: var(--transition);}
+        .sidebar-menu a:hover { background: var(--primary); border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a.active { background: var(--secondary); color: white; border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a i { font-size: 1.2rem; width: 22px; text-align: center; }
+
+        /* MOBILE HEADER */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--primary); border-bottom: var(--border-width) solid var(--border-color); z-index: 90; align-items: center; justify-content: space-between; padding: 0 20px;}
+        .menu-btn { background: var(--card-bg); border: 2px solid var(--border-color); padding: 8px 12px; box-shadow: 2px 2px 0px var(--border-color); font-size: 1.2rem; color: var(--text-main); cursor: pointer; border-radius: 6px; font-weight: 900;}
+        .menu-btn:active { box-shadow: 0px 0px 0px var(--border-color); transform: translate(2px, 2px); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99; opacity: 0; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: 280px; flex: 1; padding: 30px 40px; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; background: var(--bg-color);}
+        .page-title { font-size: 2.5rem; font-weight: 900; color: var(--text-main); letter-spacing: -1px; margin-bottom: 30px; text-transform: uppercase; text-shadow: 2px 2px 0px var(--primary);}
+
+        /* FORM BUAT DAGET */
+        .create-card { background: var(--card-bg); border: var(--border-width) solid var(--border-color); border-radius: 12px; padding: 25px; box-shadow: var(--brutal-shadow); margin-bottom: 30px; display: flex; flex-direction: column; gap: 20px;}
+        .create-card h2 { font-weight: 900; text-transform: uppercase; border-bottom: 2px dashed var(--border-color); padding-bottom: 10px; }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-weight: 900; font-size: 0.9rem; text-transform: uppercase; }
+        .form-control { padding: 12px 15px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 1rem; font-weight: 700; background: #fff; box-shadow: 2px 2px 0px var(--border-color); transition: var(--transition); outline: none; }
+        .form-control:focus { box-shadow: 4px 4px 0px var(--border-color); transform: translate(-2px, -2px); }
+        
+        .btn-submit { background: var(--success); color: var(--text-main); padding: 15px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 1.1rem; font-weight: 900; text-transform: uppercase; cursor: pointer; box-shadow: var(--brutal-shadow); transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .btn-submit:hover { background: #00C853; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--border-color); }
+        .btn-submit:active { transform: translate(2px, 2px); box-shadow: 0px 0px 0px var(--border-color); }
+
+        /* LIST DAGET */
+        .trx-wrapper { background: var(--card-bg); border: var(--border-width) solid var(--border-color); border-radius: 12px; box-shadow: var(--brutal-shadow); display: flex; flex-direction: column; overflow: hidden; margin-bottom: 30px;}
+        .trx-toolbar { padding: 20px; border-bottom: var(--border-width) solid var(--border-color); background: var(--primary); font-weight: 900; font-size: 1.2rem; text-transform: uppercase;}
+        
+        .trx-header { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr; padding: 15px 20px; background: #E0BBE4; border-bottom: var(--border-width) solid var(--border-color); font-size: 0.85rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px;}
+        .trx-row { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr 1fr; padding: 15px 20px; border-bottom: 2px solid var(--border-color); align-items: center; cursor: pointer; transition: var(--transition); background: var(--card-bg);}
+        .trx-row:hover { background: #FDE8E9; }
+        .trx-row:last-child { border-bottom: none; }
+
+        .col-text { display: flex; flex-direction: column; gap: 4px; }
+        .col-text .main { font-weight: 900; font-size: 1.1rem; color: var(--secondary); font-family: 'JetBrains Mono', monospace; }
+        .col-text .sub { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+        
+        .badge { padding: 5px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 900; border: 2px solid var(--border-color); display: inline-block; text-transform: uppercase; box-shadow: 2px 2px 0px var(--border-color); text-align: center; }
+        .badge-active { background: var(--success); }
+        .badge-finished { background: var(--error); color: white; }
+
+        .btn-detail { background: #fff; border: 2px solid var(--border-color); padding: 8px 12px; border-radius: 6px; font-weight: 900; cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); transition: var(--transition); font-size: 0.8rem; text-transform: uppercase; width: 100%; }
+        .btn-detail:hover { background: var(--primary); transform: translate(-2px, -2px); }
+
+        /* MODAL DETAIL PEMENANG */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); padding: 20px;}
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content { background: var(--card-bg); width: 100%; max-width: 500px; border-radius: 12px; padding: 0; transform: scale(0.9) translateY(20px); transition: var(--transition); border: var(--border-width) solid var(--border-color); box-shadow: 8px 8px 0px var(--border-color); overflow: hidden; display: flex; flex-direction: column; max-height: 90vh;}
+        .modal.active .modal-content { transform: scale(1) translateY(0); }
+        
+        .mod-header { padding: 20px; background: var(--primary); border-bottom: var(--border-width) solid var(--border-color); display: flex; justify-content: space-between; align-items: center;}
+        .mod-header h2 { font-size: 1.3rem; font-weight: 900; text-transform: uppercase;}
+        .btn-close { background: white; border: 2px solid var(--border-color); width: 35px; height: 35px; border-radius: 8px; cursor: pointer; font-weight: 900; box-shadow: 2px 2px 0px var(--border-color); display: flex; justify-content: center; align-items: center;}
+        
+        .mod-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; background: var(--bg-color);}
+        
+        .link-box { background: #fff; border: 2px solid var(--border-color); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; gap: 10px; box-shadow: 4px 4px 0px var(--border-color); }
+        .link-box span { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; color: var(--text-muted); }
+        .link-input-group { display: flex; gap: 10px; }
+        .link-input-group input { flex: 1; padding: 10px; border: 2px solid var(--border-color); border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 700; background: var(--bg-color); outline: none; }
+        .btn-copy { background: var(--secondary); color: white; border: 2px solid var(--border-color); border-radius: 6px; padding: 0 15px; font-weight: 900; cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); }
+        
+        .winner-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+        .winner-row { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 12px; border: 2px solid var(--border-color); border-radius: 8px; }
+        .winner-info { display: flex; flex-direction: column; }
+        .winner-info .w-name { font-weight: 900; font-size: 1rem; }
+        .winner-info .w-note { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); }
+        .winner-amount { font-family: 'JetBrains Mono', monospace; font-weight: 900; color: var(--success); font-size: 1.1rem; }
+
+        /* TOAST COSTUM NEO-BRUTALISM */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-150px); background: var(--card-bg); padding: 15px 25px; border-radius: 8px; box-shadow: 6px 6px 0px var(--border-color); display: flex; align-items: center; gap: 15px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); min-width: 300px; justify-content: center; border: var(--border-width) solid var(--border-color);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-message { font-weight: 900; font-size: 1rem; text-transform: uppercase;}
+
+        @media (max-width: 768px) {
+            .sidebar { left: -300px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .mobile-overlay.active { display: block; visibility: visible; }
+            .main-content { margin-left: 0; padding: 90px 15px 20px 15px; }
+            
+            .form-row { grid-template-columns: 1fr; gap: 15px; }
+            .trx-header { display: none; }
+            .trx-row { display: flex; flex-direction: column; align-items: stretch; gap: 10px; position: relative; }
+            .btn-detail { margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast-container">
+        <span id="toastIcon" style="font-size: 1.5rem;"></span>
+        <span id="toastMessage" class="toast-message">Pesan</span>
+    </div>
+
+    <header class="mobile-header">
+        <div style="font-weight:900; font-size:1.3rem; text-transform:uppercase;"><i class="fas fa-gift"></i> Kelola Daget</div>
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-header">
+            <img src="https://files.catbox.moe/281krs.jpg" alt="Logo">
+            <div>WarungNokos<span>Panel Master</span></div>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/admin/index.html"><i class="fas fa-chart-pie"></i> Dashboard Utama</a></li>
+            <li><a href="/admin/ppob"><i class="fas fa-bolt"></i> Transaksi PPOB</a></li>
+            <li><a href="/admin/laporan"><i class="fas fa-chart-bar"></i> Laporan Profit</a></li>
+            <li><a href="/admin/adminnotif"><i class="fas fa-bullhorn"></i> Pengumuman Web</a></li>
+            <li><a href="/admin/daget.html" class="active"><i class="fas fa-gift"></i> Kelola Daget</a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i> Kelola Pengguna</a></li>
+        </ul>
+    </aside>
+
+    <main class="main-content">
+        <h1 class="page-title">Dana Kaget (Daget)</h1>
+
+        <!-- FORM BUAT DAGET -->
+        <div class="create-card">
+            <h2><i class="fas fa-plus-circle"></i> Buat Link Daget Baru</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Total Saldo (Rp)</label>
+                    <input type="number" id="inpTotal" class="form-control" placeholder="Contoh: 10000" min="100">
+                </div>
+                <div class="form-group">
+                    <label>Kuota User</label>
+                    <input type="number" id="inpUsers" class="form-control" placeholder="Contoh: 5" min="1">
+                </div>
+                <div class="form-group">
+                    <label>Tipe Pembagian</label>
+                    <select id="inpType" class="form-control">
+                        <option value="rata">Bagi Rata (Sama Rata)</option>
+                        <option value="random">Random (Acak Hoki)</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn-submit" onclick="createDaget()" id="btnSubmit">
+                <i class="fas fa-magic"></i> Buat Link Daget
+            </button>
+        </div>
+
+        <!-- LIST RIWAYAT DAGET -->
+        <div class="trx-wrapper">
+            <div class="trx-toolbar"><i class="fas fa-history"></i> Riwayat Daget Aktif / Selesai</div>
+            <div class="trx-header">
+                <div>Kode & Tipe</div>
+                <div>Total Saldo</div>
+                <div>Kuota</div>
+                <div>Status</div>
+                <div style="text-align:right;">Aksi</div>
+            </div>
+            <div id="dagetList">
+                <div style="padding: 30px; text-align: center; font-weight: 900;"><i class="fas fa-spinner fa-spin"></i> Memuat Data...</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL DETAIL & PEMENANG -->
+    <div class="modal" id="detailModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="mod-header">
+                <h2><i class="fas fa-gift"></i> Detail Daget</h2>
+                <button class="btn-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="mod-body">
+                <div class="link-box">
+                    <span>Link Bagikan (Salin & Share)</span>
+                    <div class="link-input-group">
+                        <input type="text" id="shareLink" readonly>
+                        <button class="btn-copy" onclick="copyLink()"><i class="fas fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <div style="font-weight: 900; margin-top: 10px; text-transform: uppercase;">Daftar Pemenang:</div>
+                <div class="winner-list" id="winnerListContainer">
+                    <!-- Data pemenang akan muncul di sini -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cek Autentikasi Admin
+        const token = localStorage.getItem('admin_wn_token') || localStorage.getItem('wn_token');
+        if (!token) window.location.href = '/admin/login';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchDagetList();
+        });
+
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('mobileOverlay').classList.toggle('active'); 
+        }
+
+        function showToast(msg, type) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            if(type === 'success') {
+                toast.style.background = 'var(--success)';
+                icon.innerHTML = '<i class="fas fa-check-square"></i>';
+            } else {
+                toast.style.background = 'var(--error)';
+                toast.style.color = 'white';
+                icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+            }
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+
+        // ==========================================
+        // 1. BUAT DAGET BARU
+        // ==========================================
+        async function createDaget() {
+            const totalAmount = document.getElementById('inpTotal').value;
+            const maxUsers = document.getElementById('inpUsers').value;
+            const type = document.getElementById('inpType').value;
+
+            if (!totalAmount || !maxUsers) return showToast('Harap isi semua kolom!', 'error');
+
+            const btn = document.getElementById('btnSubmit');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/admin/daget/create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ totalAmount: Number(totalAmount), maxUsers: Number(maxUsers), type })
+                });
+                const result = await res.json();
+                
+                if (result.success) {
+                    showToast('Link Daget Berhasil Dibuat!', 'success');
+                    document.getElementById('inpTotal').value = '';
+                    document.getElementById('inpUsers').value = '';
+                    fetchDagetList(); // Refresh tabel
+                    
+                    // Langsung buka modal untuk copy link
+                    openDetailModal(result.data.code);
+                } else {
+                    showToast(result.message || 'Gagal membuat daget', 'error');
+                }
+            } catch (err) {
+                showToast('Terjadi kesalahan koneksi', 'error');
+            }
+            btn.innerHTML = '<i class="fas fa-magic"></i> Buat Link Daget';
+            btn.disabled = false;
+        }
+
+        // ==========================================
+        // 2. TAMPILKAN LIST DAGET
+        // ==========================================
+        async function fetchDagetList() {
+            try {
+                const res = await fetch('/api/admin/daget/list', { headers: { 'Authorization': `Bearer ${token}` }});
+                const json = await res.json();
+                const list = document.getElementById('dagetList');
+
+                if (json.success && json.data.length > 0) {
+                    let html = '';
+                    json.data.forEach(d => {
+                        const dateStr = new Date(d.createdAt).toLocaleString('id-ID', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
+                        const isFinished = d.status === 'finished';
+                        const badgeClass = isFinished ? 'badge-finished' : 'badge-active';
+                        const statusTxt = isFinished ? 'Selesai / Habis' : 'Aktif';
+
+                        html += `
+                            <div class="trx-row" onclick="openDetailModal('${d.code}')">
+                                <div class="col-text">
+                                    <span class="main">${d.code}</span>
+                                    <span class="sub">${dateStr} • Tipe: ${d.type.toUpperCase()}</span>
+                                </div>
+                                <div class="col-text">
+                                    <span style="font-weight:900; font-size:1.1rem;">Rp ${d.totalAmount.toLocaleString('id-ID')}</span>
+                                    <span class="sub">Sisa Saldo: Rp ${d.remainingAmount.toLocaleString('id-ID')}</span>
+                                </div>
+                                <div class="col-text" style="font-weight:900; font-size:1.1rem;">
+                                    ${d.maxUsers - d.remainingUsers} / ${d.maxUsers} <span style="font-size:0.7rem; font-weight:700; color:var(--text-muted);">Diambil</span>
+                                </div>
+                                <div><span class="badge ${badgeClass}">${statusTxt}</span></div>
+                                <div><button class="btn-detail">Lihat & Copy</button></div>
+                            </div>
+                        `;
+                    });
+                    list.innerHTML = html;
+                } else {
+                    list.innerHTML = `<div style="padding: 30px; text-align: center; font-weight: 900; color:var(--text-muted);">Belum ada daget yang dibuat.</div>`;
+                }
+            } catch (err) {
+                document.getElementById('dagetList').innerHTML = `<div style="padding: 30px; text-align: center; font-weight: 900; color:var(--error);">Gagal memuat data.</div>`;
+            }
+        }
+
+        // ==========================================
+        // 3. MODAL DETAIL & LIST PEMENANG
+        // ==========================================
+        async function openDetailModal(code) {
+            // Set link di input agar mudah disalin
+            const host = window.location.origin;
+            const fullLink = `${host}/daget/${code}`;
+            document.getElementById('shareLink').value = fullLink;
+
+            const winnerContainer = document.getElementById('winnerListContainer');
+            winnerContainer.innerHTML = '<div style="text-align:center; font-weight:700;"><i class="fas fa-spinner fa-spin"></i> Memuat Pemenang...</div>';
+            
+            document.getElementById('detailModal').classList.add('active');
+
+            try {
+                const res = await fetch(`/api/daget/winners/${code}`, { headers: { 'Authorization': `Bearer ${token}` }});
+                const json = await res.json();
+                
+                if (json.success && json.data.length > 0) {
+                    let html = '';
+                    json.data.forEach(w => {
+                        html += `
+                        <div class="winner-row">
+                            <div class="winner-info">
+                                <span class="w-name">${w.username}</span>
+                                <span class="w-note">${w.note}</span>
+                            </div>
+                            <div class="winner-amount">+Rp ${w.amount.toLocaleString('id-ID')}</div>
+                        </div>`;
+                    });
+                    winnerContainer.innerHTML = html;
+                } else {
+                    winnerContainer.innerHTML = '<div style="text-align:center; font-weight:700; color:var(--text-muted); padding: 10px;">Belum ada yang klaim daget ini.</div>';
+                }
+            } catch (err) {
+                winnerContainer.innerHTML = '<div style="text-align:center; font-weight:700; color:var(--error);">Gagal memuat pemenang.</div>';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        function copyLink() {
+            const linkInput = document.getElementById('shareLink');
+            linkInput.select();
+            linkInput.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(linkInput.value);
+            showToast('Link Daget berhasil disalin!', 'success');
+        }
+    </script>
+</body>
+</html>
 
 
 
@@ -4385,6 +4788,7 @@ app.get('/admin/activities', (req, res) => res.sendFile(path.join(__dirname, 'pu
 app.get('/admin/controlfee', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'controlfee.html')));
 // Route Frontend Settings
 app.get('/admin/settings', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'settings.html')));
+app.get('/admin/admin_daget', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'admin_daget.html')));
 
 
 //====================\\
