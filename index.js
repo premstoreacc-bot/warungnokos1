@@ -165,6 +165,31 @@ const notifSchema = new mongoose.Schema({
 });
 const Notification = mongoose.models.Notification || mongoose.model('Notification', notifSchema);
 
+// ==============================================================================
+// 🚀 SCHEMA DATABASE: DAGET (DANA KAGET) WARUNGNOKOS
+// ==============================================================================
+const dagetSchema = new mongoose.Schema({
+    code: { type: String, required: true, unique: true }, // Kode unik: wn1008929
+    totalAmount: { type: Number, required: true }, // Total saldo yang dibagikan admin
+    maxUsers: { type: Number, required: true }, // Kuota user
+    type: { type: String, enum: ['rata', 'random'], required: true }, // Tipe pembagian
+    remainingAmount: { type: Number, required: true }, // Sisa saldo
+    remainingUsers: { type: Number, required: true }, // Sisa kuota user
+    status: { type: String, enum: ['active', 'finished'], default: 'active' },
+    createdAt: { type: Date, default: Date.now }
+});
+const Daget = mongoose.models.Daget || mongoose.model('Daget', dagetSchema);
+
+const dagetClaimSchema = new mongoose.Schema({
+    dagetId: { type: mongoose.Schema.Types.ObjectId, ref: 'Daget', required: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    amount: { type: Number, required: true },
+    note: { type: String, default: 'Berhasil klaim' },
+    claimedAt: { type: Date, default: Date.now }
+});
+const DagetClaim = mongoose.models.DagetClaim || mongoose.model('DagetClaim', dagetClaimSchema);
+
+
 
 // ==========================================
 // SCHEMA: ADMIN KEDUA (SUB-ADMIN)
@@ -4176,6 +4201,139 @@ app.post('/api/kirimkode/mark-done', protect, async (req, res) => {
 });
 
 
+// ==============================================================================
+// 🚀 ENDPOINT API DAGET
+// ==============================================================================
+
+// 1. [ADMIN] Membuat Link Daget Baru (Persiapan untuk halaman admin nanti)
+app.post('/api/admin/daget/create', protectAdmin, async (req, res) => {
+    try {
+        const { totalAmount, maxUsers, type } = req.body;
+        // Generate kode acak: wn + angka random
+        const code = `wn${Math.floor(1000000 + Math.random() * 9000000)}`; 
+        
+        const newDaget = await Daget.create({
+            code, totalAmount, maxUsers, type,
+            remainingAmount: totalAmount,
+            remainingUsers: maxUsers
+        });
+        res.json({ success: true, message: 'Daget berhasil dibuat', data: newDaget });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal membuat daget' });
+    }
+});
+
+// 2. [USER] Mengecek Info Daget & Eksekusi Klaim
+app.post('/api/daget/claim/:code', protect, async (req, res) => {
+    try {
+        const { code } = req.params;
+        const userId = req.user._id;
+
+        // Cari Daget berdasarkan kode
+        const daget = await Daget.findOne({ code });
+        if (!daget) return res.status(404).json({ success: false, message: 'Link Daget tidak ditemukan.' });
+
+        // Cek apakah user sudah pernah klaim Daget ini
+        const hasClaimed = await DagetClaim.findOne({ dagetId: daget._id, userId });
+        if (hasClaimed) {
+            return res.status(400).json({ success: false, message: 'Kamu sudah mengambil daget ini!', alreadyClaimed: true });
+        }
+
+        // Cek apakah Daget sudah habis
+        if (daget.status === 'finished' || daget.remainingUsers <= 0) {
+            return res.status(400).json({ success: false, message: 'Yah kamu terlambat, Daget sudah habis!', isFinished: true });
+        }
+
+        // --- LOGIKA PERHITUNGAN SALDO ---
+        let wonAmount = 0;
+        if (daget.type === 'rata') {
+            // Bagi Rata: Total saldo dibagi total kuota awal
+            wonAmount = Math.floor(daget.totalAmount / daget.maxUsers);
+        } else {
+            // Random: Algoritma acak yang adil
+            if (daget.remainingUsers === 1) {
+                // Jika ini user terakhir, berikan semua sisa saldo
+                wonAmount = daget.remainingAmount;
+            } else {
+                // Acak saldo dengan batas maksimal yang masuk akal agar user terakhir tetap kebagian
+                const maxRandom = (daget.remainingAmount / daget.remainingUsers) * 1.5;
+                const minRandom = 100; // Minimal dapat Rp 100
+                wonAmount = Math.floor(Math.random() * (maxRandom - minRandom + 1)) + minRandom;
+            }
+        }
+
+        // Pastikan tidak memberikan saldo melebihi sisa
+        if (wonAmount > daget.remainingAmount) wonAmount = daget.remainingAmount;
+
+        // --- LOGIKA CATATAN (NOTES) ---
+        let note = "Beruntung!";
+        if (daget.remainingUsers === daget.maxUsers) note = "Paling Gercep! ⚡";
+        else if (daget.remainingUsers === 1) note = "Paling Lambat 🐢";
+        else if (daget.type === 'random' && wonAmount > (daget.totalAmount / daget.maxUsers) * 1.2) note = "Lagi Hoki Banget! 🎰";
+        else note = "Lumayan Buat Jajan 🍜";
+
+        // --- UPDATE DATABASE ---
+        daget.remainingAmount -= wonAmount;
+        daget.remainingUsers -= 1;
+        if (daget.remainingUsers <= 0) daget.status = 'finished';
+        await daget.save();
+
+        await DagetClaim.create({
+            dagetId: daget._id,
+            userId: userId,
+            amount: wonAmount,
+            note: note
+        });
+
+        // Tambahkan saldo ke akun user dan catat di riwayat
+        const user = await User.findById(userId);
+        user.balance += wonAmount;
+        await user.save();
+        
+        await Transaction.create({
+            userId: user._id,
+            trxId: `DGT-${Math.floor(Math.random() * 999999)}`,
+            type: 'deposit', // Masuk sebagai deposit
+            serviceName: `Klaim Daget ${code}`,
+            amount: wonAmount,
+            total: wonAmount,
+            status: 'success'
+        });
+
+        res.json({ success: true, data: { amount: wonAmount, note } });
+    } catch (error) {
+        console.error("Daget Claim Error:", error);
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem.' });
+    }
+});
+
+// 3. [PUBLIC/USER] Mengambil Data Pemenang (Leaderboard)
+app.get('/api/daget/winners/:code', protect, async (req, res) => {
+    try {
+        const { code } = req.params;
+        const daget = await Daget.findOne({ code });
+        if (!daget) return res.status(404).json({ success: false });
+
+        // Ambil data klaim, urutkan dari nominal terbesar ke terkecil
+        const winners = await DagetClaim.find({ dagetId: daget._id })
+            .populate('userId', 'username avatar')
+            .sort({ amount: -1 });
+
+        const mappedWinners = winners.map(w => ({
+            username: w.userId.username,
+            amount: w.amount,
+            note: w.note,
+            claimedAt: w.claimedAt
+        }));
+
+        res.json({ success: true, data: mappedWinners, isFinished: daget.status === 'finished' });
+    } catch (error) {
+        res.status(500).json({ success: false });
+    }
+});
+
+
+
 
 //===================\\
 
@@ -4210,6 +4368,9 @@ app.get('/riwayat/:trxId', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'riwayat_detail.html'));
 });
 app.get('/register/ketentuan_privasi_dan_layanan', (req, res) => res.sendFile(path.join(__dirname, 'public', 'ketentuan_privasi_dan_layanan.html')));
+app.get('/daget/:code', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'daget.html'));
+});
 
 //===================\\
 
