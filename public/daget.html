@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Daget WarungNokos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap');
+
+        :root {
+            --bg: #0a0a0c;
+            --panel: #121216;
+            --panel-2: #18181e;
+            --text-main: #f5f5f7;
+            --text-muted: #a8a8b3;
+            --red: #e1272e;
+            --red-2: #ff4b52;
+            --blue: #2054e8;
+            --gold: #fbbf24;
+            --silver: #94a3b8;
+            --bronze: #cd7f32;
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); }
+        body { background-color: var(--bg); color: var(--text-main); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; overflow-x: hidden; }
+        
+        .container { width: 100%; max-width: 500px; padding: 20px; position: relative; }
+
+        /* HEADER BRANDING */
+        .brand-header { text-align: center; margin-bottom: 40px; }
+        .brand-header img { width: 60px; border-radius: 14px; margin-bottom: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        .brand-header h1 { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.5px; }
+
+        /* VIEW STATES */
+        .view-section { display: none; width: 100%; animation: fadeIn 0.4s ease forwards; }
+        .view-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ==================== AMPLOP DAGET ==================== */
+        .envelope-wrapper { position: relative; width: 280px; height: 200px; margin: 0 auto; cursor: pointer; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .envelope-wrapper:hover { transform: scale(1.05); }
+        
+        .envelope { width: 100%; height: 100%; background: linear-gradient(135deg, var(--red), var(--red-2)); border-radius: 16px; position: relative; box-shadow: 0 20px 40px rgba(225, 39, 46, 0.4); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); }
+        /* Aksen Putih dan Biru pada amplop */
+        .envelope::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: rgba(255,255,255,0.1); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+        .envelope::after { content: ''; position: absolute; bottom: 0; width: 100%; height: 10px; background: var(--blue); }
+        
+        .envelope-text { z-index: 2; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .envelope-text i { font-size: 2.5rem; color: #fff; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        /* LOADING ANIMATION */
+        .loader-box { text-align: center; padding: 40px; }
+        .spinner { width: 50px; height: 50px; border: 4px solid rgba(255,255,255,0.1); border-top-color: var(--blue); border-right-color: var(--red); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ==================== RESULT (HASIL KLAIM) ==================== */
+        .result-card { background: var(--panel); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 40px 20px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position: relative; overflow: hidden; }
+        .result-card::before { content: ''; position: absolute; top: -50px; left: -50px; right: -50px; height: 150px; background: radial-gradient(circle, rgba(32,84,232,0.2) 0%, transparent 70%); }
+        .result-amount { font-family: 'JetBrains Mono', monospace; font-size: 2.8rem; font-weight: 800; color: #fff; margin: 15px 0; background: linear-gradient(135deg, #fff, #a8a8b3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .result-note { display: inline-block; padding: 8px 16px; background: rgba(225,39,46,0.15); color: var(--red-2); border-radius: 99px; font-weight: 700; font-size: 0.9rem; margin-bottom: 25px; }
+        
+        .btn-primary { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--red), var(--red-2)); color: white; border: none; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(225, 39, 46, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(225, 39, 46, 0.5); }
+        .btn-secondary { width: 100%; padding: 16px; background: var(--panel-2); color: var(--text-main); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 12px; }
+        .btn-secondary:hover { background: var(--panel); border-color: rgba(255,255,255,0.2); }
+
+        /* ==================== PODIUM & LEADERBOARD ==================== */
+        .podium-wrapper { display: flex; justify-content: center; align-items: flex-end; height: 200px; gap: 10px; margin-bottom: 30px; margin-top: 20px; }
+        .podium-item { display: flex; flex-direction: column; align-items: center; width: 30%; position: relative; }
+        
+        .podium-avatar { width: 45px; height: 45px; border-radius: 50%; margin-bottom: -15px; z-index: 2; border: 3px solid var(--panel); background: var(--panel-2); }
+        .podium-name { font-size: 0.7rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; text-align: center; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        
+        .podium-block { width: 100%; border-radius: 12px 12px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 25px; position: relative; overflow: hidden; }
+        .podium-amount { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; color: #fff; margin-top: 10px; }
+
+        .rank-1 .podium-block { height: 130px; background: linear-gradient(to top, rgba(251,191,36,0.1), rgba(251,191,36,0.4)); border: 1px solid rgba(251,191,36,0.5); border-bottom: none; }
+        .rank-1 .podium-avatar { border-color: var(--gold); width: 60px; height: 60px; margin-bottom: -20px; }
+        .rank-2 .podium-block { height: 100px; background: linear-gradient(to top, rgba(148,163,184,0.1), rgba(148,163,184,0.3)); border: 1px solid rgba(148,163,184,0.4); border-bottom: none; }
+        .rank-2 .podium-avatar { border-color: var(--silver); }
+        .rank-3 .podium-block { height: 80px; background: linear-gradient(to top, rgba(205,127,50,0.1), rgba(205,127,50,0.3)); border: 1px solid rgba(205,127,50,0.4); border-bottom: none; }
+        .rank-3 .podium-avatar { border-color: var(--bronze); }
+        
+        .rank-badge { position: absolute; top: 10px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: #000; }
+        .rank-1 .rank-badge { background: var(--gold); }
+        .rank-2 .rank-badge { background: var(--silver); }
+        .rank-3 .rank-badge { background: var(--bronze); }
+
+        .winners-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
+        .winner-row { display: flex; align-items: center; justify-content: space-between; background: var(--panel); border: 1px solid rgba(255,255,255,0.05); padding: 12px 16px; border-radius: 14px; }
+        .w-left { display: flex; align-items: center; gap: 12px; }
+        .w-rank { font-weight: 800; color: var(--text-dim); font-size: 0.9rem; width: 20px; text-align: center; }
+        .w-name { font-weight: 700; font-size: 0.9rem; }
+        .w-note { font-size: 0.7rem; color: var(--text-muted); }
+        .w-right { text-align: right; }
+        .w-amount { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--success); font-size: 0.9rem; }
+        
+        /* EMPTY / LATE STATE */
+        .empty-icon { font-size: 4rem; color: var(--text-dim); margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="brand-header">
+            <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo">
+            <h1>WarungNokos Daget</h1>
+        </div>
+
+        <!-- 1. TAMPILAN AMPLOP -->
+        <div id="viewEnvelope" class="view-section active">
+            <div class="envelope-wrapper" onclick="claimDaget()">
+                <div class="envelope">
+                    <div class="envelope-text">
+                        <i class="fas fa-envelope-open-text"></i>
+                        Buka Daget!
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; color: var(--text-muted); margin-top: 30px; font-size: 0.9rem;">Ketuk amplop di atas untuk mengklaim Dana Kaget.</p>
+        </div>
+
+        <!-- 2. TAMPILAN LOADING -->
+        <div id="viewLoading" class="view-section">
+            <div class="loader-box">
+                <div class="spinner"></div>
+                <h3 style="color:var(--text-main); font-family:var(--font-display);">Membuka Amplop...</h3>
+                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:10px;">Harap tunggu sebentar</p>
+            </div>
+        </div>
+
+        <!-- 3. TAMPILAN HASIL (SUKSES KLAIM) -->
+        <div id="viewResult" class="view-section">
+            <div class="result-card">
+                <h2 style="font-size: 1.1rem; color: var(--text-muted); font-family: var(--font-display);">Selamat! Kamu mendapat</h2>
+                <div class="result-amount" id="resAmount">Rp 0</div>
+                <div class="result-note" id="resNote">Beruntung!</div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px;">Saldo telah otomatis masuk ke akun WarungNokos kamu.</p>
+                
+                <button class="btn-primary" onclick="loadWinners()">
+                    <i class="fas fa-trophy"></i> Lihat Pemenang Lainnya
+                </button>
+                <button class="btn-secondary" onclick="window.location.href='/dashboard'">
+                    Kembali ke Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. TAMPILAN TERLAMBAT / HABIS -->
+        <div id="viewLate" class="view-section">
+            <div class="result-card" style="padding-top: 30px;">
+                <i class="fas fa-frown-open empty-icon"></i>
+                <h2 style="font-family: var(--font-display); margin-bottom: 10px;">Yah, Kamu Terlambat!</h2>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 25px;" id="lateMessage">Kuota Daget ini sudah habis diklaim oleh pengguna lain.</p>
+                
+                <button class="btn-primary" onclick="loadWinners()">
+                    <i class="fas fa-list"></i> Lihat Daftar Pemenang
+                </button>
+                <button class="btn-secondary" onclick="window.location.href='/dashboard'">
+                    Kembali ke Dashboard
+                </button>
+            </div>
+        </div>
+
+        <!-- 5. TAMPILAN PODIUM & LIST PEMENANG -->
+        <div id="viewWinners" class="view-section">
+            <h2 style="text-align: center; font-family: var(--font-display); margin-bottom: 5px;">Daftar Pemenang</h2>
+            <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">Top 3 pengguna paling beruntung!</p>
+
+            <div class="podium-wrapper" id="podiumContainer">
+                <!-- Akan diisi otomatis oleh JavaScript -->
+            </div>
+
+            <div class="winners-list" id="winnersListContainer">
+                <!-- Akan diisi otomatis oleh JavaScript -->
+            </div>
+
+            <button class="btn-secondary" onclick="window.location.href='/dashboard'">
+                <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. Cek Autentikasi (Jika belum login, lempar ke register)
+        const token = localStorage.getItem('wn_token');
+        if (!token) {
+            // Arahkan ke register. Setelah register/login sukses, mereka bisa klik link lagi.
+            window.location.href = '/register'; 
+        }
+
+        // Mengambil kode unik dari URL (contoh: warungnokos.web.id/daget/wn1008929)
+        const pathArray = window.location.pathname.split('/');
+        const dagetCode = pathArray[pathArray.length - 1]; // Mengambil bagian 'wn1008929'
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        async function claimDaget() {
+            switchView('viewLoading');
+            
+            try {
+                const res = await fetch(`/api/daget/claim/${dagetCode}`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await res.json();
+
+                // Beri jeda loading agar animasi terasa premium
+                setTimeout(() => {
+                    if (result.success) {
+                        document.getElementById('resAmount').innerText = `Rp ${result.data.amount.toLocaleString('id-ID')}`;
+                        document.getElementById('resNote').innerText = result.data.note;
+                        switchView('viewResult');
+                    } else {
+                        if (result.alreadyClaimed) {
+                            document.getElementById('lateMessage').innerText = "Kamu sudah pernah mengambil Daget ini sebelumnya.";
+                            switchView('viewLate');
+                        } else if (result.isFinished) {
+                            switchView('viewLate');
+                        } else {
+                            alert(result.message || "Gagal mengklaim daget.");
+                            switchView('viewEnvelope');
+                        }
+                    }
+                }, 1200);
+
+            } catch (err) {
+                alert("Terjadi masalah koneksi internet.");
+                switchView('viewEnvelope');
+            }
+        }
+
+        async function loadWinners() {
+            switchView('viewLoading');
+            
+            try {
+                const res = await fetch(`/api/daget/winners/${dagetCode}`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const result = await res.json();
+
+                setTimeout(() => {
+                    if (result.success && result.data) {
+                        renderPodium(result.data);
+                        renderWinnersList(result.data);
+                        switchView('viewWinners');
+                    } else {
+                        alert("Gagal memuat data pemenang.");
+                        switchView('viewResult');
+                    }
+                }, 800);
+            } catch (err) {
+                alert("Gangguan koneksi.");
+                switchView('viewResult');
+            }
+        }
+
+        function renderPodium(data) {
+            const container = document.getElementById('podiumContainer');
+            if (data.length === 0) {
+                container.innerHTML = '<p style="color:var(--text-muted); width:100%; text-align:center;">Belum ada pemenang.</p>';
+                return;
+            }
+
+            // Susunan Podium: Rank 2 (Kiri), Rank 1 (Tengah), Rank 3 (Kanan)
+            let html = '';
+            
+            // Rank 2 (Silver)
+            if (data[1]) {
+                html += `
+                <div class="podium-item rank-2">
+                    <div class="podium-name">${data[1].username}</div>
+                    <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${data[1].username}&backgroundColor=18181e" class="podium-avatar">
+                    <div class="podium-block">
+                        <div class="rank-badge">2</div>
+                        <div class="podium-amount">${data[1].amount}</div>
+                    </div>
+                </div>`;
+            } else {
+                html += `<div class="podium-item rank-2" style="opacity:0.2;"><div class="podium-block"></div></div>`;
+            }
+
+            // Rank 1 (Gold)
+            if (data[0]) {
+                html += `
+                <div class="podium-item rank-1">
+                    <div class="podium-name" style="color:var(--gold); font-size:0.8rem;">${data[0].username}</div>
+                    <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${data[0].username}&backgroundColor=18181e" class="podium-avatar">
+                    <div class="podium-block">
+                        <div class="rank-badge">1</div>
+                        <div class="podium-amount">${data[0].amount}</div>
+                    </div>
+                </div>`;
+            }
+
+            // Rank 3 (Bronze)
+            if (data[2]) {
+                html += `
+                <div class="podium-item rank-3">
+                    <div class="podium-name">${data[2].username}</div>
+                    <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${data[2].username}&backgroundColor=18181e" class="podium-avatar">
+                    <div class="podium-block">
+                        <div class="rank-badge">3</div>
+                        <div class="podium-amount">${data[2].amount}</div>
+                    </div>
+                </div>`;
+            } else {
+                html += `<div class="podium-item rank-3" style="opacity:0.2;"><div class="podium-block"></div></div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function renderWinnersList(data) {
+            const container = document.getElementById('winnersListContainer');
+            // Menampilkan rank 4 ke atas di list bawah, atau jika mau semua, hapus .slice(3)
+            const listData = data; 
+            
+            let html = '';
+            listData.forEach((w, index) => {
+                const rank = index + 1;
+                let rankColor = 'var(--text-dim)';
+                if(rank === 1) rankColor = 'var(--gold)';
+                if(rank === 2) rankColor = 'var(--silver)';
+                if(rank === 3) rankColor = 'var(--bronze)';
+
+                html += `
+                <div class="winner-row">
+                    <div class="w-left">
+                        <div class="w-rank" style="color:${rankColor}">${rank}</div>
+                        <div>
+                            <div class="w-name">${w.username}</div>
+                            <div class="w-note">${w.note}</div>
+                        </div>
+                    </div>
+                    <div class="w-right">
+                        <div class="w-amount">+ Rp ${w.amount.toLocaleString('id-ID')}</div>
+                    </div>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
