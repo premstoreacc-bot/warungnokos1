@@ -4333,7 +4333,15 @@ app.get('/api/daget/winners/:code', protect, async (req, res) => {
 });
 
                                 
-                    
+  // 5. [ADMIN] Melihat Daftar Riwayat Daget yang Pernah Dibuat
+app.get('/api/admin/daget/list', protectAdmin, async (req, res) => {
+    try {
+        const dagets = await Daget.find().sort({ createdAt: -1 });
+        res.json({ success: true, data: dagets });
+    } catch (error) {
+        res.status(500).json({ success: false, message: 'Gagal memuat data daget.' });
+    }
+});                  
                 
 
 
