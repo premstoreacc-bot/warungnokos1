@@ -1,354 +1,410 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Daget WarungNokos</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Daget WarungNokos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0d; --panel:#121217; --panel-2:#1a1a21; --line:rgba(255,255,255,.07);
+  --text:#f5f5f7; --muted:#9a9aa8; --dim:#5f5f6c;
+  --red:#e1272e; --red-2:#ff4b52; --blue:#2054e8; --blue-2:#5b86ff;
+  --gold:#fbbf24; --silver:#a5b4c8; --bronze:#d98a4a; --success:#34d399;
+  --display:'Space Grotesk',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{
+  font-family:var(--body); color:var(--text); background:var(--bg);
+  background-image:radial-gradient(60% 40% at 50% -5%,rgba(225,39,46,.18),transparent 70%),radial-gradient(50% 35% at 100% 100%,rgba(32,84,232,.14),transparent 70%);
+  background-attachment:fixed; min-height:100vh; display:flex; justify-content:center; overflow-x:hidden;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px}
+.container{width:100%;max-width:460px;padding:28px 20px 40px;display:flex;flex-direction:column;justify-content:center}
 
-        :root {
-            --bg: #0a0a0c;
-            --panel: #121216;
-            --panel-2: #18181e;
-            --text-main: #f5f5f7;
-            --text-muted: #a8a8b3;
-            --red: #e1272e;
-            --red-2: #ff4b52;
-            --blue: #2054e8;
-            --gold: #fbbf24;
-            --silver: #94a3b8;
-            --bronze: #cd7f32;
-            --font-display: 'Space Grotesk', sans-serif;
-            --font-body: 'Inter', sans-serif;
-        }
+/* Brand */
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:32px}
+.brand img{width:40px;height:40px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
+.brand-name{font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:-.01em}
+.brand-name small{display:block;font-family:var(--body);font-weight:500;font-size:.72rem;color:var(--muted);letter-spacing:0}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); }
-        body { background-color: var(--bg); color: var(--text-main); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; overflow-x: hidden; }
-        
-        .container { width: 100%; max-width: 500px; padding: 20px; position: relative; }
+/* Views */
+.view{display:none}
+.view.active{display:block;animation:enter .5s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-        /* HEADER BRANDING */
-        .brand-header { text-align: center; margin-bottom: 40px; }
-        .brand-header img { width: 60px; border-radius: 14px; margin-bottom: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
-        .brand-header h1 { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -0.5px; }
+/* Card & buttons */
+.card{background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:36px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.btn{width:100%;padding:15px 18px;border-radius:14px;border:1px solid transparent;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--red),var(--red-2));color:#fff;box-shadow:0 10px 24px rgba(225,39,46,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(225,39,46,.42)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--line);margin-top:10px}
+.btn-ghost:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+.title{font-family:var(--display);font-size:1.35rem;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);font-size:.88rem;line-height:1.6}
 
-        /* VIEW STATES */
-        .view-section { display: none; width: 100%; animation: fadeIn 0.4s ease forwards; }
-        .view-section.active { display: block; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+/* Envelope */
+.env-stage{display:flex;flex-direction:column;align-items:center;gap:30px;padding:10px 0}
+.env{position:relative;width:290px;height:196px;border:0;background:none;cursor:pointer;animation:float 4s ease-in-out infinite;transition:transform .5s var(--ease),opacity .4s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.env-paper{position:absolute;inset:0;border-radius:20px;background:linear-gradient(145deg,var(--red),#b81e26);box-shadow:0 28px 56px rgba(225,39,46,.35),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden}
+.env-paper::before{content:'';position:absolute;inset:0 0 auto 0;height:62%;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04));clip-path:polygon(0 0,100% 0,50% 100%)}
+.env-paper::after{content:'';position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--blue)}
+.env-shine{position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-15deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.env-seal{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-44px 0 0 -34px;border-radius:50%;background:linear-gradient(145deg,#fff,#dfe5ff);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 10px 24px rgba(0,0,0,.35),0 0 0 6px rgba(255,255,255,.18);transition:transform .5s var(--ease)}
+.env-label{position:absolute;left:0;right:0;bottom:26px;font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:.01em;color:#fff}
+.env:hover .env-seal{transform:scale(1.08)}
+.env.open{transform:scale(.9);opacity:0;animation:none}
+.env.open .env-seal{transform:rotate(180deg) scale(1.2)}
+.hint{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.02)}
+.hint i{color:var(--blue-2);animation:tap 1.6s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 
-        /* ==================== AMPLOP DAGET ==================== */
-        .envelope-wrapper { position: relative; width: 280px; height: 200px; margin: 0 auto; cursor: pointer; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .envelope-wrapper:hover { transform: scale(1.05); }
-        
-        .envelope { width: 100%; height: 100%; background: linear-gradient(135deg, var(--red), var(--red-2)); border-radius: 16px; position: relative; box-shadow: 0 20px 40px rgba(225, 39, 46, 0.4); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid rgba(255,255,255,0.1); }
-        /* Aksen Putih dan Biru pada amplop */
-        .envelope::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; background: rgba(255,255,255,0.1); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-        .envelope::after { content: ''; position: absolute; bottom: 0; width: 100%; height: 10px; background: var(--blue); }
-        
-        .envelope-text { z-index: 2; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; gap: 8px; }
-        .envelope-text i { font-size: 2.5rem; color: #fff; animation: bounce 2s infinite; }
-        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+/* Loading */
+.loader{text-align:center;padding:48px 20px}
+.ring{position:relative;width:76px;height:76px;margin:0 auto 24px}
+.ring::before,.ring::after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
+.ring::before{border-top-color:var(--red-2);border-right-color:var(--red-2);animation:spin 1s linear infinite}
+.ring::after{inset:9px;border-bottom-color:var(--blue-2);border-left-color:var(--blue-2);animation:spin 1.4s linear infinite reverse}
+.ring i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dots span{display:inline-block;animation:blink 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
 
-        /* LOADING ANIMATION */
-        .loader-box { text-align: center; padding: 40px; }
-        .spinner { width: 50px; height: 50px; border: 4px solid rgba(255,255,255,0.1); border-top-color: var(--blue); border-right-color: var(--red); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px; }
-        @keyframes spin { to { transform: rotate(360deg); } }
+/* Result & late */
+.badge{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.9rem;position:relative}
+.badge.ok{background:rgba(52,211,153,.12);color:var(--success);box-shadow:0 0 0 8px rgba(52,211,153,.06)}
+.badge.late{background:rgba(255,75,82,.1);color:var(--red-2);box-shadow:0 0 0 8px rgba(255,75,82,.05)}
+.badge.pop{animation:pop .6s var(--ease) both}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.amount{font-family:var(--mono);font-weight:700;font-size:2.6rem;letter-spacing:-.03em;margin:14px 0 12px;background:linear-gradient(135deg,#fff 30%,#b9c6ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.note{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;font-size:.85rem;font-weight:600;color:var(--blue-2);background:rgba(32,84,232,.14);border:1px solid rgba(91,134,255,.25);margin-bottom:18px}
+.result-msg{color:var(--muted);font-size:.85rem;line-height:1.6;margin-bottom:26px}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti span{position:absolute;top:-12px;width:7px;height:12px;border-radius:2px;opacity:0;animation:fall 1.9s ease-out forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(340px) rotate(540deg)}}
 
-        /* ==================== RESULT (HASIL KLAIM) ==================== */
-        .result-card { background: var(--panel); border: 1px solid rgba(255,255,255,0.05); border-radius: 24px; padding: 40px 20px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position: relative; overflow: hidden; }
-        .result-card::before { content: ''; position: absolute; top: -50px; left: -50px; right: -50px; height: 150px; background: radial-gradient(circle, rgba(32,84,232,0.2) 0%, transparent 70%); }
-        .result-amount { font-family: 'JetBrains Mono', monospace; font-size: 2.8rem; font-weight: 800; color: #fff; margin: 15px 0; background: linear-gradient(135deg, #fff, #a8a8b3); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .result-note { display: inline-block; padding: 8px 16px; background: rgba(225,39,46,0.15); color: var(--red-2); border-radius: 99px; font-weight: 700; font-size: 0.9rem; margin-bottom: 25px; }
-        
-        .btn-primary { width: 100%; padding: 16px; background: linear-gradient(135deg, var(--red), var(--red-2)); color: white; border: none; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(225, 39, 46, 0.4); }
-        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(225, 39, 46, 0.5); }
-        .btn-secondary { width: 100%; padding: 16px; background: var(--panel-2); color: var(--text-main); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.3s; margin-top: 12px; }
-        .btn-secondary:hover { background: var(--panel); border-color: rgba(255,255,255,0.2); }
+/* Winners */
+.w-head{text-align:center;margin-bottom:8px}
+.w-meta{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:.78rem;color:var(--muted);padding:6px 14px;border:1px solid var(--line);border-radius:99px}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:8px;margin:28px 0 24px}
+.pod{display:flex;flex-direction:column;align-items:center;min-width:0;animation:rise .7s var(--ease) both}
+.pod.r1{animation-delay:.1s}.pod.r2{animation-delay:.25s}.pod.r3{animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:700;font-size:1.05rem;color:#fff;border:2px solid var(--c,var(--line));background:linear-gradient(145deg,var(--panel-2),#24242d);position:relative;z-index:2;margin-bottom:-16px}
+.pod.r1 .avatar{width:58px;height:58px;font-size:1.3rem;margin-bottom:-18px;box-shadow:0 0 24px rgba(251,191,36,.35)}
+.crown{color:var(--gold);font-size:1.1rem;margin-bottom:6px;animation:tap 2.2s ease-in-out infinite}
+.p-name{font-size:.78rem;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:6px}
+.block{width:100%;border-radius:14px 14px 0 0;padding:24px 4px 12px;text-align:center;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-bottom:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 4%,transparent))}
+.pod.r1 .block{height:132px}.pod.r2 .block{height:104px}.pod.r3 .block{height:84px}
+.rank-no{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--c);line-height:1}
+.p-amt{font-family:var(--mono);font-weight:700;font-size:.7rem;margin-top:8px;color:var(--text);word-break:break-all}
+.list{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:16px;animation:enter .5s var(--ease) both}
+.row-l{display:flex;align-items:center;gap:12px;min-width:0}
+.row .no{width:22px;text-align:center;font-family:var(--mono);font-weight:700;font-size:.85rem;color:var(--dim)}
+.row .avatar{width:38px;height:38px;font-size:.9rem;margin:0;flex:none}
+.row .n{font-weight:600;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .t{font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .a{font-family:var(--mono);font-weight:700;font-size:.85rem;color:var(--success);white-space:nowrap}
+.empty{text-align:center;color:var(--muted);font-size:.88rem;padding:28px 0}
+.empty i{display:block;font-size:1.8rem;color:var(--dim);margin-bottom:12px}
 
-        /* ==================== PODIUM & LEADERBOARD ==================== */
-        .podium-wrapper { display: flex; justify-content: center; align-items: flex-end; height: 200px; gap: 10px; margin-bottom: 30px; margin-top: 20px; }
-        .podium-item { display: flex; flex-direction: column; align-items: center; width: 30%; position: relative; }
-        
-        .podium-avatar { width: 45px; height: 45px; border-radius: 50%; margin-bottom: -15px; z-index: 2; border: 3px solid var(--panel); background: var(--panel-2); }
-        .podium-name { font-size: 0.7rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; text-align: center; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        
-        .podium-block { width: 100%; border-radius: 12px 12px 0 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 25px; position: relative; overflow: hidden; }
-        .podium-amount { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; font-weight: 700; color: #fff; margin-top: 10px; }
+/* Toast */
+#toasts{position:fixed;top:calc(16px + env(safe-area-inset-top));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:100;pointer-events:none;padding:0 16px}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:380px;width:100%;padding:13px 16px;background:rgba(26,26,33,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-left:3px solid var(--tc);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.5);font-size:.86rem;font-weight:500;animation:tin .45s var(--ease) both}
+.toast i{color:var(--tc);font-size:1.05rem}
+.toast.out{animation:tout .3s ease forwards}
+.toast.success{--tc:var(--success)}.toast.error{--tc:var(--red-2)}.toast.info{--tc:var(--blue-2)}
+@keyframes tin{from{opacity:0;transform:translateY(-16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(-10px) scale(.96)}}
 
-        .rank-1 .podium-block { height: 130px; background: linear-gradient(to top, rgba(251,191,36,0.1), rgba(251,191,36,0.4)); border: 1px solid rgba(251,191,36,0.5); border-bottom: none; }
-        .rank-1 .podium-avatar { border-color: var(--gold); width: 60px; height: 60px; margin-bottom: -20px; }
-        .rank-2 .podium-block { height: 100px; background: linear-gradient(to top, rgba(148,163,184,0.1), rgba(148,163,184,0.3)); border: 1px solid rgba(148,163,184,0.4); border-bottom: none; }
-        .rank-2 .podium-avatar { border-color: var(--silver); }
-        .rank-3 .podium-block { height: 80px; background: linear-gradient(to top, rgba(205,127,50,0.1), rgba(205,127,50,0.3)); border: 1px solid rgba(205,127,50,0.4); border-bottom: none; }
-        .rank-3 .podium-avatar { border-color: var(--bronze); }
-        
-        .rank-badge { position: absolute; top: 10px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; color: #000; }
-        .rank-1 .rank-badge { background: var(--gold); }
-        .rank-2 .rank-badge { background: var(--silver); }
-        .rank-3 .rank-badge { background: var(--bronze); }
+/* Modal */
+.overlay{position:fixed;inset:0;z-index:110;background:rgba(5,5,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex;animation:fade .25s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{width:100%;max-width:340px;background:var(--panel-2);border:1px solid var(--line);border-radius:22px;padding:28px 22px 22px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:pop .45s var(--ease) both}
+.modal .badge{width:60px;height:60px;font-size:1.5rem;margin-bottom:16px}
+.badge.error{background:rgba(255,75,82,.1);color:var(--red-2);box-shadow:0 0 0 7px rgba(255,75,82,.05)}
+.badge.info{background:rgba(32,84,232,.14);color:var(--blue-2);box-shadow:0 0 0 7px rgba(32,84,232,.07)}
+.modal h3{font-family:var(--display);font-size:1.1rem;margin-bottom:8px}
+.modal p{color:var(--muted);font-size:.86rem;line-height:1.6;margin-bottom:22px}
 
-        .winners-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
-        .winner-row { display: flex; align-items: center; justify-content: space-between; background: var(--panel); border: 1px solid rgba(255,255,255,0.05); padding: 12px 16px; border-radius: 14px; }
-        .w-left { display: flex; align-items: center; gap: 12px; }
-        .w-rank { font-weight: 800; color: var(--text-dim); font-size: 0.9rem; width: 20px; text-align: center; }
-        .w-name { font-weight: 700; font-size: 0.9rem; }
-        .w-note { font-size: 0.7rem; color: var(--text-muted); }
-        .w-right { text-align: right; }
-        .w-amount { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--success); font-size: 0.9rem; }
-        
-        /* EMPTY / LATE STATE */
-        .empty-icon { font-size: 4rem; color: var(--text-dim); margin-bottom: 20px; }
-    </style>
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="brand-header">
-            <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo">
-            <h1>WarungNokos Daget</h1>
-        </div>
+<div id="toasts" aria-live="polite"></div>
 
-        <!-- 1. TAMPILAN AMPLOP -->
-        <div id="viewEnvelope" class="view-section active">
-            <div class="envelope-wrapper" onclick="claimDaget()">
-                <div class="envelope">
-                    <div class="envelope-text">
-                        <i class="fas fa-envelope-open-text"></i>
-                        Buka Daget!
-                    </div>
-                </div>
-            </div>
-            <p style="text-align: center; color: var(--text-muted); margin-top: 30px; font-size: 0.9rem;">Ketuk amplop di atas untuk mengklaim Dana Kaget.</p>
-        </div>
+<div class="overlay" id="modal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="badge" id="mIcon"></div>
+    <h3 id="mTitle"></h3>
+    <p id="mMsg"></p>
+    <button class="btn btn-primary" id="mBtn"></button>
+  </div>
+</div>
 
-        <!-- 2. TAMPILAN LOADING -->
-        <div id="viewLoading" class="view-section">
-            <div class="loader-box">
-                <div class="spinner"></div>
-                <h3 style="color:var(--text-main); font-family:var(--font-display);">Membuka Amplop...</h3>
-                <p style="color:var(--text-muted); font-size:0.85rem; margin-top:10px;">Harap tunggu sebentar</p>
-            </div>
-        </div>
+<main class="container">
+  <div class="brand">
+    <img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo WarungNokos" onerror="this.style.display='none'">
+    <div class="brand-name">WarungNokos<small>Dana Kaget</small></div>
+  </div>
 
-        <!-- 3. TAMPILAN HASIL (SUKSES KLAIM) -->
-        <div id="viewResult" class="view-section">
-            <div class="result-card">
-                <h2 style="font-size: 1.1rem; color: var(--text-muted); font-family: var(--font-display);">Selamat! Kamu mendapat</h2>
-                <div class="result-amount" id="resAmount">Rp 0</div>
-                <div class="result-note" id="resNote">Beruntung!</div>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px;">Saldo telah otomatis masuk ke akun WarungNokos kamu.</p>
-                
-                <button class="btn-primary" onclick="loadWinners()">
-                    <i class="fas fa-trophy"></i> Lihat Pemenang Lainnya
-                </button>
-                <button class="btn-secondary" onclick="window.location.href='/dashboard'">
-                    Kembali ke Dashboard
-                </button>
-            </div>
-        </div>
-
-        <!-- 4. TAMPILAN TERLAMBAT / HABIS -->
-        <div id="viewLate" class="view-section">
-            <div class="result-card" style="padding-top: 30px;">
-                <i class="fas fa-frown-open empty-icon"></i>
-                <h2 style="font-family: var(--font-display); margin-bottom: 10px;">Yah, Kamu Terlambat!</h2>
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 25px;" id="lateMessage">Kuota Daget ini sudah habis diklaim oleh pengguna lain.</p>
-                
-                <button class="btn-primary" onclick="loadWinners()">
-                    <i class="fas fa-list"></i> Lihat Daftar Pemenang
-                </button>
-                <button class="btn-secondary" onclick="window.location.href='/dashboard'">
-                    Kembali ke Dashboard
-                </button>
-            </div>
-        </div>
-
-        <!-- 5. TAMPILAN PODIUM & LIST PEMENANG -->
-        <div id="viewWinners" class="view-section">
-            <h2 style="text-align: center; font-family: var(--font-display); margin-bottom: 5px;">Daftar Pemenang</h2>
-            <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">Top 3 pengguna paling beruntung!</p>
-
-            <div class="podium-wrapper" id="podiumContainer">
-                <!-- Akan diisi otomatis oleh JavaScript -->
-            </div>
-
-            <div class="winners-list" id="winnersListContainer">
-                <!-- Akan diisi otomatis oleh JavaScript -->
-            </div>
-
-            <button class="btn-secondary" onclick="window.location.href='/dashboard'">
-                <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
-            </button>
-        </div>
-
+  <!-- 1. Amplop -->
+  <section id="viewEnvelope" class="view active">
+    <div class="env-stage">
+      <button class="env" id="env" onclick="claimDaget()" aria-label="Buka amplop Dana Kaget">
+        <div class="env-paper"><div class="env-shine"></div></div>
+        <div class="env-seal"><i class="fa-solid fa-gift"></i></div>
+        <div class="env-label">Dana Kaget</div>
+      </button>
+      <div class="hint"><i class="fa-solid fa-hand-pointer"></i> Ketuk amplop untuk mengklaim</div>
     </div>
+  </section>
 
-    <script>
-        // 1. Cek Autentikasi (Jika belum login, lempar ke register)
-        const token = localStorage.getItem('wn_token');
-        if (!token) {
-            // Arahkan ke register. Setelah register/login sukses, mereka bisa klik link lagi.
-            window.location.href = '/register'; 
-        }
+  <!-- 2. Loading -->
+  <section id="viewLoading" class="view">
+    <div class="card loader">
+      <div class="ring"><i class="fa-solid fa-wallet"></i></div>
+      <h3 class="title" id="loadTitle">Membuka amplop</h3>
+      <p class="sub"><span id="loadSub">Mohon tunggu sebentar</span><span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+    </div>
+  </section>
 
-        // Mengambil kode unik dari URL (contoh: warungnokos.web.id/daget/wn1008929)
-        const pathArray = window.location.pathname.split('/');
-        const dagetCode = pathArray[pathArray.length - 1]; // Mengambil bagian 'wn1008929'
+  <!-- 3. Hasil -->
+  <section id="viewResult" class="view">
+    <div class="card">
+      <div class="confetti" id="confetti"></div>
+      <div class="badge ok pop"><i class="fa-solid fa-circle-check"></i></div>
+      <p class="sub">Selamat, kamu mendapat</p>
+      <div class="amount" id="resAmount">Rp 0</div>
+      <div class="note"><i class="fa-solid fa-star"></i><span id="resNote">Beruntung!</span></div>
+      <p class="result-msg">Saldo sudah masuk ke akun WarungNokos kamu.</p>
+      <button class="btn btn-primary" onclick="loadWinners()"><i class="fa-solid fa-trophy"></i> Lihat daftar pemenang</button>
+      <button class="btn btn-ghost" onclick="toDashboard()">Kembali ke dashboard</button>
+    </div>
+  </section>
 
-        function switchView(viewId) {
-            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-            document.getElementById(viewId).classList.add('active');
-        }
+  <!-- 4. Terlambat -->
+  <section id="viewLate" class="view">
+    <div class="card">
+      <div class="badge late pop"><i class="fa-solid fa-hourglass-end"></i></div>
+      <h2 class="title" id="lateTitle">Kuota sudah habis</h2>
+      <p class="result-msg" id="lateMessage">Semua bagian Daget ini sudah diklaim pengguna lain.</p>
+      <button class="btn btn-primary" onclick="loadWinners()"><i class="fa-solid fa-list-ol"></i> Lihat daftar pemenang</button>
+      <button class="btn btn-ghost" onclick="toDashboard()">Kembali ke dashboard</button>
+    </div>
+  </section>
 
-        async function claimDaget() {
-            switchView('viewLoading');
-            
-            try {
-                const res = await fetch(`/api/daget/claim/${dagetCode}`, {
-                    method: 'POST',
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const result = await res.json();
+  <!-- 5. Pemenang -->
+  <section id="viewWinners" class="view">
+    <div class="w-head">
+      <h2 class="title">Daftar pemenang</h2>
+      <p class="sub">Pengguna dengan bagian terbesar</p>
+      <span class="w-meta" id="wMeta"><i class="fa-solid fa-users"></i><span></span></span>
+    </div>
+    <div class="podium" id="podiumContainer"></div>
+    <div class="list" id="winnersListContainer"></div>
+    <button class="btn btn-ghost" onclick="toDashboard()"><i class="fa-solid fa-arrow-left"></i> Kembali ke dashboard</button>
+  </section>
+</main>
 
-                // Beri jeda loading agar animasi terasa premium
-                setTimeout(() => {
-                    if (result.success) {
-                        document.getElementById('resAmount').innerText = `Rp ${result.data.amount.toLocaleString('id-ID')}`;
-                        document.getElementById('resNote').innerText = result.data.note;
-                        switchView('viewResult');
-                    } else {
-                        if (result.alreadyClaimed) {
-                            document.getElementById('lateMessage').innerText = "Kamu sudah pernah mengambil Daget ini sebelumnya.";
-                            switchView('viewLate');
-                        } else if (result.isFinished) {
-                            switchView('viewLate');
-                        } else {
-                            alert(result.message || "Gagal mengklaim daget.");
-                            switchView('viewEnvelope');
-                        }
-                    }
-                }, 1200);
+<script>
+// ===== Autentikasi & kode Daget (backend tidak diubah) =====
+const token = localStorage.getItem('wn_token');
+if (!token) { window.location.href = '/register'; }
 
-            } catch (err) {
-                alert("Terjadi masalah koneksi internet.");
-                switchView('viewEnvelope');
-            }
-        }
+const pathArray = window.location.pathname.split('/');
+const dagetCode = pathArray[pathArray.length - 1];
 
-        async function loadWinners() {
-            switchView('viewLoading');
-            
-            try {
-                const res = await fetch(`/api/daget/winners/${dagetCode}`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-                const result = await res.json();
+// ===== Helper =====
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+const initial = n => esc((String(n || '?').trim()[0] || '?').toUpperCase());
+function toDashboard() { window.location.href = '/dashboard'; }
 
-                setTimeout(() => {
-                    if (result.success && result.data) {
-                        renderPodium(result.data);
-                        renderWinnersList(result.data);
-                        switchView('viewWinners');
-                    } else {
-                        alert("Gagal memuat data pemenang.");
-                        switchView('viewResult');
-                    }
-                }, 800);
-            } catch (err) {
-                alert("Gangguan koneksi.");
-                switchView('viewResult');
-            }
-        }
+function switchView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  $(id).classList.add('active');
+}
+function setLoading(title, sub) { $('loadTitle').textContent = title; $('loadSub').textContent = sub; switchView('viewLoading'); }
 
-        function renderPodium(data) {
-            const container = document.getElementById('podiumContainer');
-            if (data.length === 0) {
-                container.innerHTML = '<p style="color:var(--text-muted); width:100%; text-align:center;">Belum ada pemenang.</p>';
-                return;
-            }
+// ===== Toast kustom =====
+const TOAST_ICON = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+function toast(type, msg, ms = 3200) {
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = `<i class="fa-solid ${TOAST_ICON[type] || TOAST_ICON.info}"></i><span>${esc(msg)}</span>`;
+  $('toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, ms);
+}
 
-            // Susunan Podium: Rank 2 (Kiri), Rank 1 (Tengah), Rank 3 (Kanan)
-            let html = '';
-            
-            // Rank 2 (Silver)
-            if (data[1]) {
-                html += `
-                <div class="podium-item rank-2">
-                    <div class="podium-name">${data[1].username}</div>
-                    <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${data[1].username}&backgroundColor=18181e" class="podium-avatar">
-                    <div class="podium-block">
-                        <div class="rank-badge">2</div>
-                        <div class="podium-amount">${data[1].amount}</div>
-                    </div>
-                </div>`;
-            } else {
-                html += `<div class="podium-item rank-2" style="opacity:0.2;"><div class="podium-block"></div></div>`;
-            }
+// ===== Popup kustom =====
+const MODAL_ICON = { error: 'fa-triangle-exclamation', info: 'fa-circle-info' };
+function popup(type, title, msg, btn = 'Mengerti', cb) {
+  $('mIcon').className = 'badge ' + type;
+  $('mIcon').innerHTML = `<i class="fa-solid ${MODAL_ICON[type] || MODAL_ICON.info}"></i>`;
+  $('mTitle').textContent = title;
+  $('mMsg').textContent = msg;
+  $('mBtn').textContent = btn;
+  $('mBtn').onclick = () => { $('modal').classList.remove('show'); if (cb) cb(); };
+  $('modal').classList.add('show');
+}
 
-            // Rank 1 (Gold)
-            if (data[0]) {
-                html += `
-                <div class="podium-item rank-1">
-                    <div class="podium-name" style="color:var(--gold); font-size:0.8rem;">${data[0].username}</div>
-                    <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${data[0].username}&backgroundColor=18181e" class="podium-avatar">
-                    <div class="podium-block">
-                        <div class="rank-badge">1</div>
-                        <div class="podium-amount">${data[0].amount}</div>
-                    </div>
-                </div>`;
-            }
+// ===== Efek hasil =====
+function countUp(el, to) {
+  const t0 = performance.now(), dur = 1000;
+  (function tick(now) {
+    const p = Math.min((now - t0) / dur, 1);
+    el.textContent = rp(Math.round(to * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+function burst() {
+  const box = $('confetti'), colors = ['#e1272e', '#ff4b52', '#2054e8', '#5b86ff', '#fbbf24', '#fff'];
+  box.innerHTML = '';
+  for (let i = 0; i < 26; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDelay = Math.random() * .4 + 's';
+    box.appendChild(s);
+  }
+}
 
-            // Rank 3 (Bronze)
-            if (data[2]) {
-                html += `
-                <div class="podium-item rank-3">
-                    <div class="podium-name">${data[2].username}</div>
-                    <img src="https://api.dicebear.com/7.x/notionists/svg?seed=${data[2].username}&backgroundColor=18181e" class="podium-avatar">
-                    <div class="podium-block">
-                        <div class="rank-badge">3</div>
-                        <div class="podium-amount">${data[2].amount}</div>
-                    </div>
-                </div>`;
-            } else {
-                html += `<div class="podium-item rank-3" style="opacity:0.2;"><div class="podium-block"></div></div>`;
-            }
+// ===== Klaim =====
+let busy = false;
+async function claimDaget() {
+  if (busy) return;
+  busy = true;
+  $('env').classList.add('open');
+  await wait(380);
+  setLoading('Membuka amplop', 'Memeriksa akun dan kuota');
 
-            container.innerHTML = html;
-        }
+  try {
+    const res = await fetch(`/api/daget/claim/${dagetCode}`, {
+      method: 'POST',
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    const result = await res.json();
+    await wait(1100);
 
-        function renderWinnersList(data) {
-            const container = document.getElementById('winnersListContainer');
-            // Menampilkan rank 4 ke atas di list bawah, atau jika mau semua, hapus .slice(3)
-            const listData = data; 
-            
-            let html = '';
-            listData.forEach((w, index) => {
-                const rank = index + 1;
-                let rankColor = 'var(--text-dim)';
-                if(rank === 1) rankColor = 'var(--gold)';
-                if(rank === 2) rankColor = 'var(--silver)';
-                if(rank === 3) rankColor = 'var(--bronze)';
+    if (result.success) {
+      const amount = Number(result.data.amount) || 0;
+      $('resNote').textContent = result.data.note || 'Beruntung!';
+      $('resAmount').textContent = rp(0);
+      switchView('viewResult');
+      countUp($('resAmount'), amount);
+      burst();
+      toast('success', 'Klaim berhasil. Saldo sudah masuk.');
+    } else if (result.alreadyClaimed) {
+      $('lateTitle').textContent = 'Sudah pernah diklaim';
+      $('lateMessage').textContent = 'Kamu sudah mengambil bagian dari Daget ini sebelumnya.';
+      switchView('viewLate');
+      toast('info', 'Daget ini sudah kamu klaim.');
+    } else if (result.isFinished) {
+      $('lateTitle').textContent = 'Kuota sudah habis';
+      $('lateMessage').textContent = 'Semua bagian Daget ini sudah diklaim pengguna lain.';
+      switchView('viewLate');
+    } else {
+      $('env').classList.remove('open');
+      switchView('viewEnvelope');
+      popup('error', 'Klaim gagal', result.message || 'Daget belum bisa diklaim. Coba lagi beberapa saat.', 'Tutup');
+    }
+  } catch (err) {
+    $('env').classList.remove('open');
+    switchView('viewEnvelope');
+    popup('error', 'Koneksi terputus', 'Periksa koneksi internet kamu, lalu coba lagi.', 'Coba lagi');
+  } finally {
+    busy = false;
+  }
+}
 
-                html += `
-                <div class="winner-row">
-                    <div class="w-left">
-                        <div class="w-rank" style="color:${rankColor}">${rank}</div>
-                        <div>
-                            <div class="w-name">${w.username}</div>
-                            <div class="w-note">${w.note}</div>
-                        </div>
-                    </div>
-                    <div class="w-right">
-                        <div class="w-amount">+ Rp ${w.amount.toLocaleString('id-ID')}</div>
-                    </div>
-                </div>`;
-            });
+// ===== Pemenang =====
+async function loadWinners() {
+  setLoading('Memuat pemenang', 'Mengambil daftar terbaru');
+  try {
+    const res = await fetch(`/api/daget/winners/${dagetCode}`, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    const result = await res.json();
+    await wait(700);
 
-            container.innerHTML = html;
-        }
-    </script>
+    if (result.success && result.data) {
+      renderPodium(result.data);
+      renderWinnersList(result.data);
+      $('wMeta').querySelector('span').textContent = result.data.length + ' pemenang';
+      switchView('viewWinners');
+    } else {
+      switchView('viewResult');
+      toast('error', 'Daftar pemenang belum bisa dimuat.');
+    }
+  } catch (err) {
+    switchView('viewResult');
+    toast('error', 'Koneksi bermasalah. Coba lagi.');
+  }
+}
+
+function podItem(w, rank) {
+  const colors = { 1: 'var(--gold)', 2: 'var(--silver)', 3: 'var(--bronze)' };
+  const crown = rank === 1 ? '<i class="fa-solid fa-crown crown"></i>' : '';
+  return `
+  <div class="pod r${rank}" style="--c:${colors[rank]}">
+    ${crown}
+    <div class="avatar">${initial(w.username)}</div>
+    <div class="p-name" style="margin-top:22px">${esc(w.username)}</div>
+    <div class="block">
+      <div class="rank-no">${rank}</div>
+      <div class="p-amt">${rp(w.amount)}</div>
+    </div>
+  </div>`;
+}
+
+function renderPodium(data) {
+  const box = $('podiumContainer');
+  if (!data.length) {
+    box.style.display = 'block';
+    box.innerHTML = '<div class="empty"><i class="fa-solid fa-trophy"></i>Belum ada pemenang.</div>';
+    return;
+  }
+  box.style.display = '';
+  // Urutan tampilan: peringkat 2, 1, 3
+  box.innerHTML =
+    (data[1] ? podItem(data[1], 2) : '<div></div>') +
+    podItem(data[0], 1) +
+    (data[2] ? podItem(data[2], 3) : '<div></div>');
+}
+
+function renderWinnersList(data) {
+  const box = $('winnersListContainer');
+  const rest = data.slice(3); // peringkat 4 ke atas
+  box.innerHTML = rest.map((w, i) => `
+    <div class="row" style="animation-delay:${Math.min(i, 12) * 50}ms">
+      <div class="row-l">
+        <div class="no">${i + 4}</div>
+        <div class="avatar">${initial(w.username)}</div>
+        <div style="min-width:0">
+          <div class="n">${esc(w.username)}</div>
+          <div class="t">${esc(w.note)}</div>
+        </div>
+      </div>
+      <div class="a">+ ${rp(w.amount)}</div>
+    </div>`).join('');
+}
+</script>
 </body>
 </html>
