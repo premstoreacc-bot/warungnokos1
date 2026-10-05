@@ -1053,6 +1053,26 @@ app.post('/api/auth/register', async (req, res) => {
 });
 
 
+// ==============================================================================
+// 🚀 ALL ENDPOINTS: PROVIDER NUSAOTP
+// ENV yang dibutuhkan:
+//   NUSAOTP_API_KEY         = API key dari nusaotp.site
+//   NUSAOTP_WEBHOOK_SECRET  = string acak panjang (untuk mengamankan webhook)
+// ==============================================================================
+const NUSAOTP_BASE_URL = 'https://nusaotp.site/api';
+
+const getNusaHeader = () => ({
+    'Authorization': `Bearer ${process.env.NUSAOTP_API_KEY}`,
+    'Accept': 'application/json',
+    'Content-Type': 'application/json'
+});
+
+const nusaErr = (err, fallback = 'Gangguan koneksi ke server provider') =>
+    err.response?.data?.error?.message || err.response?.data?.message || fallback;
+
+// Helper margin: modal -> harga jual (sesuai otp_markup_percent di AppSetting)
+const applyNusaMarkup = (modal, persen) => Math.ceil(modal + (modal * (persen / 100)));
+
 // ========================================================
 // 2. ROUTE VERIFIKASI KLIK EMAIL (REDIRECT KE REGISTER)
 // ========================================================
@@ -4345,6 +4365,379 @@ app.get('/api/admin/daget/list', protectAdmin, async (req, res) => {
                 
 
 
+
+// ---------------------------------------------------------
+// 1. Daftar Negara
+// ---------------------------------------------------------
+app.get('/api/nusaotp/countries', protect, async (req, res) => {
+    try {
+        const response = await axios.get(`${NUSAOTP_BASE_URL}/v2/country`, {
+            headers: getNusaHeader(), timeout: 15000
+        });
+        res.json({ success: true, data: response.data.data || [] });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memuat daftar negara.', data: [] });
+    }
+});
+
+// ---------------------------------------------------------
+// 2. Daftar Layanan (?country_id=7)
+// ---------------------------------------------------------
+app.get('/api/nusaotp/services', protect, async (req, res) => {
+    try {
+        const { country_id } = req.query;
+        if (!country_id) return res.status(400).json({ success: false, message: "Parameter 'country_id' wajib dikirim!" });
+
+        const response = await axios.get(`${NUSAOTP_BASE_URL}/v2/services`, {
+            headers: getNusaHeader(), params: { country_id }, timeout: 15000
+        });
+        res.json({ success: true, data: response.data.data || [] });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memuat daftar layanan.', data: [] });
+    }
+});
+
+// ---------------------------------------------------------
+// 3. Daftar Produk/Server + HARGA SUDAH DI-MARKUP (?country_id=7&service_id=1)
+// ---------------------------------------------------------
+app.get('/api/nusaotp/products', protect, async (req, res) => {
+    try {
+        const { country_id, service_id } = req.query;
+        if (!country_id || !service_id) {
+            return res.status(400).json({ success: false, message: 'country_id & service_id wajib dikirim!' });
+        }
+
+        const response = await axios.get(`${NUSAOTP_BASE_URL}/v2/products`, {
+            headers: getNusaHeader(), params: { country_id, service_id }, timeout: 15000
+        });
+
+        if (!response.data.success) {
+            return res.status(400).json({ success: false, message: response.data.message || 'Produk tidak tersedia.', data: [] });
+        }
+
+        const appSet = await getAppSettings();
+        const persen = appSet.otp_markup_percent || 0;
+
+        const data = (response.data.data || []).map(p => {
+            const modal = parseFloat(p.price) || 0;
+            const finalPrice = applyNusaMarkup(modal, persen);
+            return {
+                id: p.id,
+                name: p.name,
+                price: finalPrice,
+                price_format: `Rp${finalPrice.toLocaleString('id-ID')}`
+            };
+        });
+
+        res.json({ success: true, data });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memuat produk.', data: [] });
+    }
+});
+
+// ---------------------------------------------------------
+// 4. ORDER NOMOR (harga diverifikasi ulang di server, bukan dari frontend)
+// ---------------------------------------------------------
+app.post('/api/nusaotp/order', protect, async (req, res) => {
+    const { country_id, service_id, product_id, service_name, app_logo } = req.body;
+
+    if (!country_id || !service_id || !product_id) {
+        return res.status(400).json({ success: false, message: 'country_id, service_id & product_id wajib diisi.' });
+    }
+
+    let finalPrice = 0;
+    let balanceDeducted = false;
+
+    try {
+        // 1. Ambil harga modal asli dari provider
+        const prodRes = await axios.get(`${NUSAOTP_BASE_URL}/v2/products`, {
+            headers: getNusaHeader(), params: { country_id, service_id }, timeout: 15000
+        });
+        const targetProduct = (prodRes.data?.data || []).find(p => String(p.id) === String(product_id));
+        if (!targetProduct) {
+            return res.status(404).json({ success: false, message: 'Produk tidak ditemukan di katalog provider.' });
+        }
+
+        // 2. Hitung harga jual & profit
+        const modalProvider = parseFloat(targetProduct.price) || 0;
+        const appSet = await getAppSettings();
+        const persen = appSet.otp_markup_percent || 0;
+        finalPrice = applyNusaMarkup(modalProvider, persen);
+        const keuntunganAdmin = finalPrice - modalProvider;
+
+        // 3. Potong saldo ATOMIK (anti race condition / double spend)
+        const deducted = await User.findOneAndUpdate(
+            { _id: req.user._id, balance: { $gte: finalPrice } },
+            { $inc: { balance: -finalPrice } },
+            { new: true }
+        );
+        if (!deducted) {
+            return res.status(400).json({ success: false, message: `Saldo tidak cukup. Harga: Rp ${finalPrice.toLocaleString('id-ID')}` });
+        }
+        balanceDeducted = true;
+
+        // 4. Order ke NusaOTP
+        const orderRes = await axios.post(`${NUSAOTP_BASE_URL}/v2/order`, {
+            country_id: parseInt(country_id),
+            service_id: parseInt(service_id),
+            product_id: parseInt(product_id)
+        }, { headers: getNusaHeader(), timeout: 30000 });
+
+        const d = orderRes.data;
+        if (!d.success || !d.data?.order_id) {
+            throw new Error(d.message || 'Gagal order nomor dari provider');
+        }
+
+        // 5. Simpan transaksi (rumahOtpId dipakai menyimpan order_id provider, sama seperti provider lain)
+        const customTrxId = await getNextTrxId();
+        const newOrder = await Transaction.create({
+            userId: req.user._id,
+            trxId: customTrxId,
+            rumahOtpId: String(d.data.order_id),
+            provider: 'nusaotp',
+            type: 'order_otp',
+            serviceName: service_name || targetProduct.name,
+            phoneNumber: d.data.number,
+            amount: finalPrice,
+            total: finalPrice,
+            fee: keuntunganAdmin > 0 ? keuntunganAdmin : 0,
+            status: 'waiting',
+            appLogo: app_logo || ''
+        });
+        balanceDeducted = false; // sukses, tidak perlu refund
+
+        res.json({
+            success: true,
+            data: {
+                trxId: newOrder.trxId,
+                serviceName: newOrder.serviceName,
+                phoneNumber: newOrder.phoneNumber,
+                amount: newOrder.amount,
+                status: newOrder.status,
+                createdAt: newOrder.createdAt,
+                expires_at: d.data.expires_at || null
+            }
+        });
+
+    } catch (err) {
+        // Jika saldo sudah terpotong tapi order/DB gagal -> kembalikan saldo
+        if (balanceDeducted) {
+            await User.findByIdAndUpdate(req.user._id, { $inc: { balance: finalPrice } });
+        }
+        console.error('NusaOTP Order Error:', err.message);
+        res.status(400).json({ success: false, message: nusaErr(err, err.message || 'Gagal order nomor') });
+    }
+});
+
+// ---------------------------------------------------------
+// 5. CEK STATUS (baca dari DB; status diupdate lewat webhook)
+// NusaOTP tidak punya endpoint cek status, jadi frontend cukup polling ke sini.
+// ---------------------------------------------------------
+app.get('/api/nusaotp/status/:orderId', protect, async (req, res) => {
+    try {
+        await connectDB();
+        const trx = await Transaction.findOne({ trxId: req.params.orderId, userId: req.user._id, provider: 'nusaotp' });
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
+
+        res.json({
+            success: true,
+            status: trx.status, // waiting | completed | canceled
+            otp_code: trx.otp_code !== '-' ? trx.otp_code : null
+        });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem internal' });
+    }
+});
+
+// ---------------------------------------------------------
+// 6. CANCEL MANUAL (provider hanya mengizinkan setelah 3 menit)
+// ---------------------------------------------------------
+app.post('/api/nusaotp/cancel', protect, async (req, res) => {
+    try {
+        const trx = await Transaction.findOne({ trxId: req.body.trxId, userId: req.user._id, provider: 'nusaotp' });
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
+        if (trx.status === 'canceled' || trx.status === 'completed') {
+            return res.status(400).json({ success: false, message: 'Transaksi sudah selesai atau batal' });
+        }
+
+        try {
+            const response = await axios.post(`${NUSAOTP_BASE_URL}/v2/cancel`,
+                { order_id: parseInt(trx.rumahOtpId) },
+                { headers: getNusaHeader(), timeout: 15000 }
+            );
+
+            if (response.data.success) {
+                const updatedTrx = await Transaction.findOneAndUpdate(
+                    { _id: trx._id, status: { $nin: ['canceled', 'completed'] } },
+                    { $set: { status: 'canceled' } },
+                    { new: true }
+                );
+                // Refund memakai nominal transaksi kita sendiri (bukan angka dari provider)
+                if (updatedTrx) await User.findByIdAndUpdate(trx.userId, { $inc: { balance: trx.amount } });
+                return res.json({ success: true, message: 'Pesanan berhasil dibatalkan dan saldo dikembalikan.' });
+            }
+            return res.status(400).json({ success: false, message: response.data.message || 'Gagal membatalkan di provider' });
+
+        } catch (providerErr) {
+            const msg = nusaErr(providerErr, 'Gagal membatalkan di provider');
+
+            // Provider bilang sudah batal & direfund -> sinkronkan DB + refund lokal (sekali saja)
+            if (msg.toLowerCase().includes('sudah dibatalkan')) {
+                const updatedTrx = await Transaction.findOneAndUpdate(
+                    { _id: trx._id, status: { $nin: ['canceled', 'completed'] } },
+                    { $set: { status: 'canceled' } },
+                    { new: true }
+                );
+                if (updatedTrx) await User.findByIdAndUpdate(trx.userId, { $inc: { balance: trx.amount } });
+                return res.json({ success: true, message: 'Disinkronkan: order telah batal di pusat.' });
+            }
+            return res.status(400).json({ success: false, message: msg });
+        }
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem internal' });
+    }
+});
+
+// ---------------------------------------------------------
+// 7. WEBHOOK NUSAOTP (ambil: order_id, number, otp_code, status)
+// URL yang didaftarkan: https://DOMAIN/api/webhook/nusaotp?secret=NUSAOTP_WEBHOOK_SECRET
+// ---------------------------------------------------------
+app.post('/api/webhook/nusaotp', async (req, res) => {
+    try {
+        // Dokumentasi NusaOTP tidak menyediakan signature, jadi diamankan dengan secret di URL
+        const secret = req.query.secret;
+        if (!process.env.NUSAOTP_WEBHOOK_SECRET || secret !== process.env.NUSAOTP_WEBHOOK_SECRET) {
+            return res.status(401).json({ success: false });
+        }
+
+        const { data } = req.body || {};
+        if (!data || !data.order_id) return res.sendStatus(400);
+
+        await connectDB();
+
+        const orderId = String(data.order_id);
+        const status = String(data.status || '').toUpperCase();
+        const otpCode = data.otp_code;
+
+        const trx = await Transaction.findOne({ rumahOtpId: orderId, provider: 'nusaotp' });
+        if (!trx) return res.sendStatus(200); // bukan order kita / belum tercatat
+
+        // ✅ OTP MASUK
+        if (status === 'SUCCESS' && otpCode) {
+            const updatedTrx = await Transaction.findOneAndUpdate(
+                { _id: trx._id, status: { $nin: ['completed', 'canceled'] } },
+                { $set: { status: 'completed', otp_code: String(otpCode) } },
+                { new: true }
+            );
+
+            if (updatedTrx) {
+                if (updatedTrx.fee > 0) await distributeFeeToSubAdmin(updatedTrx.fee);
+
+                const user = await User.findById(trx.userId);
+                sendTelegramNotifSmsCode('otp', {
+                    trxId: trx.trxId,
+                    username: user ? user.username : '-',
+                    serviceName: trx.serviceName,
+                    phoneNumber: data.number || trx.phoneNumber,
+                    otpCode: String(otpCode),
+                    price: trx.amount,
+                    fullSms: '' // NusaOTP tidak mengirim isi SMS lengkap -> pakai template fallback
+                });
+            }
+        }
+        // ❌ BATAL / GAGAL (EXPIRED) -> REFUND OTOMATIS (sekali saja berkat guard status)
+        else if (status === 'CANCELED' || status === 'FAILED') {
+            const updatedTrx = await Transaction.findOneAndUpdate(
+                { _id: trx._id, status: { $nin: ['completed', 'canceled'] } },
+                { $set: { status: 'canceled' } },
+                { new: true }
+            );
+            if (updatedTrx) {
+                await User.findByIdAndUpdate(trx.userId, { $inc: { balance: trx.amount } });
+            }
+        }
+        // PENDING / order.update -> tidak ada perubahan
+
+        res.sendStatus(200);
+    } catch (error) {
+        console.error('NusaOTP Webhook Error:', error.message);
+        res.sendStatus(500);
+    }
+});
+
+// ---------------------------------------------------------
+// 8. [ADMIN] Daftarkan URL webhook ke NusaOTP (cukup dipanggil sekali)
+// Body: { "domain": "https://warungnokos.web.id" }
+// ---------------------------------------------------------
+app.post('/api/admin/nusaotp/set-webhook', protectAdmin, async (req, res) => {
+    try {
+        const { domain } = req.body;
+        if (!domain) return res.status(400).json({ success: false, message: 'domain wajib diisi' });
+
+        const webhook_url = `${domain.replace(/\/$/, '')}/api/webhook/nusaotp?secret=${process.env.NUSAOTP_WEBHOOK_SECRET}`;
+        const response = await axios.post(`${NUSAOTP_BASE_URL}/v2/set-webhook`, { webhook_url }, { headers: getNusaHeader() });
+        res.json({ success: true, message: 'Webhook NusaOTP berhasil didaftarkan.', data: response.data });
+    } catch (err) {
+        res.status(400).json({ success: false, message: nusaErr(err, 'Gagal set webhook') });
+    }
+});
+
+// ---------------------------------------------------------
+// 9. [ADMIN] Cek saldo provider NusaOTP
+// ---------------------------------------------------------
+app.get('/api/admin/nusaotp/balance', protectAdmin, async (req, res) => {
+    try {
+        const response = await axios.get(`${NUSAOTP_BASE_URL}/balance`, { headers: getNusaHeader() });
+        res.json(response.data);
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal mengambil saldo provider.' });
+    }
+});
+
+// ---------------------------------------------------------
+// 10. Daftar order aktif & mark-done (sama seperti SMSCode/KirimKode)
+// ---------------------------------------------------------
+app.get('/api/nusaotp/active-orders', protect, async (req, res) => {
+    try {
+        await connectDB();
+        autoSweepPending(req.user._id).catch(() => {});
+
+        const orders = await Transaction.find({
+            userId: req.user._id, provider: 'nusaotp', type: 'order_otp', hideFromList: { $ne: true }
+        }).sort({ createdAt: -1 });
+
+        res.json({
+            success: true,
+            data: orders.map(t => ({
+                trxId: t.trxId, serviceName: t.serviceName, phoneNumber: t.phoneNumber,
+                amount: t.amount, status: t.status, otp_code: t.otp_code,
+                appLogo: t.appLogo || '', createdAt: t.createdAt
+            }))
+        });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memuat daftar order aktif' });
+    }
+});
+
+app.post('/api/nusaotp/mark-done', protect, async (req, res) => {
+    try {
+        await connectDB();
+        const { trxId } = req.body;
+        if (!trxId) return res.status(400).json({ success: false, message: 'trxId wajib diisi' });
+
+        const trx = await Transaction.findOne({ trxId, userId: req.user._id, provider: 'nusaotp' });
+        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
+        if (trx.status === 'waiting') {
+            return res.status(400).json({ success: false, message: 'Order masih aktif, tidak bisa disembunyikan.' });
+        }
+
+        trx.hideFromList = true;
+        await trx.save();
+        res.json({ success: true, message: 'Order disembunyikan dari daftar aktif.' });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal memproses permintaan.' });
+    }
+});
 
 //===================\\
 
