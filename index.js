@@ -4369,7 +4369,7 @@ app.get('/api/admin/daget/list', protectAdmin, async (req, res) => {
 // ---------------------------------------------------------
 // 1. Daftar Negara
 // ---------------------------------------------------------
-app.get('/api/nusaotp/countries', protect, async (req, res) => {
+app.get('/api/warkosv3/countries', protect, async (req, res) => {
     try {
         const response = await axios.get(`${NUSAOTP_BASE_URL}/v2/country`, {
             headers: getNusaHeader(), timeout: 15000
@@ -4383,7 +4383,7 @@ app.get('/api/nusaotp/countries', protect, async (req, res) => {
 // ---------------------------------------------------------
 // 2. Daftar Layanan (?country_id=7)
 // ---------------------------------------------------------
-app.get('/api/nusaotp/services', protect, async (req, res) => {
+app.get('/api/warkosv3/services', protect, async (req, res) => {
     try {
         const { country_id } = req.query;
         if (!country_id) return res.status(400).json({ success: false, message: "Parameter 'country_id' wajib dikirim!" });
@@ -4400,7 +4400,7 @@ app.get('/api/nusaotp/services', protect, async (req, res) => {
 // ---------------------------------------------------------
 // 3. Daftar Produk/Server + HARGA SUDAH DI-MARKUP (?country_id=7&service_id=1)
 // ---------------------------------------------------------
-app.get('/api/nusaotp/products', protect, async (req, res) => {
+app.get('/api/warkosv3/products', protect, async (req, res) => {
     try {
         const { country_id, service_id } = req.query;
         if (!country_id || !service_id) {
@@ -4438,7 +4438,7 @@ app.get('/api/nusaotp/products', protect, async (req, res) => {
 // ---------------------------------------------------------
 // 4. ORDER NOMOR (harga diverifikasi ulang di server, bukan dari frontend)
 // ---------------------------------------------------------
-app.post('/api/nusaotp/order', protect, async (req, res) => {
+app.post('/api/warkosv3/order', protect, async (req, res) => {
     const { country_id, service_id, product_id, service_name, app_logo } = req.body;
 
     if (!country_id || !service_id || !product_id) {
@@ -4524,7 +4524,7 @@ app.post('/api/nusaotp/order', protect, async (req, res) => {
         if (balanceDeducted) {
             await User.findByIdAndUpdate(req.user._id, { $inc: { balance: finalPrice } });
         }
-        console.error('NusaOTP Order Error:', err.message);
+        console.error('warkosv3 Order Error:', err.message);
         res.status(400).json({ success: false, message: nusaErr(err, err.message || 'Gagal order nomor') });
     }
 });
@@ -4533,7 +4533,7 @@ app.post('/api/nusaotp/order', protect, async (req, res) => {
 // 5. CEK STATUS (baca dari DB; status diupdate lewat webhook)
 // NusaOTP tidak punya endpoint cek status, jadi frontend cukup polling ke sini.
 // ---------------------------------------------------------
-app.get('/api/nusaotp/status/:orderId', protect, async (req, res) => {
+app.get('/api/warkosv3/status/:orderId', protect, async (req, res) => {
     try {
         await connectDB();
         const trx = await Transaction.findOne({ trxId: req.params.orderId, userId: req.user._id, provider: 'nusaotp' });
@@ -4552,7 +4552,7 @@ app.get('/api/nusaotp/status/:orderId', protect, async (req, res) => {
 // ---------------------------------------------------------
 // 6. CANCEL MANUAL (provider hanya mengizinkan setelah 3 menit)
 // ---------------------------------------------------------
-app.post('/api/nusaotp/cancel', protect, async (req, res) => {
+app.post('/api/warkosv3/cancel', protect, async (req, res) => {
     try {
         const trx = await Transaction.findOne({ trxId: req.body.trxId, userId: req.user._id, provider: 'nusaotp' });
         if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
@@ -4600,9 +4600,9 @@ app.post('/api/nusaotp/cancel', protect, async (req, res) => {
 
 // ---------------------------------------------------------
 // 7. WEBHOOK NUSAOTP (ambil: order_id, number, otp_code, status)
-// URL yang didaftarkan: https://DOMAIN/api/webhook/nusaotp?secret=NUSAOTP_WEBHOOK_SECRET
+// URL yang didaftarkan: https://DOMAIN/api/webhook/warkosv3?secret=NUSAOTP_WEBHOOK_SECRET
 // ---------------------------------------------------------
-app.post('/api/webhook/nusaotp', async (req, res) => {
+app.post('/api/webhook/warkosv3', async (req, res) => {
     try {
         // Dokumentasi NusaOTP tidak menyediakan signature, jadi diamankan dengan secret di URL
         const secret = req.query.secret;
@@ -4660,7 +4660,7 @@ app.post('/api/webhook/nusaotp', async (req, res) => {
 
         res.sendStatus(200);
     } catch (error) {
-        console.error('NusaOTP Webhook Error:', error.message);
+        console.error('warkosv3 Webhook Error:', error.message);
         res.sendStatus(500);
     }
 });
@@ -4669,12 +4669,12 @@ app.post('/api/webhook/nusaotp', async (req, res) => {
 // 8. [ADMIN] Daftarkan URL webhook ke NusaOTP (cukup dipanggil sekali)
 // Body: { "domain": "https://warungnokos.web.id" }
 // ---------------------------------------------------------
-app.post('/api/admin/nusaotp/set-webhook', protectAdmin, async (req, res) => {
+app.post('/api/admin/warkosv3/set-webhook', protectAdmin, async (req, res) => {
     try {
         const { domain } = req.body;
         if (!domain) return res.status(400).json({ success: false, message: 'domain wajib diisi' });
 
-        const webhook_url = `${domain.replace(/\/$/, '')}/api/webhook/nusaotp?secret=${process.env.NUSAOTP_WEBHOOK_SECRET}`;
+        const webhook_url = `${domain.replace(/\/$/, '')}/api/webhook/warkosv3?secret=${process.env.NUSAOTP_WEBHOOK_SECRET}`;
         const response = await axios.post(`${NUSAOTP_BASE_URL}/v2/set-webhook`, { webhook_url }, { headers: getNusaHeader() });
         res.json({ success: true, message: 'Webhook NusaOTP berhasil didaftarkan.', data: response.data });
     } catch (err) {
@@ -4685,7 +4685,7 @@ app.post('/api/admin/nusaotp/set-webhook', protectAdmin, async (req, res) => {
 // ---------------------------------------------------------
 // 9. [ADMIN] Cek saldo provider NusaOTP
 // ---------------------------------------------------------
-app.get('/api/admin/nusaotp/balance', protectAdmin, async (req, res) => {
+app.get('/api/admin/warkosv3/balance', protectAdmin, async (req, res) => {
     try {
         const response = await axios.get(`${NUSAOTP_BASE_URL}/balance`, { headers: getNusaHeader() });
         res.json(response.data);
@@ -4697,7 +4697,7 @@ app.get('/api/admin/nusaotp/balance', protectAdmin, async (req, res) => {
 // ---------------------------------------------------------
 // 10. Daftar order aktif & mark-done (sama seperti SMSCode/KirimKode)
 // ---------------------------------------------------------
-app.get('/api/nusaotp/active-orders', protect, async (req, res) => {
+app.get('/api/warkosv3/active-orders', protect, async (req, res) => {
     try {
         await connectDB();
         autoSweepPending(req.user._id).catch(() => {});
@@ -4719,7 +4719,7 @@ app.get('/api/nusaotp/active-orders', protect, async (req, res) => {
     }
 });
 
-app.post('/api/nusaotp/mark-done', protect, async (req, res) => {
+app.post('/api/warkosv3/mark-done', protect, async (req, res) => {
     try {
         await connectDB();
         const { trxId } = req.body;
