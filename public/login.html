@@ -1,571 +1,397 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Masuk - WarungNokos</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Masuk - WarungNokos</title>
+<meta name="theme-color" content="#A2D2FF">
 
-    <!-- Favicon Dinamis -->
-    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+<style>
+/* TOKEN */
+:root{
+  --b:#A2D2FF; --b1:#F4F9FF; --b2:#E6F2FF; --b3:#CDE5FF; --bd:#3F86D0; --accent:#3F86D0;
+  --ink:#1B2B48; --ink2:#46587A; --mut:#6B7C99; --white:#fff; --hl:#FFF3A8;
+  --line:rgba(27,43,72,.1); --line2:rgba(27,43,72,.18);
+  --font:'Plus Jakarta Sans',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+  --sh-md:0 12px 26px -12px rgba(27,43,72,.22); --sh-lg:0 24px 50px -24px rgba(27,43,72,.3);
+  --ctl:44px; --r:12px; --r-card:24px; --t:.25s cubic-bezier(.16,1,.3,1);
+}
 
-        /* ==========================================================
-           PALET IDENTIK INDEX.HTML & REGISTER.HTML: hitam / merah / biru saja.
-        ========================================================== */
-        :root {
-            --black: #0a0a0c;
-            --bg: #121216;
-            --panel: #18181e;
-            --panel-2: #1e1e26;
-            --panel-3: #24242c;
+/* DASAR */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow-x:hidden;background:var(--white);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 640px 340px at 50% -6%,rgba(162,210,255,.5),transparent 70%)}
+a{color:var(--ink);font-weight:700;text-decoration:none}
+a:hover{color:var(--accent)}
+button,input{font:inherit}
+button{color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--b);color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r)}
+a,button,input,.tab{transition:color var(--t),background-color var(--t),border-color var(--t),box-shadow var(--t),transform var(--t)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 
-            --text-main: #f5f5f7;
-            --text-muted: #a8a8b3;
-            --text-dim: #77777f;
+/* TOP BAR */
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:960px;margin:0 auto;padding:16px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800;letter-spacing:-.05em}
+.brand img{width:34px;height:34px;object-fit:cover;border-radius:10px;border:2px solid #fff;background:var(--b2);box-shadow:0 3px 10px rgba(27,43,72,.12)}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:500;color:var(--ink2)}
+.back:hover{color:var(--ink)}
+.back:hover i{transform:translateX(-3px)}
+.back i{transition:transform var(--t)}
 
-            --red: #e1272e;
-            --red-2: #ff4b52;
-            --red-dim: #7a1519;
-            --blue: #2054e8;
-            --blue-2: #4d79ff;
-            --blue-dim: #12308c;
-            --amber: #ffb020;
-            --success: #22c55e;
+/* PANGGUNG */
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:4px 16px 28px}
+.stage{width:100%;max-width:400px}
+.hero{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:-2px;padding:0 8px 0 2px}
+.bubble{position:relative;max-width:64%;margin-bottom:30px;padding:10px 14px 11px;background:#fff;border:1px solid var(--line2);border-radius:16px;box-shadow:3px 4px 0 var(--hl);transform:rotate(-2.2deg)}
+.bubble::after{content:'';position:absolute;right:-6px;top:50%;width:11px;height:11px;background:#fff;border:solid var(--line2);border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
+.bubble small{display:block;margin-bottom:2px;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.bubble span{display:block;font-size:.84rem;font-weight:500;line-height:1.4}
+.mascot{flex-shrink:0;width:auto;height:clamp(96px,28vw,118px);margin-right:8px;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(27,43,72,.12));animation:float 3.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
 
-            --line: rgba(245, 245, 247, 0.08);
-            --line-strong: rgba(245, 245, 247, 0.14);
+/* KARTU */
+.card{position:relative;animation:rise .6s .05s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.card::before,.card::after{content:'';position:absolute;inset:0;z-index:0;border-radius:var(--r-card)}
+.card::before{background:var(--b2);border:1px solid var(--b3);transform:rotate(1.6deg) translate(7px,6px)}
+.card::after{background:rgba(162,210,255,.35);transform:rotate(-1.2deg) translate(-5px,7px)}
+.panel{position:relative;z-index:1;padding:20px 20px 24px;background:#fff;border:1px solid var(--b3);border-radius:var(--r-card);box-shadow:var(--sh-lg)}
 
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-full: 999px;
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:22px;padding:4px;background:var(--b1);border:1px solid var(--b2);border-radius:calc(var(--r) + 4px)}
+.tab{display:flex;align-items:center;justify-content:center;height:38px;border-radius:var(--r);font-size:.88rem;color:var(--mut)}
+.tab:hover{color:var(--ink)}
+.tab.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(27,43,72,.1);pointer-events:none}
 
-            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
-            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
-            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
+h2{margin-bottom:6px;font-size:clamp(1.55rem,7vw,1.85rem);font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.sub{margin-bottom:20px;font-size:.9rem;color:var(--ink2)}
 
-            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+/* QUICK LOGIN */
+.quick{display:none;align-items:center;gap:12px;width:100%;margin-bottom:12px;padding:10px 14px 10px 10px;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);text-align:left}
+.quick.show{display:flex}
+.quick:hover{background:#fff;border-color:var(--b);box-shadow:var(--sh-md);transform:translateY(-1px)}
+.quick img{flex-shrink:0;width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid #fff;background:var(--b2);box-shadow:0 2px 8px rgba(27,43,72,.12)}
+.q-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.q-txt small{font-size:.72rem;font-weight:600;color:var(--mut)}
+.q-txt b,.q-txt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-txt b{font-size:.9rem;font-weight:700}
+.q-txt span{font-size:.76rem;color:var(--ink2)}
+.quick>i{flex-shrink:0;font-size:.85rem;color:var(--bd);transition:transform var(--t)}
+.quick:hover>i{transform:translateX(3px)}
 
-            --font-display: 'Space Grotesk', system-ui, sans-serif;
-            --font-body: 'Inter', system-ui, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
+/* SOSIAL + PEMISAH */
+.btn-social{width:100%;height:var(--ctl);display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1.5px solid var(--b3);border-radius:var(--r);font-size:.9rem;font-weight:700}
+.btn-social:hover{background:var(--b1);border-color:var(--b);box-shadow:var(--sh-md);transform:translateY(-1px)}
+.btn-social i{font-size:1.1rem}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:.78rem;font-weight:600;color:var(--mut)}
+.divider::before,.divider::after{content:'';flex:1;border-bottom:1px dashed var(--line2)}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
+/* FORM */
+.form-group{margin-bottom:14px}
+.lbl{display:block;margin-bottom:6px;font-size:.85rem;font-weight:700}
+.lbl-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.lbl-row .lbl{margin-bottom:0}
+.forgot{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.field{position:relative}
+.field input{width:100%;height:var(--ctl);padding:0 14px 0 40px;background:#fff;border:1.5px solid var(--b3);border-radius:var(--r);outline:none;font-size:.92rem;font-weight:500;color:var(--ink)}
+.field.pw input{padding-right:44px}
+.field input::placeholder{color:#9AA8BF;font-weight:400}
+.field input:hover{border-color:var(--b)}
+.field input:focus{border-color:var(--bd);box-shadow:0 0 0 3px rgba(162,210,255,.45)}
+.field input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:var(--ink)}
+.ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.9rem;color:var(--mut);pointer-events:none;transition:color var(--t)}
+.field input:focus ~ .ico{color:var(--bd)}
+.eye{position:absolute;right:5px;top:50%;width:34px;height:34px;transform:translateY(-50%);border-radius:10px;font-size:.92rem;color:var(--mut)}
+.eye:hover{color:var(--ink)}
+.eye.on{color:var(--bd)}
 
-        html { scroll-behavior: smooth; }
+.tos{display:flex;align-items:flex-start;gap:10px;margin:4px 0 18px}
+.tos input{flex-shrink:0;width:16px;height:16px;margin-top:3px;accent-color:var(--ink);cursor:pointer}
+.tos label{font-size:.82rem;font-weight:500;line-height:1.55;color:var(--ink2);cursor:pointer;user-select:none}
+.tos a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:3px}
 
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; padding: 24px; overflow-x: hidden;
-            position: relative;
-        }
+.btn-submit{width:100%;height:var(--ctl);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:18px;background:var(--ink);border-radius:var(--r);font-size:.95rem;font-weight:700;color:#fff}
+.btn-submit:hover:not(:disabled){box-shadow:var(--sh-md);transform:translateY(-1px)}
+.btn-submit:disabled{opacity:.65;cursor:not-allowed}
+.foot{text-align:center;font-size:.88rem;color:var(--ink2)}
+.foot a{font-weight:800}
+.note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font-size:.82rem;text-align:center;color:var(--ink2)}
+.note i{color:var(--bd)}
+footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;width:100%;max-width:960px;margin:0 auto;padding:14px 20px 22px;font-size:.78rem;color:var(--mut)}
 
-        /* Ambient background — identik semangat hero index.html & register.html */
-        body::before {
-            content: '';
-            position: fixed; inset: 0;
-            background:
-                radial-gradient(ellipse 780px 460px at 12% -8%, rgba(225,39,46,0.16), transparent 60%),
-                radial-gradient(ellipse 780px 460px at 92% 108%, rgba(32,84,232,0.16), transparent 60%);
-            pointer-events: none; z-index: 0;
-        }
-        .bg-grid {
-            position: fixed; inset: 0;
-            background-image: linear-gradient(rgba(245,245,247,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(245,245,247,0.035) 1px, transparent 1px);
-            background-size: 46px 46px;
-            mask-image: radial-gradient(ellipse 65% 55% at 50% 40%, black 30%, transparent 88%);
-            pointer-events: none; z-index: 0;
-        }
+/* TOAST */
+.toast{position:fixed;top:16px;left:50%;z-index:3000;display:flex;align-items:center;gap:12px;min-width:260px;max-width:92%;padding:12px 16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--b);border-radius:14px;box-shadow:var(--sh-lg);opacity:0;pointer-events:none;transform:translate(-50%,-120px);transition:transform .5s cubic-bezier(.68,-.55,.265,1.55),opacity .5s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast i{flex-shrink:0;font-size:1.25rem;color:var(--bd)}
+#toastMsg{font-size:.85rem;font-weight:600;line-height:1.45}
+.toast.success{border-left-color:#2FBF84}.toast.success i{color:#1E9E6A}
+.toast.error{border-left-color:#E5484D}.toast.error i{color:#E5484D}
 
-        a { text-decoration: none; color: var(--blue-2); font-weight: 700; transition: var(--ease-fast); }
-        a:hover { color: var(--red-2); }
+.spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-        ::selection { background: var(--red); color: white; }
-
-        ::-webkit-scrollbar { width: 9px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
-        }
-
-        /* --- AUTH CONTAINER --- */
-        .auth-container {
-            background: var(--panel);
-            width: 100%;
-            max-width: 420px;
-            padding: 42px 34px;
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--line);
-            text-align: center;
-            position: relative;
-            z-index: 1;
-            opacity: 0;
-            transform: translateY(24px) scale(0.98);
-            animation: card-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            animation-delay: 0.05s;
-        }
-        @keyframes card-in {
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        .auth-container::before {
-            content: '';
-            position: absolute; top: 0; left: 20px; right: 20px; height: 3px;
-            background: linear-gradient(90deg, var(--red), var(--blue));
-            border-radius: 0 0 4px 4px;
-            background-size: 200% 100%;
-            animation: gradient-flow 4s ease-in-out infinite;
-        }
-        @keyframes gradient-flow {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .auth-container > * { opacity: 0; animation: item-in 0.6s cubic-bezier(0.16,1,0.3,1) forwards; }
-        .auth-container .logo-box { animation-delay: 0.16s; }
-        .auth-container h2 { animation-delay: 0.24s; }
-        .auth-container p { animation-delay: 0.30s; }
-        .auth-container .social-grid { animation-delay: 0.36s; }
-        .auth-container #quickLoginContainer.show-anim { animation-delay: 0s; }
-        .auth-container .divider { animation-delay: 0.42s; }
-        .auth-container form { animation-delay: 0.48s; }
-        .auth-container .footer-text { animation-delay: 0.56s; }
-        .auth-container .tos-text { animation-delay: 0.62s; }
-        @keyframes item-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-
-        .logo-box { width: 62px; height: 62px; margin: 8px auto 16px; display: flex; justify-content: center; align-items: center; }
-        .logo-box img {
-            width: 100%; height: 100%; object-fit: cover; border-radius: 15px;
-            box-shadow: var(--shadow-sm); border: 1px solid var(--line); background: var(--panel-2);
-            transition: var(--ease);
-        }
-        .logo-box img:hover { transform: scale(1.05) rotate(-2deg); }
-
-        .auth-container h2 { font-family: var(--font-display); color: var(--text-main); margin-bottom: 6px; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.5px; }
-        .auth-container p { color: var(--text-muted); font-size: 0.93rem; margin-bottom: 26px; font-weight: 500; }
-
-        /* --- SOCIAL LOGIN --- */
-        .social-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
-        .btn-social {
-            background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md);
-            padding: 12px; font-weight: 700; font-size: 0.92rem; color: var(--text-main);
-            display: flex; justify-content: center; align-items: center; gap: 9px;
-            cursor: pointer; transition: var(--ease-fast); height: 48px;
-        }
-        .btn-social:hover { border-color: var(--line-strong); background: var(--panel-3); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
-        .btn-social:active { transform: translateY(0); }
-        .btn-social i { font-size: 1.15rem; }
-
-        /* --- QUICK LOGIN (FROM LOCALSTORAGE) --- */
-        #quickLoginContainer { display: none; margin-bottom: 22px; opacity: 1; animation: slideDown 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes slideDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
-
-        .quick-user-card {
-            background: var(--panel-2); border: 1px solid var(--line); padding: 12px 14px; border-radius: var(--radius-md);
-            display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-            transition: var(--ease-fast); position: relative; overflow: hidden;
-        }
-        .quick-user-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
-            background: linear-gradient(180deg, var(--red), var(--blue));
-            opacity: 0; transition: var(--ease-fast);
-        }
-        .quick-user-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--blue); background: var(--panel-3); }
-        .quick-user-card:hover::before { opacity: 1; }
-
-        .quick-info { display: flex; align-items: center; gap: 13px; text-align: left; }
-
-        .quick-avatar {
-            width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
-            background: var(--panel);
-            border: 2px solid var(--panel); box-shadow: var(--shadow-sm);
-            flex-shrink: 0;
-        }
-
-        .quick-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); display: block; letter-spacing: -0.2px; }
-        .quick-email { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; display: block; margin-top: 2px; }
-        .quick-logo-small { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; box-shadow: var(--shadow-sm); border: 1px solid var(--line); flex-shrink: 0; }
-
-        .divider { display: flex; align-items: center; text-align: center; margin: 22px 0 24px; color: var(--text-dim); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--line); }
-        .divider:not(:empty)::before { margin-right: 14px; }
-        .divider:not(:empty)::after { margin-left: 14px; }
-
-        /* --- FORM ELEMENTS --- */
-        form { text-align: left; }
-        .form-group { margin-bottom: 14px; position: relative; width: 100%; text-align: left; }
-        .form-group i.icon-left { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 1.02rem; transition: var(--ease-fast); pointer-events: none; }
-        .form-group input {
-            width: 100%; padding: 14px 44px 14px 44px; border: 1px solid var(--line);
-            border-radius: var(--radius-md); outline: none; transition: var(--ease-fast); font-size: 0.96rem;
-            background: var(--panel-2); font-weight: 500; color: var(--text-main);
-        }
-        .form-group input::placeholder { color: var(--text-dim); font-weight: 400; }
-        .form-group input:focus { border-color: var(--blue); background: var(--panel); box-shadow: 0 0 0 4px rgba(32,84,232,0.16); }
-        .form-group input:focus ~ i.icon-left { color: var(--blue-2); transform: translateY(-50%) scale(1.08); }
-
-        .icon-right { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 1.05rem; cursor: pointer; transition: var(--ease-fast); padding: 5px; }
-        .icon-right:hover { color: var(--text-main); }
-
-        .options-row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 22px; gap: 12px; flex-wrap: wrap; }
-        .remember-label { display: flex; align-items: center; gap: 8px; font-size: 0.83rem; font-weight: 500; cursor: pointer; color: var(--text-muted); user-select: none; }
-        .remember-label input { width: 16px; height: 16px; accent-color: var(--red); border-radius: 4px; cursor: pointer; flex-shrink: 0; }
-
-        .forgot-link { font-size: 0.83rem; font-weight: 600; color: var(--blue-2); white-space: nowrap; }
-        .forgot-link:hover { color: var(--red-2); }
-
-        /* --- reCAPTCHA WRAPPER (disiapkan agar konsisten jika diaktifkan) --- */
-        .recaptcha-wrap { display: flex; justify-content: center; margin: 4px 0 18px; padding: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); }
-
-        /* --- SUBMIT BUTTON --- */
-        .btn-submit {
-            width: 100%; padding: 15px; background: var(--red);
-            color: white; border: none; border-radius: var(--radius-md); font-size: 1.02rem; font-weight: 700;
-            cursor: pointer; transition: var(--ease-fast); box-shadow: var(--shadow-red);
-            display: flex; justify-content: center; align-items: center; gap: 10px;
-            position: relative; overflow: hidden;
-        }
-        .btn-submit::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
-            transform: skewX(-20deg);
-        }
-        .btn-submit:hover:not(:disabled)::before { animation: shine 1s ease; }
-        @keyframes shine { to { left: 140%; } }
-        .btn-submit:hover:not(:disabled) { background: var(--red-2); transform: translateY(-2px); box-shadow: var(--shadow-blue); }
-        .btn-submit:active:not(:disabled) { transform: translateY(0); }
-        .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; box-shadow: none; }
-
-        /* Konten tombol & spinner — disejajarkan presisi secara horizontal-vertikal */
-        #btnContent { display: flex; align-items: center; justify-content: center; gap: 9px; line-height: 1; }
-        .spinner { width: 17px; height: 17px; border: 2.5px solid rgba(255,255,255,0.3); border-top: 2.5px solid white; border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
-        /* --- LINKS --- */
-        .footer-text { margin-top: 24px; font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
-
-        /* --- KETENTUAN LAYANAN (paling bawah) --- */
-        .tos-text { margin-top: 14px; font-size: 0.78rem; color: var(--text-dim); font-weight: 500; line-height: 1.6; }
-        .tos-text a { font-weight: 700; color: var(--text-muted); }
-        .tos-text a:hover { color: var(--red-2); }
-
-        /* --- TOAST NOTIFICATION --- */
-        .toast-container {
-            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-120px);
-            background: var(--panel); padding: 15px 20px; border-radius: var(--radius-md);
-            box-shadow: var(--shadow-lg);
-            display: flex; align-items: center; gap: 13px; z-index: 3000;
-            opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            pointer-events: none; min-width: 320px; max-width: 90%;
-            border: 1px solid var(--line);
-            border-left: 3px solid transparent;
-        }
-        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .toast-icon { font-size: 1.4rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .toast-message { font-weight: 600; font-size: 0.9rem; color: var(--text-main); line-height: 1.45; text-align: left; }
-
-        .toast-success { border-left-color: var(--blue); }
-        .toast-success .toast-icon { color: var(--blue-2); }
-
-        .toast-error { border-left-color: var(--red); }
-        .toast-error .toast-icon { color: var(--red-2); }
-
-        .toast-info { border-left-color: var(--text-dim); }
-        .toast-info .toast-icon { color: var(--text-muted); }
-
-        a:focus-visible, button:focus-visible, input:focus-visible {
-            outline: 2px solid var(--red); outline-offset: 2px; border-radius: 6px;
-        }
-
-        @media (max-width: 480px) {
-            .auth-container { padding: 32px 24px; border-radius: var(--radius-md); }
-            .quick-name { font-size: 0.9rem; }
-        }
-    </style>
+/* RESPONSIF */
+@media(max-width:480px){
+  .topbar{padding:14px 16px}
+  main{padding:0 14px 24px}
+  .panel{padding:18px 18px 22px}
+  footer{padding:12px 16px 20px}
+}
+</style>
 </head>
 <body>
 
-    <div class="bg-grid" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <i id="toastIcon" class="fas"></i>
+  <div id="toastMsg"></div>
+</div>
 
-    <div id="toastNotification" class="toast-container">
-        <span id="toastIcon" class="toast-icon"></span>
-        <div id="toastMessage" class="toast-message"></div>
+<header class="topbar">
+  <a href="/" class="brand">
+    <img id="mainLogo" class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="" onerror="this.onerror=null;this.src=FALLBACK_LOGO">
+    <span>WarungNokos</span>
+  </a>
+  <a href="/" class="back"><i class="fas fa-arrow-left"></i> Balik ke beranda</a>
+</header>
+
+<main>
+  <div class="stage">
+    <div class="hero">
+      <div class="bubble"><small>WarungNokos bilang</small><span>Masuk dulu, OTP-mu udah nungguin.</span></div>
+      <img class="mascot" src="https://files.catbox.moe/z1cx1l.png" alt="" onerror="this.style.display='none'">
     </div>
 
-    <div class="auth-container">
-        <div class="logo-box">
-            <img id="mainLogo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;">
-        </div>
-        <h2>Selamat datang kembali 👋</h2>
-        <p>Silakan masuk ke akun Anda</p>
+    <div class="card">
+      <div class="panel">
+        <nav class="tabs" aria-label="Masuk atau daftar">
+          <a href="/login" class="tab active" aria-current="page">Masuk</a>
+          <a href="/register" class="tab">Daftar</a>
+        </nav>
 
-        <div class="social-grid">
-            <div class="btn-social" onclick="handleGitHubLogin()">
-                <i class="fab fa-github"></i> Lanjutkan dengan GitHub
-            </div>
-        </div>
+        <h2>Selamat datang kembali</h2>
+        <p class="sub">Masuk ke akunmu untuk lanjut</p>
 
-        <div id="quickLoginContainer">
-            <div class="quick-user-card" onclick="handleQuickLogin()">
-                <div class="quick-info">
-                    <img src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=18181e" id="quickAvatar" class="quick-avatar" alt="Avatar">
-                    <div>
-                        <span class="quick-name" id="quickName">Masuk sebagai User</span>
-                        <span class="quick-email" id="quickEmail">Klik untuk login instan</span>
-                    </div>
-                </div>
-                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="quick-logo-small dynamic-logo" onerror="this.src=FALLBACK_LOGO;">
-            </div>
-        </div>
+        <button type="button" class="quick" id="quickLogin">
+          <img id="quickAvatar" src="https://api.dicebear.com/7.x/notionists/svg?seed=Felix&backgroundColor=CDE5FF" alt="">
+          <span class="q-txt">
+            <small>Masuk cepat sebagai</small>
+            <b id="quickName">User</b>
+            <span id="quickEmail">Klik untuk login instan</span>
+          </span>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <button type="button" class="btn-social" id="btnGithub"><i class="fab fa-github"></i> Lanjutkan dengan GitHub</button>
 
         <div class="divider">atau lanjut dengan email</div>
 
         <form id="loginForm">
-            <div class="form-group">
-                <i class="far fa-user icon-left"></i>
-                <input type="text" id="username" required placeholder="Username atau email">
+          <div class="form-group">
+            <label class="lbl" for="username">Username atau email</label>
+            <div class="field">
+              <input type="text" id="username" required placeholder="Masukkan username atau email" autocomplete="username" autocapitalize="none" spellcheck="false">
+              <i class="far fa-user ico"></i>
             </div>
+          </div>
 
-            <div class="form-group">
-                <i class="fas fa-lock icon-left"></i>
-                <input type="password" id="password" required placeholder="Password">
-                <i class="far fa-eye-slash icon-right" id="togglePassword" onclick="togglePass()"></i>
+          <div class="form-group">
+            <div class="lbl-row">
+              <label class="lbl" for="password">Kata sandi</label>
+              <a href="/forgotpassword.html" class="forgot">Lupa kata sandi?</a>
             </div>
-
-            <div class="options-row">
-                <label class="remember-label">
-                    <input type="checkbox" id="rememberMe" required> Saya setuju untuk masuk
-                </label>
-                <a href="/forgotpassword.html" class="forgot-link">Lupa password?</a>
+            <div class="field pw">
+              <input type="password" id="password" required placeholder="Masukkan kata sandi" autocomplete="current-password">
+              <i class="fas fa-lock ico"></i>
+              <button type="button" class="eye" id="togglePassword" aria-label="Tampilkan kata sandi"><i class="far fa-eye-slash"></i></button>
             </div>
+          </div>
 
-            <button type="submit" class="btn-submit" id="btnLogin">
-                <div id="btnContent">Masuk</div>
-            </button>
+          <div class="tos">
+            <input type="checkbox" id="tos" required>
+            <label for="tos">Saya menyetujui <a href="/register/ketentuan_privasi_dan_layanan">kebijakan privasi &amp; ketentuan layanan</a></label>
+          </div>
+
+          <button type="submit" class="btn-submit" id="btnLogin">Masuk</button>
         </form>
 
-        <div class="footer-text">
-            Belum punya akun? <a href="/register">Daftar sekarang</a>
-        </div>
-
-        <div class="tos-text">
-            Dengan masuk, Anda menyetujui <a href="/register/ketentuan_privasi_dan_layanan">kebijakan privasi & ketentuan layanan</a> kami.
-        </div>
+        <p class="foot">Belum punya akun? <a href="/register">Daftar sekarang</a></p>
+      </div>
     </div>
 
-    <script>
-        // ==========================================================
-        // LOGO & FAVICON DINAMIS — pola sama seperti index.html & register.html
-        // (cache lokal diterapkan instan sebelum fetch, agar logo
-        // tidak sempat "hilang" saat halaman di-refresh)
-        // ==========================================================
-        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
-        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+    <p class="note"><i class="fas fa-lock"></i> Datamu aman. Kata sandi dienkripsi.</p>
+  </div>
+</main>
 
-        function applyUISettings(data) {
-            if (!data) return;
-            const { main_logo, favicon } = data;
+<footer>
+  <span>© 2026 WarungNokos</span>
+  <span>Nomor virtual. OTP instan.</span>
+</footer>
 
-            if (favicon) {
-                document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
-            }
-            if (main_logo) {
-                document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
-            }
-        }
+<script>
+/* KONFIGURASI */
+const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
+const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+const GITHUB_CLIENT_ID = 'Ov23liyx1WJJHWnM69A1';
+const TOAST_ICON = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+const GITHUB_ERRORS = new Map([
+  ['github_auth_failed', 'Otorisasi GitHub dibatalkan atau gagal.'],
+  ['github_no_email', 'Gagal mendapatkan email dari akun GitHub Anda.']
+]);
 
-        function loadCachedUISettings() {
-            try {
-                const cached = localStorage.getItem(UI_CACHE_KEY);
-                if (cached) applyUISettings(JSON.parse(cached));
-            } catch (e) { /* cache korup, abaikan dan lanjut fetch */ }
-        }
+const $ = (id) => document.getElementById(id);
 
-        async function fetchUISettings() {
-            try {
-                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
-                if (!res.ok) return;
-                const json = await res.json();
-                if (json.success && json.data) {
-                    applyUISettings(json.data);
-                    try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
-                }
-            } catch (e) {
-                // fetch gagal — cache lokal & fallback bawaan tetap tampil
-            }
-        }
+/* LOGO & FAVICON DINAMIS */
+function applyUISettings(data) {
+  if (!data) return;
+  const { main_logo, favicon } = data;
+  if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(l => { l.href = favicon; });
+  if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(i => { i.src = main_logo; });
+}
 
-        // 1) Terapkan cache instan
-        loadCachedUISettings();
+function loadCachedUISettings() {
+  try { applyUISettings(JSON.parse(localStorage.getItem(UI_CACHE_KEY))); } catch (e) { /* cache korup, lanjut fetch */ }
+}
 
-        // --- FUNGSI TOAST ---
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toastNotification');
-            const toastIcon = document.getElementById('toastIcon');
-            const toastMessage = document.getElementById('toastMessage');
+async function fetchUISettings() {
+  try {
+    const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json.success && json.data) {
+      applyUISettings(json.data);
+      try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
+    }
+  } catch (e) { /* cache lokal & fallback tetap tampil */ }
+}
 
-            toast.className = 'toast-container';
-            if (type === 'success') {
-                toast.classList.add('toast-success');
-                toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
-            } else if (type === 'info') {
-                toast.classList.add('toast-info');
-                toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>';
-            } else {
-                toast.classList.add('toast-error');
-                toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
-            }
+/* TOAST */
+let toastTimers = [];
+function showToast(message, type = 'info') {
+  const toast = $('toast');
+  toastTimers.forEach(clearTimeout);
+  toast.className = `toast ${type}`;
+  $('toastIcon').className = `fas ${TOAST_ICON[type] || TOAST_ICON.info}`;
+  $('toastMsg').textContent = message;
+  toastTimers = [
+    setTimeout(() => toast.classList.add('show'), 50),
+    setTimeout(() => toast.classList.remove('show'), 3500)
+  ];
+}
 
-            toastMessage.innerText = message;
-            setTimeout(() => { toast.classList.add('show'); }, 50);
-            setTimeout(() => { toast.classList.remove('show'); }, 3500);
-        }
+/* AKSI */
+function togglePass() {
+  const input = $('password'), btn = $('togglePassword');
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  btn.firstElementChild.classList.toggle('fa-eye', show);
+  btn.firstElementChild.classList.toggle('fa-eye-slash', !show);
+  btn.classList.toggle('on', show);
+  btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+}
 
-        // --- TOGGLE SHOW/HIDE PASSWORD ---
-        function togglePass() {
-            const passInput = document.getElementById('password');
-            const eyeIcon = document.getElementById('togglePassword');
-            if (passInput.type === "password") {
-                passInput.type = "text";
-                eyeIcon.classList.remove('fa-eye-slash');
-                eyeIcon.classList.add('fa-eye');
-                eyeIcon.style.color = 'var(--blue-2)';
-            } else {
-                passInput.type = "password";
-                eyeIcon.classList.remove('fa-eye');
-                eyeIcon.classList.add('fa-eye-slash');
-                eyeIcon.style.color = '';
-            }
-        }
+async function fetchClientIp() {
+  try {
+    const res = await fetch('https://api.ipify.org?format=json');
+    return (await res.json()).ip;
+  } catch (e) {
+    console.error('Gagal mendeteksi IP dari client', e);
+    return null;
+  }
+}
 
-        // --- LOGIKA QUICK LOGIN (LOCALSTORAGE) ---
-        document.addEventListener('DOMContentLoaded', () => {
-            // Perbarui logo/favicon dari server begitu DOM siap
-            fetchUISettings();
+function handleGitHubLogin() {
+  if (GITHUB_CLIENT_ID === 'ISI_GITHUB_CLIENT_ID_ANDA_NANTI') {
+    return showToast('Fitur GitHub belum di-setup di backend.', 'error');
+  }
+  showToast('Membuka otorisasi GitHub...', 'info');
+  const redirectUri = encodeURIComponent(window.location.origin + '/api/auth/github/callback');
+  window.location.href = `https://github.com/login/oauth/authorize?client_id=${GITHUB_CLIENT_ID}&redirect_uri=${redirectUri}&scope=user:email`;
+}
 
-            const savedUser = localStorage.getItem('wn_username');
-            const savedToken = localStorage.getItem('wn_token');
-            const savedEmail = localStorage.getItem('wn_email');
+/* QUICK LOGIN (LOCALSTORAGE) */
+function initQuickLogin() {
+  const user = localStorage.getItem('wn_username');
+  const token = localStorage.getItem('wn_token');
+  const email = localStorage.getItem('wn_email');
+  if (!user || !token) return;
 
-            if (savedUser && savedToken) {
-                document.getElementById('quickLoginContainer').style.display = 'block';
-                document.getElementById('quickName').innerText = `Masuk sbg ${savedUser.length > 10 ? savedUser.substring(0,10)+'...' : savedUser}`;
+  $('quickName').textContent = user;
+  $('quickAvatar').src = `https://api.dicebear.com/7.x/notionists/svg?seed=${encodeURIComponent(user)}&backgroundColor=CDE5FF`;
+  if (email) $('quickEmail').textContent = email;
+  $('quickLogin').classList.add('show');
+}
 
-                // Avatar dinamis
-                document.getElementById('quickAvatar').src = `https://api.dicebear.com/7.x/notionists/svg?seed=${savedUser}&backgroundColor=18181e`;
+function handleQuickLogin() {
+  showToast('Mengakses sesi Anda...', 'info');
+  setTimeout(() => { window.location.href = '/dashboard'; }, 800);
+}
 
-                if (savedEmail) document.getElementById('quickEmail').innerText = savedEmail.substring(0, 18) + '...';
-            }
+function setLoading(on) {
+  $('btnLogin').disabled = on;
+  $('btnLogin').innerHTML = on ? '<span class="spinner"></span> Autentikasi...' : 'Masuk';
+}
 
-            // --- CEK ERROR DARI GITHUB REDIRECT ---
-            const urlParams = new URLSearchParams(window.location.search);
-            const errorParam = urlParams.get('error');
-            if (errorParam) {
-                setTimeout(() => {
-                    if (errorParam === 'github_auth_failed') showToast('Otorisasi GitHub dibatalkan atau gagal.', 'error');
-                    else if (errorParam === 'github_no_email') showToast('Gagal mendapatkan email dari akun GitHub Anda.', 'error');
-                    else showToast('Terjadi kesalahan saat otentikasi GitHub.', 'error');
-                    window.history.replaceState({}, document.title, window.location.pathname);
-                }, 500);
-            }
-        });
+/* LOGIN MANUAL */
+async function handleLogin(e) {
+  e.preventDefault();
 
-        function handleQuickLogin() {
-            showToast('Mengakses sesi Anda...', 'info');
-            setTimeout(() => { window.location.href = '/dashboard'; }, 800);
-        }
+  if (!$('tos').checked) return showToast('Silakan centang kotak persetujuan terlebih dahulu.', 'error');
 
-        // --- MENDAPATKAN IP USER VIA IPIFY ---
-        async function fetchClientIp() {
-            try {
-                const response = await fetch('https://api.ipify.org?format=json');
-                const data = await response.json();
-                return data.ip;
-            } catch (err) {
-                console.error("Gagal mendeteksi IP dari client", err);
-                return null;
-            }
-        }
+  setLoading(true);
+  try {
+    const payload = {
+      username: $('username').value,
+      password: $('password').value,
+      clientIp: await fetchClientIp()
+    };
+    const res = await (await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })).json();
 
-        // --- FUNGSI GITHUB LOGIN ---
-        const GITHUB_CLIENT_ID = "Ov23liyx1WJJHWnM69A1";
+    if (res.success) {
+      showToast('Login berhasil! Mengalihkan...', 'success');
+      localStorage.setItem('wn_token', res.token);
+      localStorage.setItem('wn_username', res.user.username);
+      if (res.user.email) localStorage.setItem('wn_email', res.user.email);
+      setTimeout(() => { window.location.href = '/dashboard'; }, 1000);
+      return;
+    }
+    showToast(res.message || 'Username atau password salah', 'error');
+  } catch (err) {
+    showToast('Terjadi kesalahan koneksi sistem.', 'error');
+  }
+  setLoading(false);
+}
 
-        function handleGitHubLogin() {
-            if (GITHUB_CLIENT_ID === "ISI_GITHUB_CLIENT_ID_ANDA_NANTI") {
-                return showToast('Fitur GitHub belum di-setup di backend.', 'error');
-            }
-            showToast('Membuka otorisasi GitHub...', 'info');
-            const redirectUri = window.location.origin + "/api/auth/github/callback";
-            const githubAuthUrl = `https://github.com/login/oauth/authorize?client_id=${GITHUB_CLIENT_ID}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=user:email`;
-            window.location.href = githubAuthUrl;
-        }
+/* INIT */
+loadCachedUISettings();
 
-        // --- FORM SUBMIT (LOGIN MANUAL) ---
-        document.getElementById('loginForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
+document.addEventListener('DOMContentLoaded', () => {
+  fetchUISettings();
+  initQuickLogin();
 
-            // Validasi kotak centang persetujuan (pengaman)
-            if (!document.getElementById('rememberMe').checked) {
-                return showToast('Silakan centang kotak persetujuan terlebih dahulu.', 'error');
-            }
+  const error = new URLSearchParams(window.location.search).get('error');
+  if (error) {
+    setTimeout(() => {
+      showToast(GITHUB_ERRORS.get(error) || 'Terjadi kesalahan saat otentikasi GitHub.', 'error');
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }, 500);
+  }
 
-            const btn = document.getElementById('btnLogin');
-            const btnContent = document.getElementById('btnContent');
-
-            btn.disabled = true;
-            btnContent.innerHTML = `<div class="spinner"></div> Autentikasi...`;
-
-            // 1. Ambil IP dulu
-            const clientIp = await fetchClientIp();
-
-            // 2. Susun Data
-            const data = {
-                username: document.getElementById('username').value,
-                password: document.getElementById('password').value,
-                clientIp: clientIp
-            };
-
-            // 3. Kirim ke Backend
-            fetch('/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            })
-            .then(res => res.json())
-            .then(res => {
-                if (res.success) {
-                    showToast('Login berhasil! Mengalihkan...', 'success');
-                    localStorage.setItem('wn_token', res.token);
-                    localStorage.setItem('wn_username', res.user.username);
-                    if (res.user.email) localStorage.setItem('wn_email', res.user.email);
-
-                    setTimeout(() => { window.location.href = '/dashboard'; }, 1000);
-
-                } else {
-                    showToast(res.message || 'Username atau password salah', 'error');
-                    btn.disabled = false;
-                    btnContent.innerHTML = `Masuk`;
-                }
-            })
-            .catch(err => {
-                showToast('Terjadi kesalahan koneksi sistem.', 'error');
-                btn.disabled = false;
-                btnContent.innerHTML = `Masuk`;
-            });
-        });
-    </script>
+  $('quickLogin').addEventListener('click', handleQuickLogin);
+  $('btnGithub').addEventListener('click', handleGitHubLogin);
+  $('togglePassword').addEventListener('click', togglePass);
+  $('loginForm').addEventListener('submit', handleLogin);
+});
+</script>
 </body>
 </html>
