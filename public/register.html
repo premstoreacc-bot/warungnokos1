@@ -16,163 +16,160 @@
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
 <style>
+/* TOKEN */
 :root{
   --b:#A2D2FF; --b1:#F4F9FF; --b2:#E6F2FF; --b3:#CDE5FF; --bd:#3F86D0; --accent:#3F86D0;
   --ink:#1B2B48; --ink2:#46587A; --mut:#6B7C99; --white:#fff; --hl:#FFF3A8;
   --line:rgba(27,43,72,.1); --line2:rgba(27,43,72,.18);
-  --sh-md:0 16px 36px -14px rgba(27,43,72,.22); --sh-lg:0 30px 60px -22px rgba(27,43,72,.3);
-  --ease:all .3s cubic-bezier(.16,1,.3,1);
   --font:'Plus Jakarta Sans',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+  --sh-md:0 12px 26px -12px rgba(27,43,72,.22); --sh-lg:0 24px 50px -24px rgba(27,43,72,.3);
+  --ctl:44px; --r:12px; --r-card:24px; --t:.25s cubic-bezier(.16,1,.3,1);
 }
-*{margin:0;padding:0;box-sizing:border-box;font-family:var(--font);-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--white);color:var(--ink);overflow-x:hidden;position:relative;line-height:1.6}
+
+/* DASAR */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow-x:hidden;background:var(--white);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(ellipse 700px 380px at 50% -6%,rgba(162,210,255,.55),transparent 70%),radial-gradient(rgba(63,134,208,.2) 1px,transparent 1.6px) 0 0/28px 28px;
+  background:radial-gradient(ellipse 640px 340px at 50% -6%,rgba(162,210,255,.55),transparent 70%),radial-gradient(rgba(63,134,208,.2) 1px,transparent 1.6px) 0 0/28px 28px;
   -webkit-mask-image:linear-gradient(#000 55%,transparent 100%);mask-image:linear-gradient(#000 55%,transparent 100%)}
-a{text-decoration:none;color:var(--ink);font-weight:700;transition:var(--ease)}
+a{color:var(--ink);font-weight:700;text-decoration:none}
 a:hover{color:var(--accent)}
+button,input{font:inherit}
+button{color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--b);color:var(--ink)}
-a:focus-visible,button:focus-visible,input:focus-visible,.btn-social:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r)}
+a,button,input,.tab{transition:color var(--t),background-color var(--t),border-color var(--t),box-shadow var(--t),transform var(--t)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 
 /* TOP BAR */
-.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 24px;max-width:960px;width:100%;margin:0 auto}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.5rem;letter-spacing:-.05em;color:var(--ink)}
-.brand img{width:40px;height:40px;object-fit:cover;border-radius:12px;border:2px solid #fff;box-shadow:0 4px 14px rgba(27,43,72,.12);background:var(--b2)}
-.back-link{display:inline-flex;align-items:center;gap:9px;font-size:.98rem;font-weight:500;color:var(--ink2)}
-.back-link:hover{color:var(--ink);transform:translateX(-3px)}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:960px;margin:0 auto;padding:16px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800;letter-spacing:-.05em}
+.brand img{width:34px;height:34px;object-fit:cover;border-radius:10px;border:2px solid #fff;background:var(--b2);box-shadow:0 3px 10px rgba(27,43,72,.12)}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:500;color:var(--ink2)}
+.back:hover{color:var(--ink)}
+.back:hover i{transform:translateX(-3px)}
+.back i{transition:transform var(--t)}
 
-/* STAGE */
-main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:8px 20px 36px}
-.stage{width:100%;max-width:480px}
-.mascot-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:3;margin-bottom:-2px;padding:0 6px 0 2px}
-.bubble{position:relative;max-width:62%;margin-bottom:40px;padding:14px 18px 15px;background:#fff;border:1px solid var(--line2);border-radius:22px;transform:rotate(-2.2deg);box-shadow:4px 5px 0 var(--hl)}
-.bubble::after{content:'';position:absolute;right:-7px;top:50%;width:13px;height:13px;background:#fff;border-top:1px solid var(--line2);border-right:1px solid var(--line2);transform:translateY(-50%) rotate(45deg)}
-.bubble small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-bottom:3px}
-.bubble span{display:block;font-size:.94rem;font-weight:500;line-height:1.4}
-.mascot{height:164px;width:auto;object-fit:contain;flex-shrink:0;margin-right:10px;filter:drop-shadow(0 10px 8px rgba(27,43,72,.12));animation:float 3.6s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* PANGGUNG */
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:4px 16px 28px}
+.stage{width:100%;max-width:400px}
+.hero{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:-2px;padding:0 8px 0 2px}
+.bubble{position:relative;max-width:64%;margin-bottom:30px;padding:10px 14px 11px;background:#fff;border:1px solid var(--line2);border-radius:16px;box-shadow:3px 4px 0 var(--hl);transform:rotate(-2.2deg)}
+.bubble::after{content:'';position:absolute;right:-6px;top:50%;width:11px;height:11px;background:#fff;border:solid var(--line2);border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
+.bubble small{display:block;margin-bottom:2px;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.bubble span{display:block;font-size:.84rem;font-weight:500;line-height:1.4}
+.mascot{flex-shrink:0;width:auto;height:clamp(96px,28vw,118px);margin-right:8px;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(27,43,72,.12));animation:float 3.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
 
-.card-wrap{position:relative;opacity:0;transform:translateY(20px);animation:rise .7s .05s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.card-wrap::before{content:'';position:absolute;inset:0;border-radius:34px;background:var(--b2);border:1px solid var(--b3);transform:rotate(1.8deg) translate(9px,7px);z-index:0}
-.card-wrap::after{content:'';position:absolute;inset:0;border-radius:34px;background:rgba(162,210,255,.35);transform:rotate(-1.4deg) translate(-7px,9px);z-index:0}
-.auth-container{position:relative;z-index:1;background:#fff;border:1px solid var(--b3);border-radius:34px;padding:26px 28px 30px;box-shadow:var(--sh-lg)}
+/* KARTU */
+.card{position:relative;animation:rise .6s .05s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.card::before,.card::after{content:'';position:absolute;inset:0;z-index:0;border-radius:var(--r-card)}
+.card::before{background:var(--b2);border:1px solid var(--b3);transform:rotate(1.6deg) translate(7px,6px)}
+.card::after{background:rgba(162,210,255,.35);transform:rotate(-1.2deg) translate(-5px,7px)}
+.panel{position:relative;z-index:1;padding:20px 20px 24px;background:#fff;border:1px solid var(--b3);border-radius:var(--r-card);box-shadow:var(--sh-lg)}
 
-/* TABS */
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;background:var(--b1);border:1px solid var(--b2);border-radius:20px;margin-bottom:30px}
-.tab{display:flex;align-items:center;justify-content:center;padding:14px;border-radius:16px;font-size:1rem;font-weight:700;color:var(--mut)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:22px;padding:4px;background:var(--b1);border:1px solid var(--b2);border-radius:calc(var(--r) + 4px)}
+.tab{display:flex;align-items:center;justify-content:center;height:38px;border-radius:var(--r);font-size:.88rem;color:var(--mut)}
 .tab:hover{color:var(--ink)}
-.tab.active{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(27,43,72,.1);pointer-events:none}
+.tab.active{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(27,43,72,.1);pointer-events:none}
 
-.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
-.auth-container h2{font-size:clamp(2rem,9vw,2.6rem);font-weight:800;letter-spacing:-.05em;line-height:1.08;margin-bottom:10px;color:var(--ink)}
-.sub{color:var(--ink2);font-size:1.02rem;font-weight:400;margin-bottom:26px}
+h2{margin-bottom:6px;font-size:clamp(1.55rem,7vw,1.85rem);font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.sub{margin-bottom:20px;font-size:.9rem;color:var(--ink2)}
 
-/* SOCIAL + DIVIDER */
-.btn-social{height:52px;background:#fff;border:1.5px solid var(--b3);border-radius:16px;display:flex;justify-content:center;align-items:center;gap:10px;font-weight:700;font-size:.98rem;color:var(--ink);cursor:pointer;transition:var(--ease)}
-.btn-social:hover{background:var(--b1);border-color:var(--b);transform:translateY(-2px);box-shadow:var(--sh-md)}
-.btn-social i{font-size:1.2rem}
-.divider{display:flex;align-items:center;margin:22px 0;color:var(--mut);font-size:.84rem;font-weight:600}
+/* SOSIAL + PEMISAH */
+.btn-social{width:100%;height:var(--ctl);display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border:1.5px solid var(--b3);border-radius:var(--r);font-size:.9rem;font-weight:700}
+.btn-social:hover{background:var(--b1);border-color:var(--b);box-shadow:var(--sh-md);transform:translateY(-1px)}
+.btn-social i{font-size:1.1rem}
+.divider{display:flex;align-items:center;gap:12px;margin:18px 0;font-size:.78rem;font-weight:600;color:var(--mut)}
 .divider::before,.divider::after{content:'';flex:1;border-bottom:1px dashed var(--line2)}
-.divider::before{margin-right:14px}.divider::after{margin-left:14px}
 
 /* FORM */
-.form-group{margin-bottom:18px;position:relative}
-.form-group label.lbl{display:block;font-size:1rem;font-weight:700;margin-bottom:9px;color:var(--ink)}
+.form-group{margin-bottom:14px}
+.lbl{display:block;margin-bottom:6px;font-size:.85rem;font-weight:700}
 .field{position:relative}
-.field i.icon-left{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:1.02rem;pointer-events:none;transition:var(--ease)}
-.field input{width:100%;height:54px;padding:0 46px 0 48px;border:1.5px solid var(--b3);border-radius:16px;outline:none;font-size:1rem;font-weight:500;background:#fff;color:var(--ink);transition:var(--ease)}
+.field input{width:100%;height:var(--ctl);padding:0 14px 0 40px;background:#fff;border:1.5px solid var(--b3);border-radius:var(--r);outline:none;font-size:.92rem;font-weight:500;color:var(--ink)}
+.field.pw input{padding-right:44px}
 .field input::placeholder{color:#9AA8BF;font-weight:400}
-.field input:focus{border-color:var(--bd);box-shadow:0 0 0 4px rgba(162,210,255,.45)}
-.field input:focus ~ i.icon-left{color:var(--bd)}
-.icon-right{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:1.05rem;cursor:pointer;padding:6px;transition:var(--ease)}
-.icon-right:hover{color:var(--ink)}
+.field input:hover{border-color:var(--b)}
+.field input:focus{border-color:var(--bd);box-shadow:0 0 0 3px rgba(162,210,255,.45)}
+.field input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #fff inset;-webkit-text-fill-color:var(--ink)}
+.ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:.9rem;color:var(--mut);pointer-events:none;transition:color var(--t)}
+.field input:focus ~ .ico{color:var(--bd)}
+.eye{position:absolute;right:5px;top:50%;width:34px;height:34px;transform:translateY(-50%);border-radius:10px;font-size:.92rem;color:var(--mut)}
+.eye:hover{color:var(--ink)}
+.eye.on{color:var(--bd)}
 
-.recaptcha-wrap{display:flex;justify-content:center;margin:4px 0 18px;padding:12px;background:var(--b1);border:1px solid var(--b2);border-radius:16px}
+.captcha{display:flex;justify-content:center;margin:2px 0 14px}
+.tos{display:flex;align-items:flex-start;gap:10px;margin-bottom:18px}
+.tos input{flex-shrink:0;width:16px;height:16px;margin-top:3px;accent-color:var(--ink);cursor:pointer}
+.tos label{font-size:.82rem;font-weight:500;line-height:1.55;color:var(--ink2);cursor:pointer;user-select:none}
+.tos a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--b);text-decoration-thickness:2px;text-underline-offset:3px}
 
-.checkbox-group{display:flex;align-items:flex-start;gap:11px;margin:0 0 22px;text-align:left}
-.checkbox-group input[type="checkbox"]{width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:var(--ink);flex-shrink:0}
-.checkbox-group label{font-size:.9rem;color:var(--ink2);font-weight:500;cursor:pointer;user-select:none;line-height:1.55}
-.checkbox-group label a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--b);text-underline-offset:3px;text-decoration-thickness:2px}
-
-.btn-submit{width:100%;height:58px;background:var(--ink);color:#fff;border:none;border-radius:18px;font-size:1.05rem;font-weight:700;cursor:pointer;display:flex;justify-content:center;align-items:center;margin-bottom:22px;transition:var(--ease);position:relative;overflow:hidden}
-.btn-submit::before{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(120deg,transparent,rgba(162,210,255,.4),transparent);transform:skewX(-20deg)}
-.btn-submit:hover:not(:disabled)::before{animation:shine .9s ease}
-@keyframes shine{to{left:140%}}
-.btn-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:var(--sh-md)}
-.btn-submit:active:not(:disabled){transform:none}
+.btn-submit{width:100%;height:var(--ctl);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:18px;background:var(--ink);border-radius:var(--r);font-size:.95rem;font-weight:700;color:#fff}
+.btn-submit:hover:not(:disabled){box-shadow:var(--sh-md);transform:translateY(-1px)}
 .btn-submit:disabled{opacity:.65;cursor:not-allowed}
-.footer-text{text-align:center;font-size:.98rem;color:var(--ink2);font-weight:400}
-.footer-text a{color:var(--ink);font-weight:800}
-.footer-text a:hover{color:var(--accent)}
-
-.secure-note{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:30px;color:var(--ink2);font-size:.92rem;text-align:center}
-.secure-note i{color:var(--bd)}
-
-footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:960px;width:100%;margin:0 auto;padding:18px 24px 26px;color:var(--mut);font-size:.84rem}
+.foot{text-align:center;font-size:.88rem;color:var(--ink2)}
+.foot a{font-weight:800}
+.note{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font-size:.82rem;text-align:center;color:var(--ink2)}
+.note i{color:var(--bd)}
+footer{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;width:100%;max-width:960px;margin:0 auto;padding:14px 20px 22px;font-size:.78rem;color:var(--mut)}
 
 /* TOAST */
-.toast-container{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-120px);background:#fff;padding:14px 20px;border-radius:18px;box-shadow:var(--sh-lg);display:flex;align-items:center;gap:13px;z-index:3000;opacity:0;transition:all .5s cubic-bezier(.68,-.55,.265,1.55);pointer-events:none;min-width:300px;max-width:92%;border:1px solid var(--line);border-left:4px solid transparent}
-.toast-container.show{transform:translateX(-50%) translateY(0);opacity:1}
-.toast-icon{font-size:1.4rem;display:flex;align-items:center;flex-shrink:0}
-.toast-message{font-weight:600;font-size:.9rem;color:var(--ink);line-height:1.45;text-align:left}
-.toast-success{border-left-color:#2FBF84}.toast-success .toast-icon{color:#1E9E6A}
-.toast-error{border-left-color:#E5484D}.toast-error .toast-icon{color:#E5484D}
-.toast-info{border-left-color:var(--b)}.toast-info .toast-icon{color:var(--bd)}
+.toast{position:fixed;top:16px;left:50%;z-index:3000;display:flex;align-items:center;gap:12px;min-width:260px;max-width:92%;padding:12px 16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--b);border-radius:14px;box-shadow:var(--sh-lg);opacity:0;pointer-events:none;transform:translate(-50%,-120px);transition:transform .5s cubic-bezier(.68,-.55,.265,1.55),opacity .5s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast i{flex-shrink:0;font-size:1.25rem;color:var(--bd)}
+#toastMsg{font-size:.85rem;font-weight:600;line-height:1.45}
+.toast.success{border-left-color:#2FBF84}.toast.success i{color:#1E9E6A}
+.toast.error{border-left-color:#E5484D}.toast.error i{color:#E5484D}
 
-.spinner{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top:2.5px solid #fff;border-radius:50%;animation:spin .8s linear infinite}
+.spinner{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* RESPONSIF */
 @media(max-width:480px){
-  .topbar{padding:18px 18px}.brand{font-size:1.35rem}.back-link{font-size:.92rem}
-  main{padding:0 14px 28px}
-  .auth-container{padding:20px 20px 26px;border-radius:30px}
-  .card-wrap::before,.card-wrap::after{border-radius:30px}
-  .mascot{height:136px}.bubble{max-width:64%;margin-bottom:32px}
-  .recaptcha-wrap{padding:8px;transform:scale(.92);margin-left:-8px;margin-right:-8px}
-  footer{padding:14px 18px 22px;font-size:.8rem}
+  .topbar{padding:14px 16px}
+  main{padding:0 14px 24px}
+  .panel{padding:18px 18px 22px}
+  footer{padding:12px 16px 20px}
 }
-@media(max-width:360px){.recaptcha-wrap{transform:scale(.82);margin-left:-18px;margin-right:-18px}}
+@media(max-width:380px){.g-recaptcha{transform:scale(.92);margin:-3px 0}}
+@media(max-width:340px){.g-recaptcha{transform:scale(.82);margin:-7px 0}}
 </style>
 </head>
 <body>
 
-<div id="toastNotification" class="toast-container">
-  <span id="toastIcon" class="toast-icon"></span>
-  <div id="toastMessage" class="toast-message"></div>
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <i id="toastIcon" class="fas"></i>
+  <div id="toastMsg"></div>
 </div>
 
 <header class="topbar">
   <a href="/" class="brand">
-    <img id="mainLogo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;">
+    <img id="mainLogo" class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="" onerror="this.onerror=null;this.src=FALLBACK_LOGO">
     <span>WarungNokos</span>
   </a>
-  <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Balik ke beranda</a>
+  <a href="/" class="back"><i class="fas fa-arrow-left"></i> Balik ke beranda</a>
 </header>
 
 <main>
   <div class="stage">
-    <div class="mascot-row">
+    <div class="hero">
       <div class="bubble"><small>WarungNokos bilang</small><span>Daftar sekali, OTP langsung ngebut.</span></div>
       <img class="mascot" src="https://files.catbox.moe/z1cx1l.png" alt="" onerror="this.style.display='none'">
     </div>
 
-    <div class="card-wrap">
-      <div class="auth-container">
-        <div class="tabs" role="tablist">
-          <a href="/login" class="tab" role="tab" aria-selected="false">Masuk</a>
-          <a href="/register" class="tab active" role="tab" aria-selected="true">Daftar</a>
-        </div>
+    <div class="card">
+      <div class="panel">
+        <nav class="tabs" aria-label="Masuk atau daftar">
+          <a href="/login" class="tab">Masuk</a>
+          <a href="/register" class="tab active" aria-current="page">Daftar</a>
+        </nav>
 
-        <div class="eyebrow">Buat akun baru</div>
-        <h2>Hello new member! 🚀</h2>
+        <h2>Hello new member!</h2>
         <p class="sub">Buat akun dan nikmati layanannya</p>
 
-        <div class="btn-social" onclick="handleGitHubLogin()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')handleGitHubLogin()">
-          <i class="fab fa-github"></i> Lanjutkan dengan GitHub
-        </div>
+        <button type="button" class="btn-social" id="btnGithub"><i class="fab fa-github"></i> Lanjutkan dengan GitHub</button>
 
         <div class="divider">atau lanjut dengan email</div>
 
@@ -180,51 +177,45 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
           <div class="form-group">
             <label class="lbl" for="username">Username</label>
             <div class="field">
-              <input type="text" id="username" required placeholder="Pilih username kamu">
-              <i class="far fa-user icon-left"></i>
+              <input type="text" id="username" required placeholder="Pilih username kamu" autocomplete="username" autocapitalize="none" spellcheck="false">
+              <i class="far fa-user ico"></i>
             </div>
           </div>
 
           <div class="form-group">
             <label class="lbl" for="email">Alamat email</label>
             <div class="field">
-              <input type="email" id="email" required placeholder="kamu@contoh.com">
-              <i class="far fa-envelope icon-left"></i>
+              <input type="email" id="email" required placeholder="kamu@contoh.com" autocomplete="email" spellcheck="false">
+              <i class="far fa-envelope ico"></i>
             </div>
           </div>
 
           <div class="form-group">
             <label class="lbl" for="password">Kata sandi</label>
-            <div class="field">
-              <input type="password" id="password" required placeholder="Minimal 6 karakter" minlength="6">
-              <i class="fas fa-lock icon-left"></i>
-              <i class="far fa-eye-slash icon-right" id="togglePassword" onclick="togglePass()"></i>
+            <div class="field pw">
+              <input type="password" id="password" required minlength="6" placeholder="Minimal 6 karakter" autocomplete="new-password">
+              <i class="fas fa-lock ico"></i>
+              <button type="button" class="eye" id="togglePassword" aria-label="Tampilkan kata sandi"><i class="far fa-eye-slash"></i></button>
             </div>
           </div>
 
           <input type="hidden" id="referral">
 
-          <div class="recaptcha-wrap">
-            <div class="g-recaptcha" data-sitekey="6Lcsg08tAAAAAJT-7Mgtd5i12CbdsGciFyGxOct7"></div>
-          </div>
+          <div class="captcha"><div class="g-recaptcha" data-sitekey="6Lcsg08tAAAAAJT-7Mgtd5i12CbdsGciFyGxOct7"></div></div>
 
-          <div class="checkbox-group">
+          <div class="tos">
             <input type="checkbox" id="tos" required>
-            <label for="tos">Saya menyetujui <a href="/register/ketentuan_privasi_dan_layanan">kebijakan privasi & ketentuan layanan</a></label>
+            <label for="tos">Saya menyetujui <a href="/register/ketentuan_privasi_dan_layanan">kebijakan privasi &amp; ketentuan layanan</a></label>
           </div>
 
-          <button type="submit" class="btn-submit" id="btnRegister">
-            <div id="btnContent" style="display: flex; align-items: center; gap: 8px;">Daftar</div>
-          </button>
+          <button type="submit" class="btn-submit" id="btnRegister">Daftar</button>
         </form>
 
-        <div class="footer-text">
-          Sudah punya akun? <a href="/login">Masuk</a>
-        </div>
+        <p class="foot">Sudah punya akun? <a href="/login">Masuk</a></p>
       </div>
     </div>
 
-    <div class="secure-note"><i class="fas fa-lock"></i> Datamu aman. Kata sandi dienkripsi.</div>
+    <p class="note"><i class="fas fa-lock"></i> Datamu aman. Kata sandi dienkripsi.</p>
   </div>
 </main>
 
@@ -234,168 +225,143 @@ footer{position:relative;z-index:1;display:flex;justify-content:space-between;ga
 </footer>
 
 <script>
-// ==========================================================
-// LOGO & FAVICON DINAMIS — logika tidak berubah
-// ==========================================================
+/* KONFIGURASI */
 const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
 const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+const GITHUB_CLIENT_ID = 'Ov23liyx1WJJHWnM69A1';
+const TOAST_ICON = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+const STATUS = new Map([
+  ['success', ['Email berhasil diverifikasi! Silakan login.', 'success']],
+  ['expired', ['Link konfirmasi verifikasi sudah expired, mohon daftar ulang.', 'error']],
+  ['error',   ['Tautan verifikasi tidak valid.', 'error']]
+]);
 
+const $ = (id) => document.getElementById(id);
+
+/* LOGO & FAVICON DINAMIS */
 function applyUISettings(data) {
-    if (!data) return;
-    const { main_logo, favicon } = data;
-    if (favicon) {
-        document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
-    }
-    if (main_logo) {
-        document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
-    }
+  if (!data) return;
+  const { main_logo, favicon } = data;
+  if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(l => { l.href = favicon; });
+  if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(i => { i.src = main_logo; });
 }
 
 function loadCachedUISettings() {
-    try {
-        const cached = localStorage.getItem(UI_CACHE_KEY);
-        if (cached) applyUISettings(JSON.parse(cached));
-    } catch (e) { /* cache korup, abaikan dan lanjut fetch */ }
+  try { applyUISettings(JSON.parse(localStorage.getItem(UI_CACHE_KEY))); } catch (e) { /* cache korup, lanjut fetch */ }
 }
 
 async function fetchUISettings() {
-    try {
-        const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
-        if (!res.ok) return;
-        const json = await res.json();
-        if (json.success && json.data) {
-            applyUISettings(json.data);
-            try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
-        }
-    } catch (e) {
-        // fetch gagal — cache lokal & fallback bawaan tetap tampil
+  try {
+    const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
+    if (!res.ok) return;
+    const json = await res.json();
+    if (json.success && json.data) {
+      applyUISettings(json.data);
+      try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
     }
+  } catch (e) { /* cache lokal & fallback tetap tampil */ }
 }
 
-loadCachedUISettings();
-
-// --- LOGIKA PENANGKAP STATUS ---
-document.addEventListener('DOMContentLoaded', () => {
-    fetchUISettings();
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const statusUrl = urlParams.get('status');
-    const refCode = urlParams.get('ref');
-
-    // Kode referral tetap didukung lewat parameter URL (?ref=)
-    if (refCode) {
-        document.getElementById('referral').value = refCode;
-    }
-
-    if (statusUrl === 'success') {
-        showToast('Email berhasil diverifikasi! Silakan login.', 'success');
-        setTimeout(() => window.location.href = '/login', 3000);
-    } else if (statusUrl === 'expired') {
-        showToast('Link konfirmasi verifikasi sudah expired, mohon daftar ulang.', 'error');
-    } else if (statusUrl === 'error') {
-        showToast('Tautan verifikasi tidak valid.', 'error');
-    }
-});
-
-function showToast(message, type) {
-    const toast = document.getElementById('toastNotification');
-    const toastIcon = document.getElementById('toastIcon');
-    const toastMessage = document.getElementById('toastMessage');
-
-    toast.className = 'toast-container';
-    if (type === 'success') {
-        toast.classList.add('toast-success');
-        toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
-    } else if (type === 'error') {
-        toast.classList.add('toast-error');
-        toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>';
-    } else {
-        toast.classList.add('toast-info');
-        toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>';
-    }
-
-    toastMessage.innerHTML = message;
-    setTimeout(() => { toast.classList.add('show'); }, 50);
-    setTimeout(() => { toast.classList.remove('show'); }, 4000);
+/* TOAST */
+let toastTimers = [];
+function showToast(message, type = 'info') {
+  const toast = $('toast');
+  toastTimers.forEach(clearTimeout);
+  toast.className = `toast ${type}`;
+  $('toastIcon').className = `fas ${TOAST_ICON[type] || TOAST_ICON.info}`;
+  $('toastMsg').innerHTML = message;
+  toastTimers = [
+    setTimeout(() => toast.classList.add('show'), 50),
+    setTimeout(() => toast.classList.remove('show'), 4000)
+  ];
 }
 
+/* AKSI */
 function togglePass() {
-    const passInput = document.getElementById('password');
-    const eyeIcon = document.getElementById('togglePassword');
-    if (passInput.type === "password") {
-        passInput.type = "text";
-        eyeIcon.classList.remove('fa-eye-slash');
-        eyeIcon.classList.add('fa-eye');
-        eyeIcon.style.color = 'var(--bd)';
-    } else {
-        passInput.type = "password";
-        eyeIcon.classList.remove('fa-eye');
-        eyeIcon.classList.add('fa-eye-slash');
-        eyeIcon.style.color = '';
-    }
+  const input = $('password'), btn = $('togglePassword');
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  btn.firstElementChild.classList.toggle('fa-eye', show);
+  btn.firstElementChild.classList.toggle('fa-eye-slash', !show);
+  btn.classList.toggle('on', show);
+  btn.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
 }
 
 async function fetchClientIp() {
-    try {
-        const response = await fetch('https://api.ipify.org?format=json');
-        const data = await response.json();
-        return data.ip;
-    } catch (err) { return null; }
+  try {
+    const res = await fetch('https://api.ipify.org?format=json');
+    return (await res.json()).ip;
+  } catch (e) { return null; }
 }
 
 function handleGitHubLogin() {
-    showToast('Membuka otorisasi GitHub...', 'info');
-    const redirectUri = window.location.origin + "/api/auth/github/callback";
-    window.location.href = `https://github.com/login/oauth/authorize?client_id=Ov23liyx1WJJHWnM69A1&redirect_uri=${encodeURIComponent(redirectUri)}&scope=user:email`;
+  showToast('Membuka otorisasi GitHub...', 'info');
+  const redirectUri = encodeURIComponent(window.location.origin + '/api/auth/github/callback');
+  window.location.href = `https://github.com/login/oauth/authorize?client_id=${GITHUB_CLIENT_ID}&redirect_uri=${redirectUri}&scope=user:email`;
 }
 
-document.getElementById('registerForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const btn = document.getElementById('btnRegister');
-    const btnContent = document.getElementById('btnContent');
+function setLoading(on) {
+  $('btnRegister').disabled = on;
+  $('btnRegister').innerHTML = on ? '<span class="spinner"></span> Memproses...' : 'Daftar';
+}
 
-    if (!document.getElementById('tos').checked) return showToast('Anda harus menyetujui Terms & Conditions.', 'error');
-    const recaptchaResponse = grecaptcha.getResponse();
-    if (recaptchaResponse.length === 0) return showToast('Selesaikan reCAPTCHA.', 'error');
+async function handleRegister(e) {
+  e.preventDefault();
+  const form = e.currentTarget;
 
-    btn.disabled = true;
-    btnContent.innerHTML = `<div class="spinner"></div> Memproses...`;
+  if (!$('tos').checked) return showToast('Anda harus menyetujui Terms & Conditions.', 'error');
+  const token = window.grecaptcha?.getResponse();
+  if (!token) return showToast('Selesaikan reCAPTCHA.', 'error');
 
-    const data = {
-        username: document.getElementById('username').value,
-        email: document.getElementById('email').value,
-        password: document.getElementById('password').value,
-        referral_code: document.getElementById('referral').value,
-        clientIp: await fetchClientIp(),
-        recaptcha_token: recaptchaResponse
+  setLoading(true);
+  try {
+    const payload = {
+      username: $('username').value,
+      email: $('email').value,
+      password: $('password').value,
+      referral_code: $('referral').value,
+      clientIp: await fetchClientIp(),
+      recaptcha_token: token
     };
+    const res = await (await fetch('/api/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })).json();
 
-    fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-    })
-    .then(res => res.json())
-    .then(res => {
-        if (res.success) {
-            showToast('Link verifikasi berhasil dikirim! Periksa Email Anda.', 'success');
-            document.getElementById('registerForm').reset();
-            grecaptcha.reset();
-            btn.disabled = false;
-            btnContent.innerHTML = `Daftar`;
-        } else {
-            showToast(res.message || 'Gagal mendaftar.', 'error');
-            grecaptcha.reset();
-            btn.disabled = false;
-            btnContent.innerHTML = `Daftar`;
-        }
-    })
-    .catch(() => {
-        showToast('Terjadi kesalahan koneksi.', 'error');
-        grecaptcha.reset();
-        btn.disabled = false;
-        btnContent.innerHTML = `Daftar`;
-    });
+    if (res.success) {
+      showToast('Link verifikasi berhasil dikirim! Periksa Email Anda.', 'success');
+      form.reset();
+    } else {
+      showToast(res.message || 'Gagal mendaftar.', 'error');
+    }
+  } catch (err) {
+    showToast('Terjadi kesalahan koneksi.', 'error');
+  } finally {
+    window.grecaptcha?.reset();
+    setLoading(false);
+  }
+}
+
+/* INIT */
+loadCachedUISettings();
+
+document.addEventListener('DOMContentLoaded', () => {
+  fetchUISettings();
+
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
+  const hit = STATUS.get(params.get('status'));
+
+  if (ref) $('referral').value = ref;
+  if (hit) {
+    showToast(...hit);
+    if (params.get('status') === 'success') setTimeout(() => { window.location.href = '/login'; }, 3000);
+  }
+
+  $('btnGithub').addEventListener('click', handleGitHubLogin);
+  $('togglePassword').addEventListener('click', togglePass);
+  $('registerForm').addEventListener('submit', handleRegister);
 });
 </script>
 </body>
