@@ -192,7 +192,7 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 </svg>
 
 <header class="top">
-  <a href="/dashboard" class="pill brand"><img class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="" onerror="this.onerror=null;this.src=FALLBACK_LOGO"><span>WarungNokos</span></a>
+  <a href="/dashboard" class="pill brand"><img class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="" onerror="this.onerror=null;this.src=FALLBACK_LOGO"></a>
   <a href="/riwayat" class="pill act" id="act"><svg class="ic"><use href="#i-cart"/></svg><span>Pesanan aktif</span><b id="actN">0</b></a>
   <button type="button" class="pill av" id="av" aria-label="Menu akun" aria-haspopup="true" aria-expanded="false">U</button>
   <div class="dd" id="dd" hidden>
@@ -205,7 +205,7 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 <main>
   <div class="hero">
     <div class="bubble"><small>WarungNokos bilang</small><span id="say">Menyiapkan dashboard…</span></div>
-    <img class="mascot" src="https://files.catbox.moe/o9c8li.png" alt="" onerror="this.style.display='none'">
+    <img class="mascot" src="https://files.catbox.moe/z1cx1l.png" alt="" onerror="this.style.display='none'">
   </div>
 
   <div class="card"><div class="panel">
@@ -279,7 +279,7 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
     </div>
 
     <footer class="foot">
-      <img src="https://files.catbox.moe/o9c8li.png" alt="" onerror="this.style.display='none'">
+      <img src="https://files.catbox.moe/z1cx1l.png" alt="" onerror="this.style.display='none'">
       <b>CV WARUNGNOKOS</b>
       <p>WarungNokos adalah website penyedia layanan OTP berbasis nomor tanpa kartu fisik.</p>
     </footer>
@@ -342,12 +342,12 @@ function bucket(list){
 }
 
 function wave(el,days,k,f){
-  const W=320,H=132,P=18,T=28,B=24,w=W-2*P,h=H-T-B,v=days.map(x=>x[k]),mx=Math.max(...v,1),
+  const W=320,H=132,P=26,T=28,B=24,w=W-2*P,h=H-T-B,v=days.map(x=>x[k]),mx=Math.max(...v,1),
   X=i=>+(P+i*w/6).toFixed(1),Y=n=>+(T+h-n/mx*h).toFixed(1),id='g'+k;
   let p='M'+X(0)+','+Y(v[0]);
   for(let i=1;i<7;i++){const m=+((X(i-1)+X(i))/2).toFixed(1);p+=`C${m},${Y(v[i-1])} ${m},${Y(v[i])} ${X(i)},${Y(v[i])}`}
   const pts=days.map((x,i)=>{
-    const a=i?i<6?'middle':'end':'start';
+    const a='middle';
     return `<circle class="dt${i==6?' now':''}" cx="${X(i)}" cy="${Y(v[i])}" r="${i==6?4:3}"/><text class="v" x="${X(i)}" y="${Y(v[i])-9}" text-anchor="${a}">${f(v[i])}</text><text class="x" x="${X(i)}" y="${H-6}" text-anchor="${a}">${x.d.getDate()} ${x.d.toLocaleDateString('id-ID',{month:'short'})}</text>`;
   }).join('');
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.3"/><stop offset="1" style="stop-color:var(--c);stop-opacity:0"/></linearGradient></defs><line class="bl" x1="${P}" x2="${W-P}" y1="${T+h}" y2="${T+h}"/><path d="${p}L${X(6)},${T+h}L${X(0)},${T+h}Z" fill="url(#${id})"/><path class="ln" d="${p}"/>${pts}</svg>`;
