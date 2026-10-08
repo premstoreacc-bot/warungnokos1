@@ -2,398 +2,409 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Ketentuan Layanan &amp; Kebijakan Privasi - Warungnokos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Dashboard - WarungNokos</title>
 <meta name="theme-color" content="#A2D2FF">
-
 <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
 <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-
+<script>const FALLBACK_LOGO='https://uploader.june.biz.id/d69ed7.jpg'</script>
 <style>
-/* TOKEN (sama dengan login.html) */
-:root{
-  --b:#A2D2FF; --b1:#F4F9FF; --b2:#E6F2FF; --b3:#CDE5FF; --bd:#3F86D0;
-  --ink:#1B2B48; --ink2:#46587A; --mut:#6B7C99; --hl:#FFF3A8;
-  --line:rgba(27,43,72,.1); --line2:rgba(27,43,72,.18);
-  --font:'Plus Jakarta Sans',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
-  --sh-md:0 12px 26px -12px rgba(27,43,72,.22); --sh-lg:0 24px 50px -24px rgba(27,43,72,.3);
-  --r:12px; --r-card:24px; --t:.25s cubic-bezier(.16,1,.3,1);
-}
-
-/* DASAR */
+/* TOKEN (sama dengan ketentuan_privasi_dan_layanan.html) */
+:root{--b:#A2D2FF;--b1:#F4F9FF;--b2:#E6F2FF;--b3:#CDE5FF;--bd:#3F86D0;--ink:#1B2B48;--ink2:#46587A;--mut:#6B7C99;--hl:#FFF3A8;--line:rgba(27,43,72,.1);--line2:rgba(27,43,72,.18);--font:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--sh:0 12px 26px -12px rgba(27,43,72,.22);--sh-lg:0 24px 50px -24px rgba(27,43,72,.3);--r:12px;--t:.25s cubic-bezier(.16,1,.3,1)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
 [hidden]{display:none!important}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;background:#fff;color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:var(--ink);font-weight:700;text-decoration:none}
-a:hover{color:var(--bd)}
+body{min-height:100dvh;overflow-x:hidden;background:#fff;color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:var(--b);color:var(--ink)}
 :focus-visible{outline:2px solid var(--bd);outline-offset:2px;border-radius:var(--r)}
 a,button{transition:color var(--t),background-color var(--t),border-color var(--t),box-shadow var(--t),transform var(--t)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+.ic{width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:10px;background:var(--b2);color:var(--bd);font-size:1.05rem}
 
-.progress{position:fixed;top:0;left:0;z-index:3100;width:0;height:3px;background:linear-gradient(90deg,var(--b),var(--bd))}
+/* HEADER */
+.top{position:relative;display:flex;align-items:center;gap:8px;max-width:480px;margin:0 auto;padding:14px 16px 10px}
+.pill{display:flex;align-items:center;height:44px;background:#fff;border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 8px 18px -12px rgba(27,43,72,.3)}
+.pill:hover{border-color:var(--b)}
+.brand{gap:8px;padding:0 14px 0 5px;font-size:.92rem;font-weight:800;letter-spacing:-.05em}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--b2);box-shadow:0 3px 10px rgba(27,43,72,.12)}
+.act{flex:1;min-width:0;justify-content:center;gap:7px;padding:0 8px;background:var(--b1);font-size:.76rem;font-weight:700;white-space:nowrap}
+.act .ic{font-size:1rem;color:var(--bd)}
+.act b{min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#fff;border:1px solid var(--b3);font:700 .72rem/22px var(--mono);text-align:center}
+.act.on{background:var(--hl);border-color:#F0DE80}
+.act.on .ic{color:var(--ink)}
+.act.on b{background:var(--ink);border-color:var(--ink);color:#fff}
+.av{width:44px;justify-content:center;background:var(--b);border-color:#fff;font-size:.9rem;font-weight:800}
+.dd{position:absolute;top:62px;right:16px;z-index:50;width:206px;padding:6px;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transform-origin:top right;animation:dd .18s var(--t)}
+.dd::before{content:'';position:absolute;top:-6px;right:17px;width:11px;height:11px;background:#fff;border:solid var(--b3);border-width:1px 0 0 1px;transform:rotate(45deg)}
+@keyframes dd{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+.me{margin-bottom:4px;padding:7px 10px 9px;border-bottom:1px dashed var(--line2)}
+.me b{display:block;overflow:hidden;font-size:.82rem;font-weight:800;letter-spacing:-.03em;text-overflow:ellipsis;white-space:nowrap}
+.me small{display:block;overflow:hidden;font-size:.7rem;font-weight:500;color:var(--mut);text-overflow:ellipsis;white-space:nowrap}
+.dd a{display:flex;align-items:center;gap:10px;height:38px;padding:0 8px;border-radius:10px;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.dd a:hover{background:var(--b1);color:var(--ink)}
+.dd a .chip{width:26px;height:26px;border-radius:8px;font-size:.95rem}
 
-/* TOP BAR */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:960px;margin:0 auto;padding:16px 20px}
-.brand{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800;letter-spacing:-.05em}
-.brand img{width:34px;height:34px;object-fit:cover;border-radius:10px;border:2px solid #fff;background:var(--b2);box-shadow:0 3px 10px rgba(27,43,72,.12)}
-.nav{display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;background:#fff;border:1.5px solid var(--b3);border-radius:var(--r);font-size:.9rem;font-weight:700;color:var(--ink);white-space:nowrap}
-.btn:hover{background:var(--b1);border-color:var(--b);box-shadow:var(--sh-md);transform:translateY(-1px);color:var(--ink)}
-.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
-.btn.dark:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.nav .btn{height:36px;padding:0 14px;font-size:.84rem}
-
-/* PANGGUNG */
-main{flex:1;display:flex;justify-content:center;padding:4px 16px 28px}
-.stage{width:100%;max-width:480px}
+/* PANGGUNG + MASKOT (sama dengan halaman ketentuan) */
+main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 .hero{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:-2px;padding:0 8px 0 2px}
 .bubble{position:relative;max-width:64%;margin-bottom:30px;padding:10px 14px 11px;background:#fff;border:1px solid var(--line2);border-radius:16px;box-shadow:3px 4px 0 var(--hl);transform:rotate(-2.2deg)}
 .bubble::after{content:'';position:absolute;right:-6px;top:50%;width:11px;height:11px;background:#fff;border:solid var(--line2);border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg)}
 .bubble small{display:block;margin-bottom:2px;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .bubble span{display:block;font-size:.84rem;font-weight:500;line-height:1.4}
-.mascot{flex-shrink:0;width:auto;height:clamp(96px,28vw,118px);margin-right:8px;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(27,43,72,.12));animation:float 3.6s ease-in-out infinite}
+.mascot{width:auto;height:76px;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(27,43,72,.12))}
+.hero .mascot{flex-shrink:0;height:clamp(96px,28vw,118px);margin-right:8px;filter:drop-shadow(0 8px 6px rgba(27,43,72,.12));animation:float 3.6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-4px)}}
 
-/* KARTU */
+/* KARTU SALDO */
 .card{position:relative;animation:rise .6s .05s cubic-bezier(.16,1,.3,1) backwards}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
-.card::before,.card::after{content:'';position:absolute;inset:0;z-index:0;border-radius:var(--r-card)}
+.card::before,.card::after{content:'';position:absolute;inset:0;z-index:0;border-radius:24px}
 .card::before{background:var(--b2);border:1px solid var(--b3);transform:rotate(1.6deg) translate(7px,6px)}
 .card::after{background:rgba(162,210,255,.35);transform:rotate(-1.2deg) translate(-5px,7px)}
-.panel{position:relative;z-index:1;padding:20px 20px 22px;background:#fff;border:1px solid var(--b3);border-radius:var(--r-card);box-shadow:var(--sh-lg)}
+.panel{position:relative;z-index:1;padding:18px 18px 20px;background:#fff;border:1px solid var(--b3);border-radius:24px;box-shadow:var(--sh-lg)}
+.lab{display:flex;align-items:center;gap:9px;font-size:.78rem;font-weight:700;color:var(--ink2)}
+.amt{display:flex;align-items:baseline;gap:6px;margin:12px 0 16px}
+.amt small{font-size:1.05rem;font-weight:600;color:var(--mut)}
+.amt b{font-size:clamp(2.1rem,10vw,2.6rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 18px;background:#fff;border:1.5px solid var(--b3);border-radius:var(--r);font-size:.9rem;font-weight:700;white-space:nowrap}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.dark:hover{transform:translateY(-1px);box-shadow:var(--sh)}
 
-.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:22px;padding:4px;background:var(--b1);border:1px solid var(--b2);border-radius:calc(var(--r) + 4px)}
-.tabs::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 12px)/2);background:#fff;border-radius:var(--r);box-shadow:0 2px 8px rgba(27,43,72,.1);transition:transform var(--t)}
-.tabs[data-a="privacy"]::before{transform:translateX(calc(100% + 4px))}
-.tab{position:relative;z-index:1;height:38px;font-size:.88rem;color:var(--mut)}
-.tab:hover,.tab.on{color:var(--ink)}
-.tab.on{font-weight:700}
+/* KOTAK */
+.stack{display:grid;gap:14px;margin-top:22px}
+.box{padding:14px;background:#fff;border:1px solid var(--b3);border-radius:20px;box-shadow:0 10px 24px -18px rgba(27,43,72,.3)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st{display:flex;flex-direction:column;gap:6px}
+.st .lab{font-size:.72rem}
+.st .chip{width:28px;height:28px;border-radius:9px;font-size:.95rem}
+.st b{margin-top:4px;font:700 .95rem var(--mono);letter-spacing:-.03em}
+.st small{font-size:.68rem;font-weight:600;color:var(--mut)}
 
-h2{margin-bottom:6px;font-size:clamp(1.4rem,6.4vw,1.65rem);font-weight:800;letter-spacing:-.05em;line-height:1.15}
-.sub{margin-bottom:12px;font-size:.84rem;color:var(--ink2)}
-.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.74rem;font-weight:600;color:var(--mut)}
-.meta i{margin-right:6px;color:var(--bd)}
+/* BUKA-TUTUP */
+.acc{padding:0}
+.acc summary{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:.85rem;font-weight:700;list-style:none;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc .cv{margin-left:auto;font-size:1.1rem;color:var(--mut);transition:transform var(--t)}
+.acc[open] .cv{transform:rotate(180deg)}
+.in{padding:4px 16px 16px;border-top:1px dashed var(--line2)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px}
+.hd h4{font-size:1.05rem;font-weight:800;letter-spacing:-.04em;line-height:1.25}
+.stp{display:grid;gap:12px;margin-top:12px;list-style:none;counter-reset:n}
+.stp li{display:grid;grid-template-columns:26px 1fr;gap:10px;counter-increment:n;font-size:.78rem;line-height:1.55;color:var(--ink2)}
+.stp li::before{content:counter(n);display:grid;place-items:center;width:26px;height:26px;background:var(--b2);border:1px solid var(--b3);border-radius:50%;font:700 .68rem var(--mono);color:var(--bd)}
+.stp strong{display:block;font-size:.84rem;font-weight:700;color:var(--ink)}
+.stp b{font-weight:700;color:var(--ink)}
+.dp{gap:9px}
+.lk{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:.82rem;font-weight:700}
+.lk:hover{color:var(--bd)}
 
-/* DAFTAR ISI (sticky) */
-.toc{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:16px -20px 0;padding:9px 20px;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
-.toc::-webkit-scrollbar{display:none}
-.toc a{flex-shrink:0;display:inline-flex;align-items:center;height:28px;padding:0 12px;background:#fff;border:1px solid var(--b3);border-radius:999px;font-size:.72rem;font-weight:600;color:var(--ink2)}
-.toc a:hover{border-color:var(--b);color:var(--ink)}
-.toc a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+/* STATISTIK */
+.rh{display:flex;align-items:center;gap:10px}
+.rh h3{font-size:.88rem;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.rh p{font-size:.7rem;font-weight:600;color:var(--mut)}
+.pct,.tot{margin-left:auto;font-family:var(--mono);font-weight:700}
+.pct{font-size:1.35rem;letter-spacing:-.04em}
+.tot{padding:4px 10px;background:var(--b2);border-radius:99px;font-size:.7rem}
+.bar{height:8px;margin:12px 0;overflow:hidden;background:var(--b2);border-radius:99px}
+.bar i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--b),var(--bd));transition:width 1s var(--t)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tri span{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--b1);border:1px solid var(--b2);border-radius:12px;font-size:.7rem;font-weight:600;color:var(--ink2)}
+.tri .ic{font-size:.95rem;color:var(--bd)}
+.tri span:nth-child(2) .ic{color:var(--mut)}
+.tri span:nth-child(3) .ic{color:var(--ink)}
+.tri b{margin-left:auto;font:700 .78rem var(--mono);color:var(--ink)}
+.c1{--c:var(--bd)}
+.c2{--c:var(--ink2)}
+.chart svg{display:block;width:100%;height:auto;margin-top:6px;overflow:visible}
+.v{font:700 9px var(--mono);fill:var(--ink)}
+.x{font:600 9px var(--font);fill:var(--mut)}
+.bl{stroke:var(--line2);stroke-dasharray:3 4}
+.ln{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round}
+.dt{fill:#fff;stroke:var(--c);stroke-width:1.8}
+.dt.now{fill:var(--c)}
 
-/* ISI DOKUMEN */
-.doc{display:grid;gap:12px;padding-top:14px}
-.doc.bab{counter-reset:s}
-.doc.pasal{counter-reset:s}
-.sec{counter-increment:s;counter-reset:c;padding:16px;background:var(--b1);border:1px solid var(--b2);border-radius:16px;scroll-margin-top:60px}
-.sec h3{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;font-size:1rem;font-weight:800;letter-spacing:-.03em;line-height:1.35}
-.sec h3::before{flex-shrink:0;padding:2px 8px;background:#fff;border:1px solid var(--b3);border-radius:8px;font:700 .68rem/1.5 var(--mono);color:var(--bd)}
-.bab h3::before{content:"Bab " counter(s)}
-.pasal h3::before{content:"Pasal " counter(s)}
-.cl{list-style:none}
-.cl>li{counter-increment:c;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-top:1px dashed var(--line2)}
-.cl>li:first-child{border-top:0}
-.cl>li::before{content:counter(s) "." counter(c);padding-top:1px;font:700 .7rem/1.8 var(--mono);color:var(--bd)}
-.tx{font-size:.8rem;line-height:1.7;color:var(--ink2)}
-.sec>.tx{padding-top:8px}
-.tx b{font-weight:700;color:var(--ink)}
-.tx code{padding:0 5px;background:#fff;border:1px solid var(--b3);border-radius:5px;font:500 .92em var(--mono);color:var(--bd)}
-.al,.dash{display:grid;gap:5px;margin-top:8px;font-size:.78rem;line-height:1.65}
-.al{padding-left:18px;list-style:lower-alpha}
-.al li::marker{font-weight:700;color:var(--mut)}
-.dash{list-style:none}
-.dash li{position:relative;padding-left:16px}
-.dash li::before{content:'—';position:absolute;left:0;color:var(--bd)}
+/* SOSMED + FOOTER */
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.soc a{display:flex;align-items:center;gap:10px;padding:10px;background:#fff;border:1.5px solid var(--b3);border-radius:16px;font-size:.82rem;font-weight:700}
+.soc a:hover{border-color:var(--b);transform:translateY(-2px);box-shadow:var(--sh)}
+.soc .fa-brands{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:#fff;font-size:1.25rem}
+.soc .ic{margin-left:auto;font-size:.95rem;color:var(--mut)}
+.tg .fa-brands{background:#229ED9}
+.wa .fa-brands{background:#25D366}
+.foot{padding-top:8px;text-align:center}
+.foot img{height:72px;width:auto;filter:drop-shadow(0 6px 5px rgba(27,43,72,.12))}
+.foot b{display:block;margin-top:4px;font-size:.8rem;font-weight:800;letter-spacing:.06em}
+.foot p{max-width:290px;margin:3px auto 0;font-size:.68rem;line-height:1.5;color:var(--mut)}
 
-/* AJAKAN */
-.cta{margin-top:18px;padding-top:18px;border-top:1px dashed var(--line2);text-align:center}
-.cta h4{font-size:1rem;font-weight:800;letter-spacing:-.03em}
-.cta p{margin:4px 0 14px;font-size:.8rem;color:var(--ink2)}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* NAV BAWAH */
+.nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;width:min(440px,calc(100% - 24px));padding:6px;transform:translateX(-50%);background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 18px 40px -14px rgba(27,43,72,.35)}
+.nv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:999px;font-size:.62rem;font-weight:700;color:var(--mut)}
+.nv .ic{font-size:1.35rem;transition:transform .3s var(--t)}
+.nv:hover{color:var(--ink)}
+.nv:hover .ic{transform:translateY(-2px)}
+.nv.on{background:var(--b2);color:var(--ink)}
+.nv.on .ic{color:var(--bd);animation:pop .5s var(--t)}
+@keyframes pop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.15)}}
+.nv.mid{justify-content:flex-end;padding-bottom:7px;color:var(--ink)}
+.fab{display:grid;place-items:center;width:46px;height:46px;margin-top:-18px;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:50%;box-shadow:0 10px 20px -8px rgba(27,43,72,.55);transition:transform var(--t)}
+.nv.mid:active .fab{transform:scale(.92)}
+.mi{position:relative;display:grid;align-content:center;gap:4px;width:22px;height:22px}
+.mi i{display:block;height:2.4px;border-radius:2px;background:currentColor;transition:width .35s var(--t)}
+.mi i:nth-child(1){width:100%}
+.mi i:nth-child(2){width:58%}
+.mi i:nth-child(3){width:80%}
+.mi::after{content:'';position:absolute;right:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--bd);transition:transform .35s var(--t),opacity .35s}
+.nv:hover .mi i:nth-child(2),.nv:active .mi i:nth-child(2){width:100%}
+.nv:hover .mi::after,.nv:active .mi::after{opacity:0;transform:scale(.4)}
 
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 12px;width:100%;max-width:960px;margin:0 auto;padding:14px 20px 22px;font-size:.78rem;color:var(--mut)}
-footer a{margin-left:12px;font-weight:600;color:var(--ink2)}
+/* POPUP PESANAN SUKSES */
+.pop{position:fixed;left:50%;bottom:92px;z-index:60;display:flex;align-items:flex-start;gap:10px;width:min(340px,calc(100% - 28px));padding:12px 14px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transition:opacity .35s var(--t),transform .35s var(--t)}
+.pop.show{opacity:1;transform:translate(-50%,0)}
+.pop b{display:block;margin-bottom:3px;font-size:.86rem;font-weight:800;letter-spacing:-.03em}
+.pop p{font-size:.74rem;line-height:1.45;color:var(--mut)}
+.pop span{font-weight:700;color:var(--ink)}
 
-@media(max-width:480px){
-  .topbar{padding:14px 16px}
-  main{padding:0 14px 24px}
-  .panel{padding:18px 18px 20px}
-  .toc{margin-inline:-18px;padding-inline:18px}
-  footer{padding:12px 16px 20px}
-}
-@media(max-width:380px){
-  .brand{font-size:1.1rem}
-  .nav .btn{padding:0 11px}
-}
+@media(max-width:400px){.brand span{display:none}.brand{padding:0 5px}}
 </style>
 </head>
 <body>
 
-<div class="progress" id="progress"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-sim" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="9" y="11" width="6" height="6" rx="1.2"/><path d="M9 14h6M12 11v6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 9.5l3.9-3.9M14.5 14.5l3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/></symbol>
+<symbol id="i-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="i-cv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
 
-<header class="topbar">
-  <a href="/" class="brand">
-    <img id="mainLogo" class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="" onerror="this.onerror=null;this.src=FALLBACK_LOGO">
-    <span>WarungNokos</span>
-  </a>
-  <nav class="nav" aria-label="Akun">
-    <a href="/login" class="btn">Masuk</a>
-    <a href="/register" class="btn dark">Daftar</a>
-  </nav>
+<header class="top">
+  <a href="/dashboard" class="pill brand"><img class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="" onerror="this.onerror=null;this.src=FALLBACK_LOGO"><span>WarungNokos</span></a>
+  <a href="/riwayat" class="pill act" id="act"><svg class="ic"><use href="#i-cart"/></svg><span>Pesanan aktif</span><b id="actN">0</b></a>
+  <button type="button" class="pill av" id="av" aria-label="Menu akun" aria-haspopup="true" aria-expanded="false">U</button>
+  <div class="dd" id="dd" hidden>
+    <div class="me"><b id="uname">Memuat...</b><small id="umail">&nbsp;</small></div>
+    <a href="/profile"><i class="chip"><svg class="ic"><use href="#i-set"/></svg></i>Pengaturan akun</a>
+    <a href="/faq"><i class="chip"><svg class="ic"><use href="#i-help"/></svg></i>Pusat bantuan</a>
+  </div>
 </header>
 
 <main>
-  <div class="stage">
-    <div class="hero">
-      <div class="bubble"><small>WarungNokos bilang</small><span>Baca dulu ya, biar nggak salah paham.</span></div>
-      <img class="mascot" src="https://files.catbox.moe/o9c8li.png" alt="" onerror="this.style.display='none'">
+  <div class="hero">
+    <div class="bubble"><small>WarungNokos bilang</small><span id="say">Menyiapkan dashboard…</span></div>
+    <img class="mascot" src="https://files.catbox.moe/o9c8li.png" alt="" onerror="this.style.display='none'">
+  </div>
+
+  <div class="card"><div class="panel">
+    <div class="lab"><i class="chip"><svg class="ic"><use href="#i-wallet"/></svg></i>Saldo tersedia</div>
+    <div class="amt"><small>Rp</small><b id="bal">0</b></div>
+    <a href="/deposit" class="btn dark"><svg class="ic"><use href="#i-plus"/></svg>Isi saldo</a>
+  </div></div>
+
+  <div class="stack">
+    <div class="pair">
+      <div class="box st"><div class="lab"><i class="chip"><svg class="ic"><use href="#i-wallet"/></svg></i>Total deposit</div><b id="tDep">Rp 0</b><small id="cDep">0 deposit sukses</small></div>
+      <div class="box st"><div class="lab"><i class="chip"><svg class="ic"><use href="#i-cart"/></svg></i>Total belanja</div><b id="tBuy">Rp 0</b><small id="cBuy">0 pesanan sukses</small></div>
     </div>
 
-    <div class="card">
-      <div class="panel">
-        <nav class="tabs" id="tabs" data-a="tos" role="tablist" aria-label="Pilih dokumen">
-          <button type="button" class="tab on" data-tab="tos" role="tab" aria-selected="true">Ketentuan Layanan</button>
-          <button type="button" class="tab" data-tab="privacy" role="tab" aria-selected="false">Kebijakan Privasi</button>
-        </nav>
-
-        <h2>Ketentuan Layanan &amp; Kebijakan Privasi</h2>
-        <p class="sub">Berlaku bagi setiap pengguna yang mengakses, mendaftar, atau menggunakan layanan Website maupun API WarungNokos. Mohon dibaca dengan saksama sebelum melanjutkan.</p>
-        <div class="meta">
-          <span><i class="far fa-clock"></i>Terakhir diperbarui: 7 oktober 2026</span>
-          <span><i class="fas fa-globe"></i>Berlaku untuk Website &amp; API</span>
-        </div>
-
-        <nav class="toc" id="toc" aria-label="Daftar isi"></nav>
-
-        <!-- KETENTUAN LAYANAN -->
-        <div class="doc bab" id="doc-tos">
-
-          <section class="sec" id="bab-1" data-t="Pendaftaran &amp; Keamanan Akun">
-            <h3>Pendaftaran dan Keamanan Akun</h3>
-            <ol class="cl">
-              <li><div class="tx"><b>Autentikasi.</b> Pengguna dapat mendaftar menggunakan Email/Username secara manual, atau menggunakan layanan pihak ketiga GitHub OAuth.</div></li>
-              <li><div class="tx"><b>Keamanan Kredensial.</b> Anda wajib menjaga kerahasiaan Kata Sandi dan API Key (Kunci API) milik Anda. Segala kerugian akibat kebocoran akses akun adalah tanggung jawab pengguna.</div></li>
-              <li><div class="tx"><b>Verifikasi.</b> Tautan verifikasi pendaftaran akun via email memiliki batas waktu kedaluwarsa 5 menit. Jika lewat dari batas tersebut, sistem akan menghapus data pendaftaran Anda dari memori.</div></li>
-              <li><div class="tx"><b>Keamanan Sistem &amp; IP.</b> Sistem kami dilengkapi pendeteksi Alamat IP asli (Real IP / X-Forwarded-For) dan Firewall Keamanan (Anti-DDoS). Kami berhak memblokir IP Anda secara permanen (403 Forbidden) tanpa pemberitahuan jika terdeteksi melakukan serangan siber, eksploitasi bug, atau pelanggaran berat.</div></li>
-            </ol>
-          </section>
-
-          <section class="sec" id="bab-2" data-t="Deposit &amp; Saldo">
-            <h3>Ketentuan Deposit dan Saldo</h3>
-            <ol class="cl">
-              <li><div class="tx"><b>Metode Deposit.</b> WarungNokos menggunakan sistem deposit otomatis QRIS Dinamis.</div></li>
-              <li><div class="tx"><b>Biaya Admin &amp; Kode Unik.</b> Sistem akan otomatis menambahkan angka acak 1 hingga 999 (Kode Unik) pada total tagihan Anda. Kode unik ini dicatat oleh sistem sebagai keuntungan admin/biaya layanan.</div></li>
-              <li><div class="tx"><b>Akurasi Transfer.</b> Pengguna wajib mentransfer tepat sesuai dengan total tagihan hingga digit terakhir. Jika Anda membulatkan nominal, webhook pembayaran tidak akan dapat mencocokkan data, dan saldo tidak akan masuk secara otomatis.</div></li>
-              <li><div class="tx"><b>Masa Aktif &amp; Auto-Sweep Deposit.</b> Invoice deposit yang berstatus tertunda (pending/waiting) lebih dari 30 menit akan disapu dan dibatalkan otomatis (cancel) oleh sistem.</div></li>
-              <li><div class="tx"><b>Finalitas Saldo (Non-Refundable).</b> Saldo bersih yang telah berhasil ditambahkan ke akun WarungNokos bersifat mutlak dan tidak bisa ditarik, ditransfer, atau dikembalikan (refund) ke rekening bank maupun e-Wallet Anda dengan alasan apa pun.</div></li>
-            </ol>
-          </section>
-
-          <section class="sec" id="bab-3" data-t="Order OTP &amp; Refund">
-            <h3>Ketentuan Order OTP &amp; Pengembalian Dana (Refund)</h3>
-            <ol class="cl">
-              <li><div class="tx"><b>Markup Harga.</b> Layanan OTP Harga yang ditampilkan di dashboard adalah harga final yang telah dikenakan persentase penambahan harga (markup) oleh sistem kami.</div></li>
-              <li><div class="tx"><b>Pemotongan Saldo.</b> Saat Anda menekan tombol order, saldo akan dipotong di awal.</div></li>
-              <li><div class="tx"><b>Sistem Pengembalian Dana (Auto-Refund).</b>
-                <ol class="al">
-                  <li>Jika dalam waktu 16 menit pesanan OTP berstatus "waiting" dan tidak mendapatkan SMS, sistem Auto-Sweep kami akan otomatis membatalkan transaksi dan mengembalikan saldo Anda 100%.</li>
-                  <li>Jika WarungNokos mengirimkan status Canceled, Expired, atau Refunded, sistem kami akan langsung menyinkronkan data dan mengembalikan saldo Anda.</li>
-                </ol></div></li>
-              <li><div class="tx"><b>Batas Waktu Pembatalan.</b> Untuk layanan dari server 2, pengguna diwajibkan menunggu setidaknya 2 menit (cancel too early) sebelum tombol batal (cancel) dapat dieksekusi.</div></li>
-              <li><div class="tx"><b>Koreksi Transaksi.</b> Jika admin menemukan indikasi kesalahan sistem atau salah klik (misalnya transaksi batal namun diubah menjadi sukses oleh admin), sistem secara otomatis akan memotong atau menambahkan kembali saldo Anda sesuai harga transaksi guna menghindari kerugian sepihak.</div></li>
-            </ol>
-          </section>
-
-          <section class="sec" id="bab-4" data-t="Jalur API Developer">
-            <h3>Jalur API Developer (H2H)</h3>
-            <ol class="cl">
-              <li><div class="tx">WarungNokos menyediakan fitur pembuatan API Key acak untuk para pengembang.</div></li>
-              <li><div class="tx">Anda dapat menonaktifkan atau memperbarui (generate ulang) API Key Anda kapan saja di pengaturan.</div></li>
-              <li><div class="tx">Jika IP server pengembang Anda diblokir, maka seluruh akses endpoint menggunakan API Key Anda akan otomatis ditolak (403).</div></li>
-            </ol>
-          </section>
-
-          <section class="sec" id="bab-5" data-t="Hak Admin">
-            <h3>Penyelesaian Masalah &amp; Hak Admin</h3>
-            <ol class="cl">
-              <li><div class="tx"><b>Admin dan SuperAdmin memiliki hak absolut untuk:</b>
-                <ol class="al">
-                  <li>Menambah atau mengurangi saldo pengguna jika terjadi kesalahan teknis/sistem.</li>
-                  <li>Memperbarui status transaksi yang bermasalah.</li>
-                  <li>Menghapus akun pengguna beserta seluruh riwayat transaksinya secara permanen dari database.</li>
-                  <li>Memblokir IP (banned).</li>
-                </ol></div></li>
-              <li><div class="tx">Segala bentuk pelanggaran seperti pemanfaatan layanan OTP untuk tindakan peretasan, penipuan, atau pelanggaran hukum akan mengakibatkan pemblokiran sepihak tanpa pengembalian sisa saldo.</div></li>
-            </ol>
-          </section>
-
-        </div>
-
-        <!-- KEBIJAKAN PRIVASI -->
-        <div class="doc pasal" id="doc-privacy" hidden>
-
-          <section class="sec" id="pasal-1" data-t="Pengumpulan Data">
-            <h3>Pengumpulan Data Informasi Pribadi</h3>
-            <ol class="cl">
-              <li><div class="tx"><b>Data Autentikasi.</b> Saat Anda mendaftar, kami menyimpan Username, Alamat Email, dan Kata Sandi. Kata Sandi Anda dienkripsi secara aman menggunakan teknologi <code>bcrypt</code> (satu arah) sehingga staf atau Admin kami pun tidak bisa melihat kata sandi asli Anda.</div></li>
-              <li><div class="tx"><b>Data OAuth.</b> Jika Anda masuk melalui Google atau GitHub, kami akan mengumpulkan Alamat Email, Nama, dan ID unik profil Anda yang diberikan oleh penyedia layanan tersebut.</div></li>
-              <li><div class="tx"><b>Data Pelacakan Sistem.</b> Kami secara dinamis mencatat, menangkap, dan memperbarui Alamat IP Asli Anda (Real IP / X-Forwarded-For) setiap kali Anda masuk log (login) ke sistem kami.</div></li>
-            </ol>
-          </section>
-
-          <section class="sec" id="pasal-2" data-t="Penggunaan Data">
-            <h3>Penggunaan Data</h3>
-            <ol class="cl">
-              <li><div class="tx"><b>Email digunakan hanya untuk:</b>
-                <ol class="al">
-                  <li>Mengirimkan OTP/Tautan Reset Kata Sandi.</li>
-                  <li>Memverifikasi pendaftaran akun baru.</li>
-                  <li>Mengirimkan pengumuman atau notifikasi darurat/resmi secara massal (broadcast email) oleh SuperAdmin.</li>
-                </ol></div></li>
-              <li><div class="tx">Alamat IP digunakan secara ketat oleh Middleware Keamanan kami untuk memblokir peretas, bot spam, atau serangan DDoS yang dapat merugikan ekosistem server WarungNokos.</div></li>
-            </ol>
-          </section>
-
-          <section class="sec" id="pasal-3" data-t="Kerahasiaan &amp; Telegram">
-            <h3>Kerahasiaan Transaksi, SMS, &amp; Telegram</h3>
-            <ol class="cl">
-              <li><div class="tx">Seluruh kode OTP yang Anda terima bersifat privat dan diamankan menggunakan sesi <code>JWT</code> (JSON Web Token) yang hanya bisa diakses oleh akun Anda.</div></li>
-              <li><div class="tx"><b>Pemantauan Kualitas.</b> Sistem kami terhubung dengan Bot Telegram internal milik manajemen (Owner/Admin). Saat OTP atau Deposit berhasil, sistem akan mengirimkan notifikasi ke Telegram channel dengan format pengamanan:
-                <ul class="dash">
-                  <li>Nomor telepon Anda akan disensor secara otomatis (contoh: +62***365).</li>
-                  <li>Nama layanan dan harga akan dicatat untuk keperluan pembukuan omset.</li>
-                  <li>Teks SMS asli (full SMS) dari penyedia akan diteruskan ke Telegram Admin dengan filter karakter (HTML escape) demi menjaga keamanan dari eksekusi skrip berbahaya.</li>
-                </ul></div></li>
-              <li><div class="tx"><b>Publikasi Terbatas (Magic Link).</b> Jika Anda membagikan tautan "Live Tracking" kepada pihak lain, sistem kami menyensor informasi pribadi Anda. Publik hanya bisa melihat ID Transaksi, Nama Layanan, Nomor Telepon, Status, dan Kode OTP, tanpa menampilkan nama pengguna Anda.</div></li>
-            </ol>
-          </section>
-
-          <section class="sec" id="pasal-4" data-t="Hak Atas Data">
-            <h3>Hak Atas Data &amp; Penghapusan</h3>
-            <ol class="cl">
-              <li><div class="tx">Jika Anda sudah tidak ingin menggunakan layanan WarungNokos, Anda berhak meminta penghapusan akun kepada Admin.</div></li>
-              <li><div class="tx">Jika akun dihapus (baik atas permintaan maupun akibat pelanggaran), sistem database kami akan memusnahkan Username, Email, Kata Sandi, serta seluruh Riwayat Transaksi Anda secara permanen untuk memastikan tidak ada rekam jejak yang tertinggal.</div></li>
-            </ol>
-          </section>
-
-          <section class="sec" id="pasal-5" data-t="Perubahan Kebijakan">
-            <h3>Perubahan Kebijakan</h3>
-            <div class="tx">WarungNokos berhak untuk mengubah, memodifikasi, atau memperbarui Ketentuan Layanan dan Kebijakan Privasi ini kapan saja demi menyesuaikan dengan hukum transaksi digital, keamanan siber, serta kebijakan dari kami.</div>
-          </section>
-
-        </div>
-
-        <div class="cta">
-          <h4>Siap memulai dengan WarungNokos?</h4>
-          <p>Dengan melanjutkan, Anda menyatakan telah membaca dan menyetujui seluruh ketentuan di atas.</p>
-          <div class="acts">
-            <a href="/login" class="btn">Masuk</a>
-            <a href="/register" class="btn dark">Daftar Sekarang</a>
-          </div>
-        </div>
+    <details class="box acc">
+      <summary><i class="chip"><svg class="ic"><use href="#i-sim"/></svg></i>Cara membeli OTP<svg class="ic cv"><use href="#i-cv"/></svg></summary>
+      <div class="in">
+        <div class="hd"><h4>Satu nomor. Tiga langkah.</h4><img class="mascot" src="https://files.catbox.moe/o9c8li.png" alt="" onerror="this.style.display='none'"></div>
+        <ol class="stp">
+          <li><div><strong>Pilih layanan &amp; negara</strong>Pilih server dan nomor sesuai kebutuhanmu.</div></li>
+          <li><div><strong>Gunakan nomornya</strong>Masukkan ke layanan yang kamu pilih.</div></li>
+          <li><div><strong>Salin kode SMS</strong>Kode muncul di pesanan aktifmu.</div></li>
+        </ol>
+        <a class="lk" href="/orderotp">Buka pusat beli OTP<svg class="ic"><use href="#i-arr"/></svg></a>
       </div>
+    </details>
+
+    <details class="box acc">
+      <summary><i class="chip"><svg class="ic"><use href="#i-wallet"/></svg></i>Cara Deposit<svg class="ic cv"><use href="#i-cv"/></svg></summary>
+      <div class="in">
+        <div class="hd"><h4>Deposit lewat QRIS.</h4><img class="mascot" src="https://files.catbox.moe/o9c8li.png" alt="" onerror="this.style.display='none'"></div>
+        <ol class="stp dp">
+          <li><div>Login ke akun WarungNokos, lalu masuk ke menu <b>Deposit</b>.</div></li>
+          <li><div>Pilih metode pembayaran <b>QRIS</b>.</div></li>
+          <li><div>Pilih nominal deposit yang diinginkan atau masukkan nominal manual.</div></li>
+          <li><div>Klik tombol <b>Buat Tagihan Deposit</b>.</div></li>
+          <li><div>Kode <b>QRIS</b> akan muncul di halaman. Screenshot / simpan jika perlu.</div></li>
+          <li><div>Buka aplikasi e-wallet atau mobile banking yang mendukung QRIS (DANA, OVO, GoPay, ShopeePay, LinkAja, BCA Mobile, Livin' Mandiri, BRImo, dll).</div></li>
+          <li><div>Pilih menu <b>Scan / Scan QR</b> di aplikasi tersebut.</div></li>
+          <li><div>Arahkan kamera ke kode QRIS yang muncul tadi.</div></li>
+          <li><div>Periksa kembali nominal pembayaran agar sesuai dengan tagihan.</div></li>
+          <li><div>Klik <b>Bayar / Konfirmasi</b> dan masukkan <b>PIN</b> atau verifikasi biometrik.</div></li>
+          <li><div>Selesai. Saldo akan masuk otomatis dalam 1-2 menit setelah pembayaran berhasil.</div></li>
+        </ol>
+      </div>
+    </details>
+
+    <section class="box">
+      <div class="rh"><i class="chip"><svg class="ic"><use href="#i-ok"/></svg></i><div><h3>Pembelian berhasil</h3><p>Tingkat keberhasilan, realtime</p></div><b class="pct" id="pct">0%</b></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="tri">
+        <span><svg class="ic"><use href="#i-ok"/></svg>Berhasil<b id="nOk">0</b></span>
+        <span><svg class="ic"><use href="#i-no"/></svg>Batal<b id="nBad">0</b></span>
+        <span><svg class="ic"><use href="#i-clk"/></svg>Aktif<b id="nAct">0</b></span>
+      </div>
+    </section>
+
+    <section class="box chart c1">
+      <div class="rh"><i class="chip"><svg class="ic"><use href="#i-cart"/></svg></i><div><h3>Statistik pembelian</h3><p>7 hari terakhir</p></div><b class="tot" id="sBuy">0 pembelian</b></div>
+      <div id="wBuy"></div>
+    </section>
+
+    <section class="box chart c2">
+      <div class="rh"><i class="chip"><svg class="ic"><use href="#i-wallet"/></svg></i><div><h3>Statistik deposit</h3><p>7 hari terakhir</p></div><b class="tot" id="sDep">Rp 0</b></div>
+      <div id="wDep"></div>
+    </section>
+
+    <div class="soc">
+      <a class="tg" href="https://t.me/callbackwarungnokos" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i>Telegram<svg class="ic"><use href="#i-up"/></svg></a>
+      <a class="wa" href="https://chat.whatsapp.com/JWiOqeR1ACZ7CImvhO21PD?s=cl&amp;p=a&amp;ilr=4&amp;iam=0" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i>WhatsApp<svg class="ic"><use href="#i-up"/></svg></a>
     </div>
+
+    <footer class="foot">
+      <img src="https://files.catbox.moe/o9c8li.png" alt="" onerror="this.style.display='none'">
+      <b>CV WARUNGNOKOS</b>
+      <p>WarungNokos adalah website penyedia layanan OTP berbasis nomor tanpa kartu fisik.</p>
+    </footer>
   </div>
 </main>
 
-<footer>
-  <span>© 2026 WarungNokos. Seluruh hak dilindungi.</span>
-  <span><a href="/login">Masuk</a><a href="/register">Daftar</a></span>
-</footer>
+<div class="pop" id="pop" role="status" aria-live="polite"></div>
+
+<nav class="nav" aria-label="Navigasi utama">
+  <a href="/dashboard" class="nv on" aria-current="page"><svg class="ic"><use href="#i-home"/></svg>Beranda</a>
+  <a href="/deposit" class="nv"><svg class="ic"><use href="#i-wallet"/></svg>Deposit</a>
+  <a href="/orderotp" class="nv mid"><span class="fab"><svg class="ic"><use href="#i-sim"/></svg></span>Beli nomor</a>
+  <a href="/riwayat" class="nv"><svg class="ic"><use href="#i-cart"/></svg>Pesanan</a>
+  <a href="/lainnya" class="nv"><span class="mi"><i></i><i></i><i></i></span>Lainnya</a>
+</nav>
 
 <script>
-/* KONFIGURASI */
-const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
-const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
-const $ = (id) => document.getElementById(id);
+const UI_KEY='wn_ui_settings_cache_v1',
+$=id=>document.getElementById(id),
+num=n=>Math.round(n).toLocaleString('id-ID'),
+rp=n=>'Rp '+num(n),
+kf=n=>n>=1e6?+(n/1e6).toFixed(1)+'Jt':n>=1e3?Math.round(n/1e3)+'K':n,
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+OK=['completed','success'],ACT=['pending','waiting','processing','diproses','menunggu'],
+st=t=>String(t.status).toLowerCase(),ty=t=>String(t.type).toLowerCase(),amt=t=>t.amount||t.total||0,
+key=t=>t._id||t.id||[t.createdAt,t.type,t.phoneNumber,amt(t)].join('|');
 
-/* LOGO & FAVICON DINAMIS (sama seperti login.html) */
-function applyUISettings(data) {
-  if (!data) return;
-  const { main_logo, favicon } = data;
-  if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(l => { l.href = favicon; });
-  if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(i => { i.src = main_logo; });
+/* LOGO & FAVICON DINAMIS */
+function applyUI(d){if(!d)return;if(d.favicon)document.querySelectorAll('.dynamic-favicon').forEach(l=>l.href=d.favicon);if(d.main_logo)document.querySelectorAll('.dynamic-logo').forEach(i=>i.src=d.main_logo)}
+try{applyUI(JSON.parse(localStorage.getItem(UI_KEY)))}catch(e){}
+fetch('/api/admin/ui-settings',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.success&&j.data){applyUI(j.data);try{localStorage.setItem(UI_KEY,JSON.stringify(j.data))}catch(e){}}}).catch(()=>{});
+
+/* AUTH & API (backend lama dipertahankan) */
+const token=localStorage.getItem('wn_token');
+if(!token)location.href='/login';
+const api=async u=>(await fetch(u,{headers:{Authorization:'Bearer '+token}})).json();
+const logout=()=>{localStorage.removeItem('wn_token');localStorage.removeItem('wn_username');location.href='/login'};
+let bal=null,nAct=0,sig='',seen=null,tm;
+
+function tween(el,to,f=num){const from=el._v||0;el._v=to;if(from===to){el.textContent=f(to);return}let t0;const s=t=>{t0=t0||t;const p=Math.min((t-t0)/900,1);el.textContent=f(from+(to-from)*p);if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}
+
+function say(){$('say').textContent=bal===null?'Menyiapkan dashboard…':nAct?`Ada ${nAct} pesanan aktif, kodenya menyusul.`:bal>0?'Saldo aman. Tinggal pilih nomornya.':'Saldo masih kosong, isi dulu ya.'}
+
+async function loadProfile(){
+  try{
+    const r=await api('/api/user/profile');
+    if(!r.success)return logout();
+    const u=r.data;
+    $('uname').textContent=u.username;$('umail').textContent=u.email;
+    $('av').textContent=String(u.username||'U').charAt(0).toUpperCase();
+    bal=u.balance;tween($('bal'),bal);say();
+  }catch(e){}
 }
 
-function loadCachedUISettings() {
-  try { applyUISettings(JSON.parse(localStorage.getItem(UI_CACHE_KEY))); } catch (e) { /* cache korup, lanjut fetch */ }
+/* STATISTIK 7 HARI */
+function bucket(list){
+  const a=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);return{d,n:0,rp:0}});
+  list.forEach(t=>{const c=new Date(t.createdAt);c.setHours(0,0,0,0);const s=a.find(x=>+x.d===+c);if(s){s.n++;s.rp+=amt(t)}});
+  return a;
 }
 
-async function fetchUISettings() {
-  try {
-    const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
-    if (!res.ok) return;
-    const json = await res.json();
-    if (json.success && json.data) {
-      applyUISettings(json.data);
-      try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
-    }
-  } catch (e) { /* cache lokal & fallback tetap tampil */ }
+function wave(el,days,k,f){
+  const W=320,H=132,P=18,T=28,B=24,w=W-2*P,h=H-T-B,v=days.map(x=>x[k]),mx=Math.max(...v,1),
+  X=i=>+(P+i*w/6).toFixed(1),Y=n=>+(T+h-n/mx*h).toFixed(1),id='g'+k;
+  let p='M'+X(0)+','+Y(v[0]);
+  for(let i=1;i<7;i++){const m=+((X(i-1)+X(i))/2).toFixed(1);p+=`C${m},${Y(v[i-1])} ${m},${Y(v[i])} ${X(i)},${Y(v[i])}`}
+  const pts=days.map((x,i)=>{
+    const a=i?i<6?'middle':'end':'start';
+    return `<circle class="dt${i==6?' now':''}" cx="${X(i)}" cy="${Y(v[i])}" r="${i==6?4:3}"/><text class="v" x="${X(i)}" y="${Y(v[i])-9}" text-anchor="${a}">${f(v[i])}</text><text class="x" x="${X(i)}" y="${H-6}" text-anchor="${a}">${x.d.getDate()} ${x.d.toLocaleDateString('id-ID',{month:'short'})}</text>`;
+  }).join('');
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.3"/><stop offset="1" style="stop-color:var(--c);stop-opacity:0"/></linearGradient></defs><line class="bl" x1="${P}" x2="${W-P}" y1="${T+h}" y2="${T+h}"/><path d="${p}L${X(6)},${T+h}L${X(0)},${T+h}Z" fill="url(#${id})"/><path class="ln" d="${p}"/>${pts}</svg>`;
 }
 
-/* TAB: KETENTUAN LAYANAN <-> KEBIJAKAN PRIVASI */
-const tabs = $('tabs'), toc = $('toc');
-const docs = { tos: $('doc-tos'), privacy: $('doc-privacy') };
-
-function buildToc(key) {
-  toc.replaceChildren(...[...docs[key].querySelectorAll('.sec')].map(s => {
-    const a = document.createElement('a');
-    a.href = '#' + s.id;
-    a.textContent = s.dataset.t;
-    return a;
-  }));
+function paint(trx){
+  const ord=trx.filter(t=>ty(t)==='order_otp'),
+  dep=trx.filter(t=>ty(t)==='deposit'&&st(t)==='success'),
+  ok=ord.filter(t=>OK.includes(st(t))),
+  act=ord.filter(t=>ACT.includes(st(t))),
+  bad=ord.length-ok.length-act.length,
+  done=ok.length+bad,pct=done?Math.round(ok.length/done*100):0,
+  sum=a=>a.reduce((s,t)=>s+amt(t),0),
+  B=bucket(ok),D=bucket(dep);
+  nAct=act.length;
+  $('actN').textContent=nAct;$('act').classList.toggle('on',nAct>0);
+  tween($('tDep'),sum(dep),rp);tween($('tBuy'),sum(ok),rp);
+  $('cDep').textContent=dep.length+' deposit sukses';$('cBuy').textContent=ok.length+' pesanan sukses';
+  tween($('pct'),pct,n=>Math.round(n)+'%');$('bar').style.width=pct+'%';
+  $('nOk').textContent=ok.length;$('nBad').textContent=bad;$('nAct').textContent=nAct;
+  wave($('wBuy'),B,'n',n=>n);wave($('wDep'),D,'rp',kf);
+  $('sBuy').textContent=B.reduce((s,x)=>s+x.n,0)+' pembelian';
+  $('sDep').textContent=rp(D.reduce((s,x)=>s+x.rp,0));
+  say();
+  return [trx.length,ok.length,act.length,dep.length,bad].join();
 }
 
-function setActiveTab(key) {
-  tabs.dataset.a = key;
-  tabs.querySelectorAll('.tab').forEach(b => {
-    const on = b.dataset.tab === key;
-    b.classList.toggle('on', on);
-    b.setAttribute('aria-selected', on);
-  });
-  for (const k in docs) docs[k].hidden = k !== key;
-  buildToc(key);
-  updateProgress();
+/* REALTIME: riwayat dicek tiap 10 detik, saldo ikut diperbarui hanya jika ada perubahan */
+async function sync(){
+  try{
+    const r=await api('/api/transactions/history');
+    if(!r.success)return;
+    const trx=r.data,s=paint(trx),okT=trx.filter(t=>OK.includes(st(t)));
+    if(sig&&s!==sig)loadProfile();
+    sig=s;
+    if(seen){const f=okT.find(t=>!seen.has(key(t)));if(f)toast(f)}
+    seen=new Set(okT.map(key));
+  }catch(e){}
 }
 
-tabs.addEventListener('click', e => {
-  const b = e.target.closest('.tab');
-  if (b) setActiveTab(b.dataset.tab);
-});
-
-/* SCROLLSPY: sorot chip daftar isi sesuai bagian yang terlihat */
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (!en.isIntersecting) return;
-    toc.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id));
-    const on = toc.querySelector('.on');
-    if (on) toc.scrollTo({ left: on.offsetLeft - (toc.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
-  });
-}, { rootMargin: '-70px 0px -65% 0px' });
-document.querySelectorAll('.sec').forEach(s => spy.observe(s));
-
-/* PROGRESS BACA */
-function updateProgress() {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  $('progress').style.width = (max > 0 ? Math.min(100, scrollY / max * 100) : 0) + '%';
+/* POPUP PESANAN SUKSES */
+function toast(t){
+  const d=new Date(t.createdAt),z=n=>String(n).padStart(2,'0'),p=$('pop');
+  p.innerHTML=`<i class="chip"><svg class="ic"><use href="#i-ok"/></svg></i><div><b>Pesanan Sukses!</b><p>Layanan: <span>${esc(t.serviceName||'Topup Saldo')}</span></p><p>Nomor: <span>${t.phoneNumber?esc(t.phoneNumber.substring(0,9))+'****':'-'}</span></p><p>Harga: <span>${amt(t)?rp(amt(t)):'-'}</span></p><p>Tanggal: <span>${z(d.getDate())} ${d.toLocaleString('id-ID',{month:'short'})} ${d.getFullYear()}, ${z(d.getHours())}.${z(d.getMinutes())}</span></p></div>`;
+  p.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>p.classList.remove('show'),5000);
 }
-addEventListener('scroll', updateProgress, { passive: true });
-addEventListener('resize', updateProgress);
+
+/* DROPDOWN AKUN */
+const dd=$('dd'),av=$('av'),tog=o=>{dd.hidden=!o;av.setAttribute('aria-expanded',o)};
+av.addEventListener('click',e=>{e.stopPropagation();tog(dd.hidden)});
+document.addEventListener('click',e=>{if(!dd.contains(e.target))tog(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});
 
 /* INIT */
-loadCachedUISettings();
-document.addEventListener('DOMContentLoaded', fetchUISettings);
-
-const target = location.hash && $(location.hash.slice(1));
-setActiveTab(target && docs.privacy.contains(target) ? 'privacy' : 'tos');
-if (target) target.scrollIntoView();
+paint([]);loadProfile();sync();
+setInterval(()=>{if(!document.hidden)sync()},10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 </script>
 </body>
 </html>
