@@ -1,1177 +1,502 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Deposit Saldo - WarungNokos</title>
-
-    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
-        /* ==========================================================
-           PALET IDENTIK DASHBOARD.HTML: hitam / merah / biru saja.
-           Tidak ada permukaan putih di manapun.
-        ========================================================== */
-        :root {
-            --black: #0a0a0c;
-            --bg: #121216;
-            --panel: #18181e;
-            --panel-2: #1e1e26;
-            --panel-3: #24242c;
-
-            --text-main: #f5f5f7;
-            --text-muted: #a8a8b3;
-            --text-dim: #77777f;
-
-            --red: #e1272e;
-            --red-2: #ff4b52;
-            --red-dim: #7a1519;
-            --blue: #2054e8;
-            --blue-2: #4d79ff;
-            --blue-dim: #12308c;
-
-            --line: rgba(245, 245, 247, 0.08);
-            --line-strong: rgba(245, 245, 247, 0.14);
-
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-full: 999px;
-
-            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
-            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
-            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
-
-            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-
-            --font-display: 'Space Grotesk', system-ui, sans-serif;
-            --font-body: 'Inter', system-ui, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
-
-        .dark-mode {
-            --bg: #000000;
-            --panel: #0d0d10;
-            --panel-2: #131317;
-            --panel-3: #18181d;
-            --line: rgba(245, 245, 247, 0.06);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 50px; overflow-x: hidden; line-height: 1.6; }
-        a { text-decoration: none; color: inherit; }
-        h1, h2, h3 { font-family: var(--font-display); }
-        button { outline: none; border: none; font-family: inherit; background: none; }
-        ::selection { background: var(--red); color: white; }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-        }
-
-        /* ===================== HEADER (identik dashboard.html) ===================== */
-        header {
-            position: fixed; top: 0; left: 0; width: 100%; height: 68px;
-            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000;
-        }
-
-        .header-left { display: flex; align-items: center; gap: 12px; }
-        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; }
-        .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
-
-        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
-        .header-title i { color: var(--red-2); font-size: 0.95rem; }
-
-        .header-right { display: flex; align-items: center; gap: 10px; position: relative; }
-
-        /* Saldo dipadatkan jadi badge kecil di header */
-        .balance-badge { background: var(--panel); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; box-shadow: var(--shadow-sm); font-family: var(--font-mono); }
-        .balance-badge i { color: var(--blue-2); font-size: 0.85rem; }
-
-        .icon-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.05rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); overflow: hidden; padding: 0; }
-        .icon-btn:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
-        .icon-btn img { width: 100%; height: 100%; object-fit: cover; }
-        .icon-btn.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,39,46,0.15); }
-
-        /* ===================== OVERLAY ===================== */
-        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 998; }
-        .overlay.active { opacity: 1; visibility: visible; }
-
-        /* ===================== SIDEBAR KIRI (identik dashboard.html) ===================== */
-        .sidebar-left { position: fixed; top: 0; left: -290px; width: 275px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
-        .sidebar-left.active { left: 0; }
-        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-        .sidebar-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); font-size: 1.05rem; font-family: var(--font-display); letter-spacing: -0.3px; }
-        .sidebar-header .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
-        .sidebar-close { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); font-size: 0.95rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
-        .sidebar-close:hover { background: var(--red); border-color: var(--red); color: white; }
-
-        .sidebar-menu { list-style: none; padding: 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 13px; font-weight: 600; font-size: 0.87rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
-        .sidebar-menu a:hover { background: rgba(225,39,46,0.08); color: var(--red-2); transform: translateX(3px); }
-        .sidebar-menu a.active { background: linear-gradient(90deg, rgba(225,39,46,0.16), rgba(32,84,232,0.1)); color: var(--text-main); }
-
-        .sidebar-menu a i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.9rem; transition: var(--ease-fast); flex-shrink: 0; background: var(--panel-2); color: var(--text-dim); }
-        .sidebar-menu a:hover i { color: var(--red-2); background: rgba(225,39,46,0.14); }
-        .sidebar-menu a.active i { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; }
-        .sidebar-menu li:nth-child(even) a:hover i { color: var(--blue-2); background: rgba(32,84,232,0.14); }
-
-        .sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
-
-        /* ===================== DROPDOWN PROFIL (identik dashboard.html) ===================== */
-        .profile-dropdown {
-            position: absolute; top: 50px; right: 0; width: 270px;
-            background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg); z-index: 1001;
-            opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96); transform-origin: top right;
-            transition: opacity 0.18s cubic-bezier(0.16,1,0.3,1), transform 0.18s cubic-bezier(0.16,1,0.3,1), visibility 0.18s;
-            overflow: hidden;
-        }
-        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-
-        .pd-header { position: relative; padding: 18px 16px 14px; text-align: center; background: var(--panel-2); border-bottom: 1px solid var(--line); }
-        .pd-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
-        .pd-close { position: absolute; top: 9px; right: 9px; background: var(--panel-3); border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
-        .pd-close:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
-
-        .pd-avatar { width: 52px; height: 52px; border-radius: 50%; margin: 2px auto 9px; border: 2px solid var(--panel); box-shadow: var(--shadow-sm); object-fit: cover; display: block; background: var(--panel-3); }
-        .pd-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.2px; }
-        .pd-email { color: var(--text-muted); font-size: 0.74rem; font-weight: 500; }
-
-        .pd-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
-        .pd-item {
-            display: flex; align-items: center; gap: 10px; padding: 9px 11px;
-            border-radius: var(--radius-sm); font-weight: 600; font-size: 0.83rem; color: var(--text-main);
-            transition: var(--ease-fast); cursor: pointer; border: 1px solid transparent; background: none; width: 100%; text-align: left;
-        }
-        .pd-item:hover { background: var(--panel-2); border-color: var(--line); }
-        .pd-item i { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.78rem; background: rgba(32,84,232,0.14); color: var(--blue-2); flex-shrink: 0; }
-
-        .pd-theme { justify-content: space-between; }
-        .pd-theme-toggle { width: 36px; height: 20px; border-radius: 999px; background: var(--panel-3); position: relative; transition: var(--ease-fast); flex-shrink: 0; }
-        .pd-theme-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: var(--ease-fast); }
-        .dark-mode .pd-theme-toggle { background: rgba(32,84,232,0.35); }
-        .dark-mode .pd-theme-toggle::after { transform: translateX(16px); background: var(--blue-2); }
-
-        .pd-divider { height: 1px; background: var(--line); margin: 4px 11px; }
-
-        .pd-logout { color: var(--red-2); }
-        .pd-logout i { background: rgba(225,39,46,0.14); color: var(--red-2); }
-        .pd-logout:hover { background: rgba(225,39,46,0.08); border-color: rgba(225,39,46,0.25); }
-
-        /* ===================== MAIN CONTAINER ===================== */
-        .container { max-width: 780px; margin: 0 auto; padding: 0 18px; }
-
-        .anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
-        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
-
-        .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 20px; transition: var(--ease-fast); }
-        .card:hover { border-color: var(--line-strong); }
-
-        .card-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
-        .card-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px; font-weight: 500; }
-
-        /* Preset Nominal */
-        .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-        .preset-btn { background: var(--panel-2); border: 1px solid var(--line); color: var(--text-main); padding: 13px 0; border-radius: var(--radius-md); font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: var(--ease-fast); }
-        .preset-btn:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-2px); }
-        .preset-btn.active { border-color: var(--red); background: linear-gradient(135deg, var(--red), var(--blue)); color: white; box-shadow: var(--shadow-red); transform: translateY(-2px); }
-
-        /* Input Custom */
-        .form-group { margin-bottom: 24px; }
-        .form-group label { display: block; margin-bottom: 10px; font-weight: 700; font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-        .input-group { position: relative; display: flex; align-items: center; }
-        .input-prefix { position: absolute; left: 18px; font-weight: 700; color: var(--text-dim); font-size: 1.1rem; transition: var(--ease-fast); pointer-events: none; }
-        .custom-input { width: 100%; padding: 16px 18px 16px 50px; border: 1px solid var(--line); border-radius: var(--radius-md); outline: none; transition: var(--ease-fast); font-size: 1.2rem; font-weight: 700; background: var(--panel-2); color: var(--text-main); font-family: var(--font-mono); }
-        .custom-input:focus { border-color: var(--blue); background: var(--panel); box-shadow: 0 0 0 4px rgba(32,84,232,0.12); }
-        .custom-input:focus ~ .input-prefix { color: var(--blue-2); }
-
-        /* Buttons */
-        .btn-submit { width: 100%; padding: 16px; background: var(--red); color: white; border-radius: var(--radius-full); font-size: 1rem; font-weight: 700; cursor: pointer; transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: var(--shadow-red); }
-        .btn-submit:hover:not(:disabled) { background: var(--red-2); transform: translateY(-2px); box-shadow: var(--shadow-blue); }
-        .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; box-shadow: none; background: var(--panel-3); color: var(--text-dim); }
-
-        .btn-outline { width: 100%; padding: 13px; background: transparent; color: var(--text-main); border: 1px solid var(--line); border-radius: var(--radius-full); font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: var(--ease-fast); margin-top: 12px; display: flex; justify-content: center; align-items: center; gap: 8px; }
-        .btn-outline:hover { background: var(--panel-2); border-color: var(--blue); color: var(--blue-2); }
-
-        .btn-danger { width: 100%; padding: 13px; background: transparent; color: var(--red-2); border: 1px solid rgba(225,39,46,0.35); border-radius: var(--radius-full); font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: var(--ease-fast); margin-top: 12px; display: flex; justify-content: center; align-items: center; gap: 8px; }
-        .btn-danger:hover { background: var(--red); color: white; border-color: var(--red); }
-
-        /* ===================== QRIS — MENYATU DENGAN BACKGROUND GELAP ===================== */
-        #qrisResult { display: none; text-align: center; }
-
-        /* Panel QR sengaja pakai warna panel yang sama persis dengan card,
-           tanpa border/kotak putih — QR "melebur" ke background gelap.
-           qrImage di-render via CSS filter agar area putih bawaan QR
-           berubah jadi warna panel gelap dan modul gelap QR jadi terang. */
-        .qr-stage {
-            position: relative;
-            width: 240px; height: 240px; margin: 22px auto;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: var(--radius-lg);
-            cursor: zoom-in;
-            transition: var(--ease-fast);
-        }
-        .qr-stage:hover { transform: scale(1.02); }
-        .qr-stage::before {
-            content: '';
-            position: absolute; inset: -14px;
-            border-radius: calc(var(--radius-lg) + 10px);
-            background: conic-gradient(from 0deg, var(--red), var(--blue), var(--red));
-            opacity: 0.22;
-            filter: blur(18px);
-            animation: qrGlow 5s linear infinite;
-            z-index: 0;
-        }
-        @keyframes qrGlow { to { transform: rotate(360deg); } }
-
-        .qr-image-wrapper {
-            position: relative; z-index: 1;
-            width: 100%; height: 100%;
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            background: var(--panel);
-        }
-        .qr-image-wrapper img {
-            width: 100%; height: 100%; object-fit: contain;
-            /* Invert + hue-rotate membuat area putih QR default menyatu gelap,
-               modul QR tampil terang — tanpa bingkai/garis apa pun */
-            filter: invert(1) hue-rotate(180deg) brightness(1.05) contrast(1.05);
-            mix-blend-mode: screen;
-        }
-
-        /* Skeleton shimmer saat QR sedang dimuat */
-        .qr-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; background: var(--panel); border-radius: var(--radius-md); }
-        .qr-loading.hidden { display: none; }
-        .qr-loading-ring { width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--line-strong); border-top-color: var(--red); border-right-color: var(--blue); animation: qrSpin 0.9s linear infinite; }
-        @keyframes qrSpin { to { transform: rotate(360deg); } }
-
-        .warning-box { font-size: 0.85rem; font-weight: 600; color: var(--red-2); margin-bottom: 22px; background: rgba(225,39,46,0.08); padding: 13px 18px; border-radius: var(--radius-sm); border-left: 3px solid var(--red); text-align: left; }
-
-        .payment-detail { background: var(--panel-2); padding: 22px; border-radius: var(--radius-md); margin: 22px 0; border: 1px solid var(--line); text-align: left; }
-        .payment-detail .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; font-size: 0.9rem; }
-        .payment-detail .row span { color: var(--text-muted); font-weight: 600; }
-        .payment-detail .row strong { color: var(--text-main); font-weight: 700; text-align: right; }
-
-        /* Status pending — animasi denyut hidup */
-        .pending-status { display: flex; align-items: center; gap: 8px; color: var(--blue-2); font-weight: 700; }
-        .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue-2); animation: pulseDotAnim 1.3s ease-in-out infinite; flex-shrink: 0; }
-        @keyframes pulseDotAnim { 0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(77,121,255,0.5); } 50% { opacity: 0.6; transform: scale(1.3); box-shadow: 0 0 0 5px rgba(77,121,255,0); } }
-
-        /* ===================== TAMPILAN RESI (BERHASIL / BATAL) ===================== */
-        #receiptResult { display: none; text-align: center; }
-        .receipt-icon { font-size: 3.6rem; margin-bottom: 8px; animation: pop 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes pop { 0% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
-
-        .rec-detail-box { background: var(--panel-2); padding: 22px; border-radius: var(--radius-md); margin: 22px 0; border: 1px solid var(--line); text-align: left; }
-        .rec-detail-box .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; font-size: 0.9rem; }
-        .rec-detail-box .row span { color: var(--text-muted); font-weight: 600; }
-        .rec-detail-box .row strong { font-weight: 700; color: var(--text-main); text-align: right; }
-
-        /* ===================== RIWAYAT DEPOSIT — CARD LIST (bukan tabel) ===================== */
-        .filter-tabs { display: flex; gap: 8px; margin-bottom: 18px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-        .filter-tabs::-webkit-scrollbar { display: none; }
-        .filter-btn { padding: 8px 16px; border-radius: var(--radius-full); background: var(--panel-2); border: 1px solid var(--line); color: var(--text-muted); font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: var(--ease-fast); white-space: nowrap; }
-        .filter-btn:hover { color: var(--blue-2); border-color: var(--blue); }
-        .filter-btn.active { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; border-color: transparent; box-shadow: var(--shadow-sm); }
-
-        .deposit-list { display: flex; flex-direction: column; gap: 10px; }
-
-        .deposit-row {
-            background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md);
-            padding: 16px 18px; transition: var(--ease-fast);
-            opacity: 0; transform: translateY(8px); animation: rowIn 0.4s cubic-bezier(0.16,1,0.3,1) forwards;
-        }
-        @keyframes rowIn { to { opacity: 1; transform: translateY(0); } }
-        .deposit-row:hover { border-color: var(--line-strong); background: var(--panel-3); }
-
-        .dr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
-        .dr-id { font-family: var(--font-mono); color: var(--text-dim); font-size: 0.78rem; }
-        .dr-amount { font-size: 1.3rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.4px; font-family: var(--font-display); margin-bottom: 3px; }
-        .dr-fee { font-size: 0.76rem; color: var(--text-dim); font-weight: 500; }
-
-        .dr-bottom { display: flex; justify-content: space-between; align-items: center; }
-        .dr-method { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
-        .dr-time { font-size: 0.78rem; color: var(--text-dim); font-weight: 500; }
-
-        .badge { padding: 5px 13px; border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0; }
-        .badge.success { background: rgba(32,84,232,0.14); color: var(--blue-2); }
-        .badge.pending { background: rgba(225,39,46,0.1); color: #ffb020; }
-        .badge.expired { background: rgba(225,39,46,0.14); color: var(--red-2); }
-
-        /* Pagination */
-        .pagination { display: flex; justify-content: center; gap: 6px; margin-top: 22px; flex-wrap: wrap; }
-        .page-btn { background: var(--panel-2); border: 1px solid var(--line); width: 34px; height: 34px; border-radius: var(--radius-sm); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: var(--ease-fast); color: var(--text-muted); }
-        .page-btn:hover { color: var(--blue-2); border-color: var(--blue); }
-        .page-btn.active { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; border-color: transparent; box-shadow: var(--shadow-sm); }
-
-        /* ===================== MODALS ===================== */
-        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--ease); padding: 20px; }
-        .modal.active { opacity: 1; visibility: visible; }
-        .modal-content { background: var(--panel); width: 100%; max-width: 380px; border-radius: var(--radius-lg); padding: 30px 26px; border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); transform: scale(0.95) translateY(10px); transition: var(--ease); text-align: center; }
-        .modal.active .modal-content { transform: scale(1) translateY(0); }
-
-        .modal-icon { font-size: 3rem; margin-bottom: 12px; color: var(--red-2); }
-        .modal-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin-bottom: 9px; font-family: var(--font-display); }
-        .modal-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 26px; font-weight: 500; line-height: 1.6; }
-
-        .modal-actions { display: flex; gap: 12px; }
-        .modal-qr-img { width: 100%; max-width: 280px; border-radius: var(--radius-lg); background: var(--panel); padding: 16px; box-shadow: var(--shadow-lg); filter: invert(1) hue-rotate(180deg) brightness(1.05) contrast(1.05); mix-blend-mode: screen; }
-
-        .spinner { width: 20px; height: 20px; border: 2.5px solid rgba(255,255,255,0.3); border-top: 2.5px solid white; border-radius: 50%; animation: spin 0.8s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* ===================== TOAST ===================== */
-        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-110px); background: var(--black); padding: 14px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; min-width: 300px; border: 1px solid var(--line-strong); border-left: 3px solid transparent; }
-        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .toast-icon { font-size: 1.3rem; }
-        .toast-message { font-weight: 600; font-size: 0.88rem; color: var(--text-main); }
-        .toast-success { border-left-color: var(--blue); }
-        .toast-success .toast-icon { color: var(--blue-2); }
-        .toast-error { border-left-color: var(--red); }
-        .toast-error .toast-icon { color: var(--red-2); }
-
-        /* ===================== MAINTENANCE OVERLAY ===================== */
-        #mtOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 9999; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: var(--ease); padding: 20px; }
-        #mtOverlay.active { opacity: 1; visibility: visible; }
-        .mt-card { background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); padding: 36px 28px; max-width: 420px; width: 100%; text-align: center; box-shadow: var(--shadow-lg); transform: translateY(16px); transition: var(--ease); }
-        #mtOverlay.active .mt-card { transform: translateY(0); }
-        .mt-img-wrap { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: var(--radius-lg); background: rgba(32,84,232,0.12); color: var(--blue-2); display: flex; justify-content: center; align-items: center; font-size: 2.1rem; }
-        .mt-title { font-weight: 700; font-size: 1.3rem; color: var(--text-main); margin-bottom: 9px; font-family: var(--font-display); }
-        .mt-desc { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; line-height: 1.6; margin-bottom: 22px; }
-        .mt-grid { display: flex; justify-content: center; gap: 9px; }
-        .mt-box { background: var(--panel-2); border: 1px solid var(--line); width: 68px; height: 72px; border-radius: var(--radius-sm); display: flex; flex-direction: column; justify-content: center; align-items: center; }
-        .mt-box span { font-size: 1.6rem; font-weight: 700; color: var(--red-2); line-height: 1; margin-bottom: 3px; font-family: var(--font-display); }
-        .mt-box small { font-size: 0.68rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; }
-
-        /* ===================== POPUP REALTIME ===================== */
-        .popup-bottom { position: fixed; bottom: 22px; left: 22px; z-index: 999; display: flex; flex-direction: column; gap: 10px; pointer-events: none; width: 90%; max-width: 320px; }
-        .popup-item { background: var(--panel); padding: 15px 17px; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; transform: translateX(-120%); opacity: 0; transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1); border: 1px solid var(--line-strong); }
-        .popup-item.show { transform: translateX(0); opacity: 1; }
-        .popup-item-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 1rem; flex-shrink: 0; background: rgba(32,84,232,0.14); color: var(--blue-2); }
-        .popup-content-box { flex: 1; min-width: 0; }
-        .popup-title-sm { font-weight: 700; font-size: 0.72rem; color: var(--text-dim); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
-        .popup-row-sm { font-size: 0.82rem; color: var(--text-main); font-weight: 500; }
-        .popup-row-sm b { font-weight: 700; }
-
-        @media (max-width: 768px) {
-            header { padding: 0 16px; }
-            .container { padding: 0 14px; }
-            .preset-grid { grid-template-columns: repeat(3, 1fr); }
-            .card { padding: 22px 18px; }
-            .qr-stage { width: 210px; height: 210px; }
-            .popup-bottom { bottom: 18px; left: 50%; transform: translateX(-50%); width: 90%; }
-            .popup-item { transform: translateY(150%); }
-            .popup-item.show { transform: translateY(0); }
-            .profile-dropdown { width: calc(100vw - 32px); right: -6px; }
-            .balance-badge span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Deposit - WarungNokos</title>
+<meta name="theme-color" content="#A2D2FF">
+<link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>const FALLBACK_LOGO='https://uploader.june.biz.id/d69ed7.jpg'</script>
+<style>
+/* TOKEN (sama dengan dashboard.html) */
+:root{--b:#A2D2FF;--b1:#F4F9FF;--b2:#E6F2FF;--b3:#CDE5FF;--bd:#3F86D0;--ink:#1B2B48;--ink2:#46587A;--mut:#6B7C99;--hl:#FFF3A8;--line:rgba(27,43,72,.1);--line2:rgba(27,43,72,.18);--font:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--sh:0 12px 26px -12px rgba(27,43,72,.22);--sh-lg:0 24px 50px -24px rgba(27,43,72,.3);--r:12px;--t:.25s cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{min-height:100dvh;overflow-x:hidden;background:#fff;color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+::selection{background:var(--b);color:var(--ink)}
+:focus-visible{outline:2px solid var(--bd);outline-offset:2px}
+a,button{transition:color var(--t),background-color var(--t),border-color var(--t),box-shadow var(--t),transform var(--t)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+.ic{width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:10px;background:var(--b2);color:var(--bd);font-size:1.05rem}
+
+/* HEADER */
+.top{position:relative;display:flex;align-items:center;gap:8px;max-width:480px;margin:0 auto;padding:14px 16px 10px}
+.pill{display:flex;align-items:center;height:44px;background:#fff;border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 8px 18px -12px rgba(27,43,72,.3)}
+.pill:hover{border-color:var(--b)}
+.brand{gap:8px;padding:0 14px 0 5px}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--b2);box-shadow:0 3px 10px rgba(27,43,72,.12)}
+.act{flex:1;min-width:0;justify-content:center;gap:7px;padding:0 8px;background:var(--b1);font-size:.76rem;font-weight:700;white-space:nowrap}
+.act .ic{font-size:1rem;color:var(--bd)}
+.act b{min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#fff;border:1px solid var(--b3);font:700 .72rem/22px var(--mono);text-align:center}
+.act.on{background:var(--hl);border-color:#F0DE80}
+.act.on .ic{color:var(--ink)}
+.act.on b{background:var(--ink);border-color:var(--ink);color:#fff}
+.av{width:44px;justify-content:center;background:var(--b);border-color:#fff;font-size:.9rem;font-weight:800}
+.dd{position:absolute;top:62px;right:16px;z-index:50;width:206px;padding:6px;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transform-origin:top right;animation:dd .18s var(--t)}
+.dd::before{content:'';position:absolute;top:-6px;right:17px;width:11px;height:11px;background:#fff;border:solid var(--b3);border-width:1px 0 0 1px;transform:rotate(45deg)}
+@keyframes dd{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+.me{margin-bottom:4px;padding:7px 10px 9px;border-bottom:1px dashed var(--line2)}
+.me b{display:block;overflow:hidden;font-size:.82rem;font-weight:800;letter-spacing:-.03em;text-overflow:ellipsis;white-space:nowrap}
+.me small{display:block;overflow:hidden;font-size:.7rem;font-weight:500;color:var(--mut);text-overflow:ellipsis;white-space:nowrap}
+.dd a{display:flex;align-items:center;gap:10px;height:38px;padding:0 8px;border-radius:10px;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.dd a:hover{background:var(--b1);color:var(--ink)}
+.dd a .chip{width:26px;height:26px;border-radius:8px;font-size:.95rem}
+
+/* KARTU SALDO */
+main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
+.card{position:relative;animation:rise .6s .05s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.card::before,.card::after{content:'';position:absolute;inset:0;z-index:0;border-radius:24px}
+.card::before{background:var(--b2);border:1px solid var(--b3);transform:rotate(1.6deg) translate(7px,6px)}
+.card::after{background:rgba(162,210,255,.35);transform:rotate(-1.2deg) translate(-5px,7px)}
+.panel{position:relative;z-index:1;min-height:150px;padding:18px 18px 20px;background:#fff;border:1px solid var(--b3);border-radius:24px;box-shadow:var(--sh-lg)}
+.lab{display:flex;align-items:center;gap:9px;font-size:.78rem;font-weight:700;color:var(--ink2)}
+.amt{display:flex;align-items:baseline;gap:6px;margin:12px 0 8px}
+.amt small{font-size:1.05rem;font-weight:600;color:var(--mut)}
+.amt b{font-size:clamp(1.9rem,9vw,2.4rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.cap{max-width:56%;font-size:.68rem;font-weight:500;line-height:1.5;color:var(--mut)}
+.mas{position:absolute;right:12px;bottom:4px;height:clamp(88px,26vw,104px);width:auto;object-fit:contain;filter:drop-shadow(0 6px 5px rgba(27,43,72,.12));animation:float 3.6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-4px)}}
+
+/* KOTAK & TOMBOL */
+.stack{display:grid;gap:14px;margin-top:22px}
+.box{padding:14px;background:#fff;border:1px solid var(--b3);border-radius:20px;box-shadow:0 10px 24px -18px rgba(27,43,72,.3)}
+.rh{display:flex;align-items:center;gap:10px}
+.rh h3{font-size:.88rem;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.rh p{font-size:.7rem;font-weight:600;color:var(--mut)}
+.tot,.rh .tag{margin-left:auto}
+.tot{padding:4px 10px;background:var(--b2);border-radius:99px;font:700 .7rem var(--mono)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;padding:0 12px;background:#fff;border:1.5px solid var(--b3);border-radius:var(--r);font-size:.84rem;font-weight:700;white-space:nowrap}
+.btn:hover{border-color:var(--b)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.dark:hover{transform:translateY(-1px);box-shadow:var(--sh)}
+.btn:disabled{pointer-events:none;background:var(--b2);border-color:var(--b3);color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.two .btn{height:44px;gap:6px;padding:0 6px;font-size:.78rem}
+.sp{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.15)}}
+
+/* FILTER STATUS */
+.flt{position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding:4px;background:#fff;border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 8px 18px -12px rgba(27,43,72,.3)}
+.flt::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:999px;background:var(--b);transform:translateX(calc(var(--i,0)*100%));transition:transform .35s var(--t)}
+.flt button{position:relative;height:32px;font-size:.66rem;font-weight:700;color:var(--mut)}
+.flt .on,.flt button:hover{color:var(--ink)}
+
+/* FORM */
+.fl{display:block;margin:14px 0 8px;font-size:.72rem;font-weight:700;color:var(--ink2)}
+.fl i{font-style:normal;font-weight:500;color:var(--mut)}
+.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pre button{height:38px;background:var(--b1);border:1.5px solid var(--b3);border-radius:10px;font:700 .78rem var(--mono);color:var(--ink2)}
+.pre button:hover{border-color:var(--b)}
+.pre .on{background:var(--b2);border-color:var(--bd);color:var(--ink)}
+.fi{position:relative;margin-bottom:14px}
+.fi span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font:700 .85rem var(--mono);color:var(--mut)}
+.fi input{width:100%;height:46px;padding:0 14px 0 40px;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);font:700 1rem var(--mono);outline:0;transition:border-color var(--t),box-shadow var(--t),background-color var(--t)}
+.fi input:focus{border-color:var(--bd);background:#fff;box-shadow:0 0 0 4px rgba(162,210,255,.35)}
+
+/* TAGIHAN & RESI */
+#pay[data-s=wait] .dn,#pay[data-s=done] .wt{display:none!important}
+.qrb{display:block;width:188px;margin:14px auto 0;padding:10px;background:#fff;border:1.5px solid var(--b3);border-radius:18px;box-shadow:var(--sh);cursor:zoom-in;transition:width var(--t),border-color var(--t)}
+.qrb:hover{border-color:var(--b)}
+.qrb.z{width:min(290px,100%)}
+.qrb img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:var(--b1);border-radius:8px}
+.note{margin-top:12px;padding:9px 11px;background:rgba(255,243,168,.5);border:1px solid #F0DE80;border-radius:12px;font-size:.68rem;font-weight:600;line-height:1.5}
+.dl{margin-top:12px}
+.dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px dashed var(--line2);font-size:.74rem}
+.dl dt{font-weight:600;color:var(--mut)}
+.dl dd{min-width:0;overflow:hidden;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.dl .m{font:700 .72rem var(--mono)}
+.dl .t dt{font-weight:700;color:var(--ink)}
+.dl .t dd{font:800 1.1rem/1.2 var(--mono);letter-spacing:-.04em}
+.rcv{display:grid;justify-items:center;gap:2px;padding:4px 0 6px;text-align:center}
+.rci{display:grid;place-items:center;width:52px;height:52px;margin-bottom:6px;border-radius:50%;background:var(--b2);border:1px solid var(--b3);color:var(--bd);font-size:1.7rem;animation:pop .5s var(--t)}
+.rci.canceled{background:var(--b1);color:var(--mut)}
+.rci.failed{background:var(--ink);border-color:var(--ink);color:#fff}
+.rcv h3{font-size:1rem;font-weight:800;letter-spacing:-.04em}
+.rcv p{font-size:.72rem;color:var(--mut)}
+
+/* RIWAYAT */
+#hist{scroll-margin-top:12px}
+#hList{margin-top:10px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:0 12px;padding:9px 0;border-top:1px dashed var(--line2)}
+.dr b{display:block;overflow:hidden;font:700 .68rem var(--mono);letter-spacing:-.02em;text-overflow:ellipsis;white-space:nowrap}
+.dr small{display:block;font-size:.62rem;font-weight:600;color:var(--mut)}
+.dr div+div{text-align:right}
+.dr div+div b{font-size:.76rem}
+.dr div+div small{font-family:var(--mono);font-weight:500}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 9px;border:1px solid transparent;border-radius:99px;font-size:.64rem;font-weight:700}
+.tag.success{background:var(--b2);border-color:var(--b3);color:var(--bd)}
+.tag.pending{background:var(--hl);border-color:#F0DE80}
+.tag.canceled{background:var(--b1);border-color:var(--line2);color:var(--mut)}
+.tag.failed{background:var(--ink);border-color:var(--ink);color:#fff}
+.ld,.emp{padding:14px 0 4px;border-top:1px dashed var(--line2);text-align:center;font-size:.76rem;font-weight:700;color:var(--ink2)}
+.ld{font-weight:600;color:var(--mut)}
+.emp{display:grid;justify-items:center;gap:4px}
+.emp img{height:92px;width:auto;filter:drop-shadow(0 6px 5px rgba(27,43,72,.12))}
+.pg{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px;padding-top:12px;border-top:1px dashed var(--line2);font:700 .72rem var(--mono)}
+.pg button{width:32px;height:32px;border:1.5px solid var(--b3);border-radius:10px;font-size:1.1rem;line-height:1}
+.pg button:hover{border-color:var(--bd);background:var(--b1)}
+.pg button:disabled{opacity:.35;pointer-events:none}
+
+/* INFO */
+.inf{margin-top:10px}
+.inf div{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line2);font-size:.68rem;line-height:1.55;color:var(--ink2)}
+.inf b{display:block;font-size:.74rem;font-weight:700;color:var(--ink)}
+
+/* NAV BAWAH */
+.nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;width:min(440px,calc(100% - 24px));padding:6px;transform:translateX(-50%);background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 18px 40px -14px rgba(27,43,72,.35)}
+.nv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:999px;font-size:.62rem;font-weight:700;color:var(--mut)}
+.nv .ic{font-size:1.35rem;transition:transform .3s var(--t)}
+.nv:hover{color:var(--ink)}
+.nv:hover .ic{transform:translateY(-2px)}
+.nv.on{background:var(--b2);color:var(--ink)}
+.nv.on .ic{color:var(--bd);animation:pop .5s var(--t)}
+.nv.mid{justify-content:flex-end;padding-bottom:7px;color:var(--ink)}
+.fab{display:grid;place-items:center;width:46px;height:46px;margin-top:-18px;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:50%;box-shadow:0 10px 20px -8px rgba(27,43,72,.55);transition:transform var(--t)}
+.nv.mid:active .fab{transform:scale(.92)}
+.mi{position:relative;display:grid;align-content:center;gap:4px;width:22px;height:22px}
+.mi i{display:block;height:2.4px;border-radius:2px;background:currentColor;transition:width .35s var(--t)}
+.mi i:nth-child(1){width:100%}
+.mi i:nth-child(2){width:58%}
+.mi i:nth-child(3){width:80%}
+.mi::after{content:'';position:absolute;right:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--bd);transition:transform .35s var(--t),opacity .35s}
+.nv:hover .mi i:nth-child(2),.nv:active .mi i:nth-child(2){width:100%}
+.nv:hover .mi::after,.nv:active .mi::after{opacity:0;transform:scale(.4)}
+
+/* POPUP & MAINTENANCE */
+.pop{position:fixed;left:50%;bottom:92px;z-index:60;display:flex;align-items:center;gap:10px;width:min(340px,calc(100% - 28px));padding:12px 14px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transition:opacity .35s var(--t),transform .35s var(--t)}
+.pop.show{opacity:1;transform:translate(-50%,0)}
+.pop b{display:block;font-size:.82rem;font-weight:800;letter-spacing:-.03em}
+.pop p{font-size:.72rem;line-height:1.4;color:var(--mut)}
+.mt{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(27,43,72,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.mc{width:100%;max-width:340px;padding:22px 18px;text-align:center;background:#fff;border:1px solid var(--b3);border-radius:22px;box-shadow:var(--sh-lg)}
+.mc .chip{width:44px;height:44px;margin:0 auto 10px;border-radius:14px;font-size:1.4rem}
+.mc h3{font-size:.98rem;font-weight:800;letter-spacing:-.04em}
+.mc p{margin-top:4px;font-size:.74rem;color:var(--mut)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.cd div{padding:9px 0 7px;background:var(--b1);border:1px solid var(--b3);border-radius:12px;font:700 1.15rem/1.1 var(--mono)}
+.cd small{display:block;margin-top:3px;font:700 .58rem var(--font);color:var(--mut)}
+
+@media(max-width:400px){.brand{padding:0 5px}}
+@media(max-width:340px){.two .ic{display:none}}
+</style>
 </head>
 <body>
 
-    <div id="mtOverlay">
-        <div class="mt-card">
-            <div class="mt-img-wrap"><i class="fas fa-tools"></i></div>
-            <h1 class="mt-title">Sistem Ditingkatkan</h1>
-            <p class="mt-desc">Layanan deposit sedang dalam proses optimalisasi agar transaksi Anda lebih cepat dan lancar. Segera kembali dalam:</p>
-            <div class="mt-grid">
-                <div class="mt-box"><span id="mtD">00</span><small>Hari</small></div>
-                <div class="mt-box"><span id="mtH">00</span><small>Jam</small></div>
-                <div class="mt-box"><span id="mtM">00</span><small>Menit</small></div>
-                <div class="mt-box"><span id="mtS">00</span><small>Detik</small></div>
-            </div>
-        </div>
-    </div>
-
-    <div id="toastNotification" class="toast-container">
-        <span id="toastIcon" class="toast-icon"></span>
-        <span id="toastMessage" class="toast-message"></span>
-    </div>
-
-    <header>
-        <div class="header-left">
-            <button class="menu-btn" onclick="toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
-            <div class="header-title"><i class="fas fa-wallet"></i> Deposit Saldo</div>
-        </div>
-        <div class="header-right">
-            <div class="balance-badge" id="userBalance"><i class="fas fa-coins"></i> <span>Rp --</span></div>
-
-            <button class="icon-btn" onclick="toggleProfileDropdown(event)" id="btnProfile" aria-label="Menu profil"></button>
-
-            <!-- Dropdown profil kecil — identik fungsi & tampilan dashboard.html -->
-            <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
-                <div class="pd-header">
-                    <button class="pd-close" onclick="closeProfileDropdown()"><i class="fas fa-times"></i></button>
-                    <img src="" alt="Avatar" class="pd-avatar" id="sidebarAvatar">
-                    <h3 class="pd-name" id="profileName">Loading...</h3>
-                    <p class="pd-email" id="profileEmail">loading@mail.com</p>
-                </div>
-                <div class="pd-body">
-                    <a href="/profile" class="pd-item"><i class="fas fa-user-cog"></i> Edit Profil</a>
-
-                    <div class="pd-item pd-theme" onclick="toggleTheme()">
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <i class="fas fa-circle-half-stroke" id="themeIcon"></i>
-                            <span id="themeText">Mode Standar</span>
-                        </div>
-                        <div class="pd-theme-toggle"></div>
-                    </div>
-
-                    <div class="pd-divider"></div>
-
-                    <button class="pd-item pd-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
-
-    <aside class="sidebar-left" id="sidebarLeft">
-        <div class="sidebar-header">
-            <div class="brand">
-                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> Menu
-            </div>
-            <button class="sidebar-close" onclick="closeAllPanels()"><i class="fas fa-times"></i></button>
-        </div>
-        <ul class="sidebar-menu">
-            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
-            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
-            <li><a href="/orderotp2"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
-            <li><a href="/deposit" class="active"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
-            <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
-            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
-            <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Transaksi</a></li>
-            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
-            <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
-            <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
-            <li><a href="/documentaci"><i class="fas fa-code"></i> Docs Server1</a></li>
-            <li><a href="/documentaci2"><i class="fas fa-terminal"></i> Docs Server2</a></li>
-        </ul>
-        <div class="sidebar-footer">© 2026 Platform System</div>
-    </aside>
-
-    <main class="container">
-
-        <!-- CARD DEPOSIT UTAMA -->
-        <div class="card anim-card" id="depositFormContainer">
-            <div class="card-title"><i class="fas fa-bolt" style="color:var(--red-2);"></i> Top Up Saldo</div>
-            <div class="card-subtitle">Deposit instan 24 jam via QRIS (OVO, Dana, Gopay, m-Banking).</div>
-
-            <label style="display: block; margin-bottom: 10px; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted);">1. Pilih Nominal Cepat</label>
-            <div class="preset-grid">
-                <button class="preset-btn" onclick="setNominal(5000, this)">5.000</button>
-                <button class="preset-btn" onclick="setNominal(10000, this)">10.000</button>
-                <button class="preset-btn" onclick="setNominal(25000, this)">25.000</button>
-                <button class="preset-btn" onclick="setNominal(50000, this)">50.000</button>
-                <button class="preset-btn" onclick="setNominal(100000, this)">100.000</button>
-                <button class="preset-btn" onclick="setNominal(200000, this)">200.000</button>
-            </div>
-
-            <div class="form-group">
-                <label>2. Atau Ketik Nominal (Min. Rp 2.000)</label>
-                <div class="input-group">
-                    <span class="input-prefix">Rp</span>
-                    <input type="number" id="inputNominal" class="custom-input" placeholder="0" min="2000" onkeyup="checkInput()">
-                </div>
-            </div>
-
-            <button class="btn-submit" id="btnDeposit" onclick="createDeposit()" disabled>
-                <i class="fas fa-qrcode"></i> <span id="btnText">Pilih Nominal Dahulu</span>
-            </button>
-        </div>
-
-        <!-- CARD MENUNGGU PEMBAYARAN — QRIS menyatu dengan background -->
-        <div class="card anim-card" id="qrisResult" style="text-align: center;">
-            <div class="card-title" style="justify-content: center;"><i class="fas fa-qrcode" style="color:var(--blue-2);"></i> Menunggu Pembayaran</div>
-            <p style="color:var(--text-muted); font-size:0.87rem; margin-top:4px; font-weight: 500;">Scan QRIS di bawah menggunakan M-Banking atau E-Wallet.</p>
-
-            <div class="qr-stage" onclick="openQrModal()">
-                <div class="qr-image-wrapper">
-                    <div class="qr-loading" id="qrLoading"><div class="qr-loading-ring"></div></div>
-                    <img id="qrImage" src="" alt="QRIS" onload="document.getElementById('qrLoading').classList.add('hidden')">
-                </div>
-            </div>
-
-            <div class="warning-box">
-                <i class="fas fa-exclamation-circle"></i> <b>PENTING:</b> Pastikan Anda transfer SESUAI NOMINAL hingga 3 digit terakhir. Uang tidak akan masuk jika nominal berbeda.
-            </div>
-
-            <div class="payment-detail">
-                <div class="row"><span>ID Transaksi</span> <strong id="detTrxId" class="dr-id">---</strong></div>
-                <div class="row"><span>Status</span> <span class="pending-status"><span class="pulse-dot"></span> Menunggu</span></div>
-                <div class="row" style="margin-top:18px; padding-top:18px; border-top:1px dashed var(--line); font-size:1rem;">
-                    <span>Total Transfer</span> <strong style="color:var(--blue-2); font-size: 1.5rem;" id="detTotal">Rp 0</strong>
-                </div>
-            </div>
-
-            <button class="btn-outline" onclick="downloadQr()" id="btnDlQr"><i class="fas fa-download"></i> Simpan QRIS</button>
-            <button class="btn-danger" onclick="openCancelModal()"><i class="fas fa-times"></i> Batalkan Deposit</button>
-        </div>
-
-        <!-- CARD DEPOSIT BERHASIL/BATAL -->
-        <div class="card anim-card" id="receiptResult" style="text-align: center;">
-            <div class="receipt-icon" id="recIcon">🎉</div>
-            <div class="card-title" id="recTitle" style="justify-content: center; font-size:1.4rem;">DEPOSIT BERHASIL</div>
-            <p style="color:var(--text-muted); font-size:0.92rem; margin-top:4px; font-weight: 500;" id="recDesc">Saldo Anda telah ditambahkan.</p>
-
-            <div class="rec-detail-box" id="recDetailBox">
-                <div class="row"><span>ID Transaksi</span> <strong id="recTrxId" class="dr-id">---</strong></div>
-                <div class="row"><span>Waktu Selesai</span> <strong id="recTime">---</strong></div>
-                <div class="row" id="rowBrand"><span>Metode</span> <strong id="recBrand">QRIS Auto</strong></div>
-
-                <div style="border-top:1px dashed var(--line); margin:18px 0;"></div>
-
-                <div class="row"><span>Nominal Order</span> <strong id="recAmount">Rp 0</strong></div>
-                <div class="row" style="font-size:1rem; margin-top:8px;"><span>Saldo Diterima</span> <strong id="recReceived" style="font-size:1.3rem;">Rp 0</strong></div>
-            </div>
-
-            <button class="btn-submit" onclick="resetForm()"><i class="fas fa-plus-circle"></i> Buat Deposit Baru</button>
-        </div>
-
-        <!-- CARD RIWAYAT DEPOSIT — card list (mengikuti referensi SMSCode) -->
-        <div class="card anim-card">
-            <div class="card-title"><i class="fas fa-history" style="color:var(--blue-2);"></i> Riwayat Deposit</div>
-            <div class="card-subtitle">Daftar transaksi pengisian saldo Anda.</div>
-
-            <div class="filter-tabs">
-                <button class="filter-btn active" id="filter-all" onclick="applyHistoryFilter('all')">Semua</button>
-                <button class="filter-btn" id="filter-pending" onclick="applyHistoryFilter('pending')">Pending</button>
-                <button class="filter-btn" id="filter-success" onclick="applyHistoryFilter('success')">Success</button>
-                <button class="filter-btn" id="filter-expired" onclick="applyHistoryFilter('expired')">Expired/Batal</button>
-            </div>
-
-            <div id="historyList">
-                <div style="text-align:center; padding:40px; color:var(--text-muted);"><i class="fas fa-spinner fa-spin" style="font-size:1.8rem; margin-bottom:10px;"></i><br>Memuat riwayat...</div>
-            </div>
-
-            <div class="pagination" id="paginationControls"></div>
-        </div>
-
-    </main>
-
-    <!-- MODAL CANCEL -->
-    <div class="modal" id="cancelModal">
-        <div class="modal-content">
-            <div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
-            <div class="modal-title">Batalkan Deposit?</div>
-            <div class="modal-desc">Apakah Anda yakin ingin membatalkan tagihan ini? Jika Anda sudah transfer, saldo mungkin tidak akan masuk.</div>
-            <div class="modal-actions">
-                <button class="btn-outline" onclick="closeCancelModal()" style="margin-top:0;">TIDAK</button>
-                <button class="btn-danger" onclick="processCancelDeposit()" id="btnConfirmCancel" style="margin-top:0;">YA, BATALKAN</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL ZOOM QR -->
-    <div class="modal" id="qrModal" onclick="closeQrModal()">
-        <div class="modal-content" style="background: transparent; border: none; box-shadow: none;" onclick="event.stopPropagation()">
-            <img id="qrImageZoom" class="modal-qr-img" src="" alt="Zoom QR">
-            <div style="margin-top: 18px; display: flex; gap: 12px;">
-                <button class="btn-outline" style="margin-top:0; background: var(--panel);" onclick="closeQrModal()"><i class="fas fa-times"></i> TUTUP</button>
-                <button class="btn-submit" style="margin-top:0; padding:13px;" onclick="downloadQr()"><i class="fas fa-download"></i> SIMPAN</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- POPUP REALTIME -->
-    <div class="popup-bottom" id="popupContainer"></div>
-
-    <script>
-        // ==========================================================
-        // LOGO & FAVICON DINAMIS — pola sama seperti dashboard.html
-        // ==========================================================
-        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
-        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
-
-        function applyUISettings(data) {
-            if (!data) return;
-            const { main_logo, favicon } = data;
-            if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
-            if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
-        }
-        function loadCachedUISettings() {
-            try {
-                const cached = localStorage.getItem(UI_CACHE_KEY);
-                if (cached) applyUISettings(JSON.parse(cached));
-            } catch (e) {}
-        }
-        async function fetchDynamicUISettings() {
-            try {
-                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
-                if (res.ok) {
-                    const json = await res.json();
-                    if (json.success && json.data) {
-                        applyUISettings(json.data);
-                        try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
-                    }
-                }
-            } catch (err) {}
-        }
-        loadCachedUISettings();
-
-        const token = localStorage.getItem('wn_token');
-        let currentUsername = localStorage.getItem('wn_username') || "User";
-
-        if (!token) window.location.href = '/login';
-
-        let currentAmount = 0;
-        let pollingInterval = null;
-
-        // --- VARIABLES FOR HISTORY ---
-        let allDepositHistory = [];
-        let filteredDepositHistory = [];
-        let currentHistoryPage = 1;
-        const historyItemsPerPage = 10;
-        let currentHistoryFilter = 'all';
-
-        document.addEventListener("DOMContentLoaded", () => {
-            fetchDynamicUISettings();
-            fetchProfileAndBalance();
-            checkSavedDeposit();
-            checkMaintenanceStatus();
-            setInterval(checkMaintenanceStatus, 5000);
-            startRealtimePopups();
-            loadDepositHistory();
-            initTheme();
-        });
-
-        // --- PANEL CONTROL: sidebar kiri (menu) & dropdown profil kanan (identik dashboard.html) ---
-        function toggleLeftSidebar() {
-            closeProfileDropdown();
-            document.getElementById('sidebarLeft').classList.toggle('active');
-            document.getElementById('overlay').classList.toggle('active');
-        }
-
-        function toggleProfileDropdown(e) {
-            e.stopPropagation();
-            const dd = document.getElementById('profileDropdown');
-            const btn = document.getElementById('btnProfile');
-            const isOpen = dd.classList.contains('active');
-
-            document.getElementById('sidebarLeft').classList.remove('active');
-
-            if (isOpen) {
-                closeProfileDropdown();
-            } else {
-                dd.classList.add('active');
-                btn.classList.add('active');
-                document.getElementById('overlay').classList.add('active');
-            }
-        }
-
-        function closeProfileDropdown() {
-            document.getElementById('profileDropdown').classList.remove('active');
-            document.getElementById('btnProfile').classList.remove('active');
-            if (!document.getElementById('sidebarLeft').classList.contains('active')) {
-                document.getElementById('overlay').classList.remove('active');
-            }
-        }
-
-        function closeAllPanels() {
-            document.getElementById('sidebarLeft').classList.remove('active');
-            closeProfileDropdown();
-            document.getElementById('overlay').classList.remove('active');
-        }
-
-        document.addEventListener('click', (e) => {
-            const dd = document.getElementById('profileDropdown');
-            if (dd.classList.contains('active') && !dd.contains(e.target) && e.target.id !== 'btnProfile') {
-                closeProfileDropdown();
-            }
-        });
-
-        // --- THEME TOGGLE (identik dashboard.html) ---
-        function toggleTheme() {
-            const body = document.body;
-            body.classList.toggle('dark-mode');
-            const isDark = body.classList.contains('dark-mode');
-            localStorage.setItem('wn_theme', isDark ? 'dark' : 'light');
-            updateThemeUI(isDark);
-        }
-        function initTheme() {
-            const isDark = localStorage.getItem('wn_theme') === 'dark';
-            if (isDark) document.body.classList.add('dark-mode');
-            updateThemeUI(isDark);
-        }
-        function updateThemeUI(isDark) {
-            document.getElementById('themeText').innerText = isDark ? "Mode Pekat" : "Mode Standar";
-            document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-circle-half-stroke';
-        }
-
-        function logout() {
-            localStorage.removeItem('wn_token');
-            localStorage.removeItem('wn_username');
-            sessionStorage.removeItem('wn_seen_inbox');
-            window.location.href = '/login';
-        }
-
-        function showToast(message, type) {
-            const toast = document.getElementById('toastNotification');
-            const toastIcon = document.getElementById('toastIcon');
-            const toastMessage = document.getElementById('toastMessage');
-
-            toast.className = 'toast-container';
-            if (type === 'success') { toast.classList.add('toast-success'); toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>'; }
-            else if (type === 'error') { toast.classList.add('toast-error'); toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>'; }
-            else { toast.classList.add('toast-success'); toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>'; }
-
-            toastMessage.innerText = message;
-            setTimeout(() => { toast.classList.add('show'); }, 50);
-            setTimeout(() => { toast.classList.remove('show'); }, 3000);
-        }
-
-        async function fetchProfileAndBalance() {
-            try {
-                const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
-                const data = await res.json();
-                if (data.success) {
-                    currentUsername = data.data.username;
-                    document.querySelector('#userBalance span').innerText = `Rp ${data.data.balance.toLocaleString('id-ID')}`;
-
-                    document.getElementById('profileName').innerText = currentUsername;
-                    document.getElementById('profileEmail').innerText = data.data.email;
-
-                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${currentUsername}&backgroundColor=18181e`;
-                    document.getElementById('sidebarAvatar').src = avatarUrl;
-                    document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
-                }
-            } catch (err) {}
-        }
-
-        // --- FUNGSI RIWAYAT DEPOSIT (CARD LIST) ---
-        async function loadDepositHistory() {
-            try {
-                const res = await fetch('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
-                const json = await res.json();
-                if (json.success) {
-                    allDepositHistory = json.data.filter(t => t.type === 'deposit');
-                    applyHistoryFilter(currentHistoryFilter);
-                }
-            } catch (err) {
-                document.getElementById('historyList').innerHTML = '<div style="text-align:center; padding:30px; color:var(--red-2); font-weight:700;"><i class="fas fa-wifi"></i> Gagal memuat riwayat.</div>';
-            }
-        }
-
-        function applyHistoryFilter(filter) {
-            currentHistoryFilter = filter;
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById('filter-' + filter).classList.add('active');
-
-            if (filter === 'all') {
-                filteredDepositHistory = allDepositHistory;
-            } else if (filter === 'pending') {
-                filteredDepositHistory = allDepositHistory.filter(t => t.status === 'pending' || t.status === 'waiting');
-            } else if (filter === 'success') {
-                filteredDepositHistory = allDepositHistory.filter(t => t.status === 'success' || t.status === 'completed');
-            } else if (filter === 'expired') {
-                filteredDepositHistory = allDepositHistory.filter(t => t.status === 'cancel' || t.status === 'canceled' || t.status === 'expired');
-            }
-
-            currentHistoryPage = 1;
-            renderDepositHistory();
-        }
-
-        function renderDepositHistory() {
-            const listEl = document.getElementById('historyList');
-            if (filteredDepositHistory.length === 0) {
-                listEl.innerHTML = '<div style="text-align:center; padding:40px; color:var(--text-muted); font-weight:600;"><i class="fas fa-inbox" style="font-size:2.2rem; margin-bottom:12px; display:block; color:var(--text-dim);"></i> Tidak ada data deposit.</div>';
-                document.getElementById('paginationControls').innerHTML = '';
-                return;
-            }
-
-            const startIndex = (currentHistoryPage - 1) * historyItemsPerPage;
-            const endIndex = startIndex + historyItemsPerPage;
-            const paginatedData = filteredDepositHistory.slice(startIndex, endIndex);
-
-            let html = '<div class="deposit-list">';
-
-            paginatedData.forEach((trx, i) => {
-                const dateObj = new Date(trx.createdAt);
-                const dateStr = `${dateObj.toLocaleString('id-ID', {month:'short'})} ${dateObj.getDate()}, ${String(dateObj.getHours()).padStart(2,'0')}:${String(dateObj.getMinutes()).padStart(2,'0')}`;
-
-                let badgeClass = 'pending';
-                let badgeText = 'Pending';
-                if (trx.status === 'success' || trx.status === 'completed') { badgeClass = 'success'; badgeText = 'Success'; }
-                else if (trx.status === 'cancel' || trx.status === 'canceled' || trx.status === 'expired') { badgeClass = 'expired'; badgeText = 'Expired'; }
-
-                const amount = trx.amount || 0;
-                const fee = trx.fee || 0;
-
-                html += `
-                    <div class="deposit-row" style="animation-delay:${i * 0.04}s;">
-                        <div class="dr-top">
-                            <span class="dr-id">#${trx.trxId}</span>
-                            <span class="badge ${badgeClass}">${badgeText}</span>
-                        </div>
-                        <div class="dr-amount">Rp ${amount.toLocaleString('id-ID')}</div>
-                        ${fee > 0 ? `<div class="dr-fee">fee Rp ${fee.toLocaleString('id-ID')}</div>` : ''}
-                        <div class="dr-bottom">
-                            <span class="dr-method">${trx.method ? trx.method.toUpperCase() : 'QRIS'}</span>
-                            <span class="dr-time">${dateStr}</span>
-                        </div>
-                    </div>
-                `;
-            });
-
-            html += '</div>';
-            listEl.innerHTML = html;
-            renderPagination();
-        }
-
-        function renderPagination() {
-            const totalPages = Math.ceil(filteredDepositHistory.length / historyItemsPerPage);
-            const container = document.getElementById('paginationControls');
-
-            if (totalPages <= 1) {
-                container.innerHTML = '';
-                return;
-            }
-
-            let html = '';
-            for (let i = 1; i <= totalPages; i++) {
-                if (i === currentHistoryPage) {
-                    html += `<button class="page-btn active">${i}</button>`;
-                } else {
-                    html += `<button class="page-btn" onclick="changeHistoryPage(${i})">${i}</button>`;
-                }
-            }
-            container.innerHTML = html;
-        }
-
-        function changeHistoryPage(page) {
-            currentHistoryPage = page;
-            renderDepositHistory();
-        }
-
-        // --- FORM INPUT ---
-        function setNominal(amount, btnElement) {
-            document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-            document.getElementById('inputNominal').value = amount;
-            checkInput();
-        }
-
-        function checkInput() {
-            const val = parseInt(document.getElementById('inputNominal').value);
-            const btn = document.getElementById('btnDeposit');
-
-            if (event && event.type === 'keyup') {
-                document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
-            }
-
-            if (isNaN(val) || val < 2000) {
-                btn.disabled = true;
-                document.getElementById('btnText').innerText = val < 2000 && !isNaN(val) ? "Minimal Deposit Rp 2.000" : "Pilih Nominal Dahulu";
-                currentAmount = 0; return;
-            }
-
-            currentAmount = val;
-            btn.disabled = false;
-            document.getElementById('btnText').innerText = "BUAT TAGIHAN DEPOSIT";
-        }
-
-        // --- CREATE DEPOSIT ---
-        async function createDeposit() {
-            if (currentAmount < 2000) return;
-            const btn = document.getElementById('btnDeposit');
-            btn.disabled = true;
-            btn.innerHTML = `<div class="spinner"></div> <span>MEMBUAT TAGIHAN...</span>`;
-
-            try {
-                const res = await fetch('/api/deposit/create', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify({ amount: currentAmount, method: 'qris' })
-                });
-                const result = await res.json();
-
-                if (result.success) {
-                    const depositData = {
-                        trxId: result.trxId,
-                        qr_image: result.qr_image,
-                        total: result.total,
-                        amount: currentAmount
-                    };
-                    localStorage.setItem('active_deposit', JSON.stringify(depositData));
-
-                    showToast("Tagihan Berhasil Dibuat", "success");
-                    displayQrisPage(depositData);
-                    loadDepositHistory();
-                } else {
-                    showToast(result.message || "Gagal membuat deposit", "error");
-                    btn.disabled = false; btn.innerHTML = `<i class="fas fa-qrcode"></i> <span id="btnText">COBA LAGI</span>`;
-                }
-            } catch (err) {
-                showToast("Terjadi kesalahan sistem", "error");
-                btn.disabled = false; btn.innerHTML = `<i class="fas fa-qrcode"></i> <span id="btnText">COBA LAGI</span>`;
-            }
-        }
-
-        function checkSavedDeposit() {
-            const savedData = localStorage.getItem('active_deposit');
-            if (savedData) {
-                displayQrisPage(JSON.parse(savedData));
-            }
-        }
-
-        // --- TAMPILAN MENUNGGU TRANSFER (QRIS) ---
-        function displayQrisPage(data) {
-            document.getElementById('depositFormContainer').style.display = 'none';
-            document.getElementById('receiptResult').style.display = 'none';
-            document.getElementById('qrisResult').style.display = 'block';
-
-            document.getElementById('qrLoading').classList.remove('hidden');
-            document.getElementById('qrImage').src = data.qr_image;
-            document.getElementById('qrImageZoom').src = data.qr_image;
-            document.getElementById('detTrxId').innerText = data.trxId;
-
-            document.getElementById('detTotal').innerText = `Rp ${Number(data.total).toLocaleString('id-ID')}`;
-
-            startPollingStatus(data.trxId);
-        }
-
-        function startPollingStatus(trxId) {
-            if (pollingInterval) clearInterval(pollingInterval);
-            pollingInterval = setInterval(async () => {
-                try {
-                    const res = await fetch(`/api/deposit/status/${trxId}`, { headers: { 'Authorization': `Bearer ${token}` } });
-                    const result = await res.json();
-
-                    if (result.success && result.status !== 'pending') {
-                        showReceipt(result.detail, result.status, trxId);
-                    }
-                } catch (err) {}
-            }, 4000);
-        }
-
-        // --- TAMPILAN RESI ---
-        function showReceipt(detail, status, localTrxId) {
-            clearInterval(pollingInterval);
-            localStorage.removeItem('active_deposit');
-
-            document.getElementById('qrisResult').style.display = 'none';
-            const receiptCard = document.getElementById('receiptResult');
-            receiptCard.style.display = 'block';
-
-            document.getElementById('recTrxId').innerText = localTrxId || "---";
-            document.getElementById('recTime').innerText = detail.created_at || new Date().toLocaleString('id-ID');
-            document.getElementById('recAmount').innerText = `Rp ${(detail.total || 0).toLocaleString('id-ID')}`;
-            document.getElementById('recReceived').innerText = `Rp ${(detail.diterima || 0).toLocaleString('id-ID')}`;
-
-            if (status === 'success' || status === 'completed') {
-                if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-                document.getElementById('recIcon').innerHTML = '<i class="fas fa-check-circle" style="color:var(--blue-2);"></i>';
-                document.getElementById('recTitle').innerText = 'DEPOSIT BERHASIL';
-                document.getElementById('recTitle').style.color = 'var(--text-main)';
-                document.getElementById('recDesc').innerText = 'Saldo Anda telah berhasil ditambahkan.';
-                document.getElementById('recReceived').style.color = 'var(--blue-2)';
-
-                fetchProfileAndBalance();
-            } else {
-                document.getElementById('recIcon').innerHTML = '<i class="fas fa-times-circle" style="color:var(--red-2);"></i>';
-                document.getElementById('recTitle').innerText = 'DEPOSIT DIBATALKAN';
-                document.getElementById('recTitle').style.color = 'var(--text-main)';
-                document.getElementById('recDesc').innerText = 'Tagihan ini telah expired atau dibatalkan.';
-                document.getElementById('recReceived').style.color = 'var(--red-2)';
-                document.getElementById('recReceived').innerText = 'Rp 0';
-            }
-
-            loadDepositHistory();
-        }
-
-        // --- BUTTON UTILS ---
-        function downloadQr() {
-            const qrSrc = document.getElementById('qrImage').src;
-            if (qrSrc) {
-                const link = document.createElement('a');
-                link.href = qrSrc;
-                link.download = `QRIS-WarungNokos-${new Date().getTime()}.png`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                showToast("Gambar QRIS disimpan ke galeri!", "success");
-            }
-        }
-
-        function openQrModal() { document.getElementById('qrModal').classList.add('active'); }
-        function closeQrModal() { document.getElementById('qrModal').classList.remove('active'); }
-
-        function openCancelModal() { document.getElementById('cancelModal').classList.add('active'); }
-        function closeCancelModal() { document.getElementById('cancelModal').classList.remove('active'); }
-
-        async function processCancelDeposit() {
-            const btnConfirm = document.getElementById('btnConfirmCancel');
-            btnConfirm.innerText = "MEMBATALKAN...";
-
-            const savedData = localStorage.getItem('active_deposit');
-            if (savedData) {
-                const targetTrxId = JSON.parse(savedData).trxId;
-                try {
-                    const res = await fetch('/api/deposit/cancel', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                        body: JSON.stringify({ trxId: targetTrxId })
-                    });
-                    const result = await res.json();
-
-                    if (result.success) {
-                        showToast("Deposit berhasil dibatalkan.", "error");
-                        showReceipt(result.detail || { total: currentAmount, fee: 0, diterima: 0 }, 'cancel', targetTrxId);
-                    }
-                } catch (err) {}
-            }
-
-            btnConfirm.innerText = "YA, BATALKAN";
-            closeCancelModal();
-        }
-
-        function resetForm() {
-            document.getElementById('receiptResult').style.display = 'none';
-            document.getElementById('depositFormContainer').style.display = 'block';
-            document.getElementById('inputNominal').value = '';
-
-            currentAmount = 0;
-            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-
-            const btn = document.getElementById('btnDeposit');
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fas fa-qrcode"></i> <span id="btnText">Pilih Nominal Dahulu</span>`;
-        }
-
-        // ==========================================
-        // LOGIKA MAINTENANCE OVERLAY
-        // ==========================================
-        let mtGlobalInterval = null;
-
-        async function checkMaintenanceStatus() {
-            try {
-                const res = await fetch('/api/maintenance/status');
-                const json = await res.json();
-
-                if (json && json.data && json.data.deposit) {
-                    const mtData = json.data.deposit;
-                    const overlay = document.getElementById('mtOverlay');
-                    const now = new Date().getTime();
-
-                    if (mtData.active && mtData.endTime > now) {
-                        overlay.classList.add('active');
-                        startMtGlobalCountdown(mtData.endTime);
-                    } else {
-                        if (overlay.classList.contains('active')) {
-                            overlay.classList.remove('active');
-                            clearInterval(mtGlobalInterval);
-                        }
-                    }
-                }
-            } catch (e) {}
-        }
-
-        function startMtGlobalCountdown(endTimeMs) {
-            clearInterval(mtGlobalInterval);
-
-            mtGlobalInterval = setInterval(() => {
-                const distance = endTimeMs - new Date().getTime();
-
-                if (distance <= 0) {
-                    clearInterval(mtGlobalInterval);
-                    document.getElementById('mtD').innerText = "00";
-                    document.getElementById('mtH').innerText = "00";
-                    document.getElementById('mtM').innerText = "00";
-                    document.getElementById('mtS').innerText = "00";
-
-                    document.getElementById('mtOverlay').classList.remove('active');
-                    return;
-                }
-
-                document.getElementById('mtD').innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
-                document.getElementById('mtH').innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
-                document.getElementById('mtM').innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
-                document.getElementById('mtS').innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
-            }, 1000);
-        }
-
-        // --- POPUP REAL-TIME ---
-        let trxHistoryCache = [];
-        let shownPopupIds = new Set();
-
-        async function fetchGlobalTransactions() {
-            try {
-                const res = await fetch('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
-                const result = await res.json();
-                if (result.success) {
-                    trxHistoryCache = result.data.filter(t => t.status === 'success' || t.status === 'completed');
-                }
-            } catch (err) {}
-        }
-
-        function showPopupDb(trx) {
-            if (shownPopupIds.has(trx.trxId)) return;
-            shownPopupIds.add(trx.trxId);
-
-            const container = document.getElementById('popupContainer');
-            const popup = document.createElement('div');
-            popup.className = 'popup-item';
-
-            const displayUser = currentUsername.substring(0, 3) + "***";
-
-            let textHtml = "";
-            if (trx.type === 'deposit') {
-                textHtml = `<b>${displayUser}</b> berhasil deposit <b>Rp${trx.amount.toLocaleString('id-ID')}</b>`;
-                popup.innerHTML = `
-                    <div class="popup-item-icon"><i class="fas fa-wallet"></i></div>
-                    <div class="popup-content-box">
-                        <div class="popup-title-sm"><i class="fas fa-broadcast-tower" style="color:var(--red-2); font-size:0.65rem;"></i> Live System</div>
-                        <div class="popup-row-sm">${textHtml}</div>
-                    </div>
-                `;
-            } else {
-                textHtml = `<b>${displayUser}</b> sukses order OTP <b>${trx.serviceName}</b>`;
-                popup.innerHTML = `
-                    <div class="popup-item-icon" style="background:rgba(225,39,46,0.14); color:var(--red-2);"><i class="fas fa-check"></i></div>
-                    <div class="popup-content-box">
-                        <div class="popup-title-sm"><i class="fas fa-broadcast-tower" style="color:var(--red-2); font-size:0.65rem;"></i> Live System</div>
-                        <div class="popup-row-sm">${textHtml}</div>
-                    </div>
-                `;
-            }
-
-            container.appendChild(popup);
-            requestAnimationFrame(() => requestAnimationFrame(() => popup.classList.add('show')));
-
-            setTimeout(() => {
-                popup.classList.remove('show');
-                setTimeout(() => { if (container.contains(popup)) container.removeChild(popup); }, 500);
-            }, 4000);
-        }
-
-        function startRealtimePopups() {
-            fetchGlobalTransactions();
-            setInterval(() => {
-                if (trxHistoryCache.length > 0) {
-                    const unseenTrx = trxHistoryCache.filter(t => !shownPopupIds.has(t.trxId));
-                    if (unseenTrx.length > 0) {
-                        const randomTrx = unseenTrx[Math.floor(Math.random() * unseenTrx.length)];
-                        showPopupDb(randomTrx);
-                    }
-                }
-            }, Math.random() * 8000 + 7000);
-            setInterval(fetchGlobalTransactions, 60000);
-        }
-    </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-sim" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="9" y="11" width="6" height="6" rx="1.2"/><path d="M9 14h6M12 11v6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 9.5l3.9-3.9M14.5 14.5l3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/></symbol>
+<symbol id="i-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+</svg>
+
+<header class="top">
+  <a href="/dashboard" class="pill brand"><img class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt="" onerror="this.onerror=null;this.src=FALLBACK_LOGO"></a>
+  <a href="/riwayat" class="pill act" id="act"><svg class="ic"><use href="#i-cart"/></svg><span>Pesanan aktif</span><b id="actN">0</b></a>
+  <button type="button" class="pill av" id="av" aria-label="Menu akun" aria-haspopup="true" aria-expanded="false">U</button>
+  <div class="dd" id="dd" hidden>
+    <div class="me"><b id="uname">Memuat...</b><small id="umail">&nbsp;</small></div>
+    <a href="/profile"><i class="chip"><svg class="ic"><use href="#i-set"/></svg></i>Pengaturan akun</a>
+    <a href="/faq"><i class="chip"><svg class="ic"><use href="#i-help"/></svg></i>Pusat bantuan</a>
+  </div>
+</header>
+
+<main>
+  <div class="card"><div class="panel">
+    <div class="lab"><i class="chip"><svg class="ic"><use href="#i-wallet"/></svg></i>Saldo tersedia</div>
+    <div class="amt"><small>Rp</small><b id="bal">0</b></div>
+    <p class="cap">Masuk otomatis 1-2 menit setelah pembayaran berhasil.</p>
+    <img class="mas" src="https://files.catbox.moe/z1cx1l.png" alt="" onerror="this.style.display='none'">
+  </div></div>
+
+  <div class="stack">
+    <nav class="flt" id="flt" aria-label="Filter status deposit">
+      <button type="button" class="on" data-f="all">Semua</button>
+      <button type="button" data-f="success">Success</button>
+      <button type="button" data-f="failed">Failed</button>
+      <button type="button" data-f="canceled">Canceled</button>
+      <button type="button" data-f="pending">Pending</button>
+    </nav>
+
+    <section class="box" id="fm">
+      <div class="rh"><i class="chip"><svg class="ic"><use href="#i-plus"/></svg></i><div><h3>Isi saldo</h3><p>QRIS 24 jam, semua e-wallet dan m-banking</p></div></div>
+      <span class="fl">Nominal cepat</span>
+      <div class="pre" id="pre">
+        <button type="button" data-v="5000">5.000</button><button type="button" data-v="10000">10.000</button><button type="button" data-v="25000">25.000</button>
+        <button type="button" data-v="50000">50.000</button><button type="button" data-v="100000">100.000</button><button type="button" data-v="200000">200.000</button>
+      </div>
+      <label class="fl" for="amtIn">Nominal lain <i>(min. Rp 2.000)</i></label>
+      <div class="fi"><span>Rp</span><input id="amtIn" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+      <button type="button" class="btn dark" id="go" disabled><svg class="ic" id="goI"><use href="#i-plus"/></svg><i class="sp" id="goS" hidden></i><span id="goT">Pilih nominal dulu</span></button>
+    </section>
+
+    <section class="box" id="pay" data-s="wait" hidden>
+      <div class="rh wt"><i class="chip"><svg class="ic"><use href="#i-wallet"/></svg></i><div><h3>Menunggu pembayaran</h3><p>Scan pakai e-wallet atau m-banking</p></div><span class="tag pending">Pending</span></div>
+      <div class="rcv dn"><i class="rci" id="rI"></i><h3 id="rT"></h3><p id="rD"></p></div>
+      <button type="button" class="qrb wt" id="qrB" aria-label="Perbesar kode QR"><img id="qrI" alt="QRIS"></button>
+      <p class="note wt">Transfer harus sesuai total sampai 3 digit terakhir. Nominal berbeda tidak akan masuk.</p>
+      <dl class="dl">
+        <div><dt>ID transaksi</dt><dd class="m" id="dId"></dd></div>
+        <div class="dn"><dt>Waktu</dt><dd id="dTm"></dd></div>
+        <div class="wt"><dt>Nominal</dt><dd id="dNom"></dd></div>
+        <div id="rUn"><dt>Nominal unik</dt><dd id="dUn"></dd></div>
+        <div class="t"><dt>Total bayar</dt><dd id="dTot"></dd></div>
+        <div class="dn"><dt>Saldo diterima</dt><dd id="dGet"></dd></div>
+      </dl>
+      <div class="two wt" id="pb">
+        <button type="button" class="btn" id="cb"><svg class="ic"><use href="#i-no"/></svg><span id="cbT">Batalkan deposit</span></button>
+        <button type="button" class="btn dark" id="sb"><svg class="ic"><use href="#i-up"/></svg><span id="sbT">Bagikan QR</span></button>
+      </div>
+      <button type="button" class="btn dark dn" id="nb" style="margin-top:14px"><svg class="ic"><use href="#i-plus"/></svg>Buat deposit baru</button>
+    </section>
+
+    <section class="box" id="hist">
+      <div class="rh"><i class="chip"><svg class="ic"><use href="#i-clk"/></svg></i><div><h3>Riwayat deposit</h3><p id="hSub">Semua transaksi</p></div><b class="tot" id="hCnt">0 transaksi</b></div>
+      <div id="hList"></div>
+      <div id="hPg"></div>
+    </section>
+
+    <section class="box">
+      <div class="rh"><i class="chip"><svg class="ic"><use href="#i-help"/></svg></i><div><h3>Cara kerja deposit</h3><p>Penting dibaca sebelum isi saldo</p></div></div>
+      <div class="inf">
+        <div><b>Pesanan aktif</b>Saldo masih dialokasikan dan belum bisa dipakai untuk pembelian lain. Dana kembali tersedia setelah pembatalan atau kedaluwarsa tanpa SMS dikonfirmasi provider.</div>
+        <div><b>Pembayaran QRIS</b>Saldo masuk setelah terverifikasi. Biaya dan kode unik tidak ditambahkan ke saldo.</div>
+        <div><b>Penarikan saldo</b>Belum tersedia, jadi isi sesuai kebutuhan kamu.</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="pop" id="pop" role="status" aria-live="polite"></div>
+
+<div class="mt" id="mt" hidden>
+  <div class="mc">
+    <i class="chip"><svg class="ic"><use href="#i-set"/></svg></i>
+    <h3>Sistem sedang ditingkatkan</h3>
+    <p>Layanan deposit sedang dioptimalkan agar transaksimu lebih cepat dan lancar. Kembali dalam:</p>
+    <div class="cd"><div><span id="mtD">00</span><small>Hari</small></div><div><span id="mtH">00</span><small>Jam</small></div><div><span id="mtM">00</span><small>Menit</small></div><div><span id="mtS">00</span><small>Detik</small></div></div>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Navigasi utama">
+  <a href="/dashboard" class="nv"><svg class="ic"><use href="#i-home"/></svg>Beranda</a>
+  <a href="/deposit" class="nv on" aria-current="page"><svg class="ic"><use href="#i-wallet"/></svg>Deposit</a>
+  <a href="/orderotp" class="nv mid"><span class="fab"><svg class="ic"><use href="#i-sim"/></svg></span>Beli nomor</a>
+  <a href="/riwayat" class="nv"><svg class="ic"><use href="#i-cart"/></svg>Pesanan</a>
+  <a href="/lainnya" class="nv"><span class="mi"><i></i><i></i><i></i></span>Lainnya</a>
+</nav>
+
+<script>
+const UI_KEY='wn_ui_settings_cache_v1',
+$=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s),
+num=n=>Math.round(n).toLocaleString('id-ID'),rp=n=>'Rp '+num(n),z=n=>String(n).padStart(2,'0'),
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}},
+OK=['completed','success'],ACT=['pending','waiting','processing','diproses','menunggu'],
+DS={success:OK,pending:ACT,canceled:['cancel','canceled','cancelled'],failed:['expired','failed']},
+LB={success:'Success',failed:'Failed',canceled:'Canceled',pending:'Pending'},
+st=t=>String(t.status).toLowerCase(),ty=t=>String(t.type).toLowerCase(),amt=t=>t.amount||t.total||0,
+dk=s=>Object.keys(DS).find(k=>DS[k].includes(String(s).toLowerCase()))||'pending',
+MAS='https://files.catbox.moe/z1cx1l.png',PER=20;
+
+/* LOGO & FAVICON DINAMIS */
+function applyUI(d){if(!d)return;if(d.favicon)$$('.dynamic-favicon').forEach(l=>l.href=d.favicon);if(d.main_logo)$$('.dynamic-logo').forEach(i=>i.src=d.main_logo)}
+try{applyUI(JSON.parse(localStorage.getItem(UI_KEY)))}catch(e){}
+fetch('/api/admin/ui-settings',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.success&&j.data){applyUI(j.data);try{localStorage.setItem(UI_KEY,JSON.stringify(j.data))}catch(e){}}}).catch(()=>{});
+
+/* AUTH & API (backend lama dipertahankan) */
+const token=localStorage.getItem('wn_token');
+if(!token)location.href='/login';
+const H={Authorization:'Bearer '+token},
+api=async u=>(await fetch(u,{headers:H})).json(),
+post=async(u,b)=>(await fetch(u,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(b)})).json(),
+logout=()=>{localStorage.removeItem('wn_token');localStorage.removeItem('wn_username');location.href='/login'};
+let amount=0,cur=null,poll,deps=[],ready=0,flt='all',pg=1,sig='',tm,cf=0,cft,mtE=0,mtI;
+
+function tween(el,to,f=num){const from=el._v||0;el._v=to;if(from===to){el.textContent=f(to);return}let t0;const s=t=>{t0=t0||t;const p=Math.min((t-t0)/900,1);el.textContent=f(from+(to-from)*p);if(p<1)requestAnimationFrame(s)};requestAnimationFrame(s)}
+
+function toast(m,e){const p=$('pop');p.innerHTML=`<i class="chip"><svg class="ic"><use href="#i-${e?'no':'ok'}"/></svg></i><div><b>${e?'Gagal':'Berhasil'}</b><p>${esc(m)}</p></div>`;p.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>p.classList.remove('show'),3200)}
+
+async function loadProfile(){
+  try{
+    const r=await api('/api/user/profile');
+    if(!r.success)return logout();
+    const u=r.data;
+    $('uname').textContent=u.username;$('umail').textContent=u.email;
+    $('av').textContent=String(u.username||'U').charAt(0).toUpperCase();
+    tween($('bal'),u.balance);
+  }catch(e){}
+}
+
+/* DROPDOWN AKUN */
+const dd=$('dd'),av=$('av'),tog=o=>{dd.hidden=!o;av.setAttribute('aria-expanded',o)};
+av.onclick=e=>{e.stopPropagation();tog(dd.hidden)};
+document.addEventListener('click',e=>{if(!dd.contains(e.target))tog(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});
+
+/* FORM NOMINAL */
+const inp=$('amtIn'),go=$('go');
+function check(){
+  $$('#pre button').forEach(b=>b.classList.toggle('on',+b.dataset.v===amount));
+  $('goT').textContent=!amount?'Pilih nominal dulu':amount<2000?'Minimal deposit Rp 2.000':'Buat Tagihan Deposit';
+  go.disabled=amount<2000;
+}
+function setAmt(v){amount=v;inp.value=v?num(v):'';check()}
+function busy(b){$('goI').toggleAttribute('hidden',b);$('goS').hidden=!b;if(b){go.disabled=true;$('goT').textContent='Membuat tagihan…'}else check()}
+$('pre').onclick=e=>{const b=e.target.closest('button');if(b)setAmt(+b.dataset.v)};
+inp.oninput=()=>setAmt(+inp.value.replace(/\D/g,'').slice(0,9)||0);
+inp.onkeydown=e=>{if(e.key==='Enter')createDeposit()};
+go.onclick=createDeposit;
+
+async function createDeposit(){
+  if(amount<2000||go.disabled)return;
+  busy(true);
+  try{
+    const r=await post('/api/deposit/create',{amount,method:'qris'});
+    if(r.success){
+      const d={trxId:r.trxId,qr_image:r.qr_image,total:r.total,amount};
+      localStorage.setItem('active_deposit',JSON.stringify(d));
+      toast('Tagihan berhasil dibuat');showQr(d);sync();
+    }else toast(r.message||'Gagal membuat deposit',1);
+  }catch(e){toast('Terjadi kesalahan sistem',1)}
+  busy(false);
+}
+
+/* TAGIHAN QRIS & RESI */
+function conf(on){
+  cf=on;clearTimeout(cft);
+  $('cbT').textContent=on?'Tidak':'Batalkan deposit';$('sbT').textContent=on?'Ya, batalkan':'Bagikan QR';
+  $$('#pb .ic').forEach(i=>i.toggleAttribute('hidden',!!on));
+  if(on)cft=setTimeout(()=>conf(0),6000);
+}
+function showQr(d){
+  cur=d;conf(0);
+  $('fm').hidden=true;$('pay').hidden=false;$('pay').dataset.s='wait';$('qrB').classList.remove('z');
+  $('qrI').src=d.qr_image;
+  const t=Number(d.total)||0,n=Number(d.amount)||t,u=Math.max(t-n,0);
+  $('dId').textContent=d.trxId;$('dNom').textContent=rp(n);$('dUn').textContent='+ '+rp(u);$('rUn').hidden=!u;$('dTot').textContent=rp(t);
+  clearInterval(poll);poll=setInterval(tick,4000);tick();
+}
+async function tick(){
+  if(!cur)return;const id=cur.trxId;
+  try{const r=await api('/api/deposit/status/'+id);if(r.success&&r.status&&!ACT.includes(String(r.status).toLowerCase()))done(r.detail,r.status,id)}catch(e){}
+}
+function done(d,s,id){
+  if(!cur||cur.trxId!=id)return;
+  clearInterval(poll);localStorage.removeItem('active_deposit');cur=null;d=d||{};
+  let k=dk(s);if(k==='pending')k='failed';
+  const M={success:['Deposit berhasil','Saldo kamu sudah ditambahkan.','ok'],canceled:['Deposit dibatalkan','Tagihan ini sudah dibatalkan.','no'],failed:['Deposit gagal','Tagihan kedaluwarsa karena tidak dibayar.','no']}[k],f=Number(d.fee)||0;
+  $('pay').dataset.s='done';
+  $('rI').className='rci '+k;$('rI').innerHTML=`<svg class="ic"><use href="#i-${M[2]}"/></svg>`;
+  $('rT').textContent=M[0];$('rD').textContent=M[1];
+  $('dId').textContent=id;$('dTm').textContent=d.created_at||new Date().toLocaleString('id-ID');
+  $('dUn').textContent='+ '+rp(f);$('rUn').hidden=!f;$('dTot').textContent=rp(d.total||0);$('dGet').textContent=rp(k==='success'?d.diterima||0:0);
+  if(k==='success'){navigator.vibrate&&navigator.vibrate([200,100,200]);loadProfile()}
+  sync();
+}
+async function doCancel(){
+  if(!cur)return;const c=cur;conf(0);
+  try{
+    const r=await post('/api/deposit/cancel',{trxId:c.trxId});
+    if(r.success){toast('Deposit berhasil dibatalkan');done(r.detail||{total:c.total,fee:0,diterima:0},'cancel',c.trxId)}
+    else toast(r.message||'Gagal membatalkan deposit',1);
+  }catch(e){toast('Terjadi kesalahan sistem',1)}
+}
+async function shareQr(){
+  if(!cur)return;
+  try{
+    const b=await(await fetch($('qrI').src)).blob(),f=new File([b],'QRIS-WarungNokos.png',{type:b.type||'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'QRIS WarungNokos',text:'Total bayar '+rp(cur.total)});return}
+  }catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=$('qrI').src;a.download='QRIS-WarungNokos-'+Date.now()+'.png';a.target='_blank';a.rel='noopener';
+  document.body.appendChild(a);a.click();a.remove();toast('QRIS disimpan');
+}
+$('qrB').onclick=e=>e.currentTarget.classList.toggle('z');
+$('cb').onclick=()=>conf(!cf);
+$('sb').onclick=()=>cf?doCancel():shareQr();
+$('nb').onclick=()=>{$('pay').hidden=true;$('fm').hidden=false;setAmt(0)};
+
+/* RIWAYAT DEPOSIT */
+const row=t=>{
+  const d=new Date(t.createdAt),k=dk(t.status),f=Number(t.fee)||0,
+  w=isNaN(d)?'-':`${z(d.getDate())} ${d.toLocaleString('id-ID',{month:'short'})} ${d.getFullYear()}, ${z(d.getHours())}.${z(d.getMinutes())}`;
+  return `<div class="dr"><div><b>#${esc(t.trxId||t.id||t._id||'-')}</b><small>${w}</small></div><div><b>${rp(amt(t))}</b><small>Unik ${f?rp(f):'-'}</small></div><span class="tag ${k}">${LB[k]}</span></div>`;
+};
+function renderHist(){
+  if(!ready){put($('hList'),'<p class="ld">Memuat riwayat…</p>');return}
+  const l=flt==='all'?deps:deps.filter(t=>dk(t.status)===flt),n=Math.max(1,Math.ceil(l.length/PER));
+  if(pg>n)pg=n;
+  const a=(pg-1)*PER,p=l.slice(a,a+PER);
+  $('hSub').textContent=flt==='all'?'Semua transaksi':'Status '+LB[flt];
+  $('hCnt').textContent=l.length+' transaksi';
+  put($('hList'),p.length?p.map(row).join(''):`<div class="emp"><img src="${MAS}" alt="" onerror="this.style.display='none'"><span>${deps.length?'Belum ada deposit berstatus '+LB[flt]+' nih!':'Kamu belum pernah deposit nih!'}</span></div>`);
+  put($('hPg'),l.length>PER?`<div class="pg"><button type="button" data-d="-1" aria-label="Sebelumnya"${pg<2?' disabled':''}>&lsaquo;</button><span>Hal ${pg} / ${n}</span><button type="button" data-d="1" aria-label="Berikutnya"${pg>=n?' disabled':''}>&rsaquo;</button></div>`:'');
+}
+$('hPg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;pg+=+b.dataset.d;renderHist();$('hist').scrollIntoView({behavior:'smooth',block:'start'})};
+$('flt').onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.dataset.f===flt)return;
+  flt=b.dataset.f;pg=1;
+  $$('#flt button').forEach((x,i)=>{const on=x===b;x.classList.toggle('on',on);if(on)$('flt').style.setProperty('--i',i)});
+  renderHist();
+  if($('hist').getBoundingClientRect().top>innerHeight*.55)$('hist').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+/* REALTIME: riwayat dicek tiap 10 detik, saldo ikut diperbarui jika ada perubahan */
+async function sync(){
+  try{
+    const r=await api('/api/transactions/history');
+    if(!r.success)return;
+    const t=r.data,n=t.filter(x=>ty(x)==='order_otp'&&ACT.includes(st(x))).length;
+    $('actN').textContent=n;$('act').classList.toggle('on',n>0);
+    deps=t.filter(x=>ty(x)==='deposit').sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+    const s=[t.length,n,deps.map(x=>dk(x.status)[0]).join('')].join();
+    if(sig&&s!==sig)loadProfile();
+    sig=s;ready=1;renderHist();
+  }catch(e){if(!ready)put($('hList'),'<p class="ld">Gagal memuat riwayat.</p>')}
+}
+
+/* MAINTENANCE */
+async function checkMt(){
+  try{
+    const j=await(await fetch('/api/maintenance/status')).json(),m=j&&j.data&&j.data.deposit;
+    if(!m)return;
+    if(m.active&&m.endTime>Date.now()){$('mt').hidden=false;if(mtE!==m.endTime){mtE=m.endTime;count()}}
+    else{$('mt').hidden=true;mtE=0;clearInterval(mtI)}
+  }catch(e){}
+}
+function count(){
+  clearInterval(mtI);
+  const run=()=>{
+    const d=mtE-Date.now();
+    if(d<=0){clearInterval(mtI);$('mt').hidden=true;mtE=0;return}
+    $('mtD').textContent=z(Math.floor(d/864e5));$('mtH').textContent=z(Math.floor(d%864e5/36e5));
+    $('mtM').textContent=z(Math.floor(d%36e5/6e4));$('mtS').textContent=z(Math.floor(d%6e4/1e3));
+  };
+  run();mtI=setInterval(run,1000);
+}
+
+/* INIT */
+check();renderHist();loadProfile();sync();checkMt();
+try{const s=JSON.parse(localStorage.getItem('active_deposit'));if(s&&s.trxId)showQr(s)}catch(e){localStorage.removeItem('active_deposit')}
+setInterval(checkMt,5000);
+setInterval(()=>{if(!document.hidden)sync()},10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+</script>
 </body>
 </html>
