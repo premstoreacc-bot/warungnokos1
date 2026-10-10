@@ -4775,6 +4775,7 @@ app.get('/register/ketentuan_privasi_dan_layanan', (req, res) => res.sendFile(pa
 app.get('/daget/:code', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'daget.html'));
 });
+app.get('/lainnya', (req, res) => res.sendFile(path.join(__dirname, 'public', 'lainnya.html')));
 
 //===================\\
 
