@@ -1,1202 +1,536 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Profil Saya - WarungNokos</title>
-
-    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
-        /* ==========================================================
-           PALET IDENTIK MUTASI.HTML: hitam / merah / biru saja.
-        ========================================================== */
-        :root {
-            --black: #0a0a0c;
-            --bg: #121216;
-            --panel: #18181e;
-            --panel-2: #1e1e26;
-            --panel-3: #24242c;
-
-            --text-main: #f5f5f7;
-            --text-muted: #a8a8b3;
-            --text-dim: #77777f;
-
-            --red: #e1272e;
-            --red-2: #ff4b52;
-            --red-dim: #7a1519;
-            --blue: #2054e8;
-            --blue-2: #4d79ff;
-            --blue-dim: #12308c;
-            --amber: #ffb020;
-            --success: #22c55e;
-
-            --line: rgba(245, 245, 247, 0.08);
-            --line-strong: rgba(245, 245, 247, 0.14);
-
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-full: 999px;
-
-            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
-            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
-            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
-
-            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-
-            --font-display: 'Space Grotesk', system-ui, sans-serif;
-            --font-body: 'Inter', system-ui, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
-
-        .dark-mode {
-            --bg: #000000;
-            --panel: #0d0d10;
-            --panel-2: #131317;
-            --panel-3: #18181d;
-            --line: rgba(245, 245, 247, 0.06);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 50px; overflow-x: hidden; line-height: 1.6; }
-        a { text-decoration: none; color: inherit; }
-        h1, h2, h3 { font-family: var(--font-display); }
-        button { outline: none; border: none; font-family: inherit; background: none; cursor: pointer; }
-        ::selection { background: var(--red); color: white; }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-        }
-
-        /* ===================== HEADER (identik mutasi.html) ===================== */
-        header {
-            position: fixed; top: 0; left: 0; width: 100%; height: 68px;
-            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000;
-        }
-
-        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
-
-        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .header-title img { width: 26px; height: 26px; border-radius: 7px; object-fit: cover; border: 1px solid var(--line); background: var(--panel); flex-shrink: 0; }
-
-        .header-right { display: flex; align-items: center; gap: 10px; position: relative; flex-shrink: 0; }
-
-        .balance-badge { background: var(--panel); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; box-shadow: var(--shadow-sm); font-family: var(--font-mono); }
-        .balance-badge i { color: var(--blue-2); font-size: 0.85rem; }
-
-        .icon-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.05rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); overflow: hidden; padding: 0; }
-        .icon-btn:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
-        .icon-btn img { width: 100%; height: 100%; object-fit: cover; }
-        .icon-btn.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,39,46,0.15); }
-
-        /* ===================== OVERLAY ===================== */
-        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 998; }
-        .overlay.active { opacity: 1; visibility: visible; }
-
-        /* ===================== SIDEBAR KIRI (identik mutasi.html) ===================== */
-        .sidebar-left { position: fixed; top: 0; left: -290px; width: 275px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
-        .sidebar-left.active { left: 0; }
-        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-        .sidebar-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); font-size: 1.05rem; font-family: var(--font-display); letter-spacing: -0.3px; }
-        .sidebar-header .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
-        .sidebar-close { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); font-size: 0.95rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
-        .sidebar-close:hover { background: var(--red); border-color: var(--red); color: white; }
-
-        .sidebar-menu { list-style: none; padding: 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 13px; font-weight: 600; font-size: 0.87rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
-        .sidebar-menu a:hover { background: rgba(225,39,46,0.08); color: var(--red-2); transform: translateX(3px); }
-        .sidebar-menu a.active { background: linear-gradient(90deg, rgba(225,39,46,0.16), rgba(32,84,232,0.1)); color: var(--text-main); }
-
-        .sidebar-menu a i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.9rem; transition: var(--ease-fast); flex-shrink: 0; background: var(--panel-2); color: var(--text-dim); }
-        .sidebar-menu a:hover i { color: var(--red-2); background: rgba(225,39,46,0.14); }
-        .sidebar-menu a.active i { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; }
-        .sidebar-menu li:nth-child(even) a:hover i { color: var(--blue-2); background: rgba(32,84,232,0.14); }
-
-        .sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
-
-        /* ===================== DROPDOWN PROFIL (identik mutasi.html) ===================== */
-        .profile-dropdown {
-            position: absolute; top: 50px; right: 0; width: 270px;
-            background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg); z-index: 1001;
-            opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96); transform-origin: top right;
-            transition: opacity 0.18s cubic-bezier(0.16,1,0.3,1), transform 0.18s cubic-bezier(0.16,1,0.3,1), visibility 0.18s;
-            overflow: hidden;
-        }
-        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-
-        .pd-header { position: relative; padding: 18px 16px 14px; text-align: center; background: var(--panel-2); border-bottom: 1px solid var(--line); }
-        .pd-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
-        .pd-close { position: absolute; top: 9px; right: 9px; background: var(--panel-3); border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
-        .pd-close:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
-
-        .pd-avatar { width: 52px; height: 52px; border-radius: 50%; margin: 2px auto 9px; border: 2px solid var(--panel); box-shadow: var(--shadow-sm); object-fit: cover; display: block; background: var(--panel-3); }
-        .pd-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.2px; }
-        .pd-email { color: var(--text-muted); font-size: 0.74rem; font-weight: 500; }
-
-        .pd-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
-        .pd-item {
-            display: flex; align-items: center; gap: 10px; padding: 9px 11px;
-            border-radius: var(--radius-sm); font-weight: 600; font-size: 0.83rem; color: var(--text-main);
-            transition: var(--ease-fast); cursor: pointer; border: 1px solid transparent; background: none; width: 100%; text-align: left;
-        }
-        .pd-item:hover { background: var(--panel-2); border-color: var(--line); }
-        .pd-item i { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.78rem; background: rgba(32,84,232,0.14); color: var(--blue-2); flex-shrink: 0; }
-
-        .pd-theme { justify-content: space-between; }
-        .pd-theme-toggle { width: 36px; height: 20px; border-radius: 999px; background: var(--panel-3); position: relative; transition: var(--ease-fast); flex-shrink: 0; }
-        .pd-theme-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: var(--ease-fast); }
-        .dark-mode .pd-theme-toggle { background: rgba(32,84,232,0.35); }
-        .dark-mode .pd-theme-toggle::after { transform: translateX(16px); background: var(--blue-2); }
-
-        .pd-divider { height: 1px; background: var(--line); margin: 4px 11px; }
-
-        .pd-logout { color: var(--red-2); }
-        .pd-logout i { background: rgba(225,39,46,0.14); color: var(--red-2); }
-        .pd-logout:hover { background: rgba(225,39,46,0.08); border-color: rgba(225,39,46,0.25); }
-
-        /* ===================== MAIN CONTAINER ===================== */
-        .container { max-width: 600px; margin: 0 auto; padding: 0 18px; }
-
-        .anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
-        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
-
-        /* ===================== PAGE HEADER ===================== */
-        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; gap: 10px; }
-        .page-title { font-size: 1.15rem; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 10px; font-family: var(--font-display); letter-spacing: -0.3px; }
-        .page-title i { color: var(--red-2); }
-
-        /* ===================== HERO CARD (PROFIL UTAMA) ===================== */
-        .hero-card {
-            background: linear-gradient(155deg, var(--panel) 0%, var(--panel-2) 100%);
-            border-radius: var(--radius-lg); padding: 56px 22px 26px; margin-bottom: 18px;
-            position: relative; text-align: center; box-shadow: var(--shadow-lg); border: 1px solid var(--line-strong);
-            overflow: hidden;
-        }
-        .hero-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
-            background: linear-gradient(90deg, var(--red), var(--blue), var(--red));
-            background-size: 200% 100%; animation: shimmerBar 4s linear infinite;
-        }
-        @keyframes shimmerBar { 0% { background-position: 0% 0; } 100% { background-position: -200% 0; } }
-
-        /* Logo/avatar hero: statis (read-only) — fungsi ganti logo dihapus sesuai permintaan */
-        .hero-avatar-wrap {
-            position: absolute; top: -46px; left: 50%; transform: translateX(-50%);
-            width: 96px; height: 96px;
-        }
-        .hero-avatar {
-            width: 96px; height: 96px; background: var(--panel); border-radius: 50%; padding: 5px;
-            box-shadow: var(--shadow-md); border: 1px solid var(--line-strong); position: relative;
-        }
-        .hero-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-
-        .hero-name { font-size: 1.4rem; font-weight: 700; margin-top: 10px; letter-spacing: -0.3px; }
-        .hero-email { color: var(--text-muted); font-size: 0.85rem; margin-top: 3px; font-weight: 500; }
-
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 12px; }
-        .stat-item { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 15px; text-align: center; transition: var(--ease-fast); }
-        .stat-item:hover { border-color: var(--blue); transform: translateY(-2px); }
-        .stat-label { font-size: 0.68rem; text-transform: uppercase; font-weight: 700; color: var(--text-dim); letter-spacing: 0.6px; }
-        .stat-value { font-size: 1.2rem; font-weight: 800; margin-top: 6px; color: var(--text-main); font-family: var(--font-display); letter-spacing: -0.3px; }
-        .stat-value.balance { color: var(--success); }
-        .stat-item.full { grid-column: 1 / -1; }
-
-        /* ===================== CARD (identik mutasi.html) ===================== */
-        .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); margin-bottom: 18px; transition: var(--ease-fast); }
-        .card:hover { border-color: var(--line-strong); }
-
-        .card-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
-        .card-title { font-size: 1.02rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.2px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
-        .card-title i { color: var(--red-2); font-size: 0.95rem; }
-        .card-subtitle { font-size: 0.74rem; color: var(--text-dim); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-
-        /* ===================== API CARD ===================== */
-        .api-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 18px; font-weight: 500; }
-        .api-desc strong { color: var(--red-2); }
-
-        .api-status-pill {
-            display: inline-flex; align-items: center; gap: 6px; font-size: 0.68rem; font-weight: 800;
-            text-transform: uppercase; letter-spacing: 0.4px; padding: 4px 10px; border-radius: var(--radius-full);
-            background: var(--panel-3); color: var(--text-dim); border: 1px solid var(--line); transition: var(--ease-fast);
-        }
-        .api-status-pill.on { background: rgba(34,197,94,0.14); color: var(--success); border-color: rgba(34,197,94,0.3); }
-        .api-status-pill.on::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px rgba(34,197,94,0.2); }
-        .api-status-pill.off::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); }
-
-        .toggle-switch { position: relative; width: 46px; height: 25px; flex-shrink: 0; }
-        .toggle-switch input { opacity: 0; width: 0; height: 0; }
-        .toggle-slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--panel-3); border-radius: 34px; transition: var(--ease-fast); border: 1px solid var(--line); }
-        .toggle-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 2.5px; background-color: var(--text-muted); border-radius: 50%; transition: var(--ease-fast); }
-        input:checked + .toggle-slider { background-color: rgba(34,197,94,0.25); border-color: var(--success); }
-        input:checked + .toggle-slider:before { transform: translateX(20px); background-color: var(--success); }
-        .toggle-switch.disabled { opacity: 0.45; pointer-events: none; }
-
-        .key-wrapper { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-        .key-input-group { flex: 1; min-width: 160px; position: relative; }
-        .api-input {
-            width: 100%; background: var(--panel-3); border: 1px solid var(--line); border-radius: var(--radius-md);
-            padding: 13px 46px 13px 16px; color: var(--text-main); font-family: var(--font-mono);
-            font-size: 0.8rem; font-weight: 600; outline: none; transition: var(--ease-fast);
-        }
-        .api-input:focus { border-color: var(--blue); }
-        .api-input.blur-text { filter: blur(5px); user-select: none; }
-        .btn-eye { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 0.95rem; }
-        .btn-eye:hover { color: var(--blue-2); }
-        .btn-eye:disabled { opacity: 0.4; cursor: not-allowed; }
-
-        .btn-copy {
-            background: var(--blue); border: none; width: 46px; border-radius: var(--radius-md); color: white;
-            cursor: pointer; transition: var(--ease-fast); flex-shrink: 0;
-        }
-        .btn-copy:hover { background: var(--blue-2); box-shadow: var(--shadow-blue); }
-        .btn-copy:disabled { background: var(--panel-3); color: var(--text-dim); cursor: not-allowed; box-shadow: none; }
-
-        .btn-generate {
-            width: 100%; background: var(--panel-3); border: 1px solid var(--line); padding: 13px; border-radius: var(--radius-md);
-            color: var(--text-main); font-weight: 700; cursor: pointer; display: flex; align-items: center;
-            justify-content: center; gap: 9px; transition: var(--ease-fast); font-size: 0.87rem;
-        }
-        .btn-generate:hover { border-color: var(--red); color: var(--red-2); }
-        .btn-generate:disabled { opacity: 0.55; cursor: not-allowed; }
-
-        /* ===================== SESSION IP LIST — rapi & minimalis ===================== */
-        .session-list { display: flex; flex-direction: column; gap: 8px; }
-        .session-item {
-            background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md);
-            padding: 14px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px;
-            transition: var(--ease-fast); opacity: 0; transform: translateY(8px); animation: sessIn 0.4s cubic-bezier(0.16,1,0.3,1) forwards;
-        }
-        @keyframes sessIn { to { opacity: 1; transform: translateY(0); } }
-        .session-item:hover { border-color: var(--line-strong); }
-        .session-item.current { border-color: rgba(34,197,94,0.3); background: rgba(34,197,94,0.05); }
-
-        .session-icon {
-            width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--panel-3);
-            display: flex; align-items: center; justify-content: center; font-size: 1rem; color: var(--blue-2);
-            flex-shrink: 0; border: 1px solid var(--line);
-        }
-        .session-item.current .session-icon { background: rgba(34,197,94,0.14); color: var(--success); }
-
-        .session-details { min-width: 0; }
-        .session-device { font-weight: 700; font-size: 0.85rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 7px; }
-        .session-badge-current {
-            font-size: 0.58rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
-            background: rgba(34,197,94,0.14); color: var(--success); padding: 2px 7px; border-radius: var(--radius-full);
-            flex-shrink: 0;
-        }
-        .session-meta { font-size: 0.71rem; color: var(--text-dim); font-weight: 500; margin-top: 3px; font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .session-time { font-size: 0.68rem; color: var(--text-muted); font-weight: 500; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        .btn-revoke {
-            width: 34px; height: 34px; border-radius: var(--radius-sm); background: rgba(225,39,46,0.1);
-            border: 1px solid rgba(225,39,46,0.25); color: var(--red-2); display: flex; align-items: center;
-            justify-content: center; cursor: pointer; transition: var(--ease-fast); flex-shrink: 0; font-size: 0.85rem;
-        }
-        .btn-revoke:hover { background: var(--red); border-color: var(--red); color: white; transform: translateY(-1px); }
-        .btn-revoke:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-
-        .session-empty, .session-loading, .session-error { text-align: center; padding: 30px 15px; color: var(--text-muted); font-weight: 600; font-size: 0.85rem; }
-        .session-error { color: var(--red-2); }
-        .session-loading i, .session-error i { display: block; font-size: 1.2rem; margin-bottom: 8px; }
-
-        .btn-revoke-all {
-            width: 100%; margin-top: 14px; padding: 12px; background: rgba(225,39,46,0.08);
-            border: 1px solid rgba(225,39,46,0.25); border-radius: var(--radius-md); color: var(--red-2);
-            font-weight: 700; font-size: 0.83rem; cursor: pointer; transition: var(--ease-fast);
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-        }
-        .btn-revoke-all:hover { background: var(--red); border-color: var(--red); color: white; }
-        .btn-revoke-all:disabled { opacity: 0.4; cursor: not-allowed; }
-
-        /* ===================== ACTION BUTTONS ===================== */
-        .action-buttons { display: flex; flex-direction: column; gap: 10px; }
-        .action-btn {
-            background: var(--panel); border: 1px solid var(--line); padding: 16px 18px; border-radius: var(--radius-lg);
-            display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-            transition: var(--ease-fast); font-weight: 700; color: var(--text-main); font-size: 0.9rem;
-        }
-        .action-btn-left { display: flex; align-items: center; gap: 13px; }
-        .action-icon {
-            width: 42px; height: 42px; background: var(--panel-2); border-radius: var(--radius-md); display: flex;
-            align-items: center; justify-content: center; color: var(--text-muted); border: 1px solid var(--line); flex-shrink: 0;
-        }
-        .action-btn:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-blue); }
-        .action-btn:hover .action-icon { color: var(--blue-2); background: rgba(32,84,232,0.1); }
-        .action-btn > i { color: var(--text-dim); flex-shrink: 0; }
-
-        .logout-main { color: var(--red-2); justify-content: center; gap: 10px; }
-        .logout-main .action-icon { display: none; }
-        .logout-main:hover { border-color: var(--red); box-shadow: var(--shadow-red); }
-
-        /* ===================== MODALS ===================== */
-        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 3000; opacity: 0; visibility: hidden; transition: var(--ease); padding: 20px; }
-        .modal.active { opacity: 1; visibility: visible; }
-
-        .modal-card { background: var(--panel); max-width: 400px; width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lg); transform: translateY(20px) scale(0.97); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); overflow: hidden; }
-        .modal.active .modal-card { transform: translateY(0) scale(1); }
-
-        .modal-header { padding: 18px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: var(--panel-2); position: relative; }
-        .modal-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
-        .modal-header h3 { color: var(--text-main); font-weight: 700; font-size: 1.02rem; display: flex; align-items: center; gap: 9px; letter-spacing: -0.2px; }
-        .close-modal { background: var(--panel-3); border: 1px solid var(--line); width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); }
-        .close-modal:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
-
-        .modal-body { padding: 20px; }
-        .modal-body p.hint { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; font-weight: 500; }
-        .modal-body p.hint strong { color: var(--text-main); }
-
-        .input-group { margin-bottom: 16px; }
-        .input-group label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.5px; }
-        .input-group input {
-            width: 100%; padding: 13px 15px; background: var(--panel-2); border: 1px solid var(--line);
-            border-radius: var(--radius-md); color: var(--text-main); margin-top: 6px; font-size: 0.9rem; outline: none;
-            transition: var(--ease-fast); font-family: var(--font-body);
-        }
-        .input-group input:focus { border-color: var(--blue); }
-
-        .btn-primary-modal {
-            background: var(--red); width: 100%; padding: 14px; border: none; border-radius: var(--radius-md);
-            color: white; font-weight: 700; cursor: pointer; transition: var(--ease-fast); box-shadow: var(--shadow-red);
-            font-size: 0.9rem;
-        }
-        .btn-primary-modal:hover { background: var(--red-2); transform: translateY(-1px); box-shadow: var(--shadow-blue); }
-
-        /* Modal generate ulang API key (custom popup pengganti confirm() native) */
-        .warn-icon-box {
-            width: 62px; height: 62px; background: rgba(255,176,32,0.12); border-radius: 50%; display: flex;
-            align-items: center; justify-content: center; margin: 4px auto 16px; font-size: 1.6rem; color: var(--amber);
-            border: 1px solid rgba(255,176,32,0.28);
-        }
-
-        /* Modal Logout / konfirmasi generik */
-        .logout-modal-icon {
-            width: 64px; height: 64px; background: rgba(225,39,46,0.12); border-radius: 50%; display: flex;
-            align-items: center; justify-content: center; margin: 0 auto 18px; font-size: 1.7rem; color: var(--red-2);
-            border: 1px solid rgba(225,39,46,0.25);
-        }
-        .logout-modal-title { text-align: center; font-weight: 700; margin-bottom: 8px; font-size: 1.05rem; }
-        .logout-modal-desc { text-align: center; color: var(--text-muted); margin-bottom: 24px; font-size: 0.85rem; font-weight: 500; }
-        .logout-modal-actions { display: flex; gap: 10px; }
-        .btn-cancel-modal {
-            flex: 1; padding: 13px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md);
-            font-weight: 700; color: var(--text-main); cursor: pointer; transition: var(--ease-fast); font-size: 0.87rem;
-        }
-        .btn-cancel-modal:hover { border-color: var(--line-strong); }
-        .btn-confirm-danger {
-            flex: 1; padding: 13px; background: var(--red); border: none; border-radius: var(--radius-md); color: white;
-            font-weight: 700; cursor: pointer; transition: var(--ease-fast); font-size: 0.87rem; box-shadow: var(--shadow-red);
-        }
-        .btn-confirm-danger:hover { background: var(--red-2); }
-
-        /* ===================== TOAST (custom, dipertahankan) ===================== */
-        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-110px); background: var(--black); padding: 14px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; z-index: 4000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; min-width: 300px; max-width: 90vw; border: 1px solid var(--line-strong); border-left: 3px solid transparent; }
-        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .toast-icon { font-size: 1.3rem; }
-        .toast-message { font-weight: 600; font-size: 0.88rem; color: var(--text-main); }
-        .toast-success { border-left-color: var(--blue); }
-        .toast-success .toast-icon { color: var(--blue-2); }
-        .toast-error { border-left-color: var(--red); }
-        .toast-error .toast-icon { color: var(--red-2); }
-        .toast-info { border-left-color: var(--amber); }
-        .toast-info .toast-icon { color: var(--amber); }
-
-        @media (max-width: 768px) {
-            header { padding: 0 16px; }
-            .container { padding: 0 14px; }
-            .card { padding: 18px 15px; }
-            .profile-dropdown { width: calc(100vw - 32px); right: -6px; }
-            .balance-badge span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-            .header-title span.htxt { display: none; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Profil Saya - WarungNokos</title>
+<meta name="theme-color" content="#A2D2FF">
+<link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* TOKEN (sama dengan deposit.html) */
+:root{--b:#A2D2FF;--b1:#F4F9FF;--b2:#E6F2FF;--b3:#CDE5FF;--bd:#3F86D0;--ink:#1B2B48;--ink2:#46587A;--mut:#6B7C99;--hl:#FFF3A8;--line:rgba(27,43,72,.1);--line2:rgba(27,43,72,.18);--font:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--sh:0 12px 26px -12px rgba(27,43,72,.22);--sh-lg:0 24px 50px -24px rgba(27,43,72,.3);--r:12px;--t:.25s cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{min-height:100dvh;overflow-x:hidden;background:#fff;color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+::selection{background:var(--b);color:var(--ink)}
+:focus-visible{outline:2px solid var(--bd);outline-offset:2px}
+a,button{transition:color var(--t),background-color var(--t),border-color var(--t),box-shadow var(--t),transform var(--t)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+.ic{width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:10px;background:var(--b2);color:var(--bd);font-size:1.05rem}
+
+/* HEADER */
+.top{position:relative;display:flex;align-items:center;gap:8px;max-width:480px;margin:0 auto;padding:14px 16px 10px}
+.pill{display:flex;align-items:center;height:44px;background:#fff;border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 8px 18px -12px rgba(27,43,72,.3)}
+.pill:hover{border-color:var(--b)}
+.brand{gap:8px;padding:0 14px 0 5px}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--b2);box-shadow:0 3px 10px rgba(27,43,72,.12)}
+.act{flex:1;min-width:0;justify-content:center;gap:7px;padding:0 8px;background:var(--b1);font-size:.76rem;font-weight:700;white-space:nowrap}
+.act .ic{font-size:1rem;color:var(--bd)}
+.act b{min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#fff;border:1px solid var(--b3);font:700 .72rem/22px var(--mono);text-align:center}
+.act.on{background:var(--hl);border-color:#F0DE80}
+.act.on .ic{color:var(--ink)}
+.act.on b{background:var(--ink);border-color:var(--ink);color:#fff}
+.av{width:44px;justify-content:center;background:var(--b);border-color:#fff;font-size:.9rem;font-weight:800}
+.dd{position:absolute;top:62px;right:16px;z-index:50;width:206px;padding:6px;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transform-origin:top right;animation:dd .18s var(--t)}
+.dd::before{content:'';position:absolute;top:-6px;right:17px;width:11px;height:11px;background:#fff;border:solid var(--b3);border-width:1px 0 0 1px;transform:rotate(45deg)}
+@keyframes dd{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+.me{margin-bottom:4px;padding:7px 10px 9px;border-bottom:1px dashed var(--line2)}
+.me b{display:block;overflow:hidden;font-size:.82rem;font-weight:800;letter-spacing:-.03em;text-overflow:ellipsis;white-space:nowrap}
+.me small{display:block;overflow:hidden;font-size:.7rem;font-weight:500;color:var(--mut);text-overflow:ellipsis;white-space:nowrap}
+.dd a{display:flex;align-items:center;gap:10px;height:38px;padding:0 8px;border-radius:10px;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.dd a:hover{background:var(--b1);color:var(--ink)}
+.dd a .chip{width:26px;height:26px;border-radius:8px;font-size:.95rem}
+
+/* KOTAK & TOMBOL */
+main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
+.stack{display:grid;gap:14px;margin-top:8px}
+.box{padding:14px;background:#fff;border:1px solid var(--b3);border-radius:20px;box-shadow:0 10px 24px -18px rgba(27,43,72,.3)}
+.rh{display:flex;align-items:center;gap:10px}
+.rh h3{font-size:.88rem;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.rh p{font-size:.7rem;font-weight:600;color:var(--mut)}
+.ml{margin-left:auto}
+.av2{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--b);border:2px solid #fff;box-shadow:0 3px 10px rgba(27,43,72,.12);font-size:1rem;font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;padding:0 12px;background:#fff;border:1.5px solid var(--b3);border-radius:var(--r);font-size:.84rem;font-weight:700;white-space:nowrap}
+.btn:hover{border-color:var(--b)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.dark:hover{transform:translateY(-1px);box-shadow:var(--sh)}
+.btn:disabled{pointer-events:none;background:var(--b2);border-color:var(--b3);color:var(--mut)}
+.sp{width:16px;height:16px;border:2px solid var(--b3);border-top-color:var(--ink);border-radius:50%;animation:spin .8s linear infinite}
+.dark .sp{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ib{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border:1.5px solid var(--b3);border-radius:10px;background:#fff;font-size:.95rem;color:var(--ink2)}
+.ib:hover{border-color:var(--b);color:var(--ink)}
+.ib:disabled{opacity:.4;pointer-events:none}
+.ib.sq{width:46px;height:46px;border-radius:var(--r);font-size:1.05rem}
+.ib.dk{background:var(--ink);border-color:var(--ink);color:#fff}
+.ib.dk:disabled{background:var(--b2);border-color:var(--b3);color:var(--mut);opacity:1}
+.ib.spin .ic{animation:spin .8s linear infinite}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 9px;border:1px solid transparent;border-radius:99px;font-size:.64rem;font-weight:700;white-space:nowrap}
+.tag.success{background:var(--b2);border-color:var(--b3);color:var(--bd)}
+.tag.canceled{background:#fff;border-color:var(--line2);color:var(--mut)}
+.nw{padding:0 7px;background:var(--b);border-radius:99px;font:700 .58rem/1.6 var(--font);font-style:normal;color:var(--ink);white-space:nowrap}
+.ld{padding:18px 0 6px;text-align:center;font-size:.76rem;font-weight:600;color:var(--mut)}
+
+/* DAFTAR BARIS */
+.dl{margin-top:10px}
+.dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px dashed var(--line2);font-size:.72rem}
+.dl dt{display:flex;align-items:center;gap:8px;flex-shrink:0;font-weight:600;color:var(--mut)}
+.dl dt .ic{font-size:1rem;color:var(--bd)}
+.dl dd{display:flex;align-items:center;gap:6px;min-width:0;font-weight:700}
+.dl .m{font:700 .72rem var(--mono)}
+.v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt{font-weight:600;color:var(--mut)}
+.gm{display:inline-flex;align-items:center;gap:4px;font:700 .7rem var(--mono);color:var(--bd)}
+.gm:hover{text-decoration:underline}
+
+/* API */
+.sw{position:relative;flex-shrink:0;width:42px;height:24px;border-radius:99px;background:var(--b3);transition:background-color var(--t)}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(27,43,72,.25);transition:transform var(--t)}
+.sw[aria-checked=true]{background:var(--bd)}
+.sw[aria-checked=true]::after{transform:translateX(18px)}
+.sw:disabled{opacity:.45;pointer-events:none}
+.ds{margin-top:12px;font-size:.7rem;font-weight:500;line-height:1.55;color:var(--ink2)}
+.kr{display:flex;gap:8px;margin:12px 0}
+.kv{flex:1;min-width:0;height:46px;line-height:43px;padding:0 14px;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);font:700 .76rem/43px var(--mono);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.kv.e{font-family:var(--font);font-weight:600;color:var(--mut)}
+
+/* SESI LOGIN */
+#sl{margin-top:12px}
+#ra{margin-top:12px}
+.ss{padding:11px 13px 3px;background:var(--b1);border:1px solid var(--b3);border-radius:16px}
+.ss+.ss{margin-top:10px}
+.ss.me{background:#fff;border-color:var(--bd)}
+.ss .dl{margin:0}
+.sh{display:flex;align-items:center;gap:10px;padding-bottom:9px}
+.sd{flex:1;min-width:0}
+.sd b{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;letter-spacing:-.02em}
+.sd small{display:block;font-size:.66rem;font-weight:500;color:var(--mut)}
+
+/* MENU */
+.lst{padding:0 14px}
+.mn{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border-top:1px dashed var(--line2);font-size:.82rem;font-weight:700;text-align:left}
+.mn:first-child{border-top:0}
+.mn .chip{transition:background-color var(--t)}
+.mn span{flex:1;min-width:0}
+.mn .go{font-size:1rem;color:var(--mut)}
+.mn:hover .chip{background:var(--b)}
+.mn:hover .go{color:var(--bd);transform:translateX(2px)}
+
+/* MODAL */
+.mt{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(27,43,72,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.mc{width:100%;max-width:340px;padding:22px 18px;text-align:center;background:#fff;border:1px solid var(--b3);border-radius:22px;box-shadow:var(--sh-lg)}
+.mc>.chip{width:44px;height:44px;margin:0 auto 10px;border-radius:14px;font-size:1.4rem}
+.mc>h3{font-size:.98rem;font-weight:800;letter-spacing:-.04em}
+.mc>p{margin-top:4px;font-size:.74rem;color:var(--mut)}
+.mc.tl{padding:16px 16px 18px;text-align:left}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.two .btn{height:44px;padding:0 6px;font-size:.78rem}
+.fl{display:block;margin:14px 0 8px;font-size:.72rem;font-weight:700;color:var(--ink2)}
+.f{width:100%;height:46px;padding:0 14px;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);font:600 .86rem var(--font);outline:0;transition:border-color var(--t),box-shadow var(--t),background-color var(--t)}
+.f:focus{border-color:var(--bd);background:#fff;box-shadow:0 0 0 4px rgba(162,210,255,.35)}
+.f.otp{font:800 1.3rem var(--mono);letter-spacing:.5em;padding-left:.5em;text-align:center}
+.pw{position:relative}
+.pw .f{padding-right:48px}
+.pw .ib{position:absolute;right:7px;top:7px;border:0;background:none}
+.ri{display:flex;justify-content:space-between;align-items:center;margin:10px 0 16px;font-size:.68rem;font-weight:600;color:var(--mut)}
+.ri button{font-size:.68rem;font-weight:700;color:var(--bd)}
+.ri button:disabled{color:var(--mut);pointer-events:none}
+
+/* NAV BAWAH */
+.nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;width:min(440px,calc(100% - 24px));padding:6px;transform:translateX(-50%);background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 18px 40px -14px rgba(27,43,72,.35)}
+.nv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:999px;font-size:.62rem;font-weight:700;color:var(--mut)}
+.nv .ic{font-size:1.35rem;transition:transform .3s var(--t)}
+.nv:hover{color:var(--ink)}
+.nv:hover .ic{transform:translateY(-2px)}
+.nv.on{background:var(--b2);color:var(--ink)}
+.nv.on .ic{color:var(--bd);animation:pop .5s var(--t)}
+.nv.on .mi{color:var(--bd);animation:pop .5s var(--t)}
+.nv.mid{justify-content:flex-end;padding-bottom:7px;color:var(--ink)}
+.fab{display:grid;place-items:center;width:46px;height:46px;margin-top:-18px;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:50%;box-shadow:0 10px 20px -8px rgba(27,43,72,.55);transition:transform var(--t)}
+.nv.mid:active .fab{transform:scale(.92)}
+.mi{position:relative;display:grid;align-content:center;gap:4px;width:22px;height:22px}
+.mi i{display:block;height:2.4px;border-radius:2px;background:currentColor;transition:width .35s var(--t)}
+.mi i:nth-child(1){width:100%}
+.mi i:nth-child(2){width:58%}
+.mi i:nth-child(3){width:80%}
+.mi::after{content:'';position:absolute;right:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--bd);transition:transform .35s var(--t),opacity .35s}
+.nv:hover .mi i:nth-child(2),.nv:active .mi i:nth-child(2){width:100%}
+.nv:hover .mi::after,.nv:active .mi::after{opacity:0;transform:scale(.4)}
+@keyframes pop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.15)}}
+
+/* TOAST */
+.pop{position:fixed;left:50%;bottom:92px;z-index:120;display:flex;align-items:center;gap:10px;width:min(340px,calc(100% - 28px));padding:12px 14px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transition:opacity .35s var(--t),transform .35s var(--t)}
+.pop.show{opacity:1;transform:translate(-50%,0)}
+.pop b{display:block;font-size:.82rem;font-weight:800;letter-spacing:-.03em}
+.pop p{font-size:.72rem;line-height:1.4;color:var(--mut)}
+
+@media(max-width:400px){.brand{padding:0 5px}}
+</style>
 </head>
-<body onclick="closeAllDropdowns(event)">
+<body>
 
-    <div id="toastNotification" class="toast-container">
-        <span id="toastIcon" class="toast-icon"></span>
-        <span id="toastMessage" class="toast-message"></span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-sim" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="9" y="11" width="6" height="6" rx="1.2"/><path d="M9 14h6M12 11v6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 9.5l3.9-3.9M14.5 14.5l3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/></symbol>
+<symbol id="i-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+<symbol id="i-desk" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="i-tab" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+</svg>
+
+<header class="top">
+  <a href="/dashboard" class="pill brand" aria-label="Beranda"><img class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt=""></a>
+  <a href="/riwayat" class="pill act" id="act"><svg class="ic"><use href="#i-cart"/></svg><span>Pesanan aktif</span><b id="actN">0</b></a>
+  <button type="button" class="pill av" id="av" aria-label="Menu akun" aria-haspopup="true" aria-expanded="false">U</button>
+  <div class="dd" id="dd" hidden>
+    <div class="me"><b id="uname">Memuat...</b><small id="umail">&nbsp;</small></div>
+    <a href="/profile"><i class="chip"><svg class="ic"><use href="#i-set"/></svg></i>Pengaturan akun</a>
+    <a href="/faq"><i class="chip"><svg class="ic"><use href="#i-help"/></svg></i>Pusat bantuan</a>
+  </div>
+</header>
+
+<main>
+  <div class="stack">
+
+    <section class="box">
+      <div class="rh"><b class="av2" id="pfA">U</b><div><h3 id="pfN">Memuat…</h3><p id="pfE">&nbsp;</p></div></div>
+      <dl class="dl">
+        <div><dt><svg class="ic"><use href="#i-wallet"/></svg>Total saldo</dt><dd class="m" id="pfB">Rp 0</dd></div>
+        <div><dt><svg class="ic"><use href="#i-clk"/></svg>Bergabung sejak</dt><dd id="pfJ">-</dd></div>
+      </dl>
+    </section>
+
+    <section class="box">
+      <div class="rh"><i class="chip"><svg class="ic"><use href="#i-code"/></svg></i><div><h3>API developer</h3><p>Integrasi H2H</p></div><span class="tag canceled ml" id="apT">Belum ada key</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Aktifkan API key" disabled></button></div>
+      <p class="ds">Gunakan secret API key untuk integrasi H2H. Jangan bagikan key ini ke siapa pun.</p>
+      <div class="kr">
+        <div class="kv e" id="kv">Belum ada API key</div>
+        <button type="button" class="ib sq" id="eye" aria-label="Tampilkan API key" disabled><svg class="ic"><use href="#i-eye"/></svg></button>
+        <button type="button" class="ib sq dk" id="cpy" aria-label="Salin API key" disabled><svg class="ic"><use href="#i-copy"/></svg></button>
+      </div>
+      <button type="button" class="btn" id="gen"><svg class="ic"><use href="#i-refresh"/></svg><span id="genT">Buat API key</span></button>
+    </section>
+
+    <section class="box">
+      <div class="rh"><i class="chip"><svg class="ic"><use href="#i-desk"/></svg></i><div><h3>Sesi login aktif</h3><p>Perangkat dan IP yang sedang login</p></div><button type="button" class="ib ml" id="rf" aria-label="Muat ulang sesi"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
+      <div id="sl"><p class="ld">Memuat sesi login…</p></div>
+      <button type="button" class="btn" id="ra" disabled><svg class="ic"><use href="#i-power"/></svg>Keluarkan semua perangkat lain</button>
+    </section>
+
+    <section class="box lst">
+      <button type="button" class="mn" id="bPw"><i class="chip"><svg class="ic"><use href="#i-lock"/></svg></i><span>Keamanan sandi</span><svg class="ic go"><use href="#i-next"/></svg></button>
+      <button type="button" class="mn" id="bOut"><i class="chip"><svg class="ic"><use href="#i-power"/></svg></i><span>Keluar dari perangkat ini</span></button>
+    </section>
+
+  </div>
+</main>
+
+<div class="mt" id="cm" hidden>
+  <div class="mc" role="dialog" aria-modal="true" aria-labelledby="cT">
+    <i class="chip" id="cIc"></i>
+    <h3 id="cT"></h3>
+    <p id="cD"></p>
+    <div class="two"><button type="button" class="btn" id="cNo">Batal</button><button type="button" class="btn dark" id="cOk"></button></div>
+  </div>
+</div>
+
+<div class="mt" id="rm" hidden>
+  <div class="mc tl" role="dialog" aria-modal="true" aria-labelledby="rT">
+    <div class="rh"><i class="chip"><svg class="ic"><use href="#i-lock"/></svg></i><div><h3 id="rT">Ubah kata sandi</h3><p>Verifikasi lewat kode OTP</p></div><button type="button" class="ib ml" id="rX" aria-label="Tutup"><svg class="ic"><use href="#i-no"/></svg></button></div>
+    <div id="r1">
+      <p class="ds">Kode OTP akan dikirim ke <b id="rMail">email</b></p>
+      <button type="button" class="btn dark" id="rSend" style="margin-top:16px">Kirim kode OTP</button>
     </div>
-
-    <header>
-        <div class="header-left">
-            <button class="menu-btn" onclick="event.stopPropagation(); toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
-            <div class="header-title"><img src="https://uploader.june.biz.id/d69ed7.jpg" alt="Logo" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> <span class="htxt">Profil Saya</span></div>
-        </div>
-        <div class="header-right">
-            <div class="balance-badge" id="userBalance"><i class="fas fa-coins"></i> <span>Rp --</span></div>
-
-            <button class="icon-btn" onclick="toggleProfileDropdown(event)" id="btnProfile" aria-label="Menu profil"></button>
-
-            <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
-                <div class="pd-header">
-                    <button class="pd-close" onclick="closeProfileDropdown()"><i class="fas fa-times"></i></button>
-                    <img src="" alt="Avatar" class="pd-avatar" id="sidebarAvatar">
-                    <h3 class="pd-name" id="profileName">Loading...</h3>
-                    <p class="pd-email" id="profileEmail">loading@mail.com</p>
-                </div>
-                <div class="pd-body">
-                    <a href="/profile" class="pd-item"><i class="fas fa-user-cog"></i> Edit Profil</a>
-
-                    <div class="pd-item pd-theme" onclick="toggleTheme()">
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <i class="fas fa-circle-half-stroke" id="themeIcon"></i>
-                            <span id="themeText">Mode Standar</span>
-                        </div>
-                        <div class="pd-theme-toggle"></div>
-                    </div>
-
-                    <div class="pd-divider"></div>
-
-                    <button class="pd-item pd-logout" onclick="openLogoutModal()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
-
-    <aside class="sidebar-left" id="sidebarLeft" onclick="event.stopPropagation()">
-        <div class="sidebar-header">
-            <div class="brand">
-                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> Menu
-            </div>
-            <button class="sidebar-close" onclick="closeAllPanels()"><i class="fas fa-times"></i></button>
-        </div>
-        <ul class="sidebar-menu">
-            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
-            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
-            <li><a href="/orderotp2"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
-            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
-            <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
-            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
-            <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Transaksi</a></li>
-            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
-            <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
-            <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
-            <li><a href="/documentaci"><i class="fas fa-code"></i> Docs Server1</a></li>
-            <li><a href="/documentaci2"><i class="fas fa-terminal"></i> Docs Server2</a></li>
-        </ul>
-        <div class="sidebar-footer">© 2026 Platform System</div>
-    </aside>
-
-    <main class="container">
-
-        <div class="page-header anim-card">
-            <div class="page-title"><i class="fas fa-user-circle"></i> Profil Saya</div>
-        </div>
-
-        <!-- ===================== HERO CARD ===================== -->
-        <div class="hero-card anim-card">
-            <div class="hero-avatar-wrap">
-                <div class="hero-avatar">
-                    <img id="mainAvatar" src="https://uploader.june.biz.id/d69ed7.jpg" alt="avatar" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;">
-                </div>
-            </div>
-            <div class="hero-name" id="mainUsername">-</div>
-            <div class="hero-email" id="mainEmail">-</div>
-
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-label">Total Saldo</div>
-                    <div class="stat-value balance" id="mainBalance">Rp 0</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-label">Bergabung Sejak</div>
-                    <div class="stat-value" id="mainJoinDate" style="font-size: 0.88rem;">-</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ===================== API DEVELOPER CARD ===================== -->
-        <div class="card anim-card">
-            <div class="card-title-row">
-                <div>
-                    <div class="card-title"><i class="fas fa-code"></i> API Developer</div>
-                    <div class="card-subtitle" style="margin-top:4px;">Integrasi H2H</div>
-                </div>
-                <div style="display:flex; align-items:center; gap:10px;">
-                    <span class="api-status-pill off" id="apiStatusPill">Nonaktif</span>
-                    <div class="toggle-switch" id="apiToggleWrap">
-                        <input type="checkbox" id="apiToggle" disabled>
-                        <span class="toggle-slider"></span>
-                    </div>
-                </div>
-            </div>
-            <p class="api-desc">Gunakan Secret API Key untuk integrasi H2H. <strong>Jangan bagikan key ini ke siapa pun!</strong></p>
-            <div class="key-wrapper">
-                <div class="key-input-group">
-                    <input type="text" id="apiKeyInput" class="api-input blur-text" readonly value="Belum ada key" style="padding-right: 45px;">
-                    <button class="btn-eye" id="eyeApiBtn" disabled><i class="fas fa-eye"></i></button>
-                </div>
-                <button class="btn-copy" id="copyApiBtn" disabled><i class="far fa-copy"></i></button>
-            </div>
-            <button class="btn-generate" id="generateApiBtn"><i class="fas fa-sync-alt"></i> Hasilkan Ulang API Key</button>
-        </div>
-
-        <!-- ===================== SESSION IP AKTIF ===================== -->
-        <div class="card anim-card">
-            <div class="card-title-row">
-                <div>
-                    <div class="card-title"><i class="fas fa-network-wired"></i> Sesi Login Aktif</div>
-                    <div class="card-subtitle" style="margin-top:4px;">Perangkat & IP yang sedang login</div>
-                </div>
-                <button class="btn-eye" id="btnRefreshSessions" onclick="fetchSessions()" title="Refresh" style="width:34px; height:34px; background:var(--panel-2); border:1px solid var(--line); border-radius:var(--radius-sm);">
-                    <i class="fas fa-sync-alt"></i>
-                </button>
-            </div>
-            <div class="session-list" id="sessionList">
-                <div class="session-loading"><i class="fas fa-spinner fa-spin"></i> Memuat sesi login...</div>
-            </div>
-            <button class="btn-revoke-all" id="btnRevokeAll" onclick="confirmRevokeAllOthers()">
-                <i class="fas fa-power-off"></i> Keluarkan Semua Perangkat Lain
-            </button>
-        </div>
-
-        <div class="action-buttons anim-card">
-            <button class="action-btn" id="resetPasswordBtn">
-                <div class="action-btn-left">
-                    <div class="action-icon"><i class="fas fa-shield-alt"></i></div>
-                    <span>Keamanan Sandi</span>
-                </div>
-                <i class="fas fa-chevron-right"></i>
-            </button>
-            <a href="/support" class="action-btn">
-                <div class="action-btn-left">
-                    <div class="action-icon"><i class="fas fa-headset"></i></div>
-                    <span>Bantuan Layanan</span>
-                </div>
-                <i class="fas fa-chevron-right"></i>
-            </a>
-            <button class="action-btn logout-main" id="logoutMainBtn">
-                <i class="fas fa-power-off"></i> Keluar Dari Perangkat Ini
-            </button>
-        </div>
-    </main>
-
-    <!-- MODAL GENERATE ULANG API KEY (custom popup — pengganti confirm() native) -->
-    <div class="modal" id="generateApiModal">
-        <div class="modal-card">
-            <div class="modal-body">
-                <div class="warn-icon-box"><i class="fas fa-triangle-exclamation"></i></div>
-                <div class="logout-modal-title">Hasilkan Ulang API Key?</div>
-                <div class="logout-modal-desc">Key lama akan dihanguskan secara permanen dan integrasi bot yang memakainya akan berhenti berfungsi.</div>
-                <div class="logout-modal-actions">
-                    <button class="btn-cancel-modal" id="cancelGenerateApiBtn">Batal</button>
-                    <button class="btn-confirm-danger" id="confirmGenerateApiBtn">Ya, Hasilkan</button>
-                </div>
-            </div>
-        </div>
+    <div id="r2" hidden>
+      <label class="fl" for="rOtp">Kode OTP</label>
+      <input id="rOtp" class="f otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+      <label class="fl" for="rPw">Kata sandi baru</label>
+      <div class="pw"><input id="rPw" type="password" class="f" autocomplete="new-password" placeholder="Minimal 6 karakter"><button type="button" class="ib" id="rEye" aria-label="Tampilkan sandi"><svg class="ic"><use href="#i-eye"/></svg></button></div>
+      <div class="ri"><span id="rLeft">Sisa percobaan 5</span><button type="button" id="rRe">Kirim ulang kode</button></div>
+      <button type="button" class="btn dark" id="rOk">Simpan sandi baru</button>
     </div>
+  </div>
+</div>
 
-    <!-- MODAL RESET PASSWORD -->
-    <div class="modal" id="resetModal">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3><i class="fas fa-lock" style="color:var(--blue-2)"></i> Ubah Sandi</h3>
-                <button class="close-modal" id="closeResetModalBtn"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="modal-body">
-                <p class="hint">Kode OTP akan dikirim ke <strong id="modalUserEmail">email</strong></p>
-                <div id="step1Reset">
-                    <button class="btn-primary-modal" id="sendOtpBtn"><i class="fas fa-paper-plane"></i> Kirim OTP ke Email</button>
-                </div>
-                <div id="step2Reset" style="display: none;">
-                    <div class="input-group">
-                        <label>Kode OTP</label>
-                        <input type="text" id="otpCode" placeholder="6 digit kode">
-                    </div>
-                    <div class="input-group">
-                        <label>Kata Sandi Baru</label>
-                        <input type="password" id="newPass" placeholder="Minimal 6 karakter">
-                    </div>
-                    <button class="btn-primary-modal" id="confirmResetBtn"><i class="fas fa-save"></i> Simpan Sandi Baru</button>
-                </div>
-                <div id="resetLoader" style="display: none; text-align:center; padding-top:12px;"><i class="fas fa-spinner fa-spin"></i></div>
-            </div>
-        </div>
-    </div>
+<div class="pop" id="pop" role="status" aria-live="polite"></div>
 
-    <!-- MODAL LOGOUT -->
-    <div class="modal" id="logoutModal">
-        <div class="modal-card">
-            <div class="modal-body">
-                <div class="logout-modal-icon"><i class="fas fa-sign-out-alt"></i></div>
-                <div class="logout-modal-title">Keluar Akun?</div>
-                <div class="logout-modal-desc">Anda harus login kembali untuk mengakses akun.</div>
-                <div class="logout-modal-actions">
-                    <button class="btn-cancel-modal" id="cancelLogoutBtn">Batal</button>
-                    <button class="btn-confirm-danger" id="confirmLogoutBtn">Ya, Keluar</button>
-                </div>
-            </div>
-        </div>
-    </div>
+<nav class="nav" aria-label="Navigasi utama">
+  <a href="/dashboard" class="nv"><svg class="ic"><use href="#i-home"/></svg>Beranda</a>
+  <a href="/deposit" class="nv"><svg class="ic"><use href="#i-wallet"/></svg>Deposit</a>
+  <a href="/orderotp" class="nv mid"><span class="fab"><svg class="ic"><use href="#i-sim"/></svg></span>Beli nomor</a>
+  <a href="/riwayat" class="nv"><svg class="ic"><use href="#i-cart"/></svg>Pesanan</a>
+  <a href="/lainnya" class="nv on" aria-current="page"><span class="mi"><i></i><i></i><i></i></span>Lainnya</a>
+</nav>
 
-    <!-- MODAL KONFIRMASI HAPUS SESI -->
-    <div class="modal" id="revokeConfirmModal">
-        <div class="modal-card">
-            <div class="modal-body">
-                <div class="logout-modal-icon"><i class="fas fa-unlink"></i></div>
-                <div class="logout-modal-title" id="revokeConfirmTitle">Hapus Sesi Ini?</div>
-                <div class="logout-modal-desc" id="revokeConfirmDesc">Perangkat ini akan otomatis logout dari akun Anda.</div>
-                <div class="logout-modal-actions">
-                    <button class="btn-cancel-modal" id="cancelRevokeBtn">Batal</button>
-                    <button class="btn-confirm-danger" id="confirmRevokeBtn">Ya, Hapus</button>
-                </div>
-            </div>
-        </div>
-    </div>
+<script>
+const UI_KEY='wn_ui_settings_cache_v1',RK='wn_reset',RM=5,
+$=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s),
+num=n=>Math.round(n).toLocaleString('id-ID'),rp=n=>'Rp '+num(n),z=n=>String(n).padStart(2,'0'),
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}},
+IC=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`,
+ACT=['pending','waiting','processing','diproses','menunggu'],TY=['order_otp','order_otp_jasaotp'],
+st=t=>String(t.status).toLowerCase(),ty=t=>String(t.type).toLowerCase(),
+fd=s=>{const d=new Date(s);return isNaN(d)?'-':`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`},
+GS={wait:'Mendeteksi…',deny:'Izin lokasi ditolak',err:'Tidak terdeteksi'},
+SS={A045:'A04',A047:'A04s',A055:'A05',A057:'A05s',A065:'A06',A135:'A13',A136:'A13 5G',A145:'A14',A146:'A14 5G',A155:'A15',A156:'A15 5G',A165:'A16',A235:'A23',A245:'A24',A256:'A25 5G',A346:'A34 5G',A356:'A35 5G',A525:'A52',A536:'A53 5G',A546:'A54 5G',A556:'A55 5G',M135:'M13',M236:'M23 5G',S901:'S22',S906:'S22+',S908:'S22 Ultra',S911:'S23',S916:'S23+',S918:'S23 Ultra',S921:'S24',S926:'S24+',S928:'S24 Ultra',G991:'S21',G996:'S21+',G998:'S21 Ultra'},
+BW={Edg:'Edge',OPR:'Opera',SamsungBrowser:'Samsung Internet',FxiOS:'Firefox',Firefox:'Firefox',CriOS:'Chrome',Chrome:'Chrome',Safari:'Safari'};
 
-    <script>
-        // ==========================================================
-        // LOGO & FAVICON DINAMIS — identik mutasi.html (fungsi lama dipertahankan).
-        // Fungsi GANTI LOGO oleh user telah DIHAPUS sesuai permintaan — logo kini
-        // murni mengikuti pengaturan dinamis dari server (read-only di sisi user).
-        // ==========================================================
-        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
-        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
+/* LOGO & FAVICON DINAMIS */
+function applyUI(d){if(!d)return;if(d.favicon)$$('.dynamic-favicon').forEach(l=>l.href=d.favicon);if(d.main_logo)$$('.dynamic-logo').forEach(i=>i.src=d.main_logo)}
+try{applyUI(JSON.parse(localStorage.getItem(UI_KEY)))}catch(e){}
+fetch('/api/admin/ui-settings',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.success&&j.data){applyUI(j.data);try{localStorage.setItem(UI_KEY,JSON.stringify(j.data))}catch(e){}}}).catch(()=>{});
 
-        function applyUISettings(data) {
-            if (!data) return;
-            const { main_logo, favicon } = data;
-            if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
-            if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
-        }
-        function loadCachedUISettings() {
-            try {
-                const cached = localStorage.getItem(UI_CACHE_KEY);
-                if (cached) applyUISettings(JSON.parse(cached));
-            } catch (e) {}
-        }
-        async function fetchDynamicUISettings() {
-            try {
-                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
-                if (res.ok) {
-                    const json = await res.json();
-                    if (json.success && json.data) {
-                        applyUISettings(json.data);
-                        try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
-                    }
-                }
-            } catch (err) {}
-        }
-        loadCachedUISettings();
+/* AUTH & API (backend lama dipertahankan) */
+const token=localStorage.getItem('wn_token');
+if(!token)location.href='/login';
+const H={Authorization:'Bearer '+token},
+api=(u,o)=>fetch(u,{headers:H,...o}).then(r=>r.json()),
+post=(u,b,h=H)=>api(u,{method:'POST',headers:{...h,'Content-Type':'application/json'},body:JSON.stringify(b)}),
+wipe=to=>{localStorage.removeItem('wn_token');localStorage.removeItem('wn_username');sessionStorage.removeItem('wn_seen_inbox');location.href=to},
+logout=()=>wipe('/login');
+let me={},key='',on=true,vis=false,ss=null,live={},geo=null,gs='wait',rs=null,snd=0,cfn=null,tm;
 
-        // ==========================================================
-        // SESSION / TOKEN
-        // ==========================================================
-        const token = localStorage.getItem('wn_token');
-        let currentUsername = localStorage.getItem('wn_username') || "User";
-        if (!token) window.location.href = '/login';
+function toast(m,e){const p=$('pop');p.innerHTML=`<i class="chip">${IC(e?'no':'ok')}</i><div><b>${e?'Gagal':'Berhasil'}</b><p>${esc(m)}</p></div>`;p.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>p.classList.remove('show'),3200)}
 
-        let userData = null;
-        let realApiKey = "";
-        let isKeyVisible = false;
+/* PROFIL */
+async function loadProfile(){
+  try{
+    const r=await api('/api/user/profile');
+    if(!r.success){if(/Akses/.test(r.message||''))return logout();return toast(r.message||'Gagal memuat profil',1)}
+    me=r.data;
+    const n=String(me.username||'U'),a=n.charAt(0).toUpperCase(),j=new Date(me.joinDate);
+    $('uname').textContent=n;$('umail').textContent=me.email;$('av').textContent=a;
+    $('pfA').textContent=a;$('pfN').textContent=n;$('pfE').textContent=me.email;
+    $('pfB').textContent=rp(me.balance||0);
+    $('pfJ').textContent=isNaN(j)?'-':j.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+    key=me.apiKey||'';
+    if(typeof me.isApiActive==='boolean'){on=me.isApiActive;localStorage.setItem('wn_api_on',on?'1':'0')}
+    else on=localStorage.getItem('wn_api_on')!=='0';
+    apiUI();loadRs();
+    if(rs)openReset();
+  }catch(e){toast('Gagal memuat profil',1)}
+}
 
-        document.addEventListener("DOMContentLoaded", () => {
-            fetchDynamicUISettings();
-            initTheme();
-            loadProfile();
-            fetchSessions();
-        });
+/* BADGE PESANAN AKTIF */
+async function loadActive(){
+  try{
+    const r=await api('/api/transactions/history');
+    if(!r.success)return;
+    const n=r.data.filter(x=>TY.includes(ty(x))&&ACT.includes(st(x))).length;
+    $('actN').textContent=n;$('act').classList.toggle('on',n>0);
+  }catch(e){}
+}
 
-        // ===================== PANEL CONTROL (identik mutasi.html) =====================
-        function toggleLeftSidebar() {
-            closeProfileDropdown();
-            document.getElementById('sidebarLeft').classList.toggle('active');
-            document.getElementById('overlay').classList.toggle('active');
-        }
+/* DROPDOWN AKUN */
+const dd=$('dd'),av=$('av'),tog=o=>{dd.hidden=!o;av.setAttribute('aria-expanded',o)};
+av.onclick=e=>{e.stopPropagation();tog(dd.hidden)};
+document.addEventListener('click',e=>{if(!dd.contains(e.target))tog(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){tog(false);$('cm').hidden=true;$('rm').hidden=true}});
 
-        function toggleProfileDropdown(e) {
-            e.stopPropagation();
-            const dd = document.getElementById('profileDropdown');
-            const btn = document.getElementById('btnProfile');
-            const isOpen = dd.classList.contains('active');
+/* API KEY */
+function apiUI(){
+  const h=!!key,t=$('apT'),s=$('sw');
+  s.disabled=!h;s.setAttribute('aria-checked',h&&on);
+  $('eye').disabled=$('cpy').disabled=!h;
+  t.className='tag '+(h&&on?'success':'canceled')+' ml';
+  t.textContent=!h?'Belum ada key':on?'Aktif':'Nonaktif';
+  $('kv').textContent=!h?'Belum ada API key':vis?key:'•'.repeat(24);
+  $('kv').classList.toggle('e',!h);
+  $('eye').innerHTML=IC(vis?'eyeoff':'eye');
+  $('genT').textContent=h?'Hasilkan ulang API key':'Buat API key';
+}
+$('eye').onclick=()=>{vis=!vis;apiUI()};
+$('cpy').onclick=async()=>{
+  if(!key)return toast('Buat API key terlebih dahulu!',1);
+  try{await navigator.clipboard.writeText(key);toast('API key disalin')}catch(e){toast('Gagal menyalin API key',1)}
+};
+$('sw').onclick=async()=>{
+  const nv=!on;on=nv;apiUI();$('sw').disabled=true;
+  try{
+    const r=await post('/api/user/toggle-apikey',{isActive:nv});
+    if(r.success){localStorage.setItem('wn_api_on',nv?'1':'0');toast(r.message||(nv?'API key diaktifkan':'API key dinonaktifkan'))}
+    else{on=!nv;toast(r.message||'Gagal mengubah status API',1)}
+  }catch(e){on=!nv;toast('Gagal mengubah status API',1)}
+  apiUI();
+};
+async function genKey(){
+  try{
+    const r=await api('/api/user/generate-apikey',{method:'POST'});
+    if(r.success){key=r.apiKey;on=true;vis=false;localStorage.setItem('wn_api_on','1');apiUI();toast('API key baru berhasil dibuat!')}
+    else toast(r.message||'Gagal generate API key',1);
+  }catch(e){toast('Gagal generate API key',1)}
+}
+$('gen').onclick=()=>key?ask('refresh','Hasilkan ulang API key?','Key lama akan dihanguskan permanen dan integrasi bot yang memakainya akan berhenti berfungsi.','Ya, hasilkan',genKey):genKey();
 
-            document.getElementById('sidebarLeft').classList.remove('active');
+/* MODEL PERANGKAT & LOKASI */
+function dev(ua,hm,pv){
+  ua=ua||'';
+  const and=/Android/.test(ua),ios=/iPhone|iPad|iPod/.test(ua),v=pv?parseInt(pv):0,
+  um=(ua.match(/Android[^;)]*;\s*([^;)]+?)\s*(?:Build|[;)])/)||[])[1]||'',m=hm||(um.length>1?um:'');
+  let n='',k='globe',o='';
+  if(and){
+    k=/Mobile/.test(ua)?'phone':'tab';o='Android'+(v?' '+v:'');
+    const sm=m.match(/^SM-([A-Z]\d{3})/),
+    br=/^CPH/.test(m)?'OPPO':/^RMX/.test(m)?'realme':/^V\d{4}/.test(m)?'vivo':/^(Redmi|POCO|Mi )/.test(m)?'Xiaomi':/^Pixel/.test(m)?'Google':'';
+    n=sm?'Samsung Galaxy '+(SS[sm[1]]||m):m?(br?br+' ':'')+m:'Android';
+  }else if(ios){const ip=/iPad/.test(ua);n=ip?'iPad':'iPhone';k=ip?'tab':'phone';o='iOS'}
+  else if(/Windows/.test(ua)){n='Windows'+(v?(v>=13?' 11':' 10'):'');k='desk'}
+  else if(/Mac/.test(ua)){n='Mac';k='desk';o='macOS'}
+  else if(/CrOS/.test(ua)){n='Chromebook';k='desk'}
+  else if(/Linux/.test(ua)){n='Linux';k='desk'}
+  const b=Object.keys(BW).find(x=>ua.includes(x+'/'));
+  return{n,k,o:[o,b&&BW[b]].filter(Boolean).join(' · ')};
+}
+async function detect(){
+  const u=navigator.userAgentData;let hm='',pv='';
+  if(u&&u.getHighEntropyValues)try{const h=await u.getHighEntropyValues(['model','platformVersion']);hm=h.model||'';pv=h.platformVersion||''}catch(e){}
+  live=dev(navigator.userAgent,hm,pv);renderS();
+  const fin=()=>{renderS();report()};
+  if(!navigator.geolocation){gs='err';return fin()}
+  navigator.geolocation.getCurrentPosition(
+    p=>{geo={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy)};gs='ok';fin()},
+    e=>{gs=e.code===1?'deny':'err';fin()},
+    {timeout:12000,maximumAge:6e5});
+}
+/* laporkan model & koordinat sesi ini ke server (sekali per token; diabaikan bila route belum ada) */
+function report(){
+  const k=token.slice(-12)+(geo?'g':'n');
+  if(!live.n||localStorage.getItem('wn_rep')===k)return;
+  localStorage.setItem('wn_rep',k);
+  post('/api/user/sessions/device',{deviceModel:live.n,deviceInfo:live.o,lat:geo&&geo.lat,lng:geo&&geo.lng,accuracy:geo&&geo.acc}).catch(()=>{});
+}
 
-            if (isOpen) {
-                closeProfileDropdown();
-            } else {
-                dd.classList.add('active');
-                btn.classList.add('active');
-                document.getElementById('overlay').classList.add('active');
-            }
-        }
+/* SESI LOGIN (endpoint lama dipertahankan) */
+const sItem=s=>{
+  const c=!!s.isCurrent,D=s.userAgent?dev(s.userAgent):{},
+  nm=(c&&live.n)||s.deviceModel||D.n||s.deviceName||'Perangkat tidak dikenal',
+  sub=(c&&live.o)||D.o||'',
+  k=(c&&live.k)||D.k||(/iphone|android|phone|mobile/i.test(nm)?'phone':/ipad|tablet/i.test(nm)?'tab':/windows|mac|linux|desktop/i.test(nm)?'desk':'globe'),
+  la=c&&geo?geo.lat:(s.lat??s.latitude),lo=c&&geo?geo.lng:(s.lng??s.longitude??s.lon),
+  ok=la!=null&&lo!=null&&la!==''&&lo!==''&&!isNaN(+la)&&!isNaN(+lo),loc=s.location||'',
+  gp=ok?`<a class="gm" href="https://www.google.com/maps?q=${+la},${+lo}" target="_blank" rel="noopener noreferrer">LT ${(+la).toFixed(5)} · BT ${(+lo).toFixed(5)}${IC('up')}</a>`:`<span class="wt">${c?GS[gs]:'Tidak terdeteksi'}</span>`;
+  return `<div class="ss${c?' me':''}"><div class="sh"><i class="chip">${IC(k)}</i><div class="sd"><b><span class="v">${esc(nm)}</span>${c?'<i class="nw">Perangkat ini</i>':''}</b>${sub?`<small>${esc(sub)}</small>`:''}</div><button type="button" class="ib rv" data-id="${esc(s.id||s.sessionId||'')}" data-cur="${c?1:0}" aria-label="Hapus sesi">${IC('trash')}</button></div><dl class="dl"><div><dt>IP</dt><dd class="m">${esc(s.ip||s.ipAddress||'-')}</dd></div>${loc?`<div><dt>Lokasi</dt><dd><span class="v">${esc(loc)}</span></dd></div>`:''}<div><dt>LT / BT</dt><dd>${gp}</dd></div><div><dt>Aktif</dt><dd>${fd(s.lastActive||s.createdAt)}</dd></div></dl></div>`;
+};
+function renderS(){
+  if(!ss)return;
+  put($('sl'),ss.length?ss.map(sItem).join(''):'<p class="ld">Tidak ada sesi login aktif.</p>');
+}
+async function loadSess(){
+  const b=$('rf');b.classList.add('spin');
+  try{
+    const r=await api('/api/user/sessions');
+    if(r.success&&Array.isArray(r.data)){ss=r.data;renderS();$('ra').disabled=ss.length<=1}
+    else{put($('sl'),`<p class="ld">${esc(r.message||'Gagal memuat sesi login.')}</p>`);$('ra').disabled=true}
+  }catch(e){put($('sl'),'<p class="ld">Fitur sesi login belum tersedia di server.</p>');$('ra').disabled=true}
+  b.classList.remove('spin');
+}
+async function revoke(body,cur){
+  try{
+    const r=await post('/api/user/sessions/revoke',body);
+    if(r.success){
+      if(cur){toast('Sesi dihapus. Mengalihkan…');setTimeout(()=>wipe('/register'),900);return}
+      toast(body.revokeAllOthers?'Semua perangkat lain berhasil dikeluarkan.':'Sesi berhasil dihapus.');loadSess();
+    }else toast(r.message||'Gagal menghapus sesi.',1);
+  }catch(e){toast('Fitur sesi login belum tersedia di server.',1)}
+}
+$('rf').onclick=loadSess;
+$('sl').onclick=e=>{
+  const b=e.target.closest('.rv');if(!b)return;
+  const c=b.dataset.cur==='1',id=b.dataset.id;
+  ask('trash',c?'Hapus sesi perangkat ini?':'Hapus sesi ini?',c?'Kamu akan langsung logout dari perangkat ini dan diarahkan ke halaman pendaftaran.':'Perangkat tersebut akan otomatis logout dari akunmu saat ini juga.','Ya, hapus',()=>revoke({sessionId:id},c));
+};
+$('ra').onclick=()=>ask('power','Keluarkan semua perangkat lain?','Semua perangkat lain yang sedang login akan otomatis logout, kecuali perangkat ini.','Ya, keluarkan',()=>revoke({revokeAllOthers:true},false));
 
-        function closeProfileDropdown() {
-            document.getElementById('profileDropdown').classList.remove('active');
-            document.getElementById('btnProfile').classList.remove('active');
-            if (!document.getElementById('sidebarLeft').classList.contains('active')) {
-                document.getElementById('overlay').classList.remove('active');
-            }
-        }
+/* MODAL KONFIRMASI */
+function ask(ic,t,d,ok,fn){$('cIc').innerHTML=IC(ic);$('cT').textContent=t;$('cD').textContent=d;$('cOk').textContent=ok;cfn=fn;$('cm').hidden=false}
+$('cNo').onclick=()=>{$('cm').hidden=true};
+$('cm').onclick=e=>{if(e.target===$('cm'))$('cm').hidden=true};
+$('cOk').onclick=async()=>{
+  const b=$('cOk'),h=b.textContent;b.disabled=true;b.innerHTML='<i class="sp"></i>';
+  try{await cfn()}catch(e){}
+  b.disabled=false;b.textContent=h;$('cm').hidden=true;
+};
+$('bOut').onclick=()=>ask('power','Keluar akun?','Kamu harus login kembali untuk mengakses akun.','Ya, keluar',logout);
 
-        function closeAllPanels() {
-            document.getElementById('sidebarLeft').classList.remove('active');
-            closeProfileDropdown();
-            document.getElementById('overlay').classList.remove('active');
-        }
+/* RESET SANDI (endpoint lama dipertahankan; langkah OTP disimpan di localStorage) */
+function loadRs(){
+  try{const s=JSON.parse(localStorage.getItem(RK));if(s&&s.e===me.email&&Date.now()-s.t<6e5)rs=s;else localStorage.removeItem(RK)}catch(e){}
+}
+const saveRs=()=>localStorage.setItem(RK,JSON.stringify(rs)),
+upd=()=>{$('rLeft').textContent='Sisa percobaan '+(RM-(rs?rs.n:0))};
+function rstep(n){
+  $('r1').hidden=n!==1;$('r2').hidden=n!==2;
+  if(n===2){upd();$('rOtp').value='';$('rPw').value='';tickR()}
+}
+function openReset(){$('rMail').textContent=me.email||'email';rstep(rs?2:1);$('rm').hidden=false}
+function tickR(){
+  if($('rm').hidden||!rs||snd)return;
+  const w=Math.ceil((rs.t+6e4-Date.now())/1e3),b=$('rRe');
+  b.disabled=w>0;b.textContent=w>0?`Kirim ulang (${w} dtk)`:'Kirim ulang kode';
+}
+async function sendOtp(){
+  const b=$('rSend'),h=b.innerHTML;snd=1;b.disabled=true;$('rRe').disabled=true;b.innerHTML='<i class="sp"></i>Mengirim…';
+  try{
+    const r=await post('/api/auth/forgot-password',{email:me.email},{});
+    if(r.success){rs={e:me.email,t:Date.now(),n:0};saveRs();toast('Kode OTP dikirim ke email');rstep(2)}
+    else toast(r.message||'Gagal kirim OTP',1);
+  }catch(e){toast('Gagal kirim OTP',1)}
+  snd=0;b.disabled=false;b.innerHTML=h;tickR();
+}
+async function verify(){
+  const otp=$('rOtp').value.trim(),pw=$('rPw').value;
+  if(!otp||!pw)return toast('Lengkapi data',1);
+  if(pw.length<6)return toast('Password minimal 6 karakter',1);
+  const b=$('rOk'),h=b.innerHTML;b.disabled=true;b.innerHTML='<i class="sp"></i>Memproses…';
+  try{
+    const r=await post('/api/auth/reset-password',{email:me.email,otp,newPassword:pw},{});
+    if(r.success){localStorage.removeItem(RK);rs=null;toast('Password berhasil diubah! Mengalihkan ke login…');setTimeout(()=>wipe('/login'),1500);return}
+    rs=rs||{e:me.email,t:Date.now(),n:0};rs.n++;
+    if(rs.n>=RM){localStorage.removeItem(RK);rs=null;rstep(1);toast('Kode OTP hangus karena 5 kali salah. Kirim kode baru untuk melanjutkan.',1)}
+    else{saveRs();upd();toast((r.message||'Kode OTP tidak valid')+' · sisa percobaan '+(RM-rs.n),1)}
+  }catch(e){toast('Terjadi kesalahan, coba lagi',1)}
+  b.disabled=false;b.innerHTML=h;
+}
+$('bPw').onclick=openReset;
+$('rX').onclick=()=>{$('rm').hidden=true};
+$('rm').onclick=e=>{if(e.target===$('rm'))$('rm').hidden=true};
+$('rSend').onclick=sendOtp;
+$('rRe').onclick=sendOtp;
+$('rOk').onclick=verify;
+$('rOtp').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)};
+$('rPw').onkeydown=e=>{if(e.key==='Enter')verify()};
+$('rEye').onclick=()=>{const p=$('rPw'),s=p.type==='password';p.type=s?'text':'password';$('rEye').innerHTML=IC(s?'eyeoff':'eye')};
+setInterval(tickR,1000);
 
-        function closeAllDropdowns(e) {
-            const dd = document.getElementById('profileDropdown');
-            if (dd.classList.contains('active') && !dd.contains(e.target) && e.target.id !== 'btnProfile' && !e.target.closest('#btnProfile')) {
-                closeProfileDropdown();
-            }
-        }
-
-        // ===================== THEME (identik mutasi.html) =====================
-        function toggleTheme() {
-            const body = document.body;
-            body.classList.toggle('dark-mode');
-            const isDark = body.classList.contains('dark-mode');
-            localStorage.setItem('wn_theme', isDark ? 'dark' : 'light');
-            updateThemeUI(isDark);
-        }
-        function initTheme() {
-            const isDark = localStorage.getItem('wn_theme') === 'dark';
-            if (isDark) document.body.classList.add('dark-mode');
-            updateThemeUI(isDark);
-        }
-        function updateThemeUI(isDark) {
-            document.getElementById('themeText').innerText = isDark ? "Mode Pekat" : "Mode Standar";
-            document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-circle-half-stroke';
-        }
-
-        // ===================== TOAST (custom notifikasi, dipertahankan) =====================
-        let toastTimeoutShow = null, toastTimeoutHide = null;
-        function showToast(message, type) {
-            const toast = document.getElementById('toastNotification');
-            const toastIcon = document.getElementById('toastIcon');
-            const toastMessage = document.getElementById('toastMessage');
-
-            clearTimeout(toastTimeoutShow);
-            clearTimeout(toastTimeoutHide);
-
-            toast.className = 'toast-container';
-            if (type === 'success' || type === undefined) { toast.classList.add('toast-success'); toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>'; }
-            else if (type === 'error' || type === true) { toast.classList.add('toast-error'); toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>'; }
-            else { toast.classList.add('toast-info'); toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>'; }
-
-            toastMessage.innerText = message;
-            toast.classList.remove('show');
-            toastTimeoutShow = setTimeout(() => { toast.classList.add('show'); }, 50);
-            toastTimeoutHide = setTimeout(() => { toast.classList.remove('show'); }, 3200);
-        }
-
-        // ===================== LOAD PROFILE (backend lama dipertahankan) =====================
-        function setApiUiState(hasKey, isActive) {
-            const toggle = document.getElementById('apiToggle');
-            const toggleWrap = document.getElementById('apiToggleWrap');
-            const pill = document.getElementById('apiStatusPill');
-            const eyeBtn = document.getElementById('eyeApiBtn');
-            const copyBtn = document.getElementById('copyApiBtn');
-
-            if (hasKey) {
-                toggle.disabled = false;
-                toggleWrap.classList.remove('disabled');
-                toggle.checked = !!isActive;
-                eyeBtn.disabled = false;
-                copyBtn.disabled = false;
-                pill.textContent = isActive ? 'Aktif' : 'Nonaktif';
-                pill.className = 'api-status-pill ' + (isActive ? 'on' : 'off');
-            } else {
-                toggle.disabled = true;
-                toggleWrap.classList.add('disabled');
-                toggle.checked = false;
-                eyeBtn.disabled = true;
-                copyBtn.disabled = true;
-                pill.textContent = 'Belum Ada Key';
-                pill.className = 'api-status-pill off';
-            }
-        }
-
-        async function loadProfile() {
-            try {
-                const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
-                const result = await res.json();
-                if (result.success) {
-                    userData = result.data;
-                    currentUsername = userData.username;
-                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${userData.username}&backgroundColor=18181e`;
-
-                    document.getElementById('mainUsername').innerText = userData.username;
-                    document.getElementById('mainEmail').innerText = userData.email;
-                    document.getElementById('mainBalance').innerHTML = `Rp ${userData.balance.toLocaleString('id-ID')}`;
-                    const joinDate = new Date(userData.joinDate);
-                    document.getElementById('mainJoinDate').innerText = joinDate.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
-                    document.getElementById('sidebarAvatar').src = avatarUrl;
-                    document.getElementById('profileName').innerText = currentUsername;
-                    document.getElementById('profileEmail').innerText = userData.email;
-                    document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
-                    document.getElementById('modalUserEmail').innerText = userData.email;
-                    document.querySelector('#userBalance span').innerText = `Rp ${userData.balance.toLocaleString('id-ID')}`;
-
-                    if (userData.apiKey) {
-                        realApiKey = userData.apiKey;
-                        document.getElementById('apiKeyInput').value = realApiKey;
-                        const isActive = userData.isApiActive !== false;
-                        setApiUiState(true, isActive);
-                    } else {
-                        realApiKey = "";
-                        document.getElementById('apiKeyInput').value = "Belum ada API Key";
-                        setApiUiState(false, false);
-                    }
-                } else {
-                    if (result.message && result.message.includes('Akses')) processLogout();
-                    else showToast(result.message, 'error');
-                }
-            } catch (e) { showToast("Gagal memuat profil", 'error'); }
-        }
-
-        // ===================== API KEY HANDLERS (backend lama dipertahankan, bug diperbaiki) =====================
-        function toggleApiVisibility() {
-            if (!realApiKey) return;
-            const input = document.getElementById('apiKeyInput');
-            const icon = document.querySelector('#eyeApiBtn i');
-            isKeyVisible = !isKeyVisible;
-            if (isKeyVisible) {
-                input.classList.remove('blur-text');
-                icon.className = "fas fa-eye-slash";
-            } else {
-                input.classList.add('blur-text');
-                icon.className = "fas fa-eye";
-            }
-        }
-        async function copyApiKey() {
-            if (!realApiKey) return showToast("Buat API Key terlebih dahulu!", 'error');
-            try {
-                await navigator.clipboard.writeText(realApiKey);
-                showToast("API Key disalin!");
-            } catch (e) {
-                showToast("Gagal menyalin API Key", 'error');
-            }
-        }
-
-        // Popup custom generate ulang API key (menggantikan confirm() native)
-        function openGenerateApiModal() {
-            document.getElementById('generateApiModal').classList.add('active');
-        }
-        function closeGenerateApiModal() {
-            document.getElementById('generateApiModal').classList.remove('active');
-        }
-
-        async function executeGenerateApiKey() {
-            const confirmBtn = document.getElementById('confirmGenerateApiBtn');
-            const originalHtml = confirmBtn.innerHTML;
-            confirmBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
-            confirmBtn.disabled = true;
-
-            const genBtn = document.getElementById('generateApiBtn');
-            genBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
-            genBtn.disabled = true;
-
-            try {
-                const res = await fetch('/api/user/generate-apikey', { method: 'POST', headers: { 'Authorization': `Bearer ${token}` } });
-                const data = await res.json();
-                if (data.success) {
-                    realApiKey = data.apiKey;
-                    document.getElementById('apiKeyInput').value = realApiKey;
-                    document.getElementById('apiKeyInput').classList.add('blur-text');
-                    isKeyVisible = false;
-                    document.querySelector('#eyeApiBtn i').className = "fas fa-eye";
-                    setApiUiState(true, true);
-                    showToast("API Key baru berhasil dibuat!");
-                    closeGenerateApiModal();
-                } else {
-                    showToast(data.message || "Gagal generate API Key", 'error');
-                }
-            } catch (e) { showToast("Gagal generate API Key", 'error'); }
-
-            confirmBtn.innerHTML = originalHtml;
-            confirmBtn.disabled = false;
-            genBtn.innerHTML = `<i class="fas fa-sync-alt"></i> Hasilkan Ulang API Key`;
-            genBtn.disabled = false;
-        }
-
-        async function toggleApiStatus(checkbox) {
-            const pill = document.getElementById('apiStatusPill');
-            const prevChecked = !checkbox.checked; // state sebelum klik (checkbox sudah berubah oleh browser)
-            checkbox.disabled = true;
-            try {
-                const res = await fetch('/api/user/toggle-apikey', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify({ isActive: checkbox.checked })
-                });
-                const data = await res.json();
-                if (!data.success) {
-                    checkbox.checked = prevChecked;
-                    showToast(data.message || "Gagal mengubah status API", 'error');
-                } else {
-                    showToast(checkbox.checked ? "API Key diaktifkan" : "API Key dimatikan");
-                }
-            } catch (e) {
-                checkbox.checked = prevChecked;
-                showToast("Gagal mengubah status API", 'error');
-            }
-            pill.textContent = checkbox.checked ? 'Aktif' : 'Nonaktif';
-            pill.className = 'api-status-pill ' + (checkbox.checked ? 'on' : 'off');
-            checkbox.disabled = false;
-        }
-
-        document.getElementById('eyeApiBtn')?.addEventListener('click', toggleApiVisibility);
-        document.getElementById('copyApiBtn')?.addEventListener('click', copyApiKey);
-        document.getElementById('generateApiBtn')?.addEventListener('click', openGenerateApiModal);
-        document.getElementById('cancelGenerateApiBtn')?.addEventListener('click', closeGenerateApiModal);
-        document.getElementById('confirmGenerateApiBtn')?.addEventListener('click', executeGenerateApiKey);
-        document.getElementById('apiToggle')?.addEventListener('change', function () { toggleApiStatus(this); });
-
-        // ===================== SESSION IP AKTIF =====================
-        // Endpoint: GET /api/user/sessions (list) & POST /api/user/sessions/revoke (hapus satu/semua).
-        // Saat sesi milik perangkat SAAT INI dihapus (baik individual maupun lewat "revoke all"
-        // yang menyertakan diri sendiri), maka token & data sesi lokal otomatis dibersihkan lalu
-        // redirect otomatis ke /register.
-        let sessionsCache = [];
-
-        function deviceIcon(deviceLabel) {
-            const d = String(deviceLabel || '').toLowerCase();
-            if (d.includes('android') || d.includes('iphone') || d.includes('mobile')) return 'fa-mobile-alt';
-            if (d.includes('ipad') || d.includes('tablet')) return 'fa-tablet-alt';
-            if (d.includes('mac') || d.includes('windows') || d.includes('linux') || d.includes('desktop')) return 'fa-desktop';
-            return 'fa-globe';
-        }
-
-        function formatSessionTime(dateString) {
-            if (!dateString) return '-';
-            const date = new Date(dateString);
-            return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
-        }
-
-        function escapeHtml(str) {
-            return String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-        }
-
-        // Sesi darurat lokal: bersihkan token & redirect ke /register
-        function forceLocalSessionWipeAndRedirect() {
-            localStorage.removeItem('wn_token');
-            localStorage.removeItem('wn_username');
-            localStorage.removeItem('wn_theme');
-            sessionStorage.removeItem('wn_seen_inbox');
-            window.location.href = '/register';
-        }
-
-        async function fetchSessions() {
-            const list = document.getElementById('sessionList');
-            const refreshBtn = document.getElementById('btnRefreshSessions');
-            const revokeAllBtn = document.getElementById('btnRevokeAll');
-            refreshBtn.querySelector('i').classList.add('fa-spin');
-
-            list.innerHTML = `<div class="session-loading"><i class="fas fa-spinner fa-spin"></i> Memuat sesi login...</div>`;
-
-            try {
-                const res = await fetch('/api/user/sessions', { headers: { 'Authorization': `Bearer ${token}` } });
-                const result = await res.json();
-
-                if (result.success && Array.isArray(result.data)) {
-                    sessionsCache = result.data;
-                    renderSessions(sessionsCache);
-                    revokeAllBtn.disabled = sessionsCache.length <= 1;
-                } else {
-                    list.innerHTML = `<div class="session-error"><i class="fas fa-exclamation-triangle"></i>${escapeHtml(result.message || 'Gagal memuat sesi login.')}</div>`;
-                    revokeAllBtn.disabled = true;
-                }
-            } catch (err) {
-                list.innerHTML = `<div class="session-error"><i class="fas fa-plug-circle-xmark"></i>Fitur sesi login belum tersedia di server.</div>`;
-                revokeAllBtn.disabled = true;
-            }
-
-            refreshBtn.querySelector('i').classList.remove('fa-spin');
-        }
-
-        function renderSessions(sessions) {
-            const list = document.getElementById('sessionList');
-            list.innerHTML = '';
-
-            if (!sessions || sessions.length === 0) {
-                list.innerHTML = `<div class="session-empty">Tidak ada sesi login aktif.</div>`;
-                return;
-            }
-
-            sessions.forEach((s, index) => {
-                const isCurrent = !!s.isCurrent;
-                const deviceLabel = escapeHtml(s.deviceName || s.userAgent || 'Perangkat Tidak Dikenal');
-                const ip = escapeHtml(s.ip || s.ipAddress || '-');
-                const location = s.location ? ` • ${escapeHtml(s.location)}` : '';
-                const lastActive = formatSessionTime(s.lastActive || s.createdAt);
-                const sessId = s.id || s.sessionId || '';
-
-                const item = document.createElement('div');
-                item.className = `session-item${isCurrent ? ' current' : ''}`;
-                item.style.animationDelay = `${Math.min(index, 8) * 0.05}s`;
-                item.innerHTML = `
-                    <div class="session-icon"><i class="fas ${deviceIcon(deviceLabel)}"></i></div>
-                    <div class="session-details">
-                        <div class="session-device">
-                            ${deviceLabel}
-                            ${isCurrent ? '<span class="session-badge-current">Perangkat Ini</span>' : ''}
-                        </div>
-                        <div class="session-meta"><i class="fas fa-location-dot" style="margin-right:4px;"></i>${ip}${location}</div>
-                        <div class="session-time">Aktif: ${lastActive}</div>
-                    </div>
-                    <button class="btn-revoke" onclick="confirmRevokeSession('${sessId}', ${isCurrent})" title="Hapus sesi ini"><i class="fas fa-trash-alt"></i></button>
-                `;
-                list.appendChild(item);
-            });
-        }
-
-        let pendingRevokeId = null;
-        let pendingRevokeAll = false;
-        let pendingRevokeIsCurrent = false;
-
-        function confirmRevokeSession(sessionId, isCurrent) {
-            pendingRevokeId = sessionId;
-            pendingRevokeAll = false;
-            pendingRevokeIsCurrent = !!isCurrent;
-            document.getElementById('revokeConfirmTitle').innerText = isCurrent ? 'Hapus Sesi Perangkat Ini?' : 'Hapus Sesi Ini?';
-            document.getElementById('revokeConfirmDesc').innerText = isCurrent
-                ? 'Anda akan langsung logout dari perangkat ini dan diarahkan ke halaman pendaftaran.'
-                : 'Perangkat tersebut akan otomatis logout dari akun Anda saat ini juga.';
-            document.getElementById('revokeConfirmModal').classList.add('active');
-        }
-
-        function confirmRevokeAllOthers() {
-            pendingRevokeId = null;
-            pendingRevokeAll = true;
-            pendingRevokeIsCurrent = false;
-            document.getElementById('revokeConfirmTitle').innerText = 'Keluarkan Semua Perangkat Lain?';
-            document.getElementById('revokeConfirmDesc').innerText = 'Semua perangkat lain yang sedang login akan otomatis logout, kecuali perangkat ini.';
-            document.getElementById('revokeConfirmModal').classList.add('active');
-        }
-
-        function closeRevokeModal() {
-            document.getElementById('revokeConfirmModal').classList.remove('active');
-            pendingRevokeId = null;
-            pendingRevokeAll = false;
-            pendingRevokeIsCurrent = false;
-        }
-
-        async function executeRevoke() {
-            const btn = document.getElementById('confirmRevokeBtn');
-            const originalHtml = btn.innerHTML;
-            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
-            btn.disabled = true;
-
-            try {
-                const body = pendingRevokeAll ? { revokeAllOthers: true } : { sessionId: pendingRevokeId };
-                const res = await fetch('/api/user/sessions/revoke', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                    body: JSON.stringify(body)
-                });
-                const result = await res.json();
-
-                if (result.success) {
-                    if (pendingRevokeIsCurrent) {
-                        // Sesi & JWT token milik perangkat ini dihapus -> bersihkan lokal & redirect /register
-                        showToast("Sesi dihapus. Mengalihkan...");
-                        closeRevokeModal();
-                        setTimeout(() => forceLocalSessionWipeAndRedirect(), 900);
-                        return;
-                    }
-                    showToast(pendingRevokeAll ? "Semua perangkat lain berhasil dikeluarkan." : "Sesi berhasil dihapus.");
-                    closeRevokeModal();
-                    fetchSessions();
-                } else {
-                    showToast(result.message || "Gagal menghapus sesi.", 'error');
-                }
-            } catch (err) {
-                showToast("Fitur sesi login belum tersedia di server.", 'error');
-            }
-
-            btn.innerHTML = originalHtml;
-            btn.disabled = false;
-        }
-
-        document.getElementById('cancelRevokeBtn')?.addEventListener('click', closeRevokeModal);
-        document.getElementById('confirmRevokeBtn')?.addEventListener('click', executeRevoke);
-
-        // ===================== MODAL LOGOUT (backend lama dipertahankan) =====================
-        const logoutModal = document.getElementById('logoutModal');
-        function openLogoutModal() { logoutModal.classList.add('active'); closeAllPanels(); }
-        function closeLogoutModal() { logoutModal.classList.remove('active'); }
-        function processLogout() {
-            localStorage.removeItem('wn_token');
-            localStorage.removeItem('wn_username');
-            sessionStorage.removeItem('wn_seen_inbox');
-            window.location.href = '/login';
-        }
-        document.getElementById('logoutMainBtn')?.addEventListener('click', openLogoutModal);
-        document.getElementById('confirmLogoutBtn')?.addEventListener('click', processLogout);
-        document.getElementById('cancelLogoutBtn')?.addEventListener('click', closeLogoutModal);
-
-        // ===================== RESET PASSWORD MODAL (backend lama dipertahankan) =====================
-        const resetModal = document.getElementById('resetModal');
-        let resetEmail = "";
-        function openResetModal() {
-            resetModal.classList.add('active');
-            document.getElementById('step1Reset').style.display = 'block';
-            document.getElementById('step2Reset').style.display = 'none';
-            resetEmail = userData?.email || "";
-        }
-        function closeResetModal() { resetModal.classList.remove('active'); }
-        document.getElementById('resetPasswordBtn')?.addEventListener('click', openResetModal);
-        document.getElementById('closeResetModalBtn')?.addEventListener('click', closeResetModal);
-
-        async function requestOtpReset() {
-            const btn = document.getElementById('sendOtpBtn');
-            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Mengirim...`;
-            btn.disabled = true;
-            try {
-                const res = await fetch('/api/auth/forgot-password', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ email: resetEmail }) });
-                const result = await res.json();
-                if (result.success) {
-                    showToast("OTP dikirim ke email");
-                    document.getElementById('step1Reset').style.display = 'none';
-                    document.getElementById('step2Reset').style.display = 'block';
-                } else showToast(result.message, 'error');
-            } catch (e) { showToast("Gagal kirim OTP", 'error'); }
-            btn.innerHTML = `<i class="fas fa-paper-plane"></i> Kirim OTP ke Email`;
-            btn.disabled = false;
-        }
-        async function verifyReset() {
-            const otp = document.getElementById('otpCode').value;
-            const newPass = document.getElementById('newPass').value;
-            if (!otp || !newPass) return showToast("Lengkapi data", 'error');
-            if (newPass.length < 6) return showToast("Password minimal 6 karakter", 'error');
-            const btn = document.getElementById('confirmResetBtn');
-            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
-            btn.disabled = true;
-            try {
-                const res = await fetch('/api/auth/reset-password', { method: 'POST', headers: { 'Content-Type':'application/json' }, body: JSON.stringify({ email: resetEmail, otp, newPassword: newPass }) });
-                const result = await res.json();
-                if (result.success) {
-                    showToast("Password berhasil diubah! Silakan login ulang.");
-                    setTimeout(() => processLogout(), 2000);
-                } else showToast(result.message, 'error');
-            } catch (e) { showToast("Error", 'error'); }
-            btn.innerHTML = `<i class="fas fa-save"></i> Simpan Sandi Baru`;
-            btn.disabled = false;
-        }
-        document.getElementById('sendOtpBtn')?.addEventListener('click', requestOtpReset);
-        document.getElementById('confirmResetBtn')?.addEventListener('click', verifyReset);
-    </script>
+/* INIT */
+loadProfile();loadActive();loadSess();detect();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadActive()});
+</script>
 </body>
 </html>
