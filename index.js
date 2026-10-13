@@ -12,6 +12,9 @@ const nodemailer = require('nodemailer');
 require('dotenv').config();
 
 const settings = require('./settings');
+const sessions = require('./sessions');
+
+
 
 const app = express();
 app.use(express.json());
@@ -19,6 +22,8 @@ app.use(cors());
 
 app.use(express.static(path.join(__dirname, 'public'))); 
 
+app.use('/api', sessions.guard);
+app.use('/api/user/sessions', auth, sessions.router); // ganti `auth`; taruh sebelum app.use('/api/user', ...)
 
 // MIDDLEWARE EFEK DDOS UNTUK IP TERBLOKIR
 app.use(async (req, res, next) => {
@@ -4791,6 +4796,9 @@ app.get('/admin/controlfee', (req, res) => res.sendFile(path.join(__dirname, 'pu
 // Route Frontend Settings
 app.get('/admin/settings', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'settings.html')));
 app.get('/admin/daget', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'admin_daget.html')));
+
+
+
 
 
 //====================\\
