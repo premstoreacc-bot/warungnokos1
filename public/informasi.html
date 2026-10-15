@@ -1,929 +1,305 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Pusat Informasi - WarungNokos</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Pusat Informasi - WarungNokos</title>
+<meta name="theme-color" content="#A2D2FF">
+<link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* TOKEN (sama dengan riwayat.html) */
+:root{--b:#A2D2FF;--b1:#F4F9FF;--b2:#E6F2FF;--b3:#CDE5FF;--bd:#3F86D0;--ink:#1B2B48;--ink2:#46587A;--mut:#6B7C99;--hl:#FFF3A8;--line:rgba(27,43,72,.1);--line2:rgba(27,43,72,.18);--font:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--sh-lg:0 24px 50px -24px rgba(27,43,72,.3);--r:12px;--t:.25s cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{min-height:100dvh;overflow-x:hidden;background:#fff;color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--b);color:var(--ink)}
+:focus-visible{outline:2px solid var(--bd);outline-offset:2px}
+a,button{transition:color var(--t),background-color var(--t),border-color var(--t),box-shadow var(--t),transform var(--t)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+.ic{width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:10px;background:var(--b2);color:var(--bd);font-size:1.05rem}
 
-    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+/* HEADER */
+.top{position:relative;display:flex;align-items:center;gap:8px;max-width:480px;margin:0 auto;padding:14px 16px 10px}
+.pill{display:flex;align-items:center;height:44px;background:#fff;border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 8px 18px -12px rgba(27,43,72,.3)}
+.pill:hover{border-color:var(--b)}
+.brand{gap:8px;padding:0 14px 0 5px}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--b2);box-shadow:0 3px 10px rgba(27,43,72,.12)}
+.act{flex:1;min-width:0;justify-content:center;gap:7px;padding:0 8px;background:var(--b1);font-size:.76rem;font-weight:700;white-space:nowrap}
+.act .ic{font-size:1rem;color:var(--bd)}
+.act b{min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#fff;border:1px solid var(--b3);font:700 .72rem/22px var(--mono);text-align:center}
+.act.on{background:var(--hl);border-color:#F0DE80}
+.act.on .ic{color:var(--ink)}
+.act.on b{background:var(--ink);border-color:var(--ink);color:#fff}
+.av{width:44px;justify-content:center;background:var(--b);border-color:#fff;font-size:.9rem;font-weight:800}
+.dd{position:absolute;top:62px;right:16px;z-index:50;width:206px;padding:6px;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transform-origin:top right;animation:dd .18s var(--t)}
+.dd::before{content:'';position:absolute;top:-6px;right:17px;width:11px;height:11px;background:#fff;border:solid var(--b3);border-width:1px 0 0 1px;transform:rotate(45deg)}
+@keyframes dd{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+.me{margin-bottom:4px;padding:7px 10px 9px;border-bottom:1px dashed var(--line2)}
+.me b{display:block;overflow:hidden;font-size:.82rem;font-weight:800;letter-spacing:-.03em;text-overflow:ellipsis;white-space:nowrap}
+.me small{display:block;overflow:hidden;font-size:.7rem;font-weight:500;color:var(--mut);text-overflow:ellipsis;white-space:nowrap}
+.dd a{display:flex;align-items:center;gap:10px;height:38px;padding:0 8px;border-radius:10px;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.dd a:hover{background:var(--b1);color:var(--ink)}
+.dd a .chip{width:26px;height:26px;border-radius:8px;font-size:.95rem}
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* KOTAK */
+main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
+.stack{display:grid;gap:14px;margin-top:8px}
+.box{padding:14px;background:#fff;border:1px solid var(--b3);border-radius:20px;box-shadow:0 10px 24px -18px rgba(27,43,72,.3)}
+.rh{display:flex;align-items:center;gap:10px}
+.rh h3{font-size:.88rem;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.rh p{font-size:.7rem;font-weight:600;color:var(--mut)}
+.tot{margin-left:auto;padding:4px 10px;background:var(--b2);border-radius:99px;font:700 .7rem var(--mono)}
 
-        /* ==========================================================
-           PALET IDENTIK orderotp2.html: hitam / merah / biru saja.
-        ========================================================== */
-        :root {
-            --black: #0a0a0c;
-            --bg: #121216;
-            --panel: #18181e;
-            --panel-2: #1e1e26;
-            --panel-3: #24242c;
+/* FILTER KATEGORI */
+.flt{position:relative;display:grid;grid-template-columns:repeat(4,1fr);padding:4px;background:#fff;border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 8px 18px -12px rgba(27,43,72,.3)}
+.flt::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:999px;background:var(--b);transform:translateX(calc(var(--i,0)*100%));transition:transform .35s var(--t)}
+.flt button{position:relative;height:32px;font-size:.66rem;font-weight:700;color:var(--mut)}
+.flt .on,.flt button:hover{color:var(--ink)}
 
-            --text-main: #f5f5f7;
-            --text-muted: #a8a8b3;
-            --text-dim: #77777f;
+/* DAFTAR INFORMASI */
+#iList{margin-top:12px}
+.in{padding:12px 13px 4px;background:var(--b1);border:1px solid var(--b3);border-radius:16px;transition:border-color var(--t),background-color var(--t)}
+.in+.in{margin-top:10px}
+.in:hover{background:#fff;border-color:var(--b)}
+.ih{display:flex;align-items:center;gap:10px}
+.em{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border-radius:10px;background:var(--b2);font-size:1.05rem;font-style:normal}
+.em.promo{background:var(--hl)}
+.em.urgent{background:var(--ink)}
+.it{flex:1;min-width:0}
+.it b{display:block;font-size:.82rem;font-weight:800;letter-spacing:-.03em;line-height:1.3;overflow-wrap:anywhere}
+.it small{display:flex;align-items:center;gap:6px;margin-top:1px;font:500 .62rem var(--mono);color:var(--mut)}
+.nw{padding:0 7px;background:var(--b);border-radius:99px;font:700 .58rem/1.6 var(--font);font-style:normal;color:var(--ink)}
+.tag{display:inline-flex;align-items:center;flex-shrink:0;height:20px;padding:0 9px;border:1px solid transparent;border-radius:99px;font-size:.64rem;font-weight:700}
+.tag.info{background:var(--b2);border-color:var(--b3);color:var(--bd)}
+.tag.promo{background:var(--hl);border-color:#F0DE80}
+.tag.urgent{background:var(--ink);border-color:var(--ink);color:#fff}
+.ib{margin-top:11px;padding:10px 0;border-top:1px dashed var(--line2);font-size:.76rem;font-weight:500;line-height:1.65;color:var(--ink2);white-space:pre-wrap;overflow-wrap:anywhere}
+.ib .ph{display:block;width:100%;height:auto;border:1px solid var(--b3);border-radius:12px;background:var(--b2)}
+.lk{font-weight:700;color:var(--bd);text-decoration:underline;text-decoration-color:var(--b);text-underline-offset:2px}
+.lk:hover{text-decoration-color:var(--bd)}
+.hs{font-weight:700;color:var(--bd)}
+.if{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line2)}
+.vw,.ab{display:flex;align-items:center;gap:6px;font:700 .68rem var(--mono);color:var(--mut)}
+.vw .ic,.ab .ic{font-size:.9rem}
+.acs{display:flex;gap:6px}
+.ab{height:28px;padding:0 10px;background:#fff;border:1px solid var(--b3);border-radius:99px}
+.ab:hover{border-color:var(--b);color:var(--ink)}
+.ab.on{background:var(--b2);color:var(--bd)}
+.ab.on .ic{fill:currentColor}
+.ld,.emp{padding:14px 0 6px;text-align:center;font-size:.76rem;font-weight:700;color:var(--ink2)}
+.ld{font-weight:600;color:var(--mut)}
+.emp{display:grid;justify-items:center;gap:4px}
+.emp img{height:100px;width:auto;filter:drop-shadow(0 6px 5px rgba(27,43,72,.12))}
 
-            --red: #e1272e;
-            --red-2: #ff4b52;
-            --red-dim: #7a1519;
-            --blue: #2054e8;
-            --blue-2: #4d79ff;
-            --blue-dim: #12308c;
-            --amber: #ffb020;
-            --success: #22c55e;
+/* NAV BAWAH */
+.nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;width:min(440px,calc(100% - 24px));padding:6px;transform:translateX(-50%);background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 18px 40px -14px rgba(27,43,72,.35)}
+.nv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:999px;font-size:.62rem;font-weight:700;color:var(--mut)}
+.nv .ic{font-size:1.35rem;transition:transform .3s var(--t)}
+.nv:hover{color:var(--ink)}
+.nv:hover .ic{transform:translateY(-2px)}
+.nv.on{background:var(--b2);color:var(--ink)}
+.nv.on .ic{color:var(--bd);animation:pop .5s var(--t)}
+.nv.mid{justify-content:flex-end;padding-bottom:7px;color:var(--ink)}
+.fab{display:grid;place-items:center;width:46px;height:46px;margin-top:-18px;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:50%;box-shadow:0 10px 20px -8px rgba(27,43,72,.55);transition:transform var(--t)}
+.nv.mid:active .fab{transform:scale(.92)}
+.mi{position:relative;display:grid;align-content:center;gap:4px;width:22px;height:22px}
+.mi i{display:block;height:2.4px;border-radius:2px;background:currentColor;transition:width .35s var(--t)}
+.mi i:nth-child(1){width:100%}
+.mi i:nth-child(2){width:58%}
+.mi i:nth-child(3){width:80%}
+.mi::after{content:'';position:absolute;right:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--bd);transition:transform .35s var(--t),opacity .35s}
+.nv:hover .mi i:nth-child(2),.nv:active .mi i:nth-child(2){width:100%}
+.nv:hover .mi::after,.nv:active .mi::after{opacity:0;transform:scale(.4)}
+.nv.on .mi{color:var(--bd)}
+.nv.on .mi::after{background:var(--ink)}
+@keyframes pop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.15)}}
 
-            --line: rgba(245, 245, 247, 0.08);
-            --line-strong: rgba(245, 245, 247, 0.14);
-
-            --radius-sm: 8px;
-            --radius-md: 14px;
-            --radius-lg: 20px;
-            --radius-full: 999px;
-
-            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
-            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
-            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
-
-            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-
-            --font-display: 'Space Grotesk', system-ui, sans-serif;
-            --font-body: 'Inter', system-ui, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
-
-        .dark-mode {
-            --bg: #000000;
-            --panel: #0d0d10;
-            --panel-2: #131317;
-            --panel-3: #18181d;
-            --line: rgba(245, 245, 247, 0.06);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 50px; overflow-x: hidden; line-height: 1.6; }
-        a { text-decoration: none; color: inherit; }
-        h1, h2, h3 { font-family: var(--font-display); }
-        button { outline: none; border: none; font-family: inherit; background: none; cursor: pointer; }
-        ::selection { background: var(--red); color: white; }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-        }
-
-        /* ===================== HEADER (identik orderotp2.html) ===================== */
-        header {
-            position: fixed; top: 0; left: 0; width: 100%; height: 68px;
-            background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000;
-        }
-
-        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
-
-        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .header-title i { color: var(--red-2); font-size: 0.95rem; flex-shrink: 0; }
-
-        .header-right { display: flex; align-items: center; gap: 10px; position: relative; flex-shrink: 0; }
-
-        .balance-badge { background: var(--panel); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; box-shadow: var(--shadow-sm); font-family: var(--font-mono); }
-        .balance-badge i { color: var(--blue-2); font-size: 0.85rem; }
-
-        .icon-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.05rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); overflow: hidden; padding: 0; }
-        .icon-btn:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
-        .icon-btn img { width: 100%; height: 100%; object-fit: cover; }
-        .icon-btn.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,39,46,0.15); }
-
-        /* ===================== OVERLAY ===================== */
-        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 998; }
-        .overlay.active { opacity: 1; visibility: visible; }
-
-        /* ===================== SIDEBAR KIRI (identik orderotp2.html) ===================== */
-        .sidebar-left { position: fixed; top: 0; left: -290px; width: 275px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
-        .sidebar-left.active { left: 0; }
-        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-        .sidebar-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); font-size: 1.05rem; font-family: var(--font-display); letter-spacing: -0.3px; }
-        .sidebar-header .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
-        .sidebar-close { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); font-size: 0.95rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
-        .sidebar-close:hover { background: var(--red); border-color: var(--red); color: white; }
-
-        .sidebar-menu { list-style: none; padding: 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 13px; font-weight: 600; font-size: 0.87rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
-        .sidebar-menu a:hover { background: rgba(225,39,46,0.08); color: var(--red-2); transform: translateX(3px); }
-        .sidebar-menu a.active { background: linear-gradient(90deg, rgba(225,39,46,0.16), rgba(32,84,232,0.1)); color: var(--text-main); }
-
-        .sidebar-menu a i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.9rem; transition: var(--ease-fast); flex-shrink: 0; background: var(--panel-2); color: var(--text-dim); }
-        .sidebar-menu a:hover i { color: var(--red-2); background: rgba(225,39,46,0.14); }
-        .sidebar-menu a.active i { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; }
-        .sidebar-menu li:nth-child(even) a:hover i { color: var(--blue-2); background: rgba(32,84,232,0.14); }
-
-        .sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
-
-        /* ===================== DROPDOWN PROFIL (identik orderotp2.html) ===================== */
-        .profile-dropdown {
-            position: absolute; top: 50px; right: 0; width: 270px;
-            background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg); z-index: 1001;
-            opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96); transform-origin: top right;
-            transition: opacity 0.18s cubic-bezier(0.16,1,0.3,1), transform 0.18s cubic-bezier(0.16,1,0.3,1), visibility 0.18s;
-            overflow: hidden;
-        }
-        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-
-        .pd-header { position: relative; padding: 18px 16px 14px; text-align: center; background: var(--panel-2); border-bottom: 1px solid var(--line); }
-        .pd-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
-        .pd-close { position: absolute; top: 9px; right: 9px; background: var(--panel-3); border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
-        .pd-close:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
-
-        .pd-avatar { width: 52px; height: 52px; border-radius: 50%; margin: 2px auto 9px; border: 2px solid var(--panel); box-shadow: var(--shadow-sm); object-fit: cover; display: block; background: var(--panel-3); }
-        .pd-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.2px; }
-        .pd-email { color: var(--text-muted); font-size: 0.74rem; font-weight: 500; }
-
-        .pd-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
-        .pd-item {
-            display: flex; align-items: center; gap: 10px; padding: 9px 11px;
-            border-radius: var(--radius-sm); font-weight: 600; font-size: 0.83rem; color: var(--text-main);
-            transition: var(--ease-fast); cursor: pointer; border: 1px solid transparent; background: none; width: 100%; text-align: left;
-        }
-        .pd-item:hover { background: var(--panel-2); border-color: var(--line); }
-        .pd-item i { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.78rem; background: rgba(32,84,232,0.14); color: var(--blue-2); flex-shrink: 0; }
-
-        .pd-theme { justify-content: space-between; }
-        .pd-theme-toggle { width: 36px; height: 20px; border-radius: 999px; background: var(--panel-3); position: relative; transition: var(--ease-fast); flex-shrink: 0; }
-        .pd-theme-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: var(--ease-fast); }
-        .dark-mode .pd-theme-toggle { background: rgba(32,84,232,0.35); }
-        .dark-mode .pd-theme-toggle::after { transform: translateX(16px); background: var(--blue-2); }
-
-        .pd-divider { height: 1px; background: var(--line); margin: 4px 11px; }
-
-        .pd-logout { color: var(--red-2); }
-        .pd-logout i { background: rgba(225,39,46,0.14); color: var(--red-2); }
-        .pd-logout:hover { background: rgba(225,39,46,0.08); border-color: rgba(225,39,46,0.25); }
-
-        /* ===================== MAIN CONTAINER ===================== */
-        .container { max-width: 560px; margin: 0 auto; padding: 0 18px; }
-
-        .anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
-        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
-
-        /* ===================== CARD (identik orderotp2.html) ===================== */
-        .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); margin-bottom: 18px; transition: var(--ease-fast); }
-        .card:hover { border-color: var(--line-strong); }
-
-        .card-title { font-size: 1.02rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; letter-spacing: -0.2px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
-        .card-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px; font-weight: 500; }
-        .card-title-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed var(--line-strong); padding-bottom: 16px; margin-bottom: 20px; }
-
-        /* ===================== TOP TABS (PENGUMUMAN / KOTAK MASUK) ===================== */
-        .top-tabs-bar { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 6px; margin-bottom: 18px; gap: 6px; }
-        .top-tab { flex: 1; padding: 11px 10px; border-radius: 10px; text-align: center; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); letter-spacing: 0.2px; }
-        .top-tab:hover { color: var(--text-main); }
-        .top-tab.active { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; box-shadow: var(--shadow-sm); }
-
-        /* ===================== FILTER PILL TABS ===================== */
-        .filter-bar { display: flex; overflow-x: auto; gap: 8px; margin-bottom: 18px; padding-bottom: 2px; }
-        .filter-tab { flex-shrink: 0; padding: 9px 16px; border-radius: var(--radius-full); font-size: 0.76rem; font-weight: 700; color: var(--text-muted); background: var(--panel-2); border: 1px solid var(--line); cursor: pointer; transition: var(--ease-fast); white-space: nowrap; }
-        .filter-tab:hover { border-color: var(--blue); color: var(--blue-2); }
-        .filter-tab.active { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; border-color: transparent; box-shadow: var(--shadow-sm); }
-
-        .sync-pill { font-size: 0.66rem; color: var(--text-dim); font-family: var(--font-mono); display: flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--line); padding: 5px 10px; border-radius: var(--radius-full); }
-
-        /* ===================== INFO CARD LIST ===================== */
-        .info-item-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); position: relative; transition: var(--ease-fast); margin-bottom: 16px; overflow: hidden; }
-        .info-item-card:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-md); }
-
-        .ii-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); gap: 10px; }
-        .ii-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
-        .ii-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0; background: rgba(32,84,232,0.12); border: 1px solid rgba(32,84,232,0.22); box-shadow: var(--shadow-sm); }
-        .ii-icon.type-urgent { background: rgba(225,39,46,0.12); border-color: rgba(225,39,46,0.25); }
-        .ii-icon.type-promo { background: rgba(255,176,32,0.12); border-color: rgba(255,176,32,0.25); }
-
-        .ii-text { min-width: 0; }
-        .ii-title { font-weight: 700; font-size: 0.93rem; color: var(--text-main); font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .ii-meta { display: flex; align-items: center; gap: 7px; margin-top: 5px; flex-wrap: wrap; }
-        .ii-cat { font-size: 0.62rem; font-weight: 800; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; background: var(--panel-2); border: 1px solid var(--line); padding: 3px 8px; border-radius: 6px; }
-        .ii-date { font-size: 0.66rem; color: var(--text-dim); font-family: var(--font-mono); }
-
-        .badge-new { background: var(--red); color: white; font-size: 0.6rem; font-weight: 800; padding: 4px 9px; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: 0.5px; box-shadow: var(--shadow-red); animation: pulseNew 1.6s infinite; flex-shrink: 0; }
-        @keyframes pulseNew { 0% { box-shadow: 0 0 0 0 rgba(225,39,46,0.5); } 70% { box-shadow: 0 0 0 7px rgba(225,39,46,0); } 100% { box-shadow: 0 0 0 0 rgba(225,39,46,0); } }
-
-        .ii-body p { font-size: 0.86rem; color: var(--text-muted); font-weight: 500; line-height: 1.65; white-space: pre-wrap; }
-        .ii-body img { width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--line); margin-top: 4px; background: var(--panel-2); }
-        .hashtag { color: var(--blue-2); font-weight: 700; }
-
-        .ii-footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
-        .ii-views { font-size: 0.7rem; font-weight: 700; color: var(--text-dim); background: var(--panel-2); border: 1px solid var(--line); padding: 5px 10px; border-radius: var(--radius-full); display: flex; align-items: center; gap: 6px; }
-        .ii-views i { color: var(--blue-2); }
-
-        .ii-actions { display: flex; gap: 16px; }
-        .ii-action-btn { display: flex; align-items: center; gap: 6px; color: var(--text-dim); transition: var(--ease-fast); font-weight: 700; font-size: 0.78rem; }
-        .ii-action-btn:hover { color: var(--red-2); }
-        .ii-action-btn.liked { color: var(--red-2); }
-        .ii-action-btn.fired { color: var(--amber); }
-        .ii-action-btn i { font-size: 0.95rem; }
-
-        .number-bump { animation: bump 0.3s ease-out; }
-        @keyframes bump { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }
-
-        /* ===================== NOTIF (KOTAK MASUK) ===================== */
-        .notif-mark-row { display: flex; justify-content: flex-end; margin-bottom: 14px; }
-        .btn-mark-read { font-size: 0.7rem; font-weight: 700; color: var(--blue-2); background: rgba(32,84,232,0.1); border: 1px solid rgba(32,84,232,0.25); padding: 8px 14px; border-radius: var(--radius-full); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; gap: 7px; }
-        .btn-mark-read:hover { background: var(--blue); color: white; }
-
-        .notif-card { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; display: flex; align-items: flex-start; gap: 14px; cursor: pointer; transition: var(--ease-fast); background: var(--panel); box-shadow: var(--shadow-sm); }
-        .notif-card:hover { transform: translateY(-2px); border-color: var(--blue); box-shadow: var(--shadow-md); }
-        .notif-card.unread { border-color: rgba(32,84,232,0.3); background: linear-gradient(135deg, rgba(32,84,232,0.06), var(--panel)); }
-        .notif-card.read { opacity: 0.72; }
-
-        .notif-bell { width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; background: var(--panel-2); border: 1px solid var(--line); color: var(--text-dim); transition: var(--ease-fast); }
-        .notif-card.unread .notif-bell { background: rgba(32,84,232,0.14); color: var(--blue-2); border-color: rgba(32,84,232,0.3); box-shadow: 0 0 0 4px rgba(32,84,232,0.08); }
-
-        .notif-text { flex: 1; min-width: 0; }
-        .notif-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 5px; }
-        .notif-title { font-weight: 700; font-size: 0.88rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-display); }
-        .notif-time { font-size: 0.64rem; color: var(--text-dim); font-family: var(--font-mono); background: var(--panel-2); padding: 3px 7px; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }
-        .notif-msg { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-
-        /* ===================== EMPTY STATE ===================== */
-        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); font-weight: 600; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); }
-        .empty-state i { font-size: 2.4rem; margin-bottom: 12px; display: block; color: var(--text-dim); }
-        .empty-state h3 { font-weight: 700; color: var(--text-main); margin-bottom: 5px; font-family: var(--font-display); font-size: 1.05rem; }
-        .empty-state p { color: var(--text-muted); font-size: 0.85rem; font-weight: 500; }
-
-        .loader-wrap { text-align: center; padding: 90px 20px; color: var(--text-muted); }
-        .loader-ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--line-strong); border-top-color: var(--red); border-right-color: var(--blue); animation: qrSpin 0.9s linear infinite; margin: 0 auto 14px; }
-        @keyframes qrSpin { to { transform: rotate(360deg); } }
-
-        .error-box { text-align: center; color: var(--red-2); background: rgba(225,39,46,0.08); border: 1px solid rgba(225,39,46,0.25); border-radius: var(--radius-lg); padding: 24px; font-weight: 700; font-size: 0.85rem; }
-
-        .hidden { display: none !important; }
-
-        /* ===================== MODAL STATUS TRANSAKSI ===================== */
-        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 18px; opacity: 0; visibility: hidden; transition: var(--ease); }
-        .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-box { background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); width: 100%; max-width: 380px; box-shadow: var(--shadow-lg); transform: scale(0.94) translateY(14px); transition: var(--ease); overflow: hidden; }
-        .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
-
-        .modal-head { background: linear-gradient(135deg, var(--red), var(--blue)); padding: 20px; display: flex; align-items: center; gap: 14px; color: white; position: relative; }
-        .modal-head-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.18); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; }
-        .modal-head-title { font-weight: 700; font-size: 0.9rem; font-family: var(--font-display); letter-spacing: 0.2px; }
-        .modal-head-sub { font-size: 0.68rem; font-family: var(--font-mono); opacity: 0.85; margin-top: 3px; }
-
-        .modal-body { padding: 22px; }
-        .modal-info-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 18px; margin-bottom: 20px; font-size: 0.85rem; color: var(--text-muted); font-weight: 500; line-height: 1.6; }
-        .modal-info-box b { color: var(--text-main); }
-
-        .modal-actions { display: flex; gap: 10px; }
-        .btn-modal { flex: 1; padding: 13px; border-radius: var(--radius-md); font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: var(--ease-fast); text-align: center; }
-        .btn-modal-primary { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; box-shadow: var(--shadow-sm); }
-        .btn-modal-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); filter: brightness(1.08); }
-        .btn-modal-secondary { background: var(--panel-2); color: var(--text-muted); border: 1px solid var(--line); }
-        .btn-modal-secondary:hover { border-color: var(--line-strong); color: var(--text-main); }
-
-        .otp-code-box { background: rgba(34,197,94,0.08); border: 1px dashed rgba(34,197,94,0.35); border-radius: var(--radius-md); padding: 12px; text-align: center; font-family: var(--font-mono); font-size: 1.4rem; font-weight: 800; color: var(--success); letter-spacing: 4px; margin-top: 10px; }
-
-        @media (max-width: 768px) {
-            header { padding: 0 16px; }
-            .container { padding: 0 14px; }
-            .card { padding: 20px 17px; }
-            .profile-dropdown { width: calc(100vw - 32px); right: -6px; }
-            .balance-badge span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-            .header-title span.htxt { display: none; }
-        }
-    </style>
+@media(max-width:400px){.brand{padding:0 5px}}
+</style>
 </head>
-<body onclick="closeAllDropdowns(event)">
-
-    <div id="toastNotification" class="toast-container" style="position:fixed; top:20px; left:50%; transform:translateX(-50%) translateY(-110px); background:var(--black); padding:14px 20px; border-radius:var(--radius-md); box-shadow:var(--shadow-lg); display:flex; align-items:center; gap:12px; z-index:3000; opacity:0; transition:all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events:none; min-width:300px; max-width:90vw; border:1px solid var(--line-strong); border-left:3px solid transparent;">
-        <span id="toastIcon" class="toast-icon" style="font-size:1.3rem;"></span>
-        <span id="toastMessage" class="toast-message" style="font-weight:600; font-size:0.88rem; color:var(--text-main);"></span>
-    </div>
-
-    <header>
-        <div class="header-left">
-            <button class="menu-btn" onclick="event.stopPropagation(); toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
-            <div class="header-title"><i class="fas fa-newspaper"></i> <span class="htxt">Pusat Informasi</span></div>
-        </div>
-        <div class="header-right">
-            <div class="balance-badge" id="userBalance"><i class="fas fa-coins"></i> <span>Rp --</span></div>
-
-            <button class="icon-btn" onclick="toggleProfileDropdown(event)" id="btnProfile" aria-label="Menu profil"></button>
-
-            <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
-                <div class="pd-header">
-                    <button class="pd-close" onclick="closeProfileDropdown()"><i class="fas fa-times"></i></button>
-                    <img src="" alt="Avatar" class="pd-avatar" id="sidebarAvatar">
-                    <h3 class="pd-name" id="profileName">Loading...</h3>
-                    <p class="pd-email" id="profileEmail">loading@mail.com</p>
-                </div>
-                <div class="pd-body">
-                    <a href="/profile" class="pd-item"><i class="fas fa-user-cog"></i> Edit Profil</a>
-
-                    <div class="pd-item pd-theme" onclick="toggleTheme()">
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <i class="fas fa-circle-half-stroke" id="themeIcon"></i>
-                            <span id="themeText">Mode Standar</span>
-                        </div>
-                        <div class="pd-theme-toggle"></div>
-                    </div>
-
-                    <div class="pd-divider"></div>
-
-                    <button class="pd-item pd-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
-
-    <aside class="sidebar-left" id="sidebarLeft" onclick="event.stopPropagation()">
-        <div class="sidebar-header">
-            <div class="brand">
-                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> Menu
-            </div>
-            <button class="sidebar-close" onclick="closeAllPanels()"><i class="fas fa-times"></i></button>
-        </div>
-        <ul class="sidebar-menu">
-            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
-            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
-            <li><a href="/orderotp2"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
-            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
-            <li><a href="/transfer"><i class="fas fa-exchange-alt"></i> Transfer Saldo</a></li>
-            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
-            <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Pesanan</a></li>
-            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
-            <li><a href="/informasi" class="active"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
-            <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
-            <li><a href="/documentaci"><i class="fas fa-code"></i> Docs Server1</a></li>
-            <li><a href="/documentaci2"><i class="fas fa-terminal"></i> Docs Server2</a></li>
-        </ul>
-        <div class="sidebar-footer">© 2026 Platform System</div>
-    </aside>
-
-    <main class="container">
-
-        <div class="card anim-card" style="margin-bottom:16px;">
-            <div class="card-title-row" style="margin-bottom:16px; padding-bottom:14px;">
-                <div>
-                    <div class="card-title"><i class="fas fa-bullhorn" style="color:var(--red-2);"></i> Update Terkini</div>
-                    <div class="card-subtitle" style="margin-bottom:0;">Pantau pengumuman resmi dan status transaksi Anda di sini.</div>
-                </div>
-                <div class="sync-pill" id="syncIndicator" style="display:none;">Sync <i class="fas fa-sync fa-spin"></i></div>
-            </div>
-
-            <div class="top-tabs-bar">
-                <div class="top-tab active" id="tabInfoMaster" onclick="switchMainTab('informasi')">PENGUMUMAN</div>
-                <div class="top-tab" id="tabNotifMaster" onclick="switchMainTab('notifikasi')">KOTAK MASUK</div>
-            </div>
-
-            <div id="viewInformasi" class="block">
-                <div class="filter-bar no-scrollbar">
-                    <div class="filter-tab active" onclick="changeType('Semua', this)">Semua</div>
-                    <div class="filter-tab" onclick="changeType('info', this)">Informasi</div>
-                    <div class="filter-tab" onclick="changeType('promo', this)">Promo</div>
-                    <div class="filter-tab" onclick="changeType('urgent', this)">Penting</div>
-                </div>
-
-                <div id="infoContainer">
-                    <div class="loader-wrap">
-                        <div class="loader-ring"></div>
-                        <p style="font-size:0.85rem; font-weight:600;">Menarik Data...</p>
-                    </div>
-                </div>
-            </div>
-
-            <div id="viewNotifikasi" class="hidden">
-                <div class="filter-bar no-scrollbar">
-                    <div class="filter-tab active" onclick="filterNotifStatus('semua', this)">Semua</div>
-                    <div class="filter-tab" onclick="filterNotifStatus('belum', this)">Belum dibaca</div>
-                    <div class="filter-tab" onclick="filterNotifStatus('sudah', this)">Sudah dibaca</div>
-                </div>
-
-                <div id="notifHistoryContainer"></div>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- ===================== MODAL STATUS TRANSAKSI ===================== -->
-    <div class="modal-overlay" id="trxDetailModal" onclick="closeTrxModal()">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <div class="modal-head">
-                <div class="modal-head-icon"><i class="fas fa-receipt"></i></div>
-                <div>
-                    <div class="modal-head-title" id="modalTrxTitle">Status Order</div>
-                    <div class="modal-head-sub" id="modalTrxDate">...</div>
-                </div>
-            </div>
-            <div class="modal-body">
-                <div class="modal-info-box" id="modalTrxBody"></div>
-                <div class="modal-actions">
-                    <div class="btn-modal btn-modal-primary" onclick="window.location.href='/riwayat'">Ke Riwayat</div>
-                    <div class="btn-modal btn-modal-secondary" onclick="closeTrxModal()">Tutup</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // ==========================================================
-        // LOGO & FAVICON DINAMIS — identik orderotp2.html
-        // ==========================================================
-        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
-        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
-
-        function applyUISettings(data) {
-            if (!data) return;
-            const { main_logo, favicon } = data;
-            if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
-            if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
-        }
-        function loadCachedUISettings() {
-            try {
-                const cached = localStorage.getItem(UI_CACHE_KEY);
-                if (cached) applyUISettings(JSON.parse(cached));
-            } catch (e) {}
-        }
-        async function fetchDynamicUISettings() {
-            try {
-                const res = await fetch('/api/admin/ui-settings', { cache: 'no-store' });
-                if (res.ok) {
-                    const json = await res.json();
-                    if (json.success && json.data) {
-                        applyUISettings(json.data);
-                        try { localStorage.setItem(UI_CACHE_KEY, JSON.stringify(json.data)); } catch (e) {}
-                    }
-                }
-            } catch (err) {}
-        }
-        loadCachedUISettings();
-
-        // ==========================================================
-        // SESSION & TOKEN (dipertahankan dari informasi.html lama)
-        // ==========================================================
-        const token = localStorage.getItem('wn_token');
-        let currentUsername = localStorage.getItem('wn_username') || "User";
-        if (!token) window.location.href = '/login';
-
-        let myBalance = 0;
-
-        let allInfos = [];
-        let currentInfoFilter = 'Semua';
-
-        let allNotifHistory = [];
-        let currentNotifFilter = 'semua';
-
-        let interactedInfos = JSON.parse(localStorage.getItem('wn_interacted_infos') || '{}');
-        let viewedInfos = JSON.parse(localStorage.getItem('wn_viewed_infos') || '[]');
-        let readNotifTrx = JSON.parse(localStorage.getItem('wn_read_notif_trx') || '[]');
-        let syncInterval;
-
-        document.addEventListener("DOMContentLoaded", () => {
-            fetchDynamicUISettings();
-            fetchProfileAndBalance();
-            initTheme();
-            fetchInfo(false);
-            syncInterval = setInterval(() => { fetchInfo(true) }, 10000);
-        });
-
-        // ===================== PANEL CONTROL (identik orderotp2.html) =====================
-        function toggleLeftSidebar() {
-            closeProfileDropdown();
-            document.getElementById('sidebarLeft').classList.toggle('active');
-            document.getElementById('overlay').classList.toggle('active');
-        }
-
-        function toggleProfileDropdown(e) {
-            e.stopPropagation();
-            const dd = document.getElementById('profileDropdown');
-            const btn = document.getElementById('btnProfile');
-            const isOpen = dd.classList.contains('active');
-
-            document.getElementById('sidebarLeft').classList.remove('active');
-
-            if (isOpen) {
-                closeProfileDropdown();
-            } else {
-                dd.classList.add('active');
-                btn.classList.add('active');
-                document.getElementById('overlay').classList.add('active');
-            }
-        }
-
-        function closeProfileDropdown() {
-            document.getElementById('profileDropdown').classList.remove('active');
-            document.getElementById('btnProfile').classList.remove('active');
-            if (!document.getElementById('sidebarLeft').classList.contains('active')) {
-                document.getElementById('overlay').classList.remove('active');
-            }
-        }
-
-        function closeAllPanels() {
-            document.getElementById('sidebarLeft').classList.remove('active');
-            closeProfileDropdown();
-            document.getElementById('overlay').classList.remove('active');
-        }
-
-        function closeAllDropdowns() {}
-
-        document.addEventListener('click', (e) => {
-            const dd = document.getElementById('profileDropdown');
-            if (dd.classList.contains('active') && !dd.contains(e.target) && e.target.id !== 'btnProfile') {
-                closeProfileDropdown();
-            }
-        });
-
-        // ===================== THEME (identik orderotp2.html) =====================
-        function toggleTheme() {
-            const body = document.body;
-            body.classList.toggle('dark-mode');
-            const isDark = body.classList.contains('dark-mode');
-            localStorage.setItem('wn_theme', isDark ? 'dark' : 'light');
-            updateThemeUI(isDark);
-        }
-        function initTheme() {
-            const isDark = localStorage.getItem('wn_theme') === 'dark';
-            if (isDark) document.body.classList.add('dark-mode');
-            updateThemeUI(isDark);
-        }
-        function updateThemeUI(isDark) {
-            document.getElementById('themeText').innerText = isDark ? "Mode Pekat" : "Mode Standar";
-            document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-circle-half-stroke';
-        }
-
-        function logout() {
-            localStorage.removeItem('wn_token');
-            localStorage.removeItem('wn_username');
-            sessionStorage.removeItem('wn_seen_inbox');
-            window.location.href = '/login';
-        }
-
-        // ===================== TOAST (custom, identik orderotp2.html) =====================
-        let toastTimeoutShow = null, toastTimeoutHide = null;
-        function showToast(message, type) {
-            const toast = document.getElementById('toastNotification');
-            const toastIcon = document.getElementById('toastIcon');
-            const toastMessage = document.getElementById('toastMessage');
-
-            clearTimeout(toastTimeoutShow);
-            clearTimeout(toastTimeoutHide);
-
-            toast.style.borderLeftColor = 'transparent';
-            if (type === 'success') { toast.style.borderLeftColor = 'var(--blue)'; toastIcon.style.color = 'var(--blue-2)'; toastIcon.innerHTML = '<i class="fas fa-check-circle"></i>'; }
-            else if (type === 'error') { toast.style.borderLeftColor = 'var(--red)'; toastIcon.style.color = 'var(--red-2)'; toastIcon.innerHTML = '<i class="fas fa-exclamation-circle"></i>'; }
-            else { toast.style.borderLeftColor = 'var(--amber)'; toastIcon.style.color = 'var(--amber)'; toastIcon.innerHTML = '<i class="fas fa-info-circle"></i>'; }
-
-            toastMessage.innerText = message;
-            toast.classList.remove('show');
-            toast.style.transform = 'translateX(-50%) translateY(-110px)';
-            toast.style.opacity = '0';
-            toastTimeoutShow = setTimeout(() => { toast.style.transform = 'translateX(-50%) translateY(0)'; toast.style.opacity = '1'; }, 50);
-            toastTimeoutHide = setTimeout(() => { toast.style.transform = 'translateX(-50%) translateY(-110px)'; toast.style.opacity = '0'; }, 3200);
-        }
-
-        // ===================== PROFILE & BALANCE (identik orderotp2.html) =====================
-        async function fetchProfileAndBalance() {
-            try {
-                const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
-                const data = await res.json();
-                if (data.success) {
-                    currentUsername = data.data.username;
-                    myBalance = data.data.balance;
-                    document.querySelector('#userBalance span').innerText = `Rp ${myBalance.toLocaleString('id-ID')}`;
-
-                    document.getElementById('profileName').innerText = currentUsername;
-                    document.getElementById('profileEmail').innerText = data.data.email;
-
-                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${currentUsername}&backgroundColor=18181e`;
-                    document.getElementById('sidebarAvatar').src = avatarUrl;
-                    document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}" alt="Profile">`;
-                }
-            } catch (err) {}
-        }
-        function fetchBalance() { fetchProfileAndBalance(); }
-
-        // --- SISTEM SWITCH TAB UTAMA ---
-        function switchMainTab(tab) {
-            document.getElementById('tabInfoMaster').classList.remove('active');
-            document.getElementById('tabNotifMaster').classList.remove('active');
-
-            document.getElementById('viewInformasi').classList.add('hidden');
-            document.getElementById('viewNotifikasi').classList.add('hidden');
-
-            if (tab === 'informasi') {
-                document.getElementById('tabInfoMaster').classList.add('active');
-                document.getElementById('viewInformasi').classList.remove('hidden');
-                renderInfo();
-            } else {
-                document.getElementById('tabNotifMaster').classList.add('active');
-                document.getElementById('viewNotifikasi').classList.remove('hidden');
-                fetchNotifHistory();
-            }
-        }
-
-        // --- FETCH DATA PENGUMUMAN DARI BACKEND WARUNGNOKOS (dipertahankan) ---
-        function isImageUrl(url) { return /\.(jpeg|jpg|gif|png|webp)$/i.test(url); }
-        function formatHashtags(text) { return text.replace(/#(\w+)/g, '<span class="hashtag">#$1</span>'); }
-        function isToday(dateString) {
-            const date = new Date(dateString);
-            const today = new Date();
-            return date.getDate() === today.getDate() && date.getMonth() === today.getMonth() && date.getFullYear() === today.getFullYear();
-        }
-
-        async function fetchInfo(isSilent = false) {
-            if (!isSilent) document.getElementById('syncIndicator').style.display = 'flex';
-
-            try {
-                const res = await axios.get('/api/user/notifications', { headers: { 'Authorization': `Bearer ${token}` } });
-
-                if (res.data.success) {
-                    allInfos = res.data.data.map(item => ({
-                        _id: item._id,
-                        type: item.category || 'info',
-                        message: item.message,
-                        title: item.title,
-                        icon: item.icon,
-                        created_at: item.createdAt,
-                        views: Math.floor(Math.random() * 50) + 10,
-                        likes: Math.floor(Math.random() * 20) + 5,
-                        fire_count: Math.floor(Math.random() * 10) + 2
-                    }));
-
-                    if (!document.getElementById('viewInformasi').classList.contains('hidden')) {
-                        renderInfo();
-                    }
-                }
-            } catch (e) {
-                if (!isSilent && allInfos.length === 0) {
-                    document.getElementById('infoContainer').innerHTML = `<div class="error-box"><i class="fas fa-exclamation-triangle" style="display:block; font-size:1.6rem; margin-bottom:8px;"></i>Gagal terhubung ke pusat informasi.</div>`;
-                }
-            } finally {
-                setTimeout(() => { document.getElementById('syncIndicator').style.display = 'none'; }, 500);
-            }
-        }
-
-        function changeType(type, el) {
-            const container = el.parentElement;
-            container.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
-
-            currentInfoFilter = type;
-            renderInfo();
-        }
-
-        function renderInfo() {
-            const container = document.getElementById('infoContainer');
-
-            let filtered = allInfos;
-            if (currentInfoFilter !== 'Semua') {
-                filtered = allInfos.filter(i => i.type === currentInfoFilter);
-            }
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                <div class="empty-state">
-                    <i class="far fa-folder-open"></i>
-                    <h3>Belum Ada Pengumuman</h3>
-                    <p>${currentInfoFilter !== 'Semua' ? 'Kategori ' + currentInfoFilter + ' masih kosong.' : 'Nantikan update berikutnya di sini.'}</p>
-                </div>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map(item => {
-                const dateObj = new Date(item.created_at);
-                const timeStr = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                const dateStr = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-
-                const userActions = interactedInfos[item._id] || [];
-                const hasLiked = userActions.includes('like');
-                const hasFired = userActions.includes('fire');
-
-                const showNewBadge = isToday(item.created_at) ? `<span class="badge-new">Baru</span>` : '';
-
-                const isImg = isImageUrl(item.message);
-                const contentHtml = isImg
-                    ? `<div class="ii-body"><img src="${item.message}"></div>`
-                    : `<div class="ii-body"><p>${formatHashtags(item.message)}</p></div>`;
-
-                let typeClass = 'type-info';
-                let iconEmoji = item.icon || '📢';
-                if (item.type === 'urgent') typeClass = 'type-urgent';
-                if (item.type === 'promo') typeClass = 'type-promo';
-
-                return `
-                <div class="info-item-card anim-card">
-                    <div class="ii-head">
-                        <div class="ii-left">
-                            <div class="ii-icon ${typeClass}">${iconEmoji}</div>
-                            <div class="ii-text">
-                                <div class="ii-title">${item.title}</div>
-                                <div class="ii-meta">
-                                    <span class="ii-cat">${item.type}</span>
-                                    <span class="ii-date"><i class="far fa-clock"></i> ${dateStr}, ${timeStr} WIB</span>
-                                </div>
-                            </div>
-                        </div>
-                        ${showNewBadge}
-                    </div>
-
-                    ${contentHtml}
-
-                    <div class="ii-footer">
-                        <div class="ii-views"><i class="fas fa-eye"></i> <span id="view-${item._id}">${item.views}</span></div>
-
-                        <div class="ii-actions">
-                            <div class="ii-action-btn ${hasLiked ? 'liked' : ''}" onclick="interact('${item._id}', 'like', this)">
-                                <i class="${hasLiked ? 'fas' : 'far'} fa-heart"></i>
-                                <span id="like-${item._id}">${item.likes}</span>
-                            </div>
-                            <div class="ii-action-btn ${hasFired ? 'fired' : ''}" onclick="interact('${item._id}', 'fire', this)">
-                                <i class="fas fa-fire"></i>
-                                <span id="fire-${item._id}">${item.fire_count}</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        async function interact(id, type, btnElement) {
-            let actions = interactedInfos[id] || [];
-            if (actions.includes(type)) return;
-
-            const icon = btnElement.querySelector('i');
-            const span = document.getElementById(`${type}-${id}`);
-
-            if (type === 'like') {
-                icon.classList.remove('far'); icon.classList.add('fas');
-                btnElement.classList.add('liked');
-            } else {
-                btnElement.classList.add('fired');
-            }
-
-            let currentNum = parseInt(span.innerText);
-            span.innerText = currentNum + 1;
-            span.classList.add('number-bump');
-            setTimeout(() => span.classList.remove('number-bump'), 300);
-
-            actions.push(type);
-            interactedInfos[id] = actions;
-            localStorage.setItem('wn_interacted_infos', JSON.stringify(interactedInfos));
-        }
-
-        // --- LOGIC KOTAK MASUK (TRANSAKSI) — dipertahankan ---
-        function filterNotifStatus(type, el) {
-            const container = el.parentElement;
-            container.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
-
-            currentNotifFilter = type;
-            renderNotifHistory();
-        }
-
-        async function fetchNotifHistory() {
-            const container = document.getElementById('notifHistoryContainer');
-            try {
-                const res = await axios.get('/api/transactions/history', { headers: { 'Authorization': `Bearer ${token}` } });
-                if (res.data.success) {
-                    allNotifHistory = res.data.data;
-                    renderNotifHistory();
-                }
-            } catch (e) {
-                container.innerHTML = `<div class="error-box">Gagal memuat riwayat.</div>`;
-            }
-        }
-
-        function markAllAsRead() {
-            if (allNotifHistory.length > 0) {
-                const allIds = allNotifHistory.map(t => t.trxId);
-                localStorage.setItem('wn_read_notif_trx', JSON.stringify(allIds));
-                readNotifTrx = allIds;
-                renderNotifHistory();
-            }
-        }
-
-        function renderNotifHistory() {
-            const container = document.getElementById('notifHistoryContainer');
-
-            let filtered = allNotifHistory;
-            if (currentNotifFilter === 'sudah') {
-                filtered = allNotifHistory.filter(t => readNotifTrx.includes(t.trxId));
-            } else if (currentNotifFilter === 'belum') {
-                filtered = allNotifHistory.filter(t => !readNotifTrx.includes(t.trxId));
-            }
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                <div class="empty-state">
-                    <i class="fas fa-inbox"></i>
-                    <h3>Kotak Masuk Kosong</h3>
-                    <p>Notifikasi transaksi Anda akan tampil di sini.</p>
-                </div>`;
-                return;
-            }
-
-            let markHtml = '';
-            if (currentNotifFilter !== 'sudah' && filtered.length > 0) {
-                markHtml = `<div class="notif-mark-row"><div class="btn-mark-read" onclick="markAllAsRead()">Tandai semua dibaca <i class="fas fa-check-double"></i></div></div>`;
-            }
-
-            container.innerHTML = markHtml + filtered.map(trx => {
-                const dateObj = new Date(trx.createdAt);
-                const timeStr = dateObj.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                const dateStr = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-
-                const isRead = readNotifTrx.includes(trx.trxId);
-                const stateClass = isRead ? 'read' : 'unread';
-                const iconBell = isRead ? 'fa-bell' : 'fa-bell';
-
-                let title = trx.type === 'deposit' ? `Topup Saldo Rp${trx.amount.toLocaleString('id-ID')}` : `Order OTP ${trx.serviceName}`;
-                let msgStatus = trx.status.toUpperCase();
-
-                let msgBody = `Status Transaksi #${trx.trxId.substring(0,8)} saat ini adalah: ${msgStatus}.`;
-                if (trx.status === 'success' || trx.status === 'completed') msgBody = `Alhamdulillah, transaksi Anda telah BERHASIL diproses.`;
-                else if (trx.status === 'canceled' || trx.status === 'failed') msgBody = `Mohon maaf, transaksi GAGAL. Saldo Anda telah dikembalikan.`;
-
-                return `
-                <div class="notif-card ${stateClass}" onclick="showTrxModal('${trx.trxId}')">
-                    <div class="notif-bell"><i class="far ${iconBell}"></i></div>
-                    <div class="notif-text">
-                        <div class="notif-head-row">
-                            <div class="notif-title">${title}</div>
-                            <span class="notif-time">${dateStr} ${timeStr}</span>
-                        </div>
-                        <p class="notif-msg">${msgBody}</p>
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        // --- MODAL STATUS TRANSAKSI ---
-        async function showTrxModal(refId) {
-            if (!readNotifTrx.includes(refId)) {
-                readNotifTrx.push(refId);
-                localStorage.setItem('wn_read_notif_trx', JSON.stringify(readNotifTrx));
-                renderNotifHistory();
-            }
-
-            const modal = document.getElementById('trxDetailModal');
-            const title = document.getElementById('modalTrxTitle');
-            const date = document.getElementById('modalTrxDate');
-            const body = document.getElementById('modalTrxBody');
-
-            title.innerText = `Status ID #${refId.substring(0,8)}`;
-            date.innerText = 'Syncing...';
-            body.innerHTML = `<div style="text-align:center; padding:10px 0;"><div class="loader-ring" style="width:28px; height:28px; margin:0 auto 10px;"></div><p style="font-size:0.78rem; font-weight:600; color:var(--text-muted);">Mengecek data...</p></div>`;
-            modal.classList.add('active');
-
-            try {
-                const trx = allNotifHistory.find(t => t.trxId === refId);
-                if (trx) {
-                    const dateObj = new Date(trx.createdAt);
-                    date.innerText = dateObj.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' + dateObj.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
-
-                    let msgStatus = trx.status.toUpperCase();
-                    let titleType = trx.type === 'deposit' ? 'Isi Saldo' : trx.serviceName;
-
-                    let finalBody = `<div style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px dashed var(--line-strong);">Transaksi <b>${titleType}</b> senilai <b style="color:var(--blue-2);">Rp${trx.amount.toLocaleString('id-ID')}</b>.</div>`;
-
-                    if (trx.status === 'success' || trx.status === 'completed') {
-                        finalBody += `<div style="color:var(--success); font-weight:800; font-size:0.85rem;"><i class="fas fa-check-circle"></i> TRANSAKSI BERHASIL</div>`;
-                        if (trx.otp_code && trx.otp_code !== '-') finalBody += `<div style="margin-top:8px; font-size:0.75rem; color:var(--text-dim); font-weight:700;">Kode OTP:</div><div class="otp-code-box">${trx.otp_code}</div>`;
-                    }
-                    else if (trx.status === 'canceled' || trx.status === 'failed') {
-                        finalBody += `<div style="color:var(--red-2); font-weight:800; font-size:0.85rem;"><i class="fas fa-times-circle"></i> TRANSAKSI DIBATALKAN</div><p style="font-size:0.75rem; color:var(--text-dim); margin-top:5px;">Saldo telah dikembalikan ke akun Anda.</p>`;
-                    }
-                    else {
-                        finalBody += `<div style="color:var(--amber); font-weight:800; font-size:0.85rem;"><i class="fas fa-clock"></i> SEDANG DIPROSES</div><p style="font-size:0.75rem; color:var(--text-dim); margin-top:5px;">Harap tunggu beberapa saat...</p>`;
-                    }
-
-                    body.innerHTML = finalBody;
-                } else {
-                    body.innerHTML = `<p style="text-align:center; color:var(--red-2); font-weight:700;">Detail tidak ditemukan.</p>`;
-                }
-            } catch (error) {
-                body.innerHTML = `<p style="text-align:center; color:var(--red-2); font-weight:700;">Gagal memuat status.</p>`;
-            }
-        }
-
-        function closeTrxModal() { document.getElementById('trxDetailModal').classList.remove('active'); }
-    </script>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-sim" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="9" y="11" width="6" height="6" rx="1.2"/><path d="M9 14h6M12 11v6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 9.5l3.9-3.9M14.5 14.5l3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.46 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></symbol>
+<symbol id="i-fire" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+</svg>
+
+<header class="top">
+  <a href="/dashboard" class="pill brand" aria-label="Beranda"><img class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt=""></a>
+  <a href="/riwayat" class="pill act" id="act"><svg class="ic"><use href="#i-cart"/></svg><span>Pesanan aktif</span><b id="actN">0</b></a>
+  <button type="button" class="pill av" id="av" aria-label="Menu akun" aria-haspopup="true" aria-expanded="false">U</button>
+  <div class="dd" id="dd" hidden>
+    <div class="me"><b id="uname">Memuat...</b><small id="umail">&nbsp;</small></div>
+    <a href="/profile"><i class="chip"><svg class="ic"><use href="#i-set"/></svg></i>Pengaturan akun</a>
+    <a href="/faq"><i class="chip"><svg class="ic"><use href="#i-help"/></svg></i>Pusat bantuan</a>
+  </div>
+</header>
+
+<main>
+  <div class="stack">
+    <nav class="flt" id="flt" aria-label="Filter kategori informasi">
+      <button type="button" class="on" data-f="all">Semua</button>
+      <button type="button" data-f="info">Informasi</button>
+      <button type="button" data-f="promo">Promo</button>
+      <button type="button" data-f="urgent">Penting</button>
+    </nav>
+
+    <section class="box">
+      <div class="rh"><i class="chip"><svg class="ic"><use href="#i-news"/></svg></i><div><h3>Pusat informasi</h3><p id="hSub">Semua informasi</p></div><b class="tot" id="hCnt">0 info</b></div>
+      <div id="iList"><p class="ld">Memuat informasi…</p></div>
+    </section>
+  </div>
+</main>
+
+<nav class="nav" aria-label="Navigasi utama">
+  <a href="/dashboard" class="nv"><svg class="ic"><use href="#i-home"/></svg>Beranda</a>
+  <a href="/deposit" class="nv"><svg class="ic"><use href="#i-wallet"/></svg>Deposit</a>
+  <a href="/orderotp" class="nv mid"><span class="fab"><svg class="ic"><use href="#i-sim"/></svg></span>Beli nomor</a>
+  <a href="/riwayat" class="nv"><svg class="ic"><use href="#i-cart"/></svg>Pesanan</a>
+  <a href="/lainnya" class="nv on" aria-current="page"><span class="mi"><i></i><i></i><i></i></span>Lainnya</a>
+</nav>
+
+<script>
+const UI_KEY='wn_ui_settings_cache_v1',
+$=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s),
+z=n=>String(n).padStart(2,'0'),
+esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}},
+ACT=['pending','waiting','processing','diproses','menunggu'],
+TY=['order_otp','order_otp_jasaotp'],
+LB={info:'Informasi',promo:'Promo',urgent:'Penting'},
+IMG=/^https?:\/\/\S+\.(?:jpe?g|png|gif|webp)(?:\?\S*)?$/i,
+/* url, t.me / wa.me, nomor HP Indonesia, hashtag */
+RX=/(?:https?:\/\/|www\.)[^\s<>"']+|\b(?:t|wa)\.me\/[^\s<>"']+|(?:\+62|62|0)[\s.-]?8\d(?:[\s.-]?\d){6,11}(?!\d)|#[\p{L}\p{N}_]+/giu,
+MAS='https://files.catbox.moe/z1cx1l.png';
+
+/* LOGO & FAVICON DINAMIS */
+function applyUI(d){if(!d)return;if(d.favicon)$$('.dynamic-favicon').forEach(l=>l.href=d.favicon);if(d.main_logo)$$('.dynamic-logo').forEach(i=>i.src=d.main_logo)}
+try{applyUI(JSON.parse(localStorage.getItem(UI_KEY)))}catch(e){}
+fetch('/api/admin/ui-settings',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.success&&j.data){applyUI(j.data);try{localStorage.setItem(UI_KEY,JSON.stringify(j.data))}catch(e){}}}).catch(()=>{});
+
+/* AUTH & API (backend lama dipertahankan) */
+const token=localStorage.getItem('wn_token');
+if(!token)location.href='/login';
+const H={Authorization:'Bearer '+token},
+api=async u=>(await fetch(u,{headers:H})).json(),
+logout=()=>{localStorage.removeItem('wn_token');localStorage.removeItem('wn_username');sessionStorage.removeItem('wn_seen_inbox');location.href='/login'};
+let rows=[],flt='all',ready=0,ia={};
+try{ia=JSON.parse(localStorage.getItem('wn_interacted_infos')||'{}')||{}}catch(e){}
+
+async function loadProfile(){
+  try{
+    const r=await api('/api/user/profile');
+    if(!r.success)return logout();
+    const u=r.data;
+    $('uname').textContent=u.username;$('umail').textContent=u.email;
+    $('av').textContent=String(u.username||'U').charAt(0).toUpperCase();
+  }catch(e){}
+}
+
+/* DROPDOWN AKUN */
+const dd=$('dd'),av=$('av'),tog=o=>{dd.hidden=!o;av.setAttribute('aria-expanded',o)};
+av.onclick=e=>{e.stopPropagation();tog(dd.hidden)};
+document.addEventListener('click',e=>{if(!dd.contains(e.target))tog(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});
+
+/* TEKS KAYA: link, t.me, nomor HP, hashtag */
+const lk=(h,x,t)=>`<a class="lk" href="${esc(h)}"${t?'':' target="_blank" rel="noopener noreferrer"'}>${esc(x)}</a>`;
+function rich(s){
+  let o='',i=0,m;RX.lastIndex=0;
+  while((m=RX.exec(s))){
+    let t=m[0],k=m.index,e='';
+    o+=esc(s.slice(i,k));i=k+t.length;
+    if(t[0]==='#'){o+=`<span class="hs">${esc(t)}</span>`;continue}
+    if(/^[+\d]/.test(t)){
+      if(/[\p{L}\p{N}_]/u.test(s[k-1]||'')){o+=esc(t);continue}
+      const d=t.replace(/\D/g,'');
+      o+=lk('tel:+'+(d.startsWith('62')?d:'62'+d.slice(1)),t,1);continue;
+    }
+    while(/[.,;:!?]$/.test(t)||(t.slice(-1)===')'&&!t.includes('('))){e=t.slice(-1)+e;t=t.slice(0,-1)}
+    o+=lk(/^https?:\/\//i.test(t)?t:'https://'+t,t)+esc(e);
+  }
+  return o+esc(s.slice(i));
+}
+
+/* ANGKA STABIL PER POSTINGAN */
+const hs=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h};
+const today=d=>{const n=new Date();return d.getDate()===n.getDate()&&d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()};
+
+/* DAFTAR INFORMASI */
+const card=x=>{
+  const d=new Date(x.at),k=LB[x.type]?x.type:'info',a=ia[x.id]||[],h=hs(x.id),
+  L=a.includes('like'),F=a.includes('fire'),msg=String(x.msg==null?'':x.msg).trim(),
+  w=isNaN(d)?'-':`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`,
+  body=IMG.test(msg)?`<img class="ph" src="${esc(msg)}" alt="" loading="lazy">`:rich(msg),
+  btn=(t,on,n)=>`<button type="button" class="ab${on?' on':''}" data-id="${esc(x.id)}" data-a="${t}" aria-pressed="${on}" aria-label="${t==='like'?'Suka':'Api'}"><svg class="ic"><use href="#i-${t==='like'?'heart':'fire'}"/></svg>${n+(on?1:0)}</button>`;
+  return `<article class="in"><div class="ih"><i class="em ${k}">${esc(x.icon||'📢')}</i><div class="it"><b>${esc(x.title||LB[k])}</b><small>${w}${!isNaN(d)&&today(d)?'<i class="nw">Baru</i>':''}</small></div><span class="tag ${k}">${esc(LB[x.type]||x.type)}</span></div><div class="ib">${body}</div><div class="if"><span class="vw"><svg class="ic"><use href="#i-eye"/></svg>${10+h%50}</span><div class="acs">${btn('like',L,5+(h>>>3)%20)}${btn('fire',F,2+(h>>>7)%10)}</div></div></article>`;
+};
+const empty=()=>`<div class="emp"><img src="${MAS}" alt="" onerror="this.style.display='none'"><span>${flt==='all'?'Belum ada informasi nih!':'Belum ada informasi '+LB[flt]+' nih!'}</span></div>`;
+
+function render(){
+  if(!ready)return;
+  const l=rows.filter(x=>flt==='all'||x.type===flt);
+  $('hSub').textContent=flt==='all'?'Semua informasi':'Kategori '+LB[flt];
+  $('hCnt').textContent=l.length+' info';
+  put($('iList'),l.length?l.map(card).join(''):empty());
+}
+
+$('flt').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b||b.dataset.f===flt)return;
+  flt=b.dataset.f;
+  $$('#flt button').forEach((x,i)=>{const on=x===b;x.classList.toggle('on',on);if(on)$('flt').style.setProperty('--i',i)});
+  render();
+};
+
+/* SUKA & API (sekali per postingan, disimpan lokal) */
+$('iList').onclick=e=>{
+  const b=e.target.closest('.ab');if(!b)return;
+  const id=b.dataset.id,t=b.dataset.a,a=ia[id]||[];
+  if(a.includes(t))return;
+  ia[id]=[...a,t];
+  try{localStorage.setItem('wn_interacted_infos',JSON.stringify(ia))}catch(x){}
+  render();
+};
+
+/* DATA (endpoint lama) */
+async function loadInfo(){
+  try{
+    const r=await api('/api/user/notifications');
+    if(!r.success)throw 0;
+    rows=r.data.map(i=>({id:String(i._id),type:String(i.category||'info').toLowerCase(),msg:i.message,title:i.title,icon:i.icon,at:i.createdAt}));
+    ready=1;render();
+  }catch(e){if(!ready)put($('iList'),'<p class="ld">Gagal memuat informasi.</p>')}
+}
+async function loadAct(){
+  try{
+    const r=await api('/api/transactions/history');
+    if(!r.success)throw 0;
+    const n=r.data.filter(x=>TY.includes(String(x.type).toLowerCase())&&ACT.includes(String(x.status).toLowerCase())).length;
+    $('actN').textContent=n;$('act').classList.toggle('on',n>0);
+  }catch(e){}
+}
+
+/* INIT */
+loadProfile();loadInfo();loadAct();
+setInterval(loadInfo,1e4);setInterval(loadAct,3e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadInfo();loadAct()}});
+</script>
 </body>
 </html>
