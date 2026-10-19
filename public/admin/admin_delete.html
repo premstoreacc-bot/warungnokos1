@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Manajemen Database · Admin WarungNokos</title>
+    <link rel="icon" href="https://files.catbox.moe/281krs.jpg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=JetBrains+Mono:wght@700&display=swap');
+
+        /* NEO-BRUTALISM COLOR PALETTE & VARIABLES */
+        :root { 
+            --bg-color: #F6F5F2; 
+            --card-bg: #FFFFFF; 
+            --text-main: #000000; 
+            --text-muted: #333333;
+            --primary: #FFDE59; 
+            --secondary: #3B82F6; 
+            --success: #00E676; 
+            --error: #FF3B30; 
+            --warning: #FF9F0A; 
+            --border-color: #000000;
+            --border-width: 3px;
+            --brutal-shadow: 4px 4px 0px #000000;
+            --brutal-shadow-hover: 2px 2px 0px #000000;
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent;}
+        body { background-color: var(--bg-color); color: var(--text-main); display: flex; width: 100vw; min-height: 100vh; overflow-x: hidden; }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-color); border-left: var(--border-width) solid var(--border-color); }
+        ::-webkit-scrollbar-thumb { background: var(--text-main); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--secondary); }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; background: var(--card-bg); border-right: var(--border-width) solid var(--border-color); height: 100vh; position: fixed; top: 0; left: 0; z-index: 100; transition: var(--transition); display: flex; flex-direction: column;}
+        .sb-header { padding: 25px 20px; border-bottom: var(--border-width) solid var(--border-color); display: flex; align-items: center; gap: 12px; background: var(--primary);}
+        .sb-header img { width: 40px; height: 40px; border-radius: 8px; border: 2px solid var(--border-color); box-shadow: 2px 2px 0px var(--border-color); object-fit: cover;}
+        .sb-header div { font-weight: 900; font-size: 1.2rem; color: var(--text-main); line-height: 1.2; text-transform: uppercase;}
+        .sb-header div span { display: block; font-size: 0.75rem; color: var(--text-main); font-weight: 700;}
+        
+        .sidebar-menu { padding: 20px 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; overflow-y: auto; list-style: none;}
+        .sidebar-menu li { width: 100%; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 15px; color: var(--text-main); text-decoration: none; font-weight: 700; font-size: 0.95rem; border-radius: 8px; border: 2px solid transparent; transition: var(--transition);}
+        .sidebar-menu a:hover { background: var(--primary); border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a.active { background: var(--secondary); color: white; border: 2px solid var(--border-color); box-shadow: var(--brutal-shadow); transform: translate(-2px, -2px);}
+        .sidebar-menu a i { font-size: 1.2rem; width: 22px; text-align: center; }
+
+        /* MOBILE HEADER */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--primary); border-bottom: var(--border-width) solid var(--border-color); z-index: 90; align-items: center; justify-content: space-between; padding: 0 20px;}
+        .menu-btn { background: var(--card-bg); border: 2px solid var(--border-color); padding: 8px 12px; box-shadow: 2px 2px 0px var(--border-color); font-size: 1.2rem; color: var(--text-main); cursor: pointer; border-radius: 6px; font-weight: 900;}
+        .menu-btn:active { box-shadow: 0px 0px 0px var(--border-color); transform: translate(2px, 2px); }
+        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 99; opacity: 0; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: 280px; flex: 1; padding: 30px 40px; display: flex; flex-direction: column; overflow-y: auto; background: var(--bg-color);}
+        .page-title { font-size: 2.5rem; font-weight: 900; color: var(--text-main); letter-spacing: -1px; margin-bottom: 30px; text-transform: uppercase; text-shadow: 2px 2px 0px var(--primary);}
+
+        /* STATS GRID - DATABASE INFO */
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; flex-shrink: 0;}
+        .stat-card { background: var(--card-bg); border: var(--border-width) solid var(--border-color); border-radius: 12px; padding: 20px; box-shadow: var(--brutal-shadow); display: flex; align-items: center; gap: 15px; transition: var(--transition);}
+        .stat-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--border-color); }
+        
+        .stat-card:nth-child(1) { background: #E0BBE4; }
+        .stat-card:nth-child(2) { background: #957DAD; color: white; }
+        .stat-card:nth-child(3) { background: #D291BC; }
+        .stat-card:nth-child(4) { background: #FEC8D8; }
+        .stat-card:nth-child(5) { background: var(--primary); }
+
+        .stat-icon { width: 50px; height: 50px; border-radius: 8px; border: 2px solid var(--border-color); display: flex; justify-content: center; align-items: center; font-size: 1.5rem; flex-shrink: 0; background: #fff; color: var(--text-main); box-shadow: 2px 2px 0px var(--border-color);}
+        .stat-info h3 { font-size: 0.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 2px; letter-spacing: 0.5px;}
+        .stat-info .val { font-size: 1.6rem; font-weight: 900; line-height: 1;}
+        .stat-card:nth-child(2) .stat-info h3, .stat-card:nth-child(2) .stat-info .val { color: white; }
+
+        /* DANGER ZONE / ACTION CARDS */
+        .danger-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 30px; }
+        .action-card { background: #fff; border: var(--border-width) solid var(--border-color); border-radius: 12px; padding: 25px; box-shadow: var(--brutal-shadow); display: flex; flex-direction: column; justify-content: space-between;}
+        .action-card.warn-card { background: var(--warning); }
+        .action-card.danger-card { background: #ff7675; }
+        
+        .action-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px;}
+        .action-header i { font-size: 2rem; color: var(--text-main); }
+        .action-header h2 { font-weight: 900; font-size: 1.5rem; text-transform: uppercase;}
+        
+        .action-desc { font-weight: 700; font-size: 1rem; color: var(--text-main); margin-bottom: 25px; line-height: 1.5; background: rgba(255,255,255,0.4); padding: 15px; border-radius: 8px; border: 2px dashed var(--border-color);}
+        
+        .btn-danger { background: var(--error); color: #fff; border: 3px solid var(--border-color); padding: 15px; font-weight: 900; font-size: 1.1rem; text-transform: uppercase; border-radius: 8px; cursor: pointer; box-shadow: 4px 4px 0px var(--border-color); transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 10px;}
+        .btn-danger:hover { background: #d63031; transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--border-color);}
+        .btn-danger:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px var(--border-color);}
+
+        /* --- MODAL CONFIRMATION --- */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 2000; opacity: 0; visibility: hidden; transition: var(--transition); padding: 20px;}
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content { background: var(--card-bg); width: 100%; max-width: 400px; border-radius: 12px; padding: 0; transform: scale(0.9) translateY(20px); transition: var(--transition); border: var(--border-width) solid var(--border-color); box-shadow: 8px 8px 0px var(--border-color); overflow: hidden;}
+        .modal.active .modal-content { transform: scale(1) translateY(0); }
+        
+        .mod-header { padding: 20px; background: var(--error); border-bottom: var(--border-width) solid var(--border-color); display: flex; justify-content: space-between; align-items: center;}
+        .mod-header h2 { font-size: 1.3rem; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 10px; text-transform: uppercase;}
+        
+        .mod-body { padding: 25px; display: flex; flex-direction: column; gap: 15px; background: var(--bg-color); text-align: center;}
+        .mod-body i { font-size: 4rem; color: var(--error); margin-bottom: 10px;}
+        .mod-body p { font-weight: 700; font-size: 1.1rem; color: var(--text-main);}
+        
+        .mod-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px; background: #fff; border-top: var(--border-width) solid var(--border-color);}
+        .btn-cancel { background: #fff; border: 2px solid var(--border-color); padding: 12px; font-weight: 900; text-transform: uppercase; border-radius: 8px; cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); transition: var(--transition);}
+        .btn-cancel:hover { background: #f1f2f6; transform: translate(-2px, -2px); box-shadow: 4px 4px 0px var(--border-color);}
+        
+        .btn-confirm { background: var(--error); color: #fff; border: 2px solid var(--border-color); padding: 12px; font-weight: 900; text-transform: uppercase; border-radius: 8px; cursor: pointer; box-shadow: 2px 2px 0px var(--border-color); transition: var(--transition);}
+        .btn-confirm:hover { background: #d63031; transform: translate(-2px, -2px); box-shadow: 4px 4px 0px var(--border-color);}
+
+        /* --- TOAST COSTUM NEO-BRUTALISM --- */
+        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-150px); background: var(--card-bg); padding: 15px 25px; border-radius: 8px; box-shadow: 6px 6px 0px var(--border-color); display: flex; align-items: center; gap: 15px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); min-width: 300px; justify-content: center; border: var(--border-width) solid var(--border-color);}
+        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+        .toast-icon { font-size: 1.8rem; }
+        .toast-message { font-weight: 900; font-size: 1rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 0.5px;}
+
+        @media (max-width: 1024px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .danger-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { left: -300px; }
+            .sidebar.active { left: 0; }
+            .mobile-header { display: flex; }
+            .mobile-overlay.active { display: block; visibility: visible; }
+            .main-content { margin-left: 0; padding: 90px 15px 20px 15px; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast-container">
+        <span id="toastIcon" class="toast-icon"></span>
+        <span id="toastMessage" class="toast-message">Pesan</span>
+    </div>
+
+    <!-- MOBILE HEADER -->
+    <header class="mobile-header">
+        <div style="font-weight:900; font-size:1.3rem; color:var(--text-main); text-transform:uppercase; letter-spacing:1px;"><i class="fas fa-database"></i> Panel Admin</div>
+        <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+    </header>
+    <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sb-header">
+            <img src="https://files.catbox.moe/281krs.jpg" alt="Logo">
+            <div>WarungNokos<span>Panel Master</span></div>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li><a href="/admin/index.html"><i class="fas fa-chart-pie"></i> Dashboard Utama</a></li>
+            <li><a href="/admin/ppob"><i class="fas fa-bolt"></i> Transaksi PPOB</a></li>
+            <li><a href="/admin/laporan"><i class="fas fa-chart-bar"></i> Laporan Profit</a></li>
+            <li><a href="/admin/adminnotif"><i class="fas fa-bullhorn"></i> Pengumuman Web</a></li>
+            <li><a href="/admin/notifemail.html"><i class="fas fa-envelope-open-text"></i> Broadcast Email</a></li>
+            <li><a href="/admin/users"><i class="fas fa-users"></i> Kelola Pengguna</a></li>
+            <li><a href="/admin/addadmin.html"><i class="fas fa-user-plus"></i> Kelola Admin Ke-2</a></li>
+            <li><a href="/admin/admin_delete.html" class="active"><i class="fas fa-database"></i> Manajemen Database</a></li>
+        </ul>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <h1 class="page-title">Manajemen Database</h1>
+
+        <!-- STATS GRID -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-folder-tree"></i></div>
+                <div class="stat-info"><h3>Total Koleksi (Tabel)</h3><div class="val" id="dbCollections">0</div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-file-lines"></i></div>
+                <div class="stat-info"><h3>Total Data (Baris)</h3><div class="val" id="dbDocuments">0</div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-hard-drive"></i></div>
+                <div class="stat-info"><h3>Ukuran Data Murni</h3><div class="val" id="dbDataSize">0 MB</div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-server"></i></div>
+                <div class="stat-info"><h3>Ukuran Penyimpanan</h3><div class="val" id="dbStorageSize">0 MB</div></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-weight-hanging"></i></div>
+                <div class="stat-info"><h3>Total Kapasitas Terpakai</h3><div class="val" id="dbTotalSize">0 MB</div></div>
+            </div>
+        </div>
+
+        <p style="font-weight:700; margin-bottom:20px; color:var(--text-muted); background:#fff; padding:15px; border-radius:8px; border:2px dashed var(--border-color);">
+            <i class="fas fa-info-circle"></i> <span id="dbNote">Memuat catatan sistem...</span>
+        </p>
+
+        <!-- DANGER ZONE -->
+        <div class="danger-grid">
+            <!-- Bersihkan Transaksi -->
+            <div class="action-card warn-card">
+                <div class="action-header">
+                    <i class="fas fa-receipt"></i>
+                    <h2>Pembersihan Riwayat</h2>
+                </div>
+                <p class="action-desc">Fitur ini akan menghapus <strong>SELURUH</strong> riwayat transaksi pengguna dari database. Gunakan ini jika database sudah penuh atau jika ingin mereset catatan awal bulan. Saldo pengguna tidak akan terpengaruh.</p>
+                <button class="btn-danger" onclick="openModal('transactions')">
+                    <i class="fas fa-trash-can"></i> Bersihkan Semua Transaksi
+                </button>
+            </div>
+
+            <!-- Bersihkan User -->
+            <div class="action-card danger-card">
+                <div class="action-header">
+                    <i class="fas fa-user-slash"></i>
+                    <h2>Pembersihan Pengguna</h2>
+                </div>
+                <p class="action-desc">Sistem akan memindai dan menghapus akun pengguna yang <strong>tidak aktif (mendaftar lebih dari 30 hari lalu)</strong> DAN memiliki <strong>Saldo Rp 0</strong>. Riwayat sesi dan transaksi mereka juga akan dihapus.</p>
+                <button class="btn-danger" style="background:var(--text-main); color:white;" onclick="openModal('users')">
+                    <i class="fas fa-skull"></i> Hapus User Tidak Aktif
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL CONFIRMATION -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="mod-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Peringatan Sistem</h2>
+            </div>
+            <div class="mod-body">
+                <i class="fas fa-radiation"></i>
+                <p id="modalText">Apakah Anda yakin ingin melakukan tindakan ini? Data yang terhapus tidak dapat dikembalikan.</p>
+            </div>
+            <div class="mod-footer">
+                <button class="btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="btn-confirm" id="btnConfirmAction" onclick="executeDelete()">Ya, Hapus!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. SESSION CHECK (Samakan persis dengan index.html)
+        const token = localStorage.getItem('admin_wn_token') || localStorage.getItem('wn_token');
+        if (!token) window.location.href = '/admin/login';
+
+        let currentAction = '';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchDatabaseStats();
+        });
+
+        // --- UI UTILS ---
+        function toggleSidebar() { 
+            document.getElementById('sidebar').classList.toggle('active'); 
+            document.getElementById('mobileOverlay').classList.toggle('active'); 
+        }
+
+        function showToast(msg, type) {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
+            
+            if(type === 'success') {
+                toast.style.background = 'var(--success)';
+                toast.style.color = 'var(--text-main)';
+                icon.innerHTML = '<i class="fas fa-check-square"></i>';
+            } else {
+                toast.style.background = 'var(--error)';
+                toast.style.color = 'white';
+                icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+            }
+            
+            document.getElementById('toastMessage').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => { toast.style.background = 'var(--card-bg)'; toast.style.color = 'var(--text-main)';}, 500);
+            }, 3000);
+        }
+
+        function openModal(actionType) {
+            currentAction = actionType;
+            const modalText = document.getElementById('modalText');
+            
+            if (actionType === 'transactions') {
+                modalText.innerHTML = "Anda akan menghapus <strong>SELURUH RIWAYAT TRANSAKSI</strong> secara permanen. Lanjutkan?";
+            } else if (actionType === 'users') {
+                modalText.innerHTML = "Sistem akan menghapus akun yang tidak aktif > 30 hari dan saldo Rp 0 secara permanen. Lanjutkan?";
+            }
+            
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+            currentAction = '';
+        }
+
+        // --- FETCH DATA API ---
+        async function fetchDatabaseStats() {
+            try {
+                const res = await fetch('/api/admin/database/stats', { 
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const json = await res.json();
+                
+                if (json.success) {
+                    document.getElementById('dbCollections').innerText = json.data.total_collections.toLocaleString('id-ID');
+                    document.getElementById('dbDocuments').innerText = json.data.total_documents.toLocaleString('id-ID');
+                    document.getElementById('dbDataSize').innerText = json.data.dataSize;
+                    document.getElementById('dbStorageSize').innerText = json.data.storageSize;
+                    document.getElementById('dbTotalSize').innerText = json.data.totalSize;
+                    document.getElementById('dbNote').innerText = json.data.note;
+                } else {
+                    showToast('Gagal memuat statistik database', 'error');
+                }
+            } catch (err) {
+                showToast('Terjadi kesalahan jaringan', 'error');
+            }
+        }
+
+        // --- EXECUTE DELETE API ---
+        async function executeDelete() {
+            const btnConfirm = document.getElementById('btnConfirmAction');
+            const originalText = btnConfirm.innerHTML;
+            btnConfirm.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`;
+            btnConfirm.disabled = true;
+
+            let endpoint = '';
+            if (currentAction === 'transactions') endpoint = '/api/admin/database/transactions/clear';
+            else if (currentAction === 'users') endpoint = '/api/admin/database/users/inactive';
+
+            if (endpoint) {
+                try {
+                    const res = await fetch(endpoint, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+                    const json = await res.json();
+
+                    if (json.success) {
+                        showToast(json.message, 'success');
+                        fetchDatabaseStats(); // Refresh statistik setelah dihapus
+                    } else {
+                        showToast(json.message, 'error');
+                    }
+                } catch (err) {
+                    showToast('Terjadi kesalahan saat memproses permintaan.', 'error');
+                }
+            }
+
+            // Kembalikan status tombol dan tutup modal
+            btnConfirm.innerHTML = originalText;
+            btnConfirm.disabled = false;
+            closeModal();
+        }
+    </script>
+</body>
+</html>
