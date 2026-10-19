@@ -56,6 +56,7 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 /* TAB SERVER */
 .flt{position:relative;display:grid;grid-template-columns:repeat(2,1fr);padding:4px;background:#fff;border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 8px 18px -12px rgba(27,43,72,.3)}
 .flt::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/2);border-radius:999px;background:var(--b)}
+.flt.s2::before{left:50%}
 .flt a{position:relative;display:grid;place-items:center;height:32px;font-size:.72rem;font-weight:700;color:var(--mut)}
 .flt .on,.flt a:hover{color:var(--ink)}
 
@@ -123,11 +124,10 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 </header>
 
 <main>
-  <div class="stack">
-    <nav class="flt" aria-label="Pilih server">
-      <a href="/orderotp">Server Utama</a>
-      <a href="/orderotp2" class="on" aria-current="page">Server Kedua</a>
-    </nav>
+  <nav class="flt s2" aria-label="Pilih server">
+  <a href="/orderotp">Server Utama</a>
+  <a href="/orderotp2" class="on" aria-current="page">Server Kedua</a>
+</nav>
 
     <section class="box mt">
       <img src="https://files.catbox.moe/z1cx1l.png" alt="" onerror="this.style.display='none'">
