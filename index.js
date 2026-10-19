@@ -4743,6 +4743,96 @@ app.post('/api/warkosv3/mark-done', protect, async (req, res) => {
     }
 });
 
+// ==============================================================================
+// 🚀 ENDPOINT KHUSUS ADMIN: MANAJEMEN & ANALISIS DATABASE
+// ==============================================================================
+
+// 1. Endpoint: Analisis Kapasitas dan Statistik Database
+app.get('/api/admin/database/stats', protectAdmin, async (req, res) => {
+    try {
+        await connectDB();
+        
+        // Memanggil fungsi native MongoDB untuk mengambil statistik
+        const stats = await mongoose.connection.db.stats();
+        
+        // Fungsi pembantu untuk mengubah ukuran Byte menjadi Megabyte (MB)
+        const formatMB = (bytes) => (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+
+        res.json({
+            success: true,
+            data: {
+                dbName: stats.db,
+                total_collections: stats.collections,
+                total_documents: stats.objects, // Jumlah total baris data di semua tabel
+                dataSize: formatMB(stats.dataSize), // Ukuran murni data teks/angka
+                storageSize: formatMB(stats.storageSize), // Ukuran yang dialokasikan di disk
+                totalSize: formatMB(stats.totalSize || (stats.dataSize + stats.storageSize)),
+                note: 'Jika menggunakan MongoDB Atlas Free Tier, batas maksimal adalah 512.00 MB'
+            }
+        });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal menganalisis database.', error: err.message });
+    }
+});
+
+// 2. Endpoint: Hapus Semua Riwayat Transaksi (Bersihkan Database)
+app.delete('/api/admin/database/transactions/clear', protectAdmin, async (req, res) => {
+    try {
+        await connectDB();
+        
+        // Menghapus semua data di collection Transaction
+        // Opsional: Jika ingin menyisakan transaksi yang masih 'pending' atau 'waiting',
+        // ubah {} menjadi { status: { $in: ['success', 'completed', 'canceled'] } }
+        const result = await Transaction.deleteMany({});
+        
+        res.json({ 
+            success: true, 
+            message: `Pembersihan berhasil! ${result.deletedCount} riwayat transaksi telah dihapus permanen.` 
+        });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal membersihkan transaksi.', error: err.message });
+    }
+});
+
+// 3. Endpoint: Hapus User Tidak Aktif (30 Hari & Saldo Rp 0)
+app.delete('/api/admin/database/users/inactive', protectAdmin, async (req, res) => {
+    try {
+        await connectDB();
+        
+        // Menentukan tanggal batas: 30 hari yang lalu dari waktu sekarang
+        const thirtyDaysAgo = new Date();
+        thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+        // Cari user yang join lebih dari 30 hari lalu dan tidak punya saldo
+        const inactiveUsers = await User.find({
+            joinDate: { $lte: thirtyDaysAgo },
+            balance: { $lte: 0 } // Syarat saldo 0 agar tidak menghapus user yang masih menyimpan uang
+        }).select('_id');
+
+        if (inactiveUsers.length === 0) {
+            return res.json({ success: true, message: 'Database bersih. Tidak ada user tidak aktif yang ditemukan.' });
+        }
+
+        // Ambil semua ID user yang akan dihapus
+        const userIds = inactiveUsers.map(u => u._id);
+
+        // Eksekusi Penghapusan (User, Transaksi, dan Sesi Login mereka)
+        const result = await User.deleteMany({ _id: { $in: userIds } });
+        
+        // Bersihkan data terkait agar tidak menjadi "sampah" (orphan data) di database
+        await Transaction.deleteMany({ userId: { $in: userIds } });
+        await Session.deleteMany({ userId: { $in: userIds } });
+
+        res.json({ 
+            success: true, 
+            message: `Pembersihan sukses! ${result.deletedCount} akun tidak aktif beserta sisa riwayatnya telah dihapus permanen.` 
+        });
+    } catch (err) {
+        res.status(500).json({ success: false, message: 'Gagal menghapus user tidak aktif.', error: err.message });
+    }
+});
+
+
 //===================\\
 
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
