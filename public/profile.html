@@ -17,16 +17,15 @@
 [hidden]{display:none!important}
 body{min-height:100dvh;overflow-x:hidden;background:#fff;color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-button,input{font:inherit;color:inherit}
-button{background:none;border:0;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input{font:inherit;color:inherit}
 ::selection{background:var(--b);color:var(--ink)}
 :focus-visible{outline:2px solid var(--bd);outline-offset:2px}
 a,button{transition:color var(--t),background-color var(--t),border-color var(--t),box-shadow var(--t),transform var(--t)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
 .ic{width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .chip{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:10px;background:var(--b2);color:var(--bd);font-size:1.05rem}
-.chip.lg{width:44px;height:44px;border-radius:14px;font-size:1.3rem}
-.chip.ltr{background:var(--b);color:var(--ink);font:800 1.05rem var(--font);font-style:normal}
+.chip.lg{width:44px;height:44px;margin:2px auto 10px;border-radius:14px;font-size:1.3rem}
 
 /* HEADER */
 .top{position:relative;display:flex;align-items:center;gap:8px;max-width:480px;margin:0 auto;padding:14px 16px 10px}
@@ -51,126 +50,115 @@ a,button{transition:color var(--t),background-color var(--t),border-color var(--
 .dd a:hover{background:var(--b1);color:var(--ink)}
 .dd a .chip{width:26px;height:26px;border-radius:8px;font-size:.95rem}
 
-/* KOTAK & TOMBOL */
+/* KOTAK, TOMBOL, BARIS */
 main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
+.back{display:inline-flex;align-items:center;gap:4px;margin:4px 2px 12px;font-size:.76rem;font-weight:700;color:var(--ink2)}
+.back .ic{font-size:1rem;transition:transform var(--t)}
+.back:hover{color:var(--ink)}
+.back:hover .ic{transform:translateX(-2px)}
 .stack{display:grid;gap:14px}
 .box{padding:14px;background:#fff;border:1px solid var(--b3);border-radius:20px;box-shadow:0 10px 24px -18px rgba(27,43,72,.3)}
-.box.rows{padding:6px 14px}
+.box.lst{padding:2px 14px}
 .rh{display:flex;align-items:center;gap:10px}
-.rh>div:not(.rt){min-width:0}
+.rh>div{min-width:0}
 .rh h3{overflow:hidden;font-size:.88rem;font-weight:800;letter-spacing:-.03em;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
 .rh p{overflow:hidden;font-size:.7rem;font-weight:600;color:var(--mut);text-overflow:ellipsis;white-space:nowrap}
-.rt{display:flex;align-items:center;gap:8px;margin-left:auto}
-.tm{display:inline-flex;align-items:center;gap:5px;margin-left:auto;height:26px;padding:0 10px;background:var(--hl);border:1px solid #F0DE80;border-radius:99px;font:700 .72rem var(--mono)}
-.tm .ic{font-size:.85rem}
-.tm.x{background:var(--ink);border-color:var(--ink);color:#fff}
+.rt{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
+.ava{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;background:var(--b);border:2px solid #fff;border-radius:50%;box-shadow:0 3px 10px rgba(27,43,72,.14);font-weight:800}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;padding:0 12px;background:#fff;border:1.5px solid var(--b3);border-radius:var(--r);font-size:.84rem;font-weight:700;white-space:nowrap}
 .btn:hover{border-color:var(--b)}
 .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.dark:hover{transform:translateY(-1px);box-shadow:var(--sh)}
 .btn:disabled{pointer-events:none;background:var(--b2);border-color:var(--b3);color:var(--mut)}
+.btn.sm{width:auto;height:34px;padding:0 12px;gap:6px;border-radius:10px;font-size:.72rem}
 .sp{width:16px;height:16px;border:2px solid var(--b3);border-top-color:var(--ink);border-radius:50%;animation:spin .8s linear infinite}
-.dark .sp{border-color:rgba(255,255,255,.3);border-top-color:#fff}
 @keyframes spin{to{transform:rotate(360deg)}}
-.ib{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;background:#fff;border:1px solid var(--b3);border-radius:10px;font-size:1rem;color:var(--ink2)}
-.ib:hover{border-color:var(--b);background:var(--b1);color:var(--ink)}
-.ib:disabled{pointer-events:none;opacity:.5}
-.ib.busy .ic{animation:spin .8s linear infinite}
-.lk{font-size:.7rem;font-weight:700;color:var(--bd)}
-.lk:hover{text-decoration:underline}
-.lk:disabled{pointer-events:none;color:var(--mut)}
-.note{margin-top:12px;font-size:.72rem;font-weight:500;line-height:1.6;color:var(--mut)}
-.note b{font-weight:700;color:var(--ink)}
-.ld{padding:36px 0;text-align:center;font-size:.76rem;font-weight:600;color:var(--mut)}
-
-/* DETAIL (sama dengan riwayat_detail.html) */
+.ib{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border-radius:9px;font-size:1rem;color:var(--mut)}
+.ib:hover{background:var(--b2);color:var(--bd)}
+.ib:disabled{opacity:.4;pointer-events:none}
+.ib.spin .ic{animation:spin .8s linear infinite}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 9px;border:1px solid transparent;border-radius:99px;font-size:.64rem;font-weight:700;white-space:nowrap}
+.tag.success{background:var(--b2);border-color:var(--b3);color:var(--bd)}
+.tag.canceled{background:#fff;border-color:var(--line2);color:var(--mut)}
 .dl{margin-top:10px}
 .dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed var(--line2);font-size:.74rem}
 .dl dt{display:flex;align-items:center;gap:8px;flex-shrink:0;font-weight:600;color:var(--mut)}
 .dl dt .ic{font-size:1rem;color:var(--bd)}
-.dl dd{display:flex;align-items:center;gap:6px;min-width:0;font-weight:700}
-.dl .v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl dd{min-width:0;font-weight:700}
 .dl .m{font:700 .74rem var(--mono)}
 .dl .pr{color:var(--bd);font:700 .74rem var(--mono)}
-.dl .wt{font-weight:600;color:var(--mut)}
-.dl a.v{display:inline-flex;align-items:center;gap:5px;color:var(--bd);font:700 .7rem var(--mono)}
-.dl a.v:hover{text-decoration:underline}
-.dl a.v .ic{font-size:.85rem}
-.cp{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:.82rem;color:var(--mut)}
-.cp:hover{background:var(--b2);color:var(--bd)}
-.cp:disabled{pointer-events:none;opacity:.4}
-.nw{padding:0 7px;background:var(--b);border-radius:99px;font:700 .58rem/1.6 var(--font);font-style:normal;color:var(--ink)}
-.tag{display:inline-flex;align-items:center;height:20px;padding:0 9px;border:1px solid transparent;border-radius:99px;font-size:.64rem;font-weight:700;white-space:nowrap}
-.tag.success{background:var(--b2);border-color:var(--b3);color:var(--bd)}
-.tag.pending{background:var(--hl);border-color:#F0DE80}
-.tag.canceled{background:#fff;border-color:var(--line2);color:var(--mut)}
+.mr{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;text-align:left}
+.mr+.mr{border-top:1px dashed var(--line2)}
+.mr b{display:block;font-size:.8rem;font-weight:700;letter-spacing:-.02em}
+.mr small{display:block;font-size:.7rem;font-weight:500;color:var(--mut)}
+.mr>.ic{margin-left:auto;font-size:1rem;color:var(--mut)}
+.mr:hover .chip{background:var(--b3)}
+.mr:hover>.ic{transform:translateX(2px);color:var(--ink)}
 
 /* API KEY */
-.sw{position:relative;flex-shrink:0;width:40px;height:24px;background:var(--b3);border:1px solid var(--b3);border-radius:99px}
-.sw::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;background:#fff;border-radius:50%;box-shadow:0 2px 5px rgba(27,43,72,.25);transition:transform var(--t)}
-.sw[aria-checked=true]{background:var(--bd);border-color:var(--bd)}
-.sw[aria-checked=true]::after{transform:translateX(16px)}
-.sw:disabled{pointer-events:none;opacity:.5}
-.fld{display:flex;align-items:center;gap:4px;height:44px;margin:12px 0 10px;padding:0 8px 0 12px;background:var(--b1);border:1px solid var(--b3);border-radius:var(--r)}
-.kv{flex:1;min-width:0;overflow:hidden;font:500 .74rem var(--mono);text-overflow:ellipsis;white-space:nowrap}
-.kv.mut{font-family:var(--font);font-weight:600;color:var(--mut)}
+.nt{margin-top:12px;font-size:.72rem;font-weight:500;line-height:1.6;color:var(--ink2)}
+.nt b{font-weight:700;color:var(--ink)}
+.nt.s{margin:0 0 14px}
+.kv{display:flex;align-items:center;gap:2px;min-height:44px;margin:12px 0 10px;padding:6px 6px 6px 12px;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r)}
+.kc{flex:1;min-width:0;font:700 .72rem/1.5 var(--mono);word-break:break-all}
+.kc.mask{letter-spacing:.14em;color:var(--ink2);-webkit-user-select:none;user-select:none}
+.kc.none{font:600 .74rem var(--font);color:var(--mut)}
+.kv.off .kc{color:var(--mut)}
+.sw{position:relative;flex-shrink:0;width:38px;height:22px;background:var(--b2);border:1.5px solid var(--b3);border-radius:99px}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(27,43,72,.3);transition:transform var(--t)}
+.sw.on{background:var(--ink);border-color:var(--ink)}
+.sw.on::after{transform:translateX(16px)}
+.sw:disabled{opacity:.5;pointer-events:none}
 
 /* SESI LOGIN */
-.sl{display:grid;gap:10px;max-height:min(440px,62dvh);margin:12px -4px 0;padding:0 4px 2px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--b3) transparent}
-.ss{padding:12px 12px 4px;background:var(--b1);border:1px solid var(--b3);border-radius:16px}
-.ss.cur{background:#fff;border-color:var(--b);box-shadow:0 8px 20px -16px rgba(27,43,72,.4)}
-.sh{display:flex;align-items:flex-start;gap:10px}
-.sh .chip{width:36px;height:36px;font-size:1.15rem;background:#fff;border:1px solid var(--b3)}
-.ss.cur .sh .chip{background:var(--b);border-color:var(--b);color:var(--ink)}
-.sn{flex:1;min-width:0}
-.sn b{display:-webkit-box;overflow:hidden;font-size:.8rem;font-weight:800;letter-spacing:-.03em;line-height:1.35;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.sn small{display:block;margin-top:1px;font-size:.68rem;font-weight:600;color:var(--mut)}
-.ss .nw{align-self:center;padding:2px 9px;font-size:.62rem}
-.ss .dl{margin-top:10px}
-.ss .dl div{padding:8px 0;font-size:.7rem}
-.rv:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.sa{margin-top:10px}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 10px}
+.tb small{min-width:0;overflow:hidden;font-size:.7rem;font-weight:600;color:var(--mut);text-overflow:ellipsis;white-space:nowrap}
+.tb .btn{flex-shrink:0}
+.sl{max-height:264px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--b3);border-radius:14px;scrollbar-width:thin;scrollbar-color:var(--b3) transparent}
+.sl::-webkit-scrollbar{width:6px}
+.sl::-webkit-scrollbar-thumb{background:var(--b3);border-radius:9px}
+.sl.busy{opacity:.55;pointer-events:none}
+.ss{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:10px 8px 10px 12px}
+.ss+.ss{border-top:1px dashed var(--line2)}
+.ss.cur{background:var(--b1)}
+.ss .ib:hover{background:var(--ink);color:#fff}
+.os{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--b2);color:var(--bd);font-size:1.15rem}
+.ss.cur .os{background:var(--b);color:var(--ink)}
+.si{min-width:0}
+.sn{display:flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;letter-spacing:-.02em}
+.sn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd{display:flex;gap:8px;font-size:.68rem;font-weight:500;line-height:1.55;color:var(--mut)}
+.sd span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sd .ip{font-family:var(--mono)}
+.sx{display:flex;align-items:center;justify-content:center;gap:8px;padding:28px 12px;font-size:.74rem;font-weight:600;color:var(--mut);text-align:center}
+.sx .ic{font-size:1rem}
 
-/* BARIS AKSI */
-.row{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;text-align:left}
-.row+.row{border-top:1px dashed var(--line2)}
-.row>span:not(.tag){flex:1;min-width:0}
-.row b{display:block;font-size:.82rem;font-weight:800;letter-spacing:-.03em;line-height:1.3}
-.row small{display:block;overflow:hidden;font-size:.7rem;font-weight:500;color:var(--mut);text-overflow:ellipsis;white-space:nowrap}
-.row>.ic{font-size:1.05rem;color:var(--mut)}
-.row:hover>.ic{color:var(--ink)}
-
-/* POPUP */
-.mo{position:fixed;inset:0;z-index:70;display:grid;align-items:end;justify-items:center;background:rgba(27,43,72,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fade .2s ease}
-.sheet{width:min(440px,100%);max-height:92dvh;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto;background:#fff;border:1px solid var(--b3);border-bottom:0;border-radius:24px 24px 0 0;box-shadow:var(--sh-lg);animation:rise .3s var(--t)}
-@media(min-width:520px){.mo{align-items:center;padding:20px}.sheet{border-bottom:1px solid var(--b3);border-radius:24px}}
-@keyframes fade{from{opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}}
-.cf{display:grid;justify-items:center;gap:4px;text-align:center}
-.cf h3{margin-top:8px;font-size:.95rem;font-weight:800;letter-spacing:-.03em}
-.cf p{font-size:.74rem;font-weight:500;line-height:1.6;color:var(--mut)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:14px}
-.lr{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
-.lb{display:block;margin:14px 0 6px;font-size:.7rem;font-weight:700;color:var(--ink2)}
-.lr .lb{margin:0}
-.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
-.otp input{width:100%;min-width:0;height:48px;padding:0;text-align:center;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);font:700 1.1rem var(--mono);outline:0;caret-color:var(--bd);transition:border-color var(--t),background-color var(--t),box-shadow var(--t)}
-.otp input.f{background:#fff;border-color:var(--b)}
-.otp input:focus{background:#fff;border-color:var(--bd);box-shadow:0 0 0 3px var(--b2)}
-.otp.err input{border-color:var(--ink)}
-.otp.shk{animation:shk .4s}
-@keyframes shk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
-.inp{position:relative}
-.inp input{width:100%;height:46px;padding:0 44px 0 14px;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);font-size:.84rem;font-weight:600;outline:0;transition:border-color var(--t),background-color var(--t),box-shadow var(--t)}
-.inp input::placeholder{font-weight:500;color:var(--mut)}
-.inp input:focus{background:#fff;border-color:var(--bd);box-shadow:0 0 0 3px var(--b2)}
-.inp.err input{border-color:var(--ink)}
-.inp .ib{position:absolute;top:7px;right:7px;border-color:transparent;background:transparent}
-.msg{display:flex;align-items:flex-start;gap:6px;margin-top:10px;font-size:.7rem;font-weight:600;line-height:1.45}
-.msg .ic{margin-top:1px;font-size:.9rem;color:var(--bd)}
-.ar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 14px;font-size:.7rem;font-weight:600;color:var(--mut)}
-.fine{margin-top:10px;font-size:.66rem;font-weight:500;line-height:1.5;text-align:center;color:var(--mut)}
-#rs1 .btn{margin-top:14px}
+/* MODAL */
+.mdl{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px;background:rgba(27,43,72,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.mdl.show{opacity:1;visibility:visible}
+.sheet{width:min(360px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;padding:16px;background:#fff;border:1px solid var(--b3);border-radius:20px;box-shadow:var(--sh-lg);transform:translateY(10px) scale(.98);transition:transform .3s var(--t)}
+.mdl.show .sheet{transform:none}
+.sheet>.rh{margin-bottom:14px}
+.cf,.fin{text-align:center}
+.cf h3,.fin h3{font-size:.92rem;font-weight:800;letter-spacing:-.03em}
+.cf p,.fin p{margin:4px 0 16px;font-size:.74rem;font-weight:500;line-height:1.6;color:var(--mut)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.msg{margin-bottom:12px;padding:9px 12px;background:var(--b1);border:1px solid var(--b3);border-radius:var(--r);font-size:.72rem;font-weight:600;line-height:1.55;color:var(--ink2)}
+.msg.warn{background:var(--hl);border-color:#F0DE80;color:var(--ink)}
+.lb{display:block;margin-bottom:6px;font-size:.7rem;font-weight:700;color:var(--ink2)}
+.otp{display:grid;grid-template-columns:repeat(var(--n,6),1fr);gap:7px;margin-bottom:14px}
+.oc{width:100%;height:46px;text-align:center;font:700 1.05rem var(--mono);background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);outline:0;caret-color:var(--bd);transition:border-color var(--t),background-color var(--t),box-shadow var(--t)}
+.fld{display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 12px;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);transition:border-color var(--t),background-color var(--t),box-shadow var(--t)}
+.fld .ic{font-size:1rem;color:var(--mut)}
+.fld input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;font-size:.84rem;font-weight:600}
+.fld input::placeholder{font-weight:500;color:var(--mut)}
+.oc:focus,.fld:focus-within{background:#fff;border-color:var(--bd);box-shadow:0 0 0 3px rgba(63,134,208,.15)}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 14px;font-size:.7rem;font-weight:600;color:var(--mut)}
+.ft b{font:700 .7rem var(--mono);color:var(--ink)}
+.lk{font-size:.7rem;font-weight:700;color:var(--bd)}
+.lk:hover{color:var(--ink)}
+.lk:disabled{color:var(--mut);pointer-events:none}
+@media(hover:none){.fld input{font-size:16px}}
 
 /* NAV BAWAH (sama dengan riwayat_detail.html) */
 .nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;width:min(440px,calc(100% - 24px));padding:6px;transform:translateX(-50%);background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 18px 40px -14px rgba(27,43,72,.35)}
@@ -191,16 +179,14 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 .mi::after{content:'';position:absolute;right:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--bd);transition:transform .35s var(--t),opacity .35s}
 .nv:hover .mi i:nth-child(2),.nv:active .mi i:nth-child(2){width:100%}
 .nv:hover .mi::after,.nv:active .mi::after{opacity:0;transform:scale(.4)}
+.nv.on .mi{color:var(--bd);animation:pop .5s var(--t)}
 @keyframes pop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.15)}}
 
 /* TOAST */
 .pop{position:fixed;left:50%;bottom:92px;z-index:90;display:flex;align-items:center;gap:10px;width:min(340px,calc(100% - 28px));padding:12px 14px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transition:opacity .35s var(--t),transform .35s var(--t)}
 .pop.show{opacity:1;transform:translate(-50%,0)}
-.pop.up{top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-16px)}
-.pop.up.show{transform:translate(-50%,0)}
 .pop b{display:block;font-size:.82rem;font-weight:800;letter-spacing:-.03em}
 .pop p{font-size:.72rem;line-height:1.4;color:var(--mut)}
-
 @media(max-width:400px){.brand{padding:0 5px}}
 </style>
 </head>
@@ -215,25 +201,23 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 9.5l3.9-3.9M14.5 14.5l3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
 <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
 <symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/></symbol>
-<symbol id="i-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
-<symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
-<symbol id="i-tablet" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
-<symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></symbol>
-<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
-<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
-<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/></symbol>
-<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
-<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-<symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+<symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5.6 10.6 4.5v6.7H3zM11.6 4.35 21 3v8.2h-9.4zM3 12.8h7.6v6.7L3 18.4zM11.6 12.8H21V21l-9.4-1.35z"/></symbol>
+<symbol id="i-andr" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6 9.2a6 6 0 0 1 12 0zM9.6 5.8a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6zM14.4 5.8a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z"/><path fill="currentColor" stroke="none" d="M6 10.2h12v7.3a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM2.6 10.6a1.15 1.15 0 0 1 2.3 0v5.2a1.15 1.15 0 0 1-2.3 0zM19.1 10.6a1.15 1.15 0 0 1 2.3 0v5.2a1.15 1.15 0 0 1-2.3 0zM8.6 18.6h2.2v3.1a1.1 1.1 0 0 1-2.2 0zM13.2 18.6h2.2v3.1a1.1 1.1 0 0 1-2.2 0z"/><path stroke-width="1.3" d="M8.2 2.2 9.5 4M15.8 2.2 14.5 4"/></symbol>
+<symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path stroke-width="1.6" d="M10 2c1 .5 2 2 2 5"/></symbol>
 </svg>
 
 <header class="top">
@@ -248,103 +232,98 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 </header>
 
 <main>
+  <a href="/lainnya" class="back"><svg class="ic"><use href="#i-back"/></svg>Lainnya</a>
   <div class="stack">
 
     <section class="box">
-      <div class="rh">
-        <i class="chip lg ltr" id="hAv">U</i>
-        <div><h3 id="hName">Memuat…</h3><p id="hMail">&nbsp;</p></div>
-      </div>
+      <div class="rh"><span class="ava" id="ava">U</span><div><h3 id="pName">Memuat…</h3><p id="pMail">&nbsp;</p></div></div>
       <dl class="dl">
-        <div><dt><svg class="ic"><use href="#i-wallet"/></svg>Saldo</dt><dd class="pr"><span class="v" id="hBal">Rp 0</span></dd></div>
-        <div><dt><svg class="ic"><use href="#i-cal"/></svg>Bergabung</dt><dd class="m"><span class="v" id="hJoin">-</span></dd></div>
+        <div><dt><svg class="ic"><use href="#i-wallet"/></svg>Saldo</dt><dd class="pr" id="pBal">Rp 0</dd></div>
+        <div><dt><svg class="ic"><use href="#i-cal"/></svg>Bergabung</dt><dd class="m" id="pJoin">-</dd></div>
       </dl>
     </section>
 
     <section class="box">
       <div class="rh">
-        <i class="chip"><svg class="ic"><use href="#i-code"/></svg></i>
-        <div><h3>API Developer</h3><p>Integrasi H2H</p></div>
-        <div class="rt"><span class="tag canceled" id="apiTag">Belum ada</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Aktifkan API key" disabled></button></div>
+        <i class="chip"><svg class="ic"><use href="#i-key"/></svg></i>
+        <div><h3>API developer</h3><p>Integrasi H2H</p></div>
+        <div class="rt"><span class="tag canceled" id="apiTag">Memuat…</span><button type="button" class="sw" id="sw" role="switch" aria-checked="false" aria-label="Aktifkan atau nonaktifkan API key" disabled></button></div>
       </div>
-      <p class="note">Secret key untuk integrasi H2H. Jangan dibagikan ke siapa pun.</p>
-      <div class="fld">
-        <span class="kv mut" id="kv">Belum ada API key</span>
-        <button type="button" class="cp" id="eye" aria-label="Tampilkan API key" disabled><svg class="ic"><use href="#i-eye"/></svg></button>
-        <button type="button" class="cp" id="cpy" aria-label="Salin API key" disabled><svg class="ic"><use href="#i-copy"/></svg></button>
+      <p class="nt">Gunakan secret API key untuk integrasi H2H. <b>Jangan bagikan ke siapa pun.</b></p>
+      <div class="kv" id="kv">
+        <span class="kc none" id="kc">Memuat…</span>
+        <button type="button" class="ib" id="eye" aria-label="Tampilkan atau sembunyikan key" disabled><svg class="ic"><use href="#i-eye"/></svg></button>
+        <button type="button" class="ib" id="cp" aria-label="Salin API key" disabled><svg class="ic"><use href="#i-copy"/></svg></button>
       </div>
-      <button type="button" class="btn" id="gen"><svg class="ic"><use href="#i-refresh"/></svg>Buat API key</button>
+      <button type="button" class="btn" id="gen" disabled><svg class="ic"><use href="#i-refresh"/></svg>Hasilkan ulang API key</button>
     </section>
 
     <section class="box">
       <div class="rh">
-        <i class="chip"><svg class="ic"><use href="#i-phone"/></svg></i>
-        <div><h3>Sesi login</h3><p id="sSub">Memuat…</p></div>
-        <div class="rt"><button type="button" class="ib" id="sRef" aria-label="Segarkan daftar sesi dan lokasi"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
+        <i class="chip"><svg class="ic"><use href="#i-globe"/></svg></i>
+        <div><h3>Sesi login aktif</h3><p>Perangkat &amp; IP yang sedang login</p></div>
+        <div class="rt"><button type="button" class="ib" id="rf" aria-label="Muat ulang sesi"><svg class="ic"><use href="#i-refresh"/></svg></button></div>
       </div>
-      <div class="sl" id="sl"><p class="ld">Memuat sesi login…</p></div>
-      <button type="button" class="btn sa" id="sAll" hidden><svg class="ic"><use href="#i-logout"/></svg>Keluarkan semua perangkat lain</button>
+      <div class="tb"><small id="sCount">-</small><button type="button" class="btn sm" id="revAll" disabled><svg class="ic"><use href="#i-out"/></svg>Keluarkan perangkat lain</button></div>
+      <div class="sl" id="sl" aria-live="polite"></div>
     </section>
 
-    <section class="box rows">
-      <button type="button" class="row" id="pwBtn">
-        <i class="chip"><svg class="ic"><use href="#i-lock"/></svg></i>
-        <span><b>Keamanan sandi</b><small id="pwSub">Ubah kata sandi lewat kode OTP email</small></span>
-        <span class="tag pending" id="pwTag" hidden>--:--</span>
-        <svg class="ic" id="pwGo"><use href="#i-next"/></svg>
-      </button>
-      <button type="button" class="row" id="outBtn">
-        <i class="chip"><svg class="ic"><use href="#i-logout"/></svg></i>
-        <span><b>Keluar dari perangkat ini</b><small>Anda perlu masuk lagi untuk membuka akun</small></span>
-      </button>
+    <section class="box lst">
+      <button type="button" class="mr" id="rst"><i class="chip"><svg class="ic"><use href="#i-lock"/></svg></i><span><b>Keamanan sandi</b><small>Ubah sandi lewat kode OTP email</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
+      <button type="button" class="mr" id="lo"><i class="chip"><svg class="ic"><use href="#i-out"/></svg></i><span><b>Keluar dari perangkat ini</b><small>Akhiri sesi login di perangkat ini</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
     </section>
 
   </div>
 </main>
 
-<div class="pop" id="pop" role="status" aria-live="polite"></div>
+<!-- MODAL RESET SANDI -->
+<div class="mdl" id="rm">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rmT">
+    <div class="rh" id="rmH">
+      <i class="chip"><svg class="ic"><use href="#i-lock"/></svg></i>
+      <div><h3 id="rmT">Keamanan sandi</h3><p id="rmS">Verifikasi lewat email</p></div>
+      <div class="rt"><button type="button" class="ib" id="rmX" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    </div>
 
-<!-- POPUP KONFIRMASI -->
-<div class="mo" id="cm" hidden>
+    <section id="rs1">
+      <p class="msg warn" id="m1" hidden></p>
+      <p class="nt s">Kode OTP dikirim ke <b id="rEmail">-</b>. Kode hanya bisa dicoba 5 kali; jika semuanya gagal, kode dihanguskan dan Anda perlu mengirim ulang.</p>
+      <button type="button" class="btn dark" id="sendBtn">Kirim kode OTP</button>
+    </section>
+
+    <section id="rs2" hidden>
+      <p class="msg" id="m2" hidden></p>
+      <span class="lb" id="otpL">Kode OTP</span>
+      <div class="otp" id="otpBox" role="group" aria-labelledby="otpL"></div>
+      <label class="lb" for="np">Kata sandi baru</label>
+      <div class="fld">
+        <svg class="ic"><use href="#i-lock"/></svg>
+        <input id="np" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password" autocapitalize="off" spellcheck="false">
+        <button type="button" class="ib" id="npEye" aria-label="Tampilkan sandi"><svg class="ic"><use href="#i-eye"/></svg></button>
+      </div>
+      <div class="ft"><span id="triesTx"></span><button type="button" class="lk" id="resend">Kirim ulang kode</button></div>
+      <button type="button" class="btn dark" id="saveBtn">Simpan sandi baru</button>
+    </section>
+
+    <section class="fin" id="rs3" hidden>
+      <i class="chip lg"><svg class="ic"><use href="#i-ok"/></svg></i>
+      <h3>Sandi baru tersimpan</h3>
+      <p>Mengalihkan ke halaman login…</p>
+    </section>
+  </div>
+</div>
+
+<!-- DIALOG KONFIRMASI -->
+<div class="mdl" id="cm">
   <div class="sheet cf" role="alertdialog" aria-modal="true" aria-labelledby="cmT" aria-describedby="cmD">
     <i class="chip lg" id="cmI"></i>
     <h3 id="cmT"></h3>
     <p id="cmD"></p>
-    <div class="two"><button type="button" class="btn" id="cmNo">Batal</button><button type="button" class="btn dark" id="cmOk">Ya</button></div>
+    <div class="two"><button type="button" class="btn" id="cmN">Batal</button><button type="button" class="btn dark" id="cmY">Ya</button></div>
   </div>
 </div>
 
-<!-- POPUP UBAH KATA SANDI -->
-<div class="mo" id="rm" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rmH">
-    <div class="rh">
-      <i class="chip"><svg class="ic"><use href="#i-lock"/></svg></i>
-      <div><h3 id="rmH">Ubah kata sandi</h3><p id="rmSub">Langkah 1 dari 2</p></div>
-      <div class="rt"><button type="button" class="ib" id="rmX" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
-    </div>
-
-    <div id="rs1">
-      <p class="note">Kami kirim kode 6 digit ke <b class="rmail"></b>. Kode berlaku 5 menit dan hanya bisa dicoba 5 kali.</p>
-      <p class="msg" id="r1Msg" hidden></p>
-      <button type="button" class="btn dark" id="rSend">Kirim kode ke email</button>
-    </div>
-
-    <div id="rs2" hidden>
-      <p class="note">Kode dikirim ke <b class="rmail"></b>. Cek juga folder Spam.</p>
-      <div class="lr"><span class="lb">Kode OTP</span><span class="tm" id="rTm"><svg class="ic"><use href="#i-clk"/></svg><span id="rTmT">05:00</span></span></div>
-      <div class="otp" id="otp"></div>
-      <label class="lb" for="npw">Kata sandi baru</label>
-      <div class="inp" id="npwW">
-        <input type="password" id="npw" placeholder="Minimal 6 karakter" autocomplete="new-password">
-        <button type="button" class="ib" id="npwEye" aria-label="Tampilkan kata sandi"><svg class="ic"><use href="#i-eye"/></svg></button>
-      </div>
-      <p class="msg" id="rMsg" hidden></p>
-      <div class="ar"><span id="attL">Sisa percobaan: 5</span><button type="button" class="lk" id="rsB">Kirim ulang kode</button></div>
-      <button type="button" class="btn dark" id="rCf">Ubah kata sandi</button>
-      <p class="fine">Setelah berhasil, semua perangkat keluar otomatis dan Anda diarahkan ke halaman masuk.</p>
-    </div>
-  </div>
-</div>
+<div class="pop" id="pop" role="status" aria-live="polite"></div>
 
 <nav class="nav" aria-label="Navigasi utama">
   <a href="/dashboard" class="nv"><svg class="ic"><use href="#i-home"/></svg>Beranda</a>
@@ -354,18 +333,14 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
   <a href="/lainnya" class="nv on" aria-current="page"><span class="mi"><i></i><i></i><i></i></span>Lainnya</a>
 </nav>
 
-<script src="/wn-device.js"></script>
 <script>
-const UI_KEY='wn_ui_settings_cache_v1',RK='wn_pwreset_v1',
+const UI_KEY='wn_ui_settings_cache_v1',
 $=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s),
-z=n=>String(n).padStart(2,'0'),
-rp=n=>'Rp '+Math.round(+n||0).toLocaleString('id-ID'),
+rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID'),z=n=>String(n).padStart(2,'0'),
 esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
-put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}},
 IC=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`,
-ACT=['pending','waiting','processing','diproses','menunggu'],
-TY=['order_otp','order_otp_jasaotp'],
-st=t=>String(t.status).toLowerCase(),ty=t=>String(t.type).toLowerCase();
+ACT=['pending','waiting','processing','diproses','menunggu'],TY=['order_otp','order_otp_jasaotp'],
+fd=s=>{const d=new Date(s);return isNaN(d)?'-':`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`};
 
 /* LOGO & FAVICON DINAMIS */
 function applyUI(d){if(!d)return;if(d.favicon)$$('.dynamic-favicon').forEach(l=>l.href=d.favicon);if(d.main_logo)$$('.dynamic-logo').forEach(i=>i.src=d.main_logo)}
@@ -374,60 +349,21 @@ fetch('/api/admin/ui-settings',{cache:'no-store'}).then(r=>r.ok?r.json():null).t
 
 /* AUTH & API (backend lama dipertahankan) */
 const token=localStorage.getItem('wn_token');
-if(!token)location.replace('/login');
+if(!token)location.href='/login';
 const H={Authorization:'Bearer '+token},
-wipe=()=>{['wn_token','wn_username',RK].forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem('wn_seen_inbox')},
-toLogin=()=>{wipe();location.replace('/login')},
-quiet=e=>!!e&&e.message==='401';
-
-/* Semua pemanggilan API lewat sini. Token tidak valid (401) otomatis kembali ke /login. */
-async function api(url,body,opt){
-  const o={method:body===undefined?'GET':'POST',headers:{...H}};
-  if(body!==undefined){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body)}
-  const r=await fetch(url,o);
-  let j={};try{j=await r.json()}catch(e){}
-  if(r.status===401&&!(opt&&opt.anon)){toLogin();throw new Error('401')}
-  j._s=r.status;return j;
-}
+api=async u=>(await fetch(u,{headers:H})).json(),
+post=async(u,b,pub)=>(await fetch(u,{method:'POST',headers:{...(pub?{}:H),'Content-Type':'application/json'},body:JSON.stringify(b||{})})).json(),
+wipe=()=>{localStorage.removeItem('wn_token');localStorage.removeItem('wn_username');sessionStorage.removeItem('wn_seen_inbox')},
+logout=()=>{wipe();location.href='/login'};
+let user=null,apiKey='',apiOn=true,shown=false,busy=false,sess=null,tm,yes=null;
 
 /* TOAST */
-let tm;
-function toast(m,e){
-  const p=$('pop');
-  p.innerHTML=`<i class="chip">${IC(e?'no':'ok')}</i><div><b>${e?'Gagal':'Berhasil'}</b><p>${esc(m)}</p></div>`;
-  p.classList.toggle('up',[...$$('.mo')].some(x=>!x.hidden));
-  p.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>p.classList.remove('show'),3200);
-}
-
-/* POPUP */
-const lock=()=>{document.body.style.overflow=[...$$('.mo')].some(m=>!m.hidden)?'hidden':''},
-openMo=id=>{$(id).hidden=false;lock()},
-closeMo=id=>{$(id).hidden=true;lock()},
-busy=(b,on,t)=>{if(on){b._h=b.innerHTML;b.disabled=true;b.innerHTML='<i class="sp"></i>'+t}else{b.disabled=false;if(b._h!==undefined){b.innerHTML=b._h;b._h=undefined}}};
-
-let askRes=null;
-function ask(o){
-  return new Promise(res=>{
-    if(askRes)askRes(false);
-    askRes=res;
-    $('cmI').innerHTML=IC(o.icon||'alert');$('cmT').textContent=o.title;$('cmD').textContent=o.desc||'';$('cmOk').textContent=o.ok||'Ya';
-    openMo('cm');$('cmNo').focus();
-  });
-}
-function endAsk(v){const r=askRes;askRes=null;closeMo('cm');if(r)r(v)}
+function toast(m,e){const p=$('pop');p.innerHTML=`<i class="chip">${IC(e?'no':'ok')}</i><div><b>${e?'Gagal':'Berhasil'}</b><p>${esc(m)}</p></div>`;p.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>p.classList.remove('show'),3200)}
 
 /* DROPDOWN AKUN */
 const dd=$('dd'),av=$('av'),tog=o=>{dd.hidden=!o;av.setAttribute('aria-expanded',o)};
 av.onclick=e=>{e.stopPropagation();tog(dd.hidden)};
 document.addEventListener('click',e=>{if(!dd.contains(e.target))tog(false)});
-
-/* FORMAT */
-const dtf=new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),
-fdt=s=>{const d=new Date(s);if(isNaN(d))return '-';const p={};dtf.formatToParts(d).forEach(x=>{p[x.type]=x.value});return `${p.day} ${p.month} ${p.year}, ${p.hour}.${p.minute} WIB`},
-ago=s=>{const d=(Date.now()-new Date(s))/1e3;if(isNaN(d))return '-';if(d<90)return 'Baru saja';if(d<3600)return Math.round(d/60)+' menit lalu';if(d<86400)return Math.round(d/3600)+' jam lalu';return fdt(s)},
-mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1e3));return z(Math.floor(s/60))+':'+z(s%60)},
-maskMail=e=>{const p=String(e||'').split('@');return p.length===2?p[0].slice(0,2)+'•••@'+p[1]:String(e||'')},
-fmtAcc=m=>m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m)+' m';
 
 /* SALIN */
 async function copy(t,m){
@@ -436,293 +372,189 @@ async function copy(t,m){
   toast(m+' disalin');
 }
 
-/* PROFIL (endpoint lama) */
-let me=null,realKey='',keyOn=true,keyShown=false;
+/* MODAL & DIALOG KONFIRMASI */
+const sync=()=>{document.body.style.overflow=document.querySelector('.mdl.show')?'hidden':''},
+mo=id=>{$(id).classList.add('show');sync()},mc=id=>{$(id).classList.remove('show');sync()},
+shut=v=>{mc('cm');if(yes){yes(v);yes=null}},
+ask=o=>{$('cmI').innerHTML=IC(o.i);$('cmT').textContent=o.t;$('cmD').textContent=o.d;$('cmY').textContent=o.ok;mo('cm');setTimeout(()=>$('cmN').focus(),60);return new Promise(r=>yes=r)};
+$('cmY').onclick=()=>shut(true);$('cmN').onclick=()=>shut(false);
+$('cm').onclick=e=>{if(e.target===$('cm'))shut(false)};
+
+/* PROFIL & API KEY */
+const ak=()=>'wn_api_on_'+(user&&user.username);
+function paintApi(){
+  const has=!!apiKey,on=has&&apiOn,k=$('kc'),tg=$('apiTag'),s=$('sw');
+  s.classList.toggle('on',on);s.setAttribute('aria-checked',on);s.disabled=!has;
+  tg.className='tag '+(on?'success':'canceled');tg.textContent=!has?'Belum ada key':on?'Aktif':'Nonaktif';
+  $('kv').classList.toggle('off',has&&!on);
+  k.className='kc'+(!has?' none':shown?'':' mask');k.textContent=!has?'Belum ada API key':shown?apiKey:'•'.repeat(20);
+  $('eye').innerHTML=IC(shown?'eyeoff':'eye');$('eye').disabled=$('cp').disabled=!has;
+  $('gen').innerHTML=IC('refresh')+(has?'Hasilkan ulang API key':'Buat API key');
+}
 async function loadProfile(){
   try{
     const r=await api('/api/user/profile');
-    if(!r.success)return toLogin();
-    me=r.data;
-    const u=me.username||'User',ini=u.charAt(0).toUpperCase();
-    $('uname').textContent=u;$('umail').textContent=me.email;$('av').textContent=ini;
-    $('hAv').textContent=ini;$('hName').textContent=u;$('hMail').textContent=me.email;
-    $('hBal').textContent=rp(me.balance);
-    $('hJoin').textContent=me.joinDate?new Date(me.joinDate).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-';
-    try{localStorage.setItem('wn_username',u)}catch(e){}
-    realKey=me.apiKey||'';keyOn=me.isApiActive!==false;paintKey();
-  }catch(e){if(!quiet(e))toast('Gagal memuat profil',1)}
+    if(!r.success){if(String(r.message||'').includes('Akses'))return logout();return toast(r.message||'Gagal memuat profil',1)}
+    user=r.data;
+    const n=user.username||'User',d=new Date(user.joinDate);
+    $('uname').textContent=$('pName').textContent=n;
+    $('umail').textContent=$('pMail').textContent=user.email||'';
+    $('av').textContent=$('ava').textContent=n[0].toUpperCase();
+    $('pBal').textContent=rp(+user.balance||0);
+    $('pJoin').textContent=isNaN(d)?'-':d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+    apiKey=user.apiKey||'';
+    apiOn=typeof user.isApiActive==='boolean'?user.isApiActive:localStorage.getItem(ak())!=='0';
+    paintApi();$('gen').disabled=false;restoreReset();
+  }catch(e){toast('Gagal memuat profil',1)}
 }
+/* toggle aktif/nonaktif: POST /api/user/toggle-apikey { isActive } */
+$('sw').onclick=async()=>{
+  if(!apiKey||busy)return;
+  const next=!apiOn;apiOn=next;busy=true;paintApi();
+  let ok=false,msg='';
+  try{const r=await post('/api/user/toggle-apikey',{isActive:next});ok=!!r.success;msg=r.message}catch(e){}
+  busy=false;
+  if(ok){try{localStorage.setItem(ak(),next?'1':'0')}catch(e){}toast(msg||(next?'API key diaktifkan':'API key dinonaktifkan'))}
+  else{apiOn=!next;paintApi();toast(msg||'Gagal mengubah status API key',1)}
+};
+$('eye').onclick=()=>{if(apiKey){shown=!shown;paintApi()}};
+$('cp').onclick=()=>apiKey&&copy(apiKey,'API key');
+$('gen').onclick=async()=>{
+  const first=!apiKey;
+  if(!first&&!await ask({i:'warn',t:'Hasilkan ulang API key?',d:'Key lama dihanguskan permanen dan integrasi yang memakainya akan berhenti berfungsi.',ok:'Ya, hasilkan'}))return;
+  const b=$('gen');b.disabled=true;b.innerHTML='<i class="sp"></i>Memproses…';
+  let k='',msg='';
+  try{const r=await post('/api/user/generate-apikey');k=r.success?(r.apiKey||(r.data&&r.data.apiKey)||''):'';msg=r.message}catch(e){}
+  b.disabled=false;
+  if(k){apiKey=k;shown=false;if(first)apiOn=true;paintApi();toast(first?'API key berhasil dibuat':'API key berhasil dihasilkan ulang')}
+  else{paintApi();toast(msg||'Gagal membuat API key',1)}
+};
 
 /* BADGE PESANAN AKTIF */
 async function loadActive(){
-  let n=null;
-  try{const r=await api('/api/transactions/active-count');if(r.success)n=r.count}catch(e){if(quiet(e))return}
-  if(n===null)try{const r=await api('/api/transactions/history');if(r.success)n=r.data.filter(x=>TY.includes(ty(x))&&ACT.includes(st(x))).length}catch(e){}
-  if(n===null)return;
-  $('actN').textContent=n;$('act').classList.toggle('on',n>0);
-}
-
-/* API KEY */
-const mask=k=>k.slice(0,3)+'•'.repeat(Math.min(Math.max(k.length-3,8),24));
-function paintKey(){
-  const has=!!realKey,k=$('kv');
-  k.textContent=has?(keyShown?realKey:mask(realKey)):'Belum ada API key';
-  k.classList.toggle('mut',!has);
-  $('eye').disabled=$('cpy').disabled=!has;
-  $('eye').innerHTML=IC(keyShown?'eyeoff':'eye');
-  $('eye').setAttribute('aria-label',keyShown?'Sembunyikan API key':'Tampilkan API key');
-  const sw=$('sw');sw.disabled=!has;sw.setAttribute('aria-checked',String(has&&keyOn));
-  const t=$('apiTag');t.className='tag '+(has&&keyOn?'success':'canceled');t.textContent=!has?'Belum ada':keyOn?'Aktif':'Nonaktif';
-  $('gen').innerHTML=IC('refresh')+(has?'Hasilkan ulang API key':'Buat API key');
-}
-async function toggleKey(){
-  if(!realKey)return;
-  const next=!keyOn,sw=$('sw');sw.disabled=true;
   try{
-    const r=await api('/api/user/toggle-apikey',{isActive:next});
-    if(r.success){keyOn=typeof r.isActive==='boolean'?r.isActive:next;toast(keyOn?'API key diaktifkan':'API key dinonaktifkan')}
-    else toast(r.message||'Gagal mengubah status API key',1);
-  }catch(e){if(!quiet(e))toast('Koneksi terputus',1)}
-  paintKey();
-}
-async function genKey(){
-  const ok=!realKey||await ask({icon:'alert',title:'Hasilkan ulang API key?',desc:'Key lama langsung hangus dan integrasi yang memakainya akan berhenti berfungsi.',ok:'Ya, hasilkan'});
-  if(!ok)return;
-  const b=$('gen');busy(b,true,'Memproses…');
-  try{
-    const r=await api('/api/user/generate-apikey',{});
-    if(r.success){realKey=r.apiKey;keyOn=r.isApiActive!==false;keyShown=false;toast('API key baru berhasil dibuat')}
-    else toast(r.message||'Gagal membuat API key',1);
-  }catch(e){if(!quiet(e))toast('Koneksi terputus',1)}
-  busy(b,false);paintKey();
+    const r=await api('/api/transactions/history');
+    if(!r.success)return;
+    const n=r.data.filter(x=>TY.includes(String(x.type).toLowerCase())&&ACT.includes(String(x.status).toLowerCase())).length;
+    $('actN').textContent=n;$('act').classList.toggle('on',n>0);
+  }catch(e){}
 }
 
 /* SESI LOGIN */
-let sess=[],sBusy=false;
-const KI={phone:'phone',tablet:'tablet',desktop:'laptop'},
-guessKind=n=>/iphone|android|samsung|pixel|mobile/i.test(n)?'phone':/ipad|tablet/i.test(n)?'tablet':/windows|mac|linux|desktop|pc/i.test(n)?'laptop':'globe',
-DR=(i,l,v,c)=>`<div><dt>${IC(i)}${l}</dt><dd${c?` class="${c}"`:''}>${v}</dd></div>`;
+const OSI={windows:'win',android:'andr',apple:'apple',other:'globe'},OSN={windows:'Windows',android:'Android',apple:'Apple'};
+function osOf(s){const l=`${s.deviceName||''} ${s.userAgent||''}`.toLowerCase();return/android/.test(l)?'android':/iphone|ipad|ipod|macintosh|mac os|macos|\bios\b|\bapple\b|darwin/.test(l)?'apple':/windows|win32|win64/.test(l)?'windows':'other'}
+function row(s){
+  const o=osOf(s),cur=!!s.isCurrent,id=s.id||s.sessionId||'';
+  return `<div class="ss${cur?' cur':''}"><span class="os">${IC(OSI[o])}</span><div class="si"><div class="sn"><span>${esc(OSN[o]||s.deviceName||s.userAgent||'Perangkat lain')}</span>${cur?'<i class="tag success">Perangkat ini</i>':''}</div><div class="sd"><span class="ip">${esc(s.ip||s.ipAddress||'-')}</span>${s.location?`<span>${esc(s.location)}</span>`:''}</div><div class="sd"><span>Aktif ${fd(s.lastActive||s.createdAt)}</span></div></div><button type="button" class="ib" data-id="${esc(id)}" data-cur="${+cur}" aria-label="Hapus sesi">${IC('trash')}</button></div>`;
+}
+function paintSess(){
+  const n=sess.length;
+  $('sCount').textContent=n?`${n} perangkat aktif`:'Tidak ada sesi';$('revAll').disabled=n<2;
+  $('sl').innerHTML=n?sess.map(row).join(''):'<div class="sx">Tidak ada sesi login aktif.</div>';
+}
+async function loadSessions(){
+  const l=$('sl'),f=$('rf'),bad=m=>{l.innerHTML=`<div class="sx">${IC('warn')}${esc(m)}</div>`;$('revAll').disabled=true;$('sCount').textContent='-'};
+  f.classList.add('spin');
+  if(!sess)l.innerHTML='<div class="sx"><i class="sp"></i>Memuat sesi login…</div>';
+  try{const r=await api('/api/user/sessions');if(r.success&&Array.isArray(r.data)){sess=r.data;paintSess()}else bad(r.message||'Gagal memuat sesi login.')}
+  catch(e){bad('Fitur sesi login belum tersedia di server.')}
+  f.classList.remove('spin');
+}
+async function revoke(o){
+  const go=await ask({i:'trash',t:o.all?'Keluarkan perangkat lain?':o.cur?'Hapus sesi perangkat ini?':'Hapus sesi ini?',d:o.all?'Semua perangkat lain akan otomatis logout, kecuali perangkat ini.':o.cur?'Anda akan langsung logout dari perangkat ini dan diarahkan ke halaman pendaftaran.':'Perangkat tersebut akan otomatis logout dari akun Anda saat ini juga.',ok:'Ya, hapus'});
+  if(!go)return;
+  $('sl').classList.add('busy');
+  let r={};
+  try{r=await post('/api/user/sessions/revoke',o.all?{revokeAllOthers:true}:{sessionId:o.id})}catch(e){r={message:'Fitur sesi login belum tersedia di server.'}}
+  $('sl').classList.remove('busy');
+  if(!r.success)return toast(r.message||'Gagal menghapus sesi.',1);
+  if(o.cur){toast('Sesi dihapus. Mengalihkan…');return setTimeout(()=>{wipe();location.href='/register'},900)}
+  toast(o.all?'Semua perangkat lain berhasil dikeluarkan.':'Sesi berhasil dihapus.');loadSessions();
+}
+$('sl').onclick=e=>{const b=e.target.closest('[data-id]');if(b)revoke({id:b.dataset.id,cur:b.dataset.cur==='1'})};
+$('rf').onclick=loadSessions;
+$('revAll').onclick=()=>revoke({all:1});
+$('lo').onclick=async()=>{if(await ask({i:'out',t:'Keluar akun?',d:'Anda harus login kembali untuk mengakses akun.',ok:'Ya, keluar'}))logout()};
 
-function sessRow(s){
-  const cur=!!s.isCurrent,
-  name=s.deviceModel||s.deviceName||'Perangkat tidak dikenal',
-  sub=[s.browser,s.osName].filter(Boolean).join(' di ')||(s.deviceModel?'':'Model belum dilaporkan perangkat'),
-  ip=String(s.ip||'').replace(/^::ffff:/,'')||'-',
-  has=typeof s.latitude==='number'&&typeof s.longitude==='number',
-  geo=has
-    ?`<a class="v" href="https://www.google.com/maps?q=${s.latitude},${s.longitude}" target="_blank" rel="noopener noreferrer" title="${s.locationAccuracy!=null?'Akurasi sekitar '+fmtAcc(s.locationAccuracy)+'. ':''}Buka di Google Maps">LT ${s.latitude.toFixed(5)}, BT ${s.longitude.toFixed(5)}${IC('ext')}</a>`
-    :(cur?'<button type="button" class="lk" data-geo>Deteksi lokasi</button>':'<span class="v wt">Belum terdeteksi</span>');
-  return `<article class="ss${cur?' cur':''}">
-    <div class="sh"><i class="chip">${IC(KI[s.deviceKind]||guessKind(name))}</i>
-      <div class="sn"><b>${esc(name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>
-      ${cur?'<i class="nw">Perangkat ini</i>':`<button type="button" class="ib rv" data-id="${esc(s.id)}" aria-label="Hapus sesi ${esc(name)}">${IC('trash')}</button>`}
-    </div>
-    <dl class="dl">${DR('globe','IP',`<span class="v">${esc(ip)}</span>`,'m')}${DR('pin','Lokasi',geo)}${DR('clk','Aktif',`<span class="v" title="Masuk ${esc(fdt(s.createdAt))}">${cur?'Sedang aktif':esc(ago(s.lastActive))}</span>`)}</dl>
-  </article>`;
-}
-function paintSessions(){
-  const n=sess.length,others=sess.filter(s=>!s.isCurrent).length;
-  $('sSub').textContent=n?`${n} perangkat sedang masuk`:'Tidak ada sesi aktif';
-  put($('sl'),n?sess.map(sessRow).join(''):'<p class="ld">Belum ada sesi login yang tercatat.</p>');
-  $('sAll').hidden=!others;
-}
-async function loadSessions(silent){
-  if(sBusy)return;sBusy=true;
-  const sl=$('sl');
-  if(!silent&&!sess.length)put(sl,'<p class="ld">Memuat sesi login…</p>');
-  try{
-    const r=await api('/api/user/sessions');
-    if(r.success&&Array.isArray(r.data)){
-      sess=[...r.data].sort((a,b)=>(b.isCurrent-a.isCurrent)||(new Date(b.lastActive)-new Date(a.lastActive)));
-      paintSessions();
-    }else if(!sess.length)put(sl,`<p class="ld">${esc(r.message||'Fitur sesi login belum tersedia di server.')}</p>`);
-  }catch(e){if(!quiet(e)&&!sess.length)put(sl,'<p class="ld">Gagal memuat sesi login.</p>')}
-  sBusy=false;
-}
-/* Tombol segarkan: muat ulang daftar sekaligus perbarui model perangkat & lokasi perangkat ini */
-async function refreshSessions(){
-  const b=$('sRef');b.disabled=true;b.classList.add('busy');
-  let g='';
-  if(window.WNDevice){try{g=(await WNDevice.report({force:true,geo:'force'})).geo}catch(e){}}
-  await loadSessions(true);
-  b.disabled=false;b.classList.remove('busy');
-  if(g==='denied')toast('Izin lokasi ditolak. Aktifkan lewat pengaturan browser.',1);
-  else if(g==='failed')toast('Lokasi belum terdeteksi. Coba lagi.',1);
-  else if(g==='ok')toast('Perangkat dan lokasi diperbarui');
-}
-async function revoke(id,all){
-  const ok=await ask(all
-    ?{icon:'logout',title:'Keluarkan semua perangkat lain?',desc:'Semua perangkat lain akan keluar dari akun. Perangkat ini tetap masuk.',ok:'Ya, keluarkan'}
-    :{icon:'logout',title:'Hapus sesi ini?',desc:'Perangkat tersebut akan langsung keluar dari akun Anda.',ok:'Ya, hapus'});
-  if(!ok)return;
-  try{
-    const r=await api('/api/user/sessions/revoke',all?{revokeAllOthers:true}:{sessionId:id});
-    if(r.success){toast(all?'Semua perangkat lain sudah dikeluarkan':'Sesi berhasil dihapus');loadSessions(true)}
-    else toast(r.message||'Gagal menghapus sesi',1);
-  }catch(e){if(!quiet(e))toast('Koneksi terputus',1)}
-}
-async function logout(){
-  const ok=await ask({icon:'logout',title:'Keluar dari perangkat ini?',desc:'Anda perlu masuk lagi untuk membuka akun.',ok:'Ya, keluar'});
-  if(!ok)return;
-  try{await fetch('/api/auth/logout',{method:'POST',headers:H,keepalive:true})}catch(e){}
-  toLogin();
-}
+/* RESET SANDI
+   Yang disimpan di localStorage hanya status sesi OTP (email, waktu kirim, jumlah percobaan, modal terbuka/tidak),
+   sehingga tampilan input kode tetap ada setelah halaman dimuat ulang. Digit OTP & sandi baru tidak pernah disimpan.
+   Record diganti baru tiap OTP dikirim ulang, dan dihapus saat OTP valid atau setelah 5x gagal. */
+const RK='wn_reset_otp',MAXT=5,TTL=9e5,OTPN=6, /* ubah OTPN jika OTP dari server bukan 6 digit */
+rsDel=()=>{try{localStorage.removeItem(RK)}catch(e){}},
+rsSet=s=>{try{localStorage.setItem(RK,JSON.stringify(s))}catch(e){}},
+rsGet=()=>{
+  if(!user)return null;
+  try{const s=JSON.parse(localStorage.getItem(RK));if(s&&s.email===user.email&&s.tries<MAXT&&Date.now()-s.at<TTL)return s}catch(e){}
+  rsDel();return null;
+},
+note=(id,t,w)=>{const e=$(id);e.hidden=!t;e.className='msg'+(w?' warn':'');e.textContent=t||''},
+vw=n=>{[1,2,3].forEach(i=>$('rs'+i).hidden=i!==n);$('rmH').hidden=n===3;$('rmT').textContent=n===2?'Masukkan kode':'Keamanan sandi';$('rmS').textContent=n===2?user.email:'Verifikasi lewat email'};
 
-/* UBAH KATA SANDI (OTP email)
-   State tampilan disimpan di localStorage supaya tidak hilang saat halaman dimuat ulang
-   (mis. pindah ke Gmail lalu kembali). Yang disimpan hanya status & sisa waktu,
-   BUKAN kode OTP atau kata sandi. */
-let R=null,rBusy=false;
-const loadR=()=>{try{const j=JSON.parse(localStorage.getItem(RK));if(j&&j.em&&j.exp>Date.now())return j}catch(e){}try{localStorage.removeItem(RK)}catch(e){}return null},
-saveR=()=>{try{R?localStorage.setItem(RK,JSON.stringify(R)):localStorage.removeItem(RK)}catch(e){}};
-
-const OB=$('otp');
-OB.innerHTML=Array.from({length:6},(_,i)=>`<input type="text" inputmode="numeric" autocomplete="${i?'off':'one-time-code'}" aria-label="Digit kode ${i+1}">`).join('');
-const OI=[...OB.children],
-fill=v=>{OI.forEach((x,k)=>{x.value=v[k]||'';x.classList.toggle('f',!!x.value)});OI[Math.min(v.length,5)].focus()},
-clearOtp=()=>{OI.forEach(x=>{x.value='';x.classList.remove('f')});OB.classList.remove('err')};
-OI.forEach((el,i)=>{
-  el.addEventListener('input',()=>{
-    const v=el.value.replace(/\D/g,'');
-    msg('');
-    if(v.length>=6)return fill(v.slice(0,6));
-    const c=v.slice(-1);el.value=c;el.classList.toggle('f',!!c);
-    if(c&&i<5)OI[i+1].focus();
-  });
-  el.addEventListener('keydown',e=>{
-    if(e.key==='Backspace'&&!el.value&&i>0){e.preventDefault();OI[i-1].value='';OI[i-1].classList.remove('f');OI[i-1].focus()}
-    else if(e.key==='ArrowLeft'&&i>0)OI[i-1].focus();
-    else if(e.key==='ArrowRight'&&i<5)OI[i+1].focus();
-    else if(e.key==='Enter')confirmReset();
-  });
-  el.addEventListener('paste',e=>{const v=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);if(v){e.preventDefault();msg('');fill(v)}});
-  el.addEventListener('focus',()=>el.select());
+$('otpBox').style.setProperty('--n',OTPN);
+$('otpBox').innerHTML=Array.from({length:OTPN},(_,i)=>`<input class="oc" inputmode="numeric" maxlength="1" autocomplete="${i?'off':'one-time-code'}" aria-label="Digit ${i+1}">`).join('');
+const cells=[...$('otpBox').children],getOtp=()=>cells.map(c=>c.value).join(''),clr=()=>cells.forEach(c=>c.value='');
+cells.forEach((c,i)=>{
+  c.oninput=()=>{c.value=c.value.replace(/\D/g,'').slice(-1);if(c.value&&cells[i+1])cells[i+1].focus()};
+  c.onkeydown=e=>{if(e.key==='Backspace'&&!c.value&&i)cells[i-1].focus();else if(e.key==='Enter')save()};
+  c.onpaste=e=>{e.preventDefault();const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,OTPN);[...d].forEach((x,k)=>cells[k].value=x);cells[Math.min(d.length,OTPN-1)].focus()};
+  c.onfocus=()=>c.select();
 });
 
-/* pesan di bawah form; w = 'otp' | 'pw' untuk menandai kolom yang bermasalah */
-function msg(t,w){
-  const m=$('rMsg');m.hidden=!t;m.innerHTML=t?IC('alert')+'<span>'+esc(t)+'</span>':'';
-  OB.classList.toggle('err',!!t&&w==='otp');$('npwW').classList.toggle('err',!!t&&w==='pw');
-}
-function msg1(t){const m=$('r1Msg');m.hidden=!t;m.innerHTML=t?IC('alert')+'<span>'+esc(t)+'</span>':''}
-function shake(){OB.classList.remove('shk');void OB.offsetWidth;OB.classList.add('shk')}
-
-function showStep(n){
-  $('rs1').hidden=n!==1;$('rs2').hidden=n!==2;
-  $('rmSub').textContent='Langkah '+n+' dari 2';
-  paintReset();
-}
-function paintReset(){
-  const now=Date.now(),live=!!R&&R.exp>now;
-  $('pwSub').textContent=live?'Kode OTP sudah dikirim, lanjutkan verifikasi':'Ubah kata sandi lewat kode OTP email';
-  $('pwTag').hidden=!live;$('pwGo').hidden=live;
-  if(live)$('pwTag').textContent=mmss(R.exp-now);
-  if(!R||$('rm').hidden||rBusy)return;
-  const dead=!live,wait=Math.max(0,Math.ceil((R.rs-now)/1e3)),rb=$('rsB');
-  $('rTmT').textContent=mmss(R.exp-now);$('rTm').classList.toggle('x',dead);
-  rb.disabled=wait>0&&!dead;
-  rb.textContent=wait>0&&!dead?`Kirim ulang kode (${wait} dtk)`:'Kirim ulang kode';
-  $('attL').textContent=dead?'Kode kedaluwarsa':'Sisa percobaan: '+R.left;
-  $('rCf').disabled=dead;
+function step2(s,msg,warn){
+  vw(2);clr();
+  $('triesTx').innerHTML=`Sisa percobaan <b>${MAXT-s.tries}/${MAXT}</b>`;
+  note('m2',msg||'Kode OTP dikirim ke email Anda. Cek inbox atau folder spam.',warn);
+  setTimeout(()=>cells[0].focus(),150);
 }
 function openReset(){
-  if(!me)return toast('Data akun belum selesai dimuat',1);
-  R=loadR();
-  if(R&&R.em!==me.email){R=null;saveR()}
-  if(R){R.open=true;saveR()}
-  $$('.rmail').forEach(x=>x.textContent=maskMail(me.email));
-  msg('');msg1('');showStep(R?2:1);openMo('rm');
-  setTimeout(()=>(R?OI[0]:$('rSend')).focus(),60);
+  if(!user)return toast('Data akun belum dimuat, coba lagi sebentar',1);
+  $('rEmail').textContent=user.email;
+  const s=rsGet();
+  if(s){s.open=true;rsSet(s);step2(s)}else{vw(1);note('m1','')}
+  mo('rm');
 }
-function closeReset(){closeMo('rm');if(R){R.open=false;saveR()}paintReset()}
+function closeReset(){mc('rm');clr();$('np').value='';const s=rsGet();if(s){s.open=false;rsSet(s)}}
+function restoreReset(){const s=rsGet();if(s&&s.open!==false)openReset()}
 
-async function sendOtp(){
-  if(rBusy||!me)return;
-  rBusy=true;const b=R?$('rsB'):$('rSend');busy(b,true,'Mengirim…');
-  try{
-    const r=await api('/api/auth/forgot-password',{email:me.email},{anon:true}),now=Date.now();
-    if(r.success){
-      R={em:me.email,exp:now+(r.expires_in_seconds||300)*1e3,rs:now+(r.resend_in_seconds||60)*1e3,left:5,open:true};
-      toast('Kode OTP dikirim ke email Anda');
-    }else if(r._s===429&&r.expires_in_seconds){
-      /* kode sebelumnya masih berlaku: lanjutkan saja ke langkah verifikasi */
-      R={em:me.email,exp:now+r.expires_in_seconds*1e3,rs:now+(r.retry_after||60)*1e3,left:R&&R.left||5,open:true};
-      toast('Kode sebelumnya masih berlaku. Cek email Anda.');
-    }else toast(r.message||'Gagal mengirim kode OTP',1);
-  }catch(e){if(!quiet(e))toast('Koneksi terputus, coba lagi',1)}
-  busy(b,false);rBusy=false;
-  if(R){saveR();clearOtp();msg('');msg1('');showStep(2);OI[0].focus()}else paintReset();
+async function send(){
+  const b=$('sendBtn'),h=b.innerHTML,rb=$('resend');
+  b.disabled=rb.disabled=true;b.innerHTML='<i class="sp"></i>Mengirim…';
+  let r=null;
+  try{r=await post('/api/auth/forgot-password',{email:user.email},1)}catch(e){}
+  b.disabled=rb.disabled=false;b.innerHTML=h;
+  if(r&&r.success){const s={email:user.email,at:Date.now(),tries:0,open:true};rsSet(s);return step2(s)}
+  note($('rs2').hidden?'m1':'m2',(r&&r.message)||'Gagal mengirim OTP. Periksa koneksi lalu coba lagi.',1);
 }
-async function confirmReset(){
-  if(rBusy||!R||R.exp<=Date.now())return;
-  const code=OI.map(x=>x.value).join(''),pw=$('npw').value;
-  if(code.length!==6)return msg('Masukkan 6 digit kode OTP.','otp');
-  if(pw.length<6)return msg('Kata sandi baru minimal 6 karakter.','pw');
-  msg('');rBusy=true;busy($('rCf'),true,'Memproses…');
-  let done=false;
-  try{
-    const r=await api('/api/auth/reset-password',{email:R.em,otp:code,newPassword:pw},{anon:true});
-    if(r.success){
-      done=true;R=null;saveR();closeMo('rm');
-      toast('Kata sandi berhasil diubah. Silakan masuk lagi.');
-      setTimeout(toLogin,1400);
-    }else if(r.burned||r.expired){
-      /* kode dihanguskan (5x salah) atau kedaluwarsa: wajib minta kode baru */
-      R=null;saveR();clearOtp();$('npw').value='';
-      showStep(1);msg1(r.burned?'Kode dihanguskan karena terlalu banyak percobaan salah. Kirim kode baru untuk melanjutkan.':(r.message||'Kode sudah tidak berlaku. Kirim kode baru untuk melanjutkan.'));
-    }else if(typeof r.attemptsLeft==='number'){
-      R.left=r.attemptsLeft;saveR();clearOtp();OI[0].focus();shake();msg(r.message||'Kode OTP salah.','otp');
-    }else msg(r.message||'Gagal mengubah kata sandi.');
-  }catch(e){if(!quiet(e))msg('Koneksi terputus, coba lagi.')}
-  if(!done){rBusy=false;busy($('rCf'),false);paintReset()}
+async function save(){
+  const s=rsGet();
+  if(!s){vw(1);return note('m1','Sesi kode berakhir. Kirim kode OTP baru untuk melanjutkan.',1)}
+  const c=getOtp(),pw=$('np').value;
+  if(c.length<OTPN)return note('m2',`Masukkan ${OTPN} digit kode OTP.`,1);
+  if(pw.length<6)return note('m2','Kata sandi baru minimal 6 karakter.',1);
+  const b=$('saveBtn'),h=b.innerHTML;b.disabled=true;b.innerHTML='<i class="sp"></i>Memproses…';
+  let r=null;
+  try{r=await post('/api/auth/reset-password',{email:user.email,otp:c,newPassword:pw},1)}catch(e){}
+  b.disabled=false;b.innerHTML=h;
+  if(!r)return note('m2','Koneksi terputus. Percobaan ini tidak dihitung, silakan coba lagi.',1);
+  if(r.success){rsDel();$('np').value='';clr();vw(3);return setTimeout(logout,1600)}
+  s.tries++;
+  if(s.tries>=MAXT){rsDel();clr();$('np').value='';vw(1);return note('m1','Kode OTP dihanguskan setelah 5 kali percobaan gagal. Kirim kode baru untuk melanjutkan.',1)}
+  rsSet(s);step2(s,(r.message||'Kode OTP tidak valid.')+` Sisa percobaan ${MAXT-s.tries}.`,1);
 }
-function restoreReset(){
-  R=loadR();
-  if(R&&me&&R.em!==me.email){R=null;saveR()}
-  if(R&&R.open&&me)openReset();else paintReset();
-}
-
-/* EVENT */
-$('sw').onclick=toggleKey;
-$('eye').onclick=()=>{keyShown=!keyShown;paintKey()};
-$('cpy').onclick=()=>realKey&&copy(realKey,'API key');
-$('gen').onclick=genKey;
-$('sRef').onclick=refreshSessions;
-$('sAll').onclick=()=>revoke(null,true);
-$('sl').addEventListener('click',e=>{
-  const rv=e.target.closest('.rv');
-  if(rv)return revoke(rv.dataset.id,false);
-  if(e.target.closest('[data-geo]'))refreshSessions();
-});
-$('pwBtn').onclick=openReset;
-$('outBtn').onclick=logout;
-$('cmOk').onclick=()=>endAsk(true);
-$('cmNo').onclick=()=>endAsk(false);
-$('cm').addEventListener('click',e=>{if(e.target===$('cm'))endAsk(false)});
-$('rm').addEventListener('click',e=>{if(e.target===$('rm'))closeReset()});
+$('rst').onclick=openReset;
+$('sendBtn').onclick=$('resend').onclick=send;
+$('saveBtn').onclick=save;
 $('rmX').onclick=closeReset;
-$('rSend').onclick=sendOtp;
-$('rsB').onclick=sendOtp;
-$('rCf').onclick=confirmReset;
-$('npwEye').onclick=()=>{const i=$('npw'),s=i.type==='password';i.type=s?'text':'password';$('npwEye').innerHTML=IC(s?'eyeoff':'eye');$('npwEye').setAttribute('aria-label',s?'Sembunyikan kata sandi':'Tampilkan kata sandi')};
-$('npw').addEventListener('input',()=>msg(''));
-$('npw').addEventListener('keydown',e=>{if(e.key==='Enter')confirmReset()});
-addEventListener('keydown',e=>{
-  if(e.key!=='Escape')return;
-  if(!$('cm').hidden)endAsk(false);else if(!$('rm').hidden)closeReset();else tog(false);
-});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadActive();paintReset()}});
-setInterval(()=>{if(!R)return;if(R.exp<=Date.now()&&$('rm').hidden){R=null;saveR()}paintReset()},1000);
+$('rm').onclick=e=>{if(e.target===$('rm'))closeReset()};
+$('np').onkeydown=e=>{if(e.key==='Enter')save()};
+$('npEye').onclick=()=>{const i=$('np'),h=i.type==='password';i.type=h?'text':'password';$('npEye').innerHTML=IC(h?'eyeoff':'eye')};
 
 /* INIT */
-if(token){
-  paintKey();
-  loadProfile().then(restoreReset);
-  loadActive();
-  loadSessions();
-  /* deteksi model perangkat & lokasi perangkat ini (wn-device.js), lalu segarkan daftar bila ada yang terkirim */
-  if(window.WNDevice)WNDevice.auto().then(o=>{if(o&&(o.device||o.geo==='ok'))loadSessions(true)}).catch(()=>{});
-}
+loadProfile();loadActive();loadSessions();
+setInterval(()=>{if(!document.hidden)loadActive()},3e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadActive()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;tog(false);if($('cm').classList.contains('show'))shut(false);else if($('rm').classList.contains('show'))closeReset()});
 </script>
 </body>
 </html>
