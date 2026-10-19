@@ -4885,6 +4885,8 @@ app.get('/admin/controlfee', (req, res) => res.sendFile(path.join(__dirname, 'pu
 // Route Frontend Settings
 app.get('/admin/settings', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'settings.html')));
 app.get('/admin/daget', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'admin_daget.html')));
+app.get('/admin/admin_delete', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'admin_delete.html')));
+
 
 
 
