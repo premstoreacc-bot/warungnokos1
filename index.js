@@ -400,6 +400,11 @@ const protect = async (req, res, next) => {
     }
 };
 
+// ========================================================
+// MEMORY STORE UNTUK RESET PASSWORD (TOKEN)
+// ========================================================
+const pendingResets = {};
+
 const otpStore = {};
 
 const OTP_TTL_MS = 5 * 60 * 1000;       // 5 menit masa berlaku OTP
@@ -1196,6 +1201,11 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
+
+
+// ========================================================
+// 1. MINTA LINK RESET PASSWORD (KIRIM EMAIL MAGIC LINK)
+// ========================================================
 app.post('/api/auth/forgot-password', async (req, res) => {
     const { email } = req.body;
 
@@ -1207,32 +1217,26 @@ app.post('/api/auth/forgot-password', async (req, res) => {
         await connectDB();
         const user = await User.findOne({ email });
 
-        // Jangan bocorkan apakah email terdaftar atau tidak (anti user-enumeration).
-        // Selalu balas sukses secara generik, tapi hanya benar-benar kirim email jika user ada.
+        // Jangan bocorkan apakah email terdaftar atau tidak (anti user-enumeration)
         if (!user) {
-            return res.json({ success: true, message: 'Jika email terdaftar, OTP telah dikirim.' });
+            return res.json({ success: true, message: 'Jika email terdaftar, link reset telah dikirim.' });
         }
 
-        cleanupExpiredOtp();
+        // Generate Token Magic Link 20 Karakter Acak
+        const resetToken = crypto.randomBytes(10).toString('hex');
 
-        // Cegah spam kirim ulang terlalu cepat
-        const existing = otpStore[email];
-        if (existing && existing.lastSentAt && (Date.now() - existing.lastSentAt) < OTP_RESEND_COOLDOWN_MS) {
-            const waitSec = Math.ceil((OTP_RESEND_COOLDOWN_MS - (Date.now() - existing.lastSentAt)) / 1000);
-            return res.status(429).json({ success: false, message: `Mohon tunggu ${waitSec} detik sebelum meminta OTP baru.` });
-        }
-
-        // Buat OTP 6 digit acak (crypto-safe)
-        const otpCode = crypto.randomInt(100000, 1000000).toString();
-
-        // Simpan HASH-nya saja — bukan OTP asli — di memori/DB
-        otpStore[email] = {
-            hash: hashOtp(otpCode, email),
-            expiredAt: Date.now() + OTP_TTL_MS,
-            attempts: 0,
-            lastSentAt: Date.now()
+        // Simpan Data ke Memori (EXPIRED 5 MENIT)
+        pendingResets[resetToken] = {
+            email: email,
+            expiresAt: Date.now() + 5 * 60 * 1000 
         };
 
+        // Buat URL Dinamis
+        const protocol = req.headers['x-forwarded-proto'] || req.protocol;
+        const host = req.headers.host;
+        const resetLink = `${protocol}://${host}/reset-password/verify-link?token=${resetToken}`;
+
+        // Siapkan NodeMailer
         const transporter = nodemailer.createTransport({
             host: process.env.SMTP_HOST || 'smtp.gmail.com',
             port: process.env.SMTP_PORT || 465,
@@ -1243,92 +1247,123 @@ app.post('/api/auth/forgot-password', async (req, res) => {
             }
         });
 
+        // Template Email Dinamis Neo-Brutalism
+        const htmlTemplate = `
+            <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; padding: 40px 20px;">
+                <div style="max-width: 500px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;">
+                    
+                    <div style="background-color: #000000; padding: 25px; text-align: center;">
+                        <h2 style="color: #ffffff; margin: 0; font-weight: 800; letter-spacing: 1px; font-size: 22px;">WarungNokos</h2>
+                    </div>
+                    
+                    <div style="padding: 35px 30px; color: #1e293b; line-height: 1.7; font-size: 15px;">
+                        <h3 style="margin-top: 0; color: #000000; font-size: 18px;">Permintaan Reset Sandi</h3>
+                        <p style="margin-bottom: 20px;">Halo <b>${user.username}</b>,</p>
+                        <p style="margin-bottom: 30px;">Kami menerima permintaan untuk mereset kata sandi akun Anda. Silakan klik tautan di bawah ini untuk membuat sandi baru:</p>
+                        
+                        <p style="text-align: center; margin: 35px 0;">
+                            <a href="${resetLink}" style="color: #2563eb; font-weight: 800; font-size: 16px; text-decoration: none; border-bottom: 2px solid #2563eb; padding-bottom: 2px;">Reset Sandi Sekarang</a>
+                        </p>
+                        
+                        <div style="background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 12px 15px; margin-top: 35px;">
+                            <p style="color: #dc2626; font-size: 13px; font-weight: 700; margin: 0;">⚠️ PERHATIAN: Tautan ini bersifat rahasia dan akan otomatis hangus (expired) dalam waktu 5 menit. Jika Anda tidak meminta reset sandi, abaikan email ini.</p>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 20px; background-color: #f8fafc; color: #64748b; font-size: 12px; border-top: 1px solid #e2e8f0;">
+                        <p style="margin: 0;">© ${new Date().getFullYear()} WarungNokos. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+
         const mailOptions = {
             from: `"WarungNokos Security" <${process.env.SMTP_USER}>`,
             to: email,
-            subject: 'Kode OTP Reset Password WarungNokos',
-            html: `<h3>Permintaan Reset Password</h3>
-                   <p>Halo ${user.username},</p>
-                   <p>Kode OTP Anda adalah: <b><span style="font-size:24px; color:#3b82f6;">${otpCode}</span></b></p>
-                   <p>Kode ini hanya berlaku selama 5 menit dan hanya bisa dicoba maksimal ${OTP_MAX_ATTEMPTS} kali. Jika Anda tidak meminta reset password, abaikan email ini.</p>`
+            subject: 'Konfirmasi Reset Sandi Akun - WarungNokos',
+            text: `Halo ${user.username},\n\nSilakan klik link ini untuk mereset sandi Anda: ${resetLink}\n\nLink berlaku 5 menit.\n\nTim WarungNokos`, 
+            html: htmlTemplate
         };
 
         await transporter.sendMail(mailOptions);
 
-        res.json({
-            success: true,
-            message: 'OTP dikirim ke email',
-            expires_in_seconds: OTP_TTL_MS / 1000
-        });
+        res.json({ success: true, message: 'Tautan reset sandi telah dikirim ke email Anda. Periksa Inbox/Spam.' });
 
     } catch (err) {
-        console.error("Nodemailer Error:", err);
-        res.status(500).json({ success: false, message: 'Gagal mengirim email. Periksa konfigurasi SMTP.' });
+        console.error("Forgot Password Error:", err);
+        res.status(500).json({ success: false, message: 'Gagal mengirim email. Periksa konfigurasi sistem.' });
     }
 });
 
-app.post('/api/auth/reset-password', async (req, res) => {
-    const { email, otp, newPassword } = req.body;
+// ========================================================
+// 2. ROUTE VERIFIKASI KLIK EMAIL (REDIRECT KE HALAMAN FORM BARU)
+// ========================================================
+app.get('/reset-password/verify-link', async (req, res) => {
+    try {
+        const { token } = req.query;
+        const resetData = pendingResets[token];
 
-    if (!email || !otp || !newPassword) {
-        return res.status(400).json({ success: false, message: 'Data tidak lengkap' });
+        // CEK KADALUARSA ATAU INVALID
+        if (!resetData || Date.now() > resetData.expiresAt) {
+            if (resetData) delete pendingResets[token];
+            return res.redirect('/forgotpassword?status=expired');
+        }
+
+        // JIKA VALID, LEMPAR TOKEN KE FRONTEND UNTUK BUKA FORM SANDI BARU
+        return res.redirect(`/forgotpassword?status=valid&token=${token}`);
+
+    } catch (error) {
+        res.redirect('/forgotpassword?status=error');
+    }
+});
+
+// ========================================================
+// 3. PROSES SIMPAN SANDI BARU KE DATABASE
+// ========================================================
+app.post('/api/auth/reset-password', async (req, res) => {
+    const { token, newPassword } = req.body;
+
+    if (!token || !newPassword) {
+        return res.status(400).json({ success: false, message: 'Data tidak lengkap.' });
     }
     if (newPassword.length < 6) {
-        return res.status(400).json({ success: false, message: 'Password minimal 6 karakter' });
+        return res.status(400).json({ success: false, message: 'Kata sandi minimal 6 karakter.' });
     }
 
     try {
-        cleanupExpiredOtp();
-        const storedOtp = otpStore[email];
+        const resetData = pendingResets[token];
 
-        // Tidak ada request OTP sebelumnya / sudah dibersihkan
-        if (!storedOtp) {
-            return res.status(400).json({ success: false, message: 'Silakan minta OTP terlebih dahulu' });
+        if (!resetData) {
+            return res.status(400).json({ success: false, message: 'Tautan sudah tidak valid atau telah digunakan.' });
         }
 
-        // Kedaluwarsa
-        if (Date.now() > storedOtp.expiredAt) {
-            delete otpStore[email];
-            return res.status(400).json({ success: false, message: 'OTP kedaluwarsa, silakan minta kode baru' });
-        }
-
-        // Batas percobaan salah — mencegah brute-force 6 digit (000000-999999)
-        if (storedOtp.attempts >= OTP_MAX_ATTEMPTS) {
-            delete otpStore[email];
-            return res.status(429).json({ success: false, message: 'Terlalu banyak percobaan salah. Silakan minta OTP baru.' });
-        }
-
-        // Cocokkan HASH, bukan plaintext — dan hanya OTP milik email ini yang bisa lolos
-        const inputHash = hashOtp(String(otp).trim(), email);
-        if (storedOtp.hash !== inputHash) {
-            storedOtp.attempts += 1;
-            const remaining = OTP_MAX_ATTEMPTS - storedOtp.attempts;
-            return res.status(400).json({
-                success: false,
-                message: remaining > 0 ? `Kode OTP salah. Sisa percobaan: ${remaining}` : 'Kode OTP salah. Silakan minta OTP baru.'
-            });
+        if (Date.now() > resetData.expiresAt) {
+            delete pendingResets[token];
+            return res.status(400).json({ success: false, message: 'Tautan reset sandi telah kedaluwarsa.' });
         }
 
         await connectDB();
-        const user = await User.findOne({ email });
+        const user = await User.findOne({ email: resetData.email });
         if (!user) {
-            delete otpStore[email];
-            return res.status(404).json({ success: false, message: 'Akun tidak ditemukan' });
+            delete pendingResets[token];
+            return res.status(404).json({ success: false, message: 'Akun tidak ditemukan.' });
         }
 
+        // Enkripsi dan simpan sandi baru
         const hashedPassword = await bcrypt.hash(newPassword, 10);
         user.password = hashedPassword;
         await user.save();
 
-        // OTP sekali pakai — hapus segera setelah berhasil dipakai
-        delete otpStore[email];
+        // Hapus token agar link tidak bisa dipakai dua kali
+        delete pendingResets[token];
 
-        res.json({ success: true, message: 'Password berhasil diubah' });
+        res.json({ success: true, message: 'Kata sandi berhasil diperbarui!' });
     } catch (err) {
-        console.error("Reset Password Error:", err);
-        res.status(500).json({ success: false, message: 'Terjadi kesalahan server' });
+        console.error("Reset Password Save Error:", err);
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem.' });
     }
 });
+
 
 
 // ==========================================
