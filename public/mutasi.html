@@ -97,7 +97,15 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 .bb{fill:var(--c2)}
 .ce{padding:30px 0 14px;text-align:center;font-size:.74rem;font-weight:600;color:var(--mut)}
 
-
+/* NOTIFIKASI */
+.sw{position:relative;flex-shrink:0;width:42px;height:24px;margin-left:auto}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sw span{position:absolute;inset:0;background:#fff;border:1.5px solid var(--b3);border-radius:99px;transition:background-color var(--t),border-color var(--t)}
+.sw span::after{content:'';position:absolute;top:2.5px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--b3);transition:transform var(--t),background-color var(--t)}
+.sw input:checked+span{background:var(--ink);border-color:var(--ink)}
+.sw input:checked+span::after{transform:translateX(18px);background:#fff}
+.sw input:focus-visible+span{outline:2px solid var(--bd);outline-offset:2px}
+.sw input:disabled{cursor:not-allowed}
 
 /* TABEL MUTASI */
 #hist{scroll-margin-top:12px}
@@ -376,7 +384,42 @@ function stats(){
   ['o','s'].forEach(k=>{draw(k);tl(k)});
 }
 
-
+/* NOTIFIKASI CHROME */
+const nOn=()=>'Notification'in window&&Notification.permission==='granted'&&localStorage.getItem(NK)==='1',
+logo=()=>document.querySelector('.dynamic-logo').src,
+/* Chrome Android hanya mau lewat service worker; desktop cukup new Notification */
+sw=()=>swp||(swp=!('serviceWorker'in navigator)?Promise.resolve(null):navigator.serviceWorker.getRegistration().then(r=>r||navigator.serviceWorker.register('/sw.js')).then(()=>Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(r,4e3))])).then(r=>r&&r.showNotification?r:null).catch(()=>null)),
+cn=t=>{for(const v of[t.countryName,t.country_name,t.negara,t.country]){const s=String((v&&typeof v==='object'?v.name:v)||'').trim();if(s&&!/^\d+$/.test(s))return s}return''};
+async function push(t,o){
+  o={icon:logo(),badge:logo(),data:{url:'/mutasi'},...o};
+  const r=await sw();
+  if(r)try{return await r.showNotification(t,o)}catch(e){}
+  try{const n=new Notification(t,o);n.onclick=()=>{focus();n.close()}}catch(e){}
+}
+function ping(t){
+  const k=dk(t.status),o=isO(t),e=o?{success:'OTP Received',canceled:'Order Canceled'}[k]:ty(t)==='deposit'&&k==='success'?'Success':'';
+  if(!e)return;
+  const c=cn(t);
+  push((o?t.serviceName||'Layanan OTP':'Deposit')+' – '+e,{body:[o?'Order':'Deposit','#'+tid(t),c&&'('+c+')'].filter(Boolean).join('\n'),tag:'wn-'+tid(t)+k});
+}
+function track(d){
+  const f=!seen,n=nOn();seen=seen||{};
+  d.forEach(t=>{const i=tid(t),s=st(t),p=seen[i];seen[i]=s;if(!f&&n&&p!==s)ping(t)});
+}
+function paintN(){
+  const ok='Notification'in window;
+  $('nTg').checked=nOn();$('nTg').disabled=!ok;
+  $('nSub').textContent=!ok?'Browser belum mendukung notifikasi':Notification.permission==='denied'?'Diblokir di pengaturan situs Chrome':'Kabar deposit & pesanan lewat Chrome';
+}
+$('nTg').onchange=async e=>{
+  if(!e.target.checked){localStorage.setItem(NK,'0');toast('Notifikasi dimatikan');return paintN()}
+  if(!isSecureContext){toast('Notifikasi butuh koneksi HTTPS',1);return paintN()}
+  let p=Notification.permission;
+  if(p==='default')try{p=await Notification.requestPermission()}catch(x){}
+  if(p!=='granted'){localStorage.setItem(NK,'0');toast('Izin notifikasi tidak diberikan',1);return paintN()}
+  localStorage.setItem(NK,'1');paintN();toast('Notifikasi Chrome aktif');
+  push('Notifikasi aktif',{body:'Kabar deposit & pesanan akan muncul di sini.',tag:'wn-on'});
+};
 
 /* DATA (endpoint lama): riwayat + profil/saldo */
 async function load(){
