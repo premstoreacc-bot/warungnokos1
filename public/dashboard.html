@@ -202,6 +202,14 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 </head>
 <body>
 
+<!-- ============================================== -->
+<!-- TOMBOL INSTALL PWA COSTUM -->
+<!-- ============================================== -->
+<button id="btnInstallApp" style="display: none; position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 9999; background: #FFDE59; color: #1B2B48; padding: 12px 20px; border-radius: 99px; font-weight: 800; border: 2px solid #1B2B48; box-shadow: 4px 4px 0 #1B2B48; cursor: pointer; font-size: 0.9rem;">
+  📲 Install Aplikasi WarungNokos
+</button>
+
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
 <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
@@ -430,6 +438,46 @@ addEventListener('keydown',e=>{if(e.key==='Escape')tog(false)});
 paint([]);loadProfile();sync();
 setInterval(()=>{if(!document.hidden)sync()},10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+
+<!-- ============================================== -->
+<!-- SCRIPT UNTUK MEMUNCULKAN TOMBOL INSTALL PWA -->
+<!-- ============================================== -->
+  let deferredPrompt;
+  const installBtn = document.getElementById('btnInstallApp');
+
+  // 1. Menangkap event dari browser saat PWA siap diinstal
+  window.addEventListener('beforeinstallprompt', (e) => {
+    // Mencegah Chrome memunculkan pop-up mini bawaannya di bawah layar
+    e.preventDefault();
+    
+    // Simpan event-nya ke dalam variabel untuk kita panggil nanti
+    deferredPrompt = e;
+    
+    // Munculkan tombol custom yang kita buat di HTML tadi
+    installBtn.style.display = 'block';
+  });
+
+  // 2. Memberikan perintah saat tombol kita diklik
+  installBtn.addEventListener('click', async () => {
+    // Sembunyikan tombol kita setelah diklik
+    installBtn.style.display = 'none';
+    
+    // Panggil pop-up instalasi asli bawaan sistem Android/Chrome
+    deferredPrompt.prompt();
+    
+    // Tunggu respons pengguna (apakah mereka klik "Install" atau "Batal")
+    const { outcome } = await deferredPrompt.userChoice;
+    console.log(`Pilihan user: ${outcome}`);
+    
+    // Kosongkan variabel karena hanya bisa dipakai satu kali
+    deferredPrompt = null;
+  });
+
+  // 3. (Opsional) Menyembunyikan tombol jika aplikasi sudah berhasil terinstal
+  window.addEventListener('appinstalled', () => {
+    installBtn.style.display = 'none';
+    console.log('Aplikasi WarungNokos berhasil diinstal!');
+  });
 </script>
 </body>
 </html>
