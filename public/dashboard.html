@@ -14,6 +14,9 @@
 <script>const FALLBACK_LOGO='https://uploader.june.biz.id/d69ed7.jpg'</script>
 <script src="/wn-device.js" defer></script>
 
+<!-- ============================================== -->
+<!-- 🚀 REGISTRASI PROGRESSIVE WEB APP (PWA) 🚀     -->
+<!-- ============================================== -->
 <!-- Memanggil file Manifest -->
 <link rel="manifest" href="/manifest.json">
 <!-- Mengatur warna status bar di HP Android -->
@@ -34,7 +37,7 @@
         });
     }
 </script>
-
+<!-- ============================================== -->
 
 <style>
 /* TOKEN (sama dengan ketentuan_privasi_dan_layanan.html) */
@@ -390,11 +393,9 @@ function paint(trx){
   $('actN').textContent=nAct;$('act').classList.toggle('on',nAct>0);
   tween($('tDep'),sum(dep),rp);tween($('tBuy'),sum(ok),rp);
   $('cDep').textContent=dep.length+' deposit sukses';$('cBuy').textContent=ok.length+' pesanan sukses';
-  tween($('pct'),pct,n=>Math.round(n)+'%');$('bar').style.width=pct+'%';
-  $('nOk').textContent=ok.length;$('nBad').textContent=bad;$('nAct').textContent=nAct;
+  tween($('pct'),pct,n=>Math.round(n)+'%');$('bar').style.width=pct+'\%';$('nOk').textContent=ok.length;$('nBad').textContent=bad;$('nAct').textContent=nAct;
   wave($('wBuy'),B,'n',n=>n);wave($('wDep'),D,'rp',kf);
-  $('sBuy').textContent=B.reduce((s,x)=>s+x.n,0)+' pembelian';
-  $('sDep').textContent=rp(D.reduce((s,x)=>s+x.rp,0));
+  $('sBuy').textContent=B.reduce((s,x)=>s+x.n,0)+' pembelian';$('sDep').textContent=rp(D.reduce((s,x)=>s+x.rp,0));
   say();
   return [trx.length,ok.length,act.length,dep.length,bad].join();
 }
