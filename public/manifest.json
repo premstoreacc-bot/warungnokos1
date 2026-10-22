@@ -1,0 +1,21 @@
+{
+  "name": "RUKOS!!",
+  "short_name": "WarungNokos",
+  "start_url": "/login",
+  "display": "standalone",
+  "background_color": "#F6F5F2",
+  "theme_color": "#FFDE59",
+  "description": "Aplikasi WarungNokos OTP",
+  "icons": [
+    {
+      "src": "https://files.catbox.moe/281krs.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "https://files.catbox.moe/281krs.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
