@@ -975,6 +975,14 @@ app.post('/api/auth/register', async (req, res) => {
         await connectDB();
         const { username, email, password, referral_code, clientIp } = req.body; 
 
+        // Validasi Domain Email: Blokir pendaftaran selain @gmail.com
+        if (!email || !email.toLowerCase().endsWith('@gmail.com')) {
+            return res.status(400).json({ 
+                success: false, 
+                message: 'Pendaftaran ditolak. Hanya email berakhiran @gmail.com yang diizinkan.' 
+            });
+        }
+
         // 1. Cek apakah Email atau Username sudah dipakai di DB
         const existingUser = await User.findOne({ $or: [{ email }, { username }] });
         if (existingUser) {
@@ -1047,7 +1055,6 @@ app.post('/api/auth/register', async (req, res) => {
             from: `"WarungNokos Security" <${process.env.SMTP_USER}>`,
             to: email,
             subject: 'Konfirmasi Pendaftaran Akun - WarungNokos',
-            // Teks fallback polos sangat ampuh untuk masuk INBOX utama (Menghindari SPAM)
             text: `Halo ${username},\n\nTerima kasih telah mendaftar. Silakan klik link ini untuk verifikasi: ${verifyLink}\n\nLink berlaku 5 menit.\n\nTim WarungNokos`, 
             html: htmlTemplate
         };
@@ -1060,6 +1067,7 @@ app.post('/api/auth/register', async (req, res) => {
         res.status(500).json({ success: false, message: error.message || 'Terjadi kesalahan sistem' });
     }
 });
+
 
 
 // ==============================================================================
