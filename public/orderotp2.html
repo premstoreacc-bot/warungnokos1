@@ -891,7 +891,8 @@
                             }
                             const btnC = document.getElementById(`btnCancel_${order.trxId}`); const lTxt = document.getElementById(`lockTxt_${order.trxId}`);
                             if (btnC && lTxt) {
-                                const lock = 120000 - elapsed;
+                                const lock = 310000 - elapsed;
+
                                 if (lock > 0) { btnC.disabled = true; const ls = Math.ceil(lock/1000); lTxt.innerText = `(${Math.floor(ls/60)}:${String(ls%60).padStart(2,'0')})`; }
                                 else { btnC.disabled = false; lTxt.innerText = ""; }
                             }
