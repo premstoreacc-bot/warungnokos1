@@ -4937,9 +4937,10 @@ app.get('/api/server2/quotes', protect, async (req, res) => {
             headers: getPingHeader(), timeout: 15000
         });
 
-        if (!response.data.success || !response.data.data) {
-            return res.status(400).json({ success: false, message: 'Quote tidak tersedia.', data: null });
-        }
+        if (!response.data.ok || !response.data.data) {
+    return res.status(400).json({ success: false, message: 'Quote tidak tersedia.', data: null });
+}
+
 
         const appSet = await getAppSettings();
         const persen = appSet.otp_markup_percent || 0;
@@ -5012,9 +5013,10 @@ app.post('/api/server2/order', protect, async (req, res) => {
         }, { headers: getPingHeader(), timeout: 30000 });
 
         const d = orderRes.data;
-        if (!d.success || !d.data || !d.data.id) {
-            throw new Error(d.error?.message || 'Gagal order nomor dari PingOTP');
-        }
+if (!d.ok || !d.data || !d.data.id) {
+    throw new Error(d.error?.message || 'Gagal order nomor dari PingOTP');
+}
+
 
         // 4. Simpan Transaksi ke Database
         const customTrxId = await getNextTrxId();
@@ -5155,10 +5157,11 @@ app.post('/api/server2/cancel', protect, async (req, res) => {
 
         try {
             const response = await axios.post(`${PINGOTP_BASE_URL}/orders/${trx.rumahOtpId}/cancel`, {}, { 
-                headers: getPingHeader(), timeout: 15000 
-            });
-            
-            if (response.data.success) {
+    headers: getPingHeader(), timeout: 15000 
+});
+
+if (response.data.ok) {
+
                 const updatedTrx = await Transaction.findOneAndUpdate(
                     { _id: trx._id, status: { $nin: ['canceled', 'completed'] } }, 
                     { $set: { status: 'canceled' } }, 
@@ -5209,10 +5212,11 @@ app.post('/api/server2/resend', protect, async (req, res) => {
 
         try {
             const response = await axios.post(`${PINGOTP_BASE_URL}/orders/${trx.rumahOtpId}/resend`, {
-                requestId: requestId
-            }, { headers: getPingHeader(), timeout: 15000 });
+    requestId: requestId
+}, { headers: getPingHeader(), timeout: 15000 });
 
-            if (response.data.success) {
+if (response.data.ok) {
+
                 return res.json({ success: true, message: 'Permintaan resend SMS berhasil dikirim.' });
             }
         } catch (providerErr) {
