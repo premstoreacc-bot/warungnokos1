@@ -305,9 +305,8 @@ async function getNextTrxId() {
 }
 
 
-// 1. Buat Skema Database Khusus MT (Agar Vercel tidak pelupa)
 const mtSchema = new mongoose.Schema({
-    target: String, // 'otp' atau 'deposit'
+    target: String, // 'otp', 'deposit', atau 'orderotp2'
     active: { type: Boolean, default: false },
     endTime: { type: Number, default: 0 },
     image: { type: String, default: 'https://upload-image-ten.vercel.app/1c0cce.jpg' }
@@ -2851,18 +2850,33 @@ app.get('/api/maintenance/status', async (req, res) => {
         await connectDB();
         let otpMt = await Maintenance.findOne({ target: 'otp' });
         let depMt = await Maintenance.findOne({ target: 'deposit' });
+        // --- TAMBAHAN BARU: Cek data orderotp2 ---
+        let otp2Mt = await Maintenance.findOne({ target: 'orderotp2' }); 
         
         // Jika database masih kosong, buatkan format dasarnya otomatis
         if (!otpMt) otpMt = await Maintenance.create({ target: 'otp' });
         if (!depMt) depMt = await Maintenance.create({ target: 'deposit' });
+        // --- TAMBAHAN BARU: Buat format otomatis jika orderotp2 kosong ---
+        if (!otp2Mt) otp2Mt = await Maintenance.create({ target: 'orderotp2' }); 
 
         res.json({ 
             success: true, 
-            data: { otp: otpMt, deposit: depMt } 
+            data: { 
+                otp: otpMt, 
+                deposit: depMt,
+                orderotp2: otp2Mt // --- TAMBAHAN BARU: Kirim data ke frontend ---
+            } 
         });
     } catch (err) {
         // Jika DB gagal konek, kembalikan false agar web user tidak error
-        res.json({ success: false, data: { otp: { active: false }, deposit: { active: false } } });
+        res.json({ 
+            success: false, 
+            data: { 
+                otp: { active: false }, 
+                deposit: { active: false },
+                orderotp2: { active: false } // --- TAMBAHAN BARU: Nilai aman saat error ---
+            } 
+        });
     }
 });
 
