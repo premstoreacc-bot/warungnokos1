@@ -1,992 +1,681 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Order Jasa OTP 2 - WarungNokos</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Order Jasa OTP 2 - WarungNokos</title>
+<meta name="theme-color" content="#A2D2FF">
+<link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* TOKEN (sama dengan riwayat.html) */
+:root{--b:#A2D2FF;--b1:#F4F9FF;--b2:#E6F2FF;--b3:#CDE5FF;--bd:#3F86D0;--ink:#1B2B48;--ink2:#46587A;--mut:#6B7C99;--hl:#FFF3A8;--line:rgba(27,43,72,.1);--line2:rgba(27,43,72,.18);--font:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--sh:0 12px 26px -12px rgba(27,43,72,.22);--sh-lg:0 24px 50px -24px rgba(27,43,72,.3);--r:12px;--t:.25s cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{min-height:100dvh;overflow-x:hidden;background:#fff;color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+::selection{background:var(--b);color:var(--ink)}
+:focus-visible{outline:2px solid var(--bd);outline-offset:2px}
+a,button{transition:color var(--t),background-color var(--t),border-color var(--t),box-shadow var(--t),transform var(--t)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+.ic{width:1em;height:1em;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:grid;place-items:center;flex-shrink:0;width:32px;height:32px;border-radius:10px;background:var(--b2);color:var(--bd);font-size:1.05rem}
 
-    <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+/* HEADER */
+.top{position:relative;display:flex;align-items:center;gap:8px;max-width:480px;margin:0 auto;padding:14px 16px 10px}
+.pill{display:flex;align-items:center;height:44px;background:#fff;border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 8px 18px -12px rgba(27,43,72,.3)}
+.pill:hover{border-color:var(--b)}
+.brand{gap:8px;padding:0 14px 0 5px}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:var(--b2);box-shadow:0 3px 10px rgba(27,43,72,.12)}
+.act{flex:1;min-width:0;justify-content:center;gap:7px;padding:0 8px;background:var(--b1);font-size:.76rem;font-weight:700;white-space:nowrap}
+.act .ic{font-size:1rem;color:var(--bd)}
+.act b{min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:#fff;border:1px solid var(--b3);font:700 .72rem/22px var(--mono);text-align:center}
+.act.on{background:var(--hl);border-color:#F0DE80}
+.act.on .ic{color:var(--ink)}
+.act.on b{background:var(--ink);border-color:var(--ink);color:#fff}
+.av{width:44px;justify-content:center;background:var(--b);border-color:#fff;font-size:.9rem;font-weight:800}
+.dd{position:absolute;top:62px;right:16px;z-index:50;width:206px;padding:6px;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transform-origin:top right;animation:dd .18s var(--t)}
+.dd::before{content:'';position:absolute;top:-6px;right:17px;width:11px;height:11px;background:#fff;border:solid var(--b3);border-width:1px 0 0 1px;transform:rotate(45deg)}
+@keyframes dd{from{opacity:0;transform:translateY(-6px) scale(.96)}}
+.me{margin-bottom:4px;padding:7px 10px 9px;border-bottom:1px dashed var(--line2)}
+.me b{display:block;overflow:hidden;font-size:.82rem;font-weight:800;letter-spacing:-.03em;text-overflow:ellipsis;white-space:nowrap}
+.me small{display:block;overflow:hidden;font-size:.7rem;font-weight:500;color:var(--mut);text-overflow:ellipsis;white-space:nowrap}
+.dd a{display:flex;align-items:center;gap:10px;height:38px;padding:0 8px;border-radius:10px;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.dd a:hover{background:var(--b1);color:var(--ink)}
+.dd a .chip{width:26px;height:26px;border-radius:8px;font-size:.95rem}
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* KOTAK & TOMBOL */
+main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
+.stack{display:grid;gap:14px;margin-top:8px}
+.box{padding:14px;background:#fff;border:1px solid var(--b3);border-radius:20px;box-shadow:0 10px 24px -18px rgba(27,43,72,.3)}
+.rh{display:flex;align-items:center;gap:10px}
+.rh h3{font-size:.88rem;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.rh p{font-size:.7rem;font-weight:600;color:var(--mut)}
+.tot{display:inline-flex;align-items:center;gap:5px;margin-left:auto;flex-shrink:0;padding:4px 10px;background:var(--b2);border-radius:99px;font:700 .7rem var(--mono)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;padding:0 12px;border-radius:var(--r);font-size:.84rem;font-weight:700;white-space:nowrap}
+.btn.dark{background:var(--ink);border:1.5px solid var(--ink);color:#fff}
+.btn.dark:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--sh)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.ld{padding:14px 0 6px;text-align:center;font-size:.76rem;font-weight:600;color:var(--mut)}
+.sp{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-        /* ==========================================================
-           PALET IDENTIK WARUNGNOKOS: hitam / merah / biru saja.
-        ========================================================== */
-        :root {
-            --black: #0a0a0c; --bg: #121216; --panel: #18181e1e1e26; --panel-3: #24242c;
-            --text-main: #f5f5f7; --text-muted: #a8a8b3; --text-dim: #77777f;
-            --red: #e1272e; --red-2: #ff4b52; --red-dim: #7a1519;
-            --blue: #2054e8; --blue-2: #4d79ff; --blue-dim: #12308c;
-            --amber: #ffb020; --success: #22c55e;
-            --line: rgba(245, 245, 247, 0.08); --line-strong: rgba(245, 245, 247, 0.14);
-            --radius-sm: 8px; --radius-md: 14px; --radius-lg: 20px; --radius-full: 999px;
-            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3); --shadow-md: 0 14px 32px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 26px 55px rgba(0, 0, 0, 0.5);
-            --shadow-red: 0 14px 28px -10px rgba(225, 39, 46, 0.45);
-            --shadow-blue: 0 14px 28px -10px rgba(32, 84, 232, 0.4);
-            --ease: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            --ease-fast: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-            --font-display: 'Space Grotesk', system-ui, sans-serif;
-            --font-body: 'Inter', system-ui, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
+/* TAB SERVER */
+.flt{position:relative;display:grid;grid-template-columns:repeat(2,1fr);padding:4px;background:#fff;border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 8px 18px -12px rgba(27,43,72,.3)}
+.flt::before{content:'';position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/2);border-radius:999px;background:var(--b)}
+.flt a{position:relative;display:grid;place-items:center;height:32px;font-size:.72rem;font-weight:700;color:var(--mut)}
+.flt .on,.flt a:hover{color:var(--ink)}
 
-        .dark-mode {
-            --bg: #000000; --panel: #0d0d10; --panel-2: #131317; --panel-3: #18181d;
-            --line: rgba(245, 245, 247, 0.06);
-        }
+/* FORM ORDER */
+.fl{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px}
+.fl span{font-size:.7rem;font-weight:700;color:var(--ink2)}
+.sel{position:relative}
+.sel.open{z-index:20}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:46px;padding:0 14px;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);font-size:.8rem;font-weight:700;text-align:left}
+.tg:hover,.sel.open .tg{border-color:var(--b);background:#fff}
+.sel.open .tg{border-color:var(--bd);box-shadow:0 0 0 4px rgba(162,210,255,.35)}
+.sel.off .tg{opacity:.5;cursor:not-allowed}
+.v{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;overflow:hidden;white-space:nowrap}
+.v span{overflow:hidden;text-overflow:ellipsis}
+.v.ph{font-weight:500;color:var(--mut)}
+.tg .ic{color:var(--mut);transition:transform var(--t)}
+.sel.open .tg .ic{transform:rotate(180deg);color:var(--bd)}
+.dp{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transform-origin:top;animation:dd .18s var(--t);overflow:hidden}
+.ds{padding:8px}
+.ds input{width:100%;height:38px;padding:0 12px;background:var(--b1);border:1.5px solid var(--b3);border-radius:10px;font:600 .76rem var(--font);outline:0;transition:border-color var(--t),background-color var(--t)}
+.ds input::placeholder{font-weight:500;color:var(--mut)}
+.ds input:focus{border-color:var(--bd);background:#fff}
+.so{display:flex;gap:6px;padding:0 8px 8px;overflow-x:auto;scrollbar-width:none}
+.so::-webkit-scrollbar{display:none}
+.so button{flex-shrink:0;height:26px;padding:0 11px;background:#fff;border:1px solid var(--b3);border-radius:99px;font-size:.64rem;font-weight:700;color:var(--mut)}
+.so button:hover{border-color:var(--b);color:var(--ink)}
+.so .on{background:var(--b);border-color:var(--b);color:var(--ink)}
+.sm{padding:0 12px 6px;font:500 .62rem var(--mono);color:var(--mut)}
+.sm:empty{display:none}
+.ol{max-height:236px;overflow-y:auto;padding:6px;display:grid;gap:2px;border-top:1px dashed var(--line2);overscroll-behavior:contain}
+.op{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:42px;padding:6px 10px;border-radius:10px;font-size:.78rem;font-weight:600;text-align:left}
+.op small{display:block;font-size:.62rem;font-weight:500;color:var(--mut)}
+.op:hover{background:var(--b1)}
+.op.on{background:var(--b2)}
+.op.out{opacity:.55}
+.pr{flex-shrink:0;font:700 .72rem var(--mono);color:var(--bd)}
+.cap{text-transform:capitalize}
+.eo{padding:18px 8px;text-align:center;font-size:.72rem;font-weight:600;color:var(--mut)}
+.qty{display:flex;align-items:center;justify-content:space-between;margin:14px 0 12px;padding:6px 6px 6px 14px;background:var(--b1);border:1.5px solid var(--b3);border-radius:var(--r);font-size:.76rem;font-weight:700}
+.qty div{display:flex;align-items:center;gap:4px}
+.qty button{display:grid;place-items:center;width:34px;height:34px;background:#fff;border:1px solid var(--b3);border-radius:9px;font-size:1rem;color:var(--ink2)}
+.qty button:hover{border-color:var(--b);color:var(--ink)}
+.qty b{min-width:30px;text-align:center;font:700 .86rem var(--mono)}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-body); -webkit-tap-highlight-color: transparent; }
-        body { background-color: var(--bg); color: var(--text-main); transition: background-color 0.3s ease; padding-top: 84px; padding-bottom: 50px; overflow-x: hidden; line-height: 1.6; }
-        a { text-decoration: none; color: inherit; }
-        h1, h2, h3 { font-family: var(--font-display); }
-        button { outline: none; border: none; font-family: inherit; background: none; cursor: pointer; }
-        ::selection { background: var(--red); color: white; }
+/* PESANAN AKTIF (sama dengan list riwayat.html) */
+#aList{margin-top:12px}
+.tr{padding:11px 13px 3px;background:var(--b1);border:1px solid var(--b3);border-radius:16px;transition:border-color var(--t),background-color var(--t),opacity .22s,transform .22s}
+.tr+.tr{margin-top:10px}
+.tr:hover{background:#fff;border-color:var(--b)}
+.tr.gone{opacity:0;transform:scale(.98)}
+.th{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:9px}
+.th small{display:flex;align-items:center;gap:6px;font:500 .62rem var(--mono);color:var(--mut)}
+.id{display:flex;align-items:center;gap:2px;margin-top:1px}
+.id b{font:700 .78rem var(--mono);letter-spacing:-.03em;color:var(--bd)}
+.cp{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font-size:.82rem;color:var(--mut)}
+.cp:hover{background:var(--b2);color:var(--bd)}
+.dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:7px 0;border-top:1px dashed var(--line2);font-size:.7rem}
+.dl dt{font-weight:600;color:var(--mut)}
+.dl dd{min-width:0;overflow:hidden;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+.dl .m,.dl .pr{font:700 .72rem var(--mono)}
+.dl .pr{color:var(--bd)}
+.dl .low{padding:0 8px;background:var(--hl);border-radius:99px}
+.nb{display:inline-flex;align-items:center;gap:6px;max-width:100%;font:700 .72rem var(--mono)}
+.nb .ic{color:var(--bd);font-size:.9rem}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 9px;border:1px solid transparent;border-radius:99px;font-size:.64rem;font-weight:700}
+.tag.success{background:var(--b2);border-color:var(--b3);color:var(--bd)}
+.tag.pending{background:var(--hl);border-color:#F0DE80}
+.otp{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:6px;padding:10px 12px;background:var(--b2);border:1.5px dashed var(--b);border-radius:var(--r)}
+.otp span{font-size:.7rem;font-weight:600;color:var(--mut)}
+.otp b{margin-left:auto;font:700 1.15rem var(--mono);letter-spacing:.2em}
+.otp .ic{color:var(--bd);font-size:1rem}
+.ht{padding:8px 0 0;font-size:.64rem;font-weight:600;color:var(--mut)}
+.ac{display:flex;gap:8px;margin-top:8px;padding:9px 0 10px;border-top:1px dashed var(--line2)}
+.bt{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;height:36px;padding:0 10px;background:#fff;border:1.5px solid var(--b3);border-radius:10px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.bt:hover:not(:disabled){border-color:var(--b)}
+.bt:disabled{opacity:.5;cursor:not-allowed}
+.bt.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.bt .ic{font-size:.9rem}
 
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--panel-3); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+.dc{display:contents}
+.flt.r::before{transform:translateX(100%)}
+.lg{width:20px;height:20px;flex-shrink:0;border-radius:6px;object-fit:cover;background:var(--b2)}
+.lg.fg{width:22px;height:16px;border-radius:3px}
+.lg.ph{display:inline-grid;place-items:center;font:700 .5rem var(--font);font-style:normal;color:var(--bd)}
+.nm{display:flex;align-items:center;gap:8px;min-width:0}
+.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl .sv{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.dl .sv span{overflow:hidden;text-overflow:ellipsis}
 
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-        }
+/* MAINTENANCE */
+.mt{display:grid;justify-items:center;align-content:center;gap:6px;min-height:calc(100dvh - 312px);padding:24px 16px;text-align:center}
+.mt img{height:100px;width:auto;margin-bottom:6px;filter:drop-shadow(0 6px 5px rgba(27,43,72,.12))}
+.mt h3{font-size:.95rem;font-weight:800;letter-spacing:-.03em}
+.mt p{max-width:280px;font-size:.76rem;font-weight:500;line-height:1.65;color:var(--ink2)}
+.cd{display:grid;gap:2px;margin-top:10px;padding:10px 20px;background:var(--b1);border:1px solid var(--b3);border-radius:16px}
+.cd small{font-size:.66rem;font-weight:600;color:var(--mut)}
+.cd b{font:700 1.2rem var(--mono);letter-spacing:.04em}
 
-        /* HEADER */
-        header { position: fixed; top: 0; left: 0; width: 100%; height: 68px; background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; border-bottom: 1px solid var(--line); z-index: 1000; }
-        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .menu-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); font-size: 1.05rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .menu-btn:hover { border-color: var(--red); color: var(--red-2); transform: translateY(-1px); }
-        .header-title { font-weight: 700; font-size: 1rem; color: var(--text-main); letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .header-title i { color: var(--blue-2); font-size: 0.95rem; flex-shrink: 0; }
-        .header-right { display: flex; align-items: center; gap: 10px; position: relative; flex-shrink: 0; }
-        .balance-badge { background: var(--panel); color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-full); font-weight: 700; font-size: 0.82rem; border: 1px solid var(--line); display: flex; align-items: center; gap: 7px; box-shadow: var(--shadow-sm); font-family: var(--font-mono); }
-        .balance-badge i { color: var(--blue-2); font-size: 0.85rem; }
-        .icon-btn { background: var(--panel); border: 1px solid var(--line); width: 40px; height: 40px; border-radius: var(--radius-md); display: flex; justify-content: center; align-items: center; font-size: 1.05rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); overflow: hidden; padding: 0; }
-        .icon-btn:hover { border-color: var(--blue); color: var(--blue-2); transform: translateY(-1px); }
-        .icon-btn img { width: 100%; height: 100%; object-fit: cover; }
-        .icon-btn.active { border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,39,46,0.15); }
+/* NAV BAWAH */
+.nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;width:min(440px,calc(100% - 24px));padding:6px;transform:translateX(-50%);background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1.5px solid var(--b3);border-radius:999px;box-shadow:0 18px 40px -14px rgba(27,43,72,.35)}
+.nv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:54px;border-radius:999px;font-size:.62rem;font-weight:700;color:var(--mut)}
+.nv .ic{font-size:1.35rem;transition:transform .3s var(--t)}
+.nv:hover{color:var(--ink)}
+.nv:hover .ic{transform:translateY(-2px)}
+.nv.on{background:var(--b2);color:var(--ink)}
+.nv.on .ic{color:var(--bd);animation:pop .5s var(--t)}
+.nv.mid{justify-content:flex-end;padding-bottom:7px;color:var(--ink)}
+.fab{display:grid;place-items:center;width:46px;height:46px;margin-top:-18px;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:50%;box-shadow:0 10px 20px -8px rgba(27,43,72,.55);transition:transform var(--t),box-shadow var(--t)}
+.nv.mid:active .fab{transform:scale(.92)}
+.nv.mid.on .ic{color:#fff;animation:none}
+.nv.mid.on .fab{box-shadow:0 0 0 3px var(--b),0 10px 20px -8px rgba(27,43,72,.55)}
+.mi{position:relative;display:grid;align-content:center;gap:4px;width:22px;height:22px}
+.mi i{display:block;height:2.4px;border-radius:2px;background:currentColor;transition:width .35s var(--t)}
+.mi i:nth-child(1){width:100%}
+.mi i:nth-child(2){width:58%}
+.mi i:nth-child(3){width:80%}
+.mi::after{content:'';position:absolute;right:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--bd);transition:transform .35s var(--t),opacity .35s}
+.nv:hover .mi i:nth-child(2),.nv:active .mi i:nth-child(2){width:100%}
+.nv:hover .mi::after,.nv:active .mi::after{opacity:0;transform:scale(.4)}
+@keyframes pop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.15)}}
 
-        /* OVERLAY & SIDEBAR */
-        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: var(--ease); z-index: 998; }
-        .overlay.active { opacity: 1; visibility: visible; }
-        .sidebar-left { position: fixed; top: 0; left: -290px; width: 275px; height: 100vh; background: var(--panel); border-right: 1px solid var(--line); transition: 0.35s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1001; display: flex; flex-direction: column; box-shadow: var(--shadow-lg); }
-        .sidebar-left.active { left: 0; }
-        .sidebar-header { padding: 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-        .sidebar-header .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text-main); font-size: 1.05rem; font-family: var(--font-display); letter-spacing: -0.3px; }
-        .sidebar-header .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; border: 1px solid var(--line); }
-        .sidebar-close { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: var(--radius-sm); font-size: 0.95rem; cursor: pointer; color: var(--text-muted); transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; }
-        .sidebar-close:hover { background: var(--red); border-color: var(--red); color: white; }
-        .sidebar-menu { list-style: none; padding: 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 2px; }
-        .sidebar-menu a { display: flex; align-items: center; gap: 11px; padding: 10px 13px; font-weight: 600; font-size: 0.87rem; color: var(--text-muted); transition: var(--ease-fast); border-radius: var(--radius-md); }
-        .sidebar-menu a:hover { background: rgba(225,39,46,0.08); color: var(--red-2); transform: translateX(3px); }
-        .sidebar-menu a.active { background: linear-gradient(90deg, rgba(225,39,46,0.16), rgba(32,84,232,0.1)); color: var(--text-main); }
-        .sidebar-menu a i { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 0.9rem; transition: var(--ease-fast); flex-shrink: 0; background: var(--panel-2); color: var(--text-dim); }
-        .sidebar-menu a:hover i { color: var(--red-2); background: rgba(225,39,46,0.14); }
-        .sidebar-menu a.active i { background: linear-gradient(135deg, var(--red), var(--blue)); color: white; }
-        .sidebar-menu li:nth-child(even) a:hover i { color: var(--blue-2); background: rgba(32,84,232,0.14); }
-        .sidebar-footer { padding: 14px 20px; text-align: center; color: var(--text-dim); font-size: 0.72rem; font-weight: 500; border-top: 1px solid var(--line); }
+/* TOAST */
+.pop{position:fixed;left:50%;bottom:92px;z-index:60;display:flex;align-items:center;gap:10px;width:min(340px,calc(100% - 28px));padding:12px 14px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#fff;border:1px solid var(--b3);border-radius:16px;box-shadow:var(--sh-lg);transition:opacity .35s var(--t),transform .35s var(--t)}
+.pop.show{opacity:1;transform:translate(-50%,0)}
+.pop b{display:block;font-size:.82rem;font-weight:800;letter-spacing:-.03em}
+.pop p{font-size:.72rem;line-height:1.4;color:var(--mut)}
 
-        /* DROPDOWN PROFIL */
-        .profile-dropdown { position: absolute; top: 50px; right: 0; width: 270px; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); z-index: 1001; opacity: 0; visibility: hidden; transform: translateY(-8px) scale(0.96); transform-origin: top right; transition: opacity 0.18s cubic-bezier(0.16,1,0.3,1), transform 0.18s cubic-bezier(0.16,1,0.3,1), visibility 0.18s; overflow: hidden; }
-        .profile-dropdown.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
-        .pd-header { position: relative; padding: 18px 16px 14px; text-align: center; background: var(--panel-2); border-bottom: 1px solid var(--line); }
-        .pd-header::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--red), var(--blue)); }
-        .pd-close { position: absolute; top: 9px; right: 9px; background: var(--panel-3); border: 1px solid var(--line); width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
-        .pd-close:hover { background: var(--red); border-color: var(--red); color: white; transform: rotate(90deg); }
-        .pd-avatar { width: 52px; height: 52px; border-radius: 50%; margin: 2px auto 9px; border: 2px solid var(--panel); box-shadow: var(--shadow-sm); object-fit: cover; display: block; background: var(--panel-3); }
-        .pd-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); margin-bottom: 2px; letter-spacing: -0.2px; }
-        .pd-email { color: var(--text-muted); font-size: 0.74rem; font-weight: 500; }
-        .pd-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
-        .pd-item { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.83rem; color: var(--text-main); transition: var(--ease-fast); cursor: pointer; border: 1px solid transparent; background: none; width: 100%; text-align: left; }
-        .pd-item:hover { background: var(--panel-2); border-color: var(--line); }
-        .pd-item i { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; font-size: 0.78rem; background: rgba(32,84,232,0.14); color: var(--blue-2); flex-shrink: 0; }
-        .pd-theme { justify-content: space-between; }
-        .pd-theme-toggle { width: 36px; height: 20px; border-radius: 999px; background: var(--panel-3); position: relative; transition: var(--ease-fast); flex-shrink: 0; }
-        .pd-theme-toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--text-muted); transition: var(--ease-fast); }
-        .dark-mode .pd-theme-toggle { background: rgba(32,84,232,0.35); }
-        .dark-mode .pd-theme-toggle::after { transform: translateX(16px); background: var(--blue-2); }
-        .pd-divider { height: 1px; background: var(--line); margin: 4px 11px; }
-        .pd-logout { color: var(--red-2); }
-        .pd-logout i { background: rgba(225,39,46,0.14); color: var(--red-2); }
-        .pd-logout:hover { background: rgba(225,39,46,0.08); border-color: rgba(225,39,46,0.25); }
-
-        /* MAIN & CARDS */
-        .container { max-width: 560px; margin: 0 auto; padding: 0 18px; }
-        .anim-card { opacity: 0; transform: translateY(14px); animation: cardIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards; }
-        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
-        .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px; box-shadow: var(--shadow-sm); margin-bottom: 18px; transition: var(--ease-fast); }
-        .card:hover { border-color: var(--line-strong); }
-        .card-title { font-size: 1.02rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; letter-spacing: -0.2px; display: flex; align-items: center; gap: 9px; font-family: var(--font-display); }
-        .card-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px; font-weight: 500; }
-        .card-title-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed var(--line-strong); padding-bottom: 16px; margin-bottom: 20px; }
-
-        /* FORM & SELECT (MODIFIED FOR LOGO/FLAG) */
-        .form-group { margin-bottom: 18px; position: relative; }
-        .form-label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 0.78rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.7px; }
-        .custom-select { position: relative; user-select: none; }
-        .select-trigger { background: var(--panel-2); border: 1px solid var(--line); padding: 15px 18px; border-radius: var(--radius-md); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: var(--ease-fast); font-weight: 600; color: var(--text-main); font-size: 0.92rem; }
-        .select-trigger:hover, .custom-select.open .select-trigger { border-color: var(--blue); background: rgba(32,84,232,0.06); }
-        .custom-select.disabled .select-trigger { opacity: 0.5; cursor: not-allowed; background: var(--panel-2); border-color: var(--line); }
-        .selected-content { display: flex; align-items: center; gap: 12px; flex: 1; overflow: hidden; }
-        .selected-icon-img { width: 24px; height: 24px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
-        .selected-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: capitalize; }
-        .select-arrow { color: var(--text-dim); transition: transform 0.3s; font-size: 0.85rem; }
-        .custom-select.open .select-arrow { transform: rotate(180deg); color: var(--blue-2); }
-        .select-dropdown { position: absolute; top: 100%; left: 0; width: 100%; background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius-md); margin-top: 8px; box-shadow: var(--shadow-lg); z-index: 100; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); overflow: hidden; display: flex; flex-direction: column; }
-        .custom-select.open .select-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
-        .select-search { padding: 12px; border-bottom: 1px solid var(--line); background: var(--panel-2); position: sticky; top: 0; z-index: 2; }
-        .select-search input { width: 100%; padding: 11px 15px 11px 38px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: var(--panel); color: var(--text-main); font-weight: 500; font-size: 0.88rem; }
-        .select-search input:focus { border-color: var(--blue); }
-        .select-search i { position: absolute; left: 26px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 0.85rem; }
-        .select-options { max-height: 250px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
-        .option-item { padding: 12px 15px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: var(--ease-fast); border: 1px solid transparent; }
-        .option-item:hover { background: var(--panel-2); border-color: var(--line); transform: translateX(3px); }
-        .opt-left { display: flex; align-items: center; gap: 12px; }
-        .opt-img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: var(--panel-3); }
-        .opt-title { font-weight: 700; font-size: 0.9rem; color: var(--text-main); margin-bottom: 2px; text-transform: capitalize; }
-        .opt-price { font-weight: 800; color: var(--blue-2); font-size: 0.88rem; text-align: right; font-family: var(--font-mono); }
-        .opt-stock { font-size: 0.72rem; color: var(--text-dim); font-weight: 600; }
-        .empty-option { text-align: center; padding: 25px; color: var(--text-dim); font-weight: 600; font-size: 0.88rem; display: flex; flex-direction: column; gap: 10px; align-items: center; }
-        .empty-option.error { color: var(--red-2); }
-
-        /* QTY & BUY BUTTON */
-        .qty-wrapper { display: flex; align-items: center; justify-content: space-between; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 8px 14px; margin-bottom: 22px; }
-        .qty-label { font-weight: 700; font-size: 0.85rem; color: var(--text-main); display: flex; align-items: center; gap: 8px; }
-        .qty-label i { color: var(--blue-2); }
-        .qty-controls { display: flex; align-items: center; gap: 14px; background: var(--panel); border-radius: 10px; border: 1px solid var(--line); padding: 4px; }
-        .btn-qty { background: var(--panel-2); border: 1px solid var(--line); width: 32px; height: 32px; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 1rem; color: var(--text-muted); cursor: pointer; transition: var(--ease-fast); }
-        .btn-qty:hover { border-color: var(--blue); color: var(--blue-2); }
-        .qty-val { font-weight: 800; font-size: 1.05rem; color: var(--text-main); min-width: 24px; text-align: center; font-family: var(--font-mono); }
-        .btn-buy { width: 100%; padding: 17px; background: linear-gradient(135deg, var(--red), var(--blue)); color: white; border: none; border-radius: var(--radius-md); font-size: 1rem; font-weight: 800; cursor: pointer; transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: var(--shadow-red); letter-spacing: 0.2px; }
-        .btn-buy:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--shadow-lg); filter: brightness(1.08); }
-        .btn-buy:active:not(:disabled) { transform: translateY(0); }
-        .btn-buy:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; transform: none; }
-
-        /* ACTIVE ORDERS LIST */
-        #activeOrderSection { display: none; }
-        .section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 10px; }
-        .section-heading h2 { font-size: 1.05rem; font-weight: 700; font-family: var(--font-display); display: flex; align-items: center; gap: 9px; color: var(--text-main); }
-        .section-heading h2 i { color: var(--blue-2); }
-        .count-pill { background: rgba(32,84,232,0.14); color: var(--blue-2); padding: 4px 11px; border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 800; font-family: var(--font-mono); }
-        .active-orders-wrapper { display: flex; flex-direction: column; gap: 16px; }
-        .order-item-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm); position: relative; transition: var(--ease-fast); overflow: hidden; }
-        .order-item-card:hover { border-color: var(--line-strong); }
-        .order-item-card.is-success { border-color: rgba(34,197,94,0.28); }
-        .order-item-card.is-removing { animation: cardOut 0.32s cubic-bezier(0.4,0,1,1) forwards; }
-        @keyframes cardOut { to { opacity: 0; transform: translateY(-8px) scale(0.98); margin-bottom: -16px; padding-top: 0; padding-bottom: 0; max-height: 0; } }
-
-        .oi-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); gap: 10px; flex-wrap: wrap; }
-        .oi-app-info { display: flex; align-items: center; gap: 11px; min-width: 0; }
-        .oi-app-icon { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); background: var(--panel-3); flex-shrink: 0; box-shadow: var(--shadow-sm); }
-        .oi-app-letters { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: white; background: linear-gradient(135deg, var(--red), var(--blue)); font-family: var(--font-display); letter-spacing: 0.5px; box-shadow: var(--shadow-sm); }
-        .oi-app-text { min-width: 0; }
-        .oi-app-name { font-weight: 700; font-size: 0.95rem; color: var(--text-main); font-family: var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .oi-app-sub { font-size: 0.72rem; color: var(--text-dim); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-        .oi-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
-        .oi-price { font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; color: var(--blue-2); }
-        .oi-time { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); }
-
-        .oi-status-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 0.68rem; padding: 5px 11px; border-radius: var(--radius-full); text-transform: uppercase; letter-spacing: 0.4px; border: 1px solid transparent; margin-bottom: 14px; }
-        .badge-wait { background: rgba(255,176,32,0.1); color: var(--amber); border-color: rgba(255,176,32,0.22); }
-        .badge-wait .dot { width: 6px; height: 6px; background: var(--amber); border-radius: 50%; animation: pulse 1.4s infinite; }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255,176,32,0.45); } 70% { box-shadow: 0 0 0 6px rgba(255,176,32,0); } 100% { box-shadow: 0 0 0 0 rgba(255,176,32,0); } }
-        .badge-success { background: rgba(34,197,94,0.1); color: var(--success); border-color: rgba(34,197,94,0.22); }
-        .badge-success .dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; }
-
-        /* Timers */
-        .oi-expiry-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 12px; }
-        .oi-expiry-label { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
-        .oi-expiry-label i { color: var(--amber); font-size: 0.78rem; }
-        .oi-expiry-value { font-family: var(--font-mono); font-weight: 800; font-size: 0.92rem; color: var(--text-main); letter-spacing: 0.5px; }
-        .oi-expiry-value.is-low { color: var(--red-2); }
-        .oi-progress-track { height: 4px; border-radius: 999px; background: var(--panel-3); overflow: hidden; margin-top: 8px; }
-        .oi-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--amber)); transition: width 1s linear; }
-        .oi-progress-fill.is-low { background: linear-gradient(90deg, var(--amber), var(--red)); }
-
-        .oi-success-timer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.2); border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; }
-        .oi-success-timer-label { display: flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); }
-        .oi-success-timer-label i { color: var(--success); font-size: 0.78rem; }
-        .oi-success-timer-value { font-family: var(--font-mono); font-weight: 800; font-size: 0.92rem; color: var(--success); }
-
-        /* Data Boxes */
-        .oi-number-box { background: var(--panel-2); border: 1px dashed var(--line-strong); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 12px; cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .oi-number-box:hover { border-color: var(--blue); background: rgba(32,84,232,0.06); }
-        .oi-num-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-        .oi-num-label { font-size: 0.66rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.7px; }
-        .oi-num-value { font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; color: var(--text-main); letter-spacing: 0.5px; word-break: break-all; }
-        .oi-copy-icon { color: var(--blue-2); font-size: 1rem; flex-shrink: 0; }
-
-        .oi-otp-box { background: rgba(34,197,94,0.06); border: 1px dashed rgba(34,197,94,0.35); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 14px; cursor: pointer; transition: var(--ease-fast); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-        .oi-otp-box:hover { background: rgba(34,197,94,0.12); }
-        .oi-otp-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-        .oi-otp-label { font-size: 0.66rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.7px; }
-        .oi-otp-value { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--success); letter-spacing: 4px; }
-        .oi-copy-icon-success { color: var(--success); font-size: 1rem; flex-shrink: 0; }
-        
-        .oi-otp-msg { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; margin-bottom: 14px; display: flex; align-items: center; gap: 7px; }
-        .oi-otp-msg::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--amber); animation: pulse 1.4s infinite; flex-shrink: 0; }
-        .oi-otp-msg.success-msg::before { background: var(--success); animation: none; }
-
-        /* Buttons Action */
-        .oi-actions { display: flex; gap: 10px; }
-        .btn-oi { flex: 1; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: var(--ease-fast); display: flex; justify-content: center; align-items: center; gap: 7px; border: 1px solid transparent; }
-        .btn-oi-refresh { background: rgba(32,84,232,0.1); color: var(--blue-2); border-color: rgba(32,84,232,0.25); }
-        .btn-oi-refresh:hover:not(:disabled) { background: var(--blue); color: white; transform: translateY(-1px); box-shadow: var(--shadow-blue); }
-        .btn-oi-cancel { background: rgba(225,39,46,0.08); color: var(--red-2); border-color: rgba(225,39,46,0.25); }
-        .btn-oi-cancel:hover:not(:disabled) { background: var(--red); color: white; transform: translateY(-1px); box-shadow: var(--shadow-red); }
-        .btn-oi-cancel:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
-        .btn-oi-done { width: 100%; background: linear-gradient(135deg, var(--red), var(--blue)); color: white; box-shadow: var(--shadow-sm); }
-        .btn-oi-done:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); filter: brightness(1.08); }
-        .btn-oi-resend { background: rgba(255,176,32,0.1); color: var(--amber); border-color: rgba(255,176,32,0.25); }
-        .btn-oi-resend:hover:not(:disabled) { background: var(--amber); color: white; transform: translateY(-1px); box-shadow: 0 14px 28px -10px rgba(255,176,32,0.4); }
-
-        .spinner { width: 16px; height: 16px; border: 2.5px solid rgba(255,255,255,0.3); border-top: 2.5px solid white; border-radius: 50%; animation: spin 0.8s linear infinite; display: inline-block; }
-        .spinner-dim { border: 2.5px solid rgba(255,255,255,0.15); border-top-color: currentColor; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* TOAST */
-        .toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-110px); background: var(--black); padding: 14px 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; z-index: 3000; opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; min-width: 300px; max-width: 90vw; border: 1px solid var(--line-strong); border-left: 3px solid transparent; }
-        .toast-container.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-        .toast-icon { font-size: 1.3rem; }
-        .toast-message { font-weight: 600; font-size: 0.88rem; color: var(--text-main); }
-        .toast-success { border-left-color: var(--blue); }
-        .toast-success .toast-icon { color: var(--blue-2); }
-        .toast-error { border-left-color: var(--red); }
-        .toast-error .toast-icon { color: var(--red-2); }
-        .toast-info { border-left-color: var(--amber); }
-        .toast-info .toast-icon { color: var(--amber); }
-
-        .section-divider { display: flex; align-items: center; gap: 12px; margin: 26px 0 18px; }
-        .section-divider .line { flex: 1; height: 1px; background: var(--line); }
-        .section-divider span { font-size: 0.72rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.6px; white-space: nowrap; }
-
-        @media (max-width: 768px) {
-            header { padding: 0 16px; }
-            .container { padding: 0 14px; }
-            .card { padding: 20px 17px; }
-            .profile-dropdown { width: calc(100vw - 32px); right: -6px; }
-            .balance-badge span { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-            .header-title span.htxt { display: none; }
-            .oi-num-value { font-size: 1.05rem; }
-            .oi-otp-value { font-size: 1.3rem; letter-spacing: 3px; }
-            .order-item-card { padding: 18px 16px; }
-            .oi-actions { flex-direction: column; }
-        }
-    </style>
+@media(max-width:400px){.brand{padding:0 5px}}
+</style>
 </head>
-<body onclick="closeAllDropdowns(event)">
+<body>
 
-    <div id="toastNotification" class="toast-container">
-        <span id="toastIcon" class="toast-icon"></span>
-        <span id="toastMessage" class="toast-message"></span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+<symbol id="i-sim" viewBox="0 0 24 24"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><rect x="9" y="11" width="6" height="6" rx="1.2"/><path d="M9 14h6M12 11v6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m5.6 5.6 3.9 3.9M14.5 9.5l3.9-3.9M14.5 14.5l3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9.2 9.2 5.6 5.6m0-5.6-5.6 5.6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.5 0 4.9 1 6.7 2.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+</svg>
+
+<header class="top">
+  <a href="/dashboard" class="pill brand" aria-label="Beranda"><img class="dynamic-logo" src="https://uploader.june.biz.id/d69ed7.jpg" alt=""></a>
+  <a href="/riwayat" class="pill act" id="act"><svg class="ic"><use href="#i-cart"/></svg><span>Pesanan aktif</span><b id="actN">0</b></a>
+  <button type="button" class="pill av" id="av" aria-label="Menu akun" aria-haspopup="true" aria-expanded="false">U</button>
+  <div class="dd" id="dd" hidden>
+    <div class="me"><b id="uname">Memuat...</b><small id="umail">&nbsp;</small></div>
+    <a href="/profile"><i class="chip"><svg class="ic"><use href="#i-set"/></svg></i>Pengaturan akun</a>
+    <a href="/faq"><i class="chip"><svg class="ic"><use href="#i-help"/></svg></i>Pusat bantuan</a>
+  </div>
+</header>
+
+<main>
+  <div class="stack">
+    <nav class="flt r" aria-label="Pilih server">
+      <a href="/orderotp">Server Utama</a>
+      <a href="/orderotp2" class="on" aria-current="page">Server Kedua</a>
+    </nav>
+
+    <p class="ld" id="boot">Memuat…</p>
+
+    <div class="dc" id="ord" hidden>
+      <section class="box">
+        <div class="rh"><i class="chip"><svg class="ic"><use href="#i-sim"/></svg></i><div><h3>Beli nomor OTP</h3><p>Pilih layanan, negara, dan server</p></div><b class="tot"><svg class="ic"><use href="#i-wallet"/></svg><span id="balT">Rp --</span></b></div>
+        <div id="flds"></div>
+        <div class="qty"><span>Jumlah beli</span><div><button type="button" id="qm" aria-label="Kurangi"><svg class="ic"><use href="#i-minus"/></svg></button><b id="qv">1</b><button type="button" id="qp" aria-label="Tambah"><svg class="ic"><use href="#i-plus"/></svg></button></div></div>
+        <button type="button" class="btn dark" id="buy" disabled><svg class="ic"><use href="#i-cart"/></svg>Selesaikan pilihan</button>
+      </section>
+
+      <section class="box" id="act2" hidden>
+        <div class="rh"><i class="chip"><svg class="ic"><use href="#i-cart"/></svg></i><div><h3>Pesanan aktif</h3><p>Menunggu SMS atau OTP masuk</p></div><b class="tot" id="aCnt">0 pesanan</b></div>
+        <div id="aList"></div>
+      </section>
     </div>
 
-    <header>
-        <div class="header-left">
-            <button class="menu-btn" onclick="event.stopPropagation(); toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
-            <div class="header-title"><i class="fas fa-bolt"></i> <span class="htxt">OTP Server 2</span></div>
-        </div>
-        <div class="header-right">
-            <div class="balance-badge" id="userBalance"><i class="fas fa-coins"></i> <span>Rp --</span></div>
-            <button class="icon-btn" onclick="toggleProfileDropdown(event)" id="btnProfile" aria-label="Menu profil"></button>
-            <div class="profile-dropdown" id="profileDropdown" onclick="event.stopPropagation()">
-                <div class="pd-header">
-                    <button class="pd-close" onclick="closeProfileDropdown()"><i class="fas fa-times"></i></button>
-                    <img src="" alt="Avatar" class="pd-avatar" id="sidebarAvatar">
-                    <h3 class="pd-name" id="profileName">Loading...</h3>
-                    <p class="pd-email" id="profileEmail">loading@mail.com</p>
-                </div>
-                <div class="pd-body">
-                    <a href="/profile" class="pd-item"><i class="fas fa-user-cog"></i> Edit Profil</a>
-                    <div class="pd-item pd-theme" onclick="toggleTheme()">
-                        <div style="display:flex; align-items:center; gap:10px;">
-                            <i class="fas fa-circle-half-stroke" id="themeIcon"></i>
-                            <span id="themeText">Mode Standar</span>
-                        </div>
-                        <div class="pd-theme-toggle"></div>
-                    </div>
-                    <div class="pd-divider"></div>
-                    <button class="pd-item pd-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Keluar Akun</button>
-                </div>
-            </div>
-        </div>
-    </header>
+    <section class="box mt" id="mtw" hidden>
+      <img src="https://files.catbox.moe/z1cx1l.png" alt="" onerror="this.style.display='none'">
+      <h3>Sedang maintenance</h3>
+      <p>Server Kedua sedang dalam perawatan. Coba lagi beberapa saat lagi atau pindah ke Server Utama.</p>
+      <div class="cd" id="mtCd" hidden><small>Estimasi selesai dalam</small><b id="mtT">00:00:00</b></div>
+    </section>
+  </div>
+</main>
 
-    <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
+<div class="pop" id="pop" role="status" aria-live="polite"></div>
 
-    <aside class="sidebar-left" id="sidebarLeft" onclick="event.stopPropagation()">
-        <div class="sidebar-header">
-            <div class="brand">
-                <img src="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-logo" onerror="this.src=FALLBACK_LOGO;"> Menu
-            </div>
-            <button class="sidebar-close" onclick="closeAllPanels()"><i class="fas fa-times"></i></button>
-        </div>
-        <ul class="sidebar-menu">
-            <li><a href="/dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
-            <li><a href="/orderotp"><i class="fas fa-shopping-cart"></i> Order OTP Utama</a></li>
-            <li><a href="/orderotp2" class="active"><i class="fas fa-bolt"></i> Order OTP Kedua</a></li>
-            <li><a href="/deposit"><i class="fas fa-wallet"></i> Deposit Saldo</a></li>
-            <li><a href="/mutasi"><i class="fas fa-file-invoice-dollar"></i> Mutasi Saldo</a></li>
-            <li><a href="/riwayat"><i class="fas fa-history"></i> Riwayat Pesanan</a></li>
-            <li><a href="/daftarharga"><i class="fas fa-tags"></i> Daftar Harga</a></li>
-            <li><a href="/informasi"><i class="fas fa-newspaper"></i> Pusat Informasi</a></li>
-            <li><a href="/faq"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a></li>
-        </ul>
-        <div class="sidebar-footer">© 2026 Platform System</div>
-    </aside>
+<nav class="nav" aria-label="Navigasi utama">
+  <a href="/dashboard" class="nv"><svg class="ic"><use href="#i-home"/></svg>Beranda</a>
+  <a href="/deposit" class="nv"><svg class="ic"><use href="#i-wallet"/></svg>Deposit</a>
+  <a href="/orderotp" class="nv mid on" aria-current="page"><span class="fab"><svg class="ic"><use href="#i-sim"/></svg></span>Beli nomor</a>
+  <a href="/riwayat" class="nv"><svg class="ic"><use href="#i-cart"/></svg>Pesanan</a>
+  <a href="/lainnya" class="nv"><span class="mi"><i></i><i></i><i></i></span>Lainnya</a>
+</nav>
 
-    <main class="container">
+<script>
+const UI_KEY='wn_ui_settings_cache_v1',DK='wn_otp2_pingotp_dismissed',LOCK=310000,
+$=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s),
+z=n=>String(n).padStart(2,'0'),rp=n=>'Rp '+Math.round(n||0).toLocaleString('id-ID'),
+esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}},
+mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+z(s%60)},
+hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return z(Math.floor(s/3600))+':'+z(Math.floor(s%3600/60))+':'+z(s%60)},
+ACT=['pending','waiting','processing','diproses','menunggu'],TY=['order_otp','order_otp_jasaotp'],
+ini=n=>(String(n||'').replace(/[^a-zA-Z0-9 ]/g,'').trim().slice(0,2)||'??').toUpperCase(),
+real=u=>u&&!/^data:image\/gif/.test(u)?u:'',
+logo=(u,n)=>(u=real(u))?`<img class="lg" src="${esc(u)}" alt="" loading="lazy" data-i="${esc(ini(n))}">`:`<i class="lg ph">${esc(ini(n))}</i>`,
+flag=u=>(u=real(u))?`<img class="lg fg" src="${esc(u)}" alt="" loading="lazy" data-x="1">`:'';
 
-        <!-- FORM ORDER -->
-        <div class="card anim-card" id="formOrderSection">
-            <div class="card-title-row">
-                <div>
-                    <div class="card-title"><i class="fas fa-bolt" style="color:var(--blue-2);"></i> Server OTP Kedua</div>
-                    <div class="card-subtitle" style="margin-bottom:0;">Pilih layanan dan negara dari Server2.</div>
-                </div>
-            </div>
+/* logo/bendera gagal dimuat: layanan -> inisial, negara -> disembunyikan */
+addEventListener('error',e=>{
+  const t=e.target;if(!t||t.tagName!=='IMG')return;
+  if(t.dataset.i!==undefined){const s=document.createElement('i');s.className='lg ph';s.textContent=t.dataset.i;t.replaceWith(s)}
+  else if(t.dataset.x!==undefined)t.style.display='none';
+},true);
 
-            <div class="form-group">
-                <label class="form-label">Layanan Aplikasi</label>
-                <div class="custom-select" id="selApp" onclick="toggleSelect('App', event)">
-                    <div class="select-trigger">
-                        <div class="selected-content" id="valApp">
-                            <span class="selected-text" style="color:var(--text-dim);">Memuat Layanan...</span>
-                        </div>
-                        <i class="fas fa-chevron-down select-arrow"></i>
-                    </div>
-                    <div class="select-dropdown" onclick="event.stopPropagation()">
-                        <div class="select-search"><i class="fas fa-search"></i><input type="text" placeholder="Cari aplikasi..." onkeyup="filterSelect('App', this.value)"></div>
-                        <div class="select-options" id="optApp">
-                            <div class="empty-option"><i class="fas fa-spinner fa-spin"></i></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+/* LOGO & FAVICON DINAMIS */
+function applyUI(d){if(!d)return;if(d.favicon)$$('.dynamic-favicon').forEach(l=>l.href=d.favicon);if(d.main_logo)$$('.dynamic-logo').forEach(i=>i.src=d.main_logo)}
+try{applyUI(JSON.parse(localStorage.getItem(UI_KEY)))}catch(e){}
+fetch('/api/admin/ui-settings',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.success&&j.data){applyUI(j.data);try{localStorage.setItem(UI_KEY,JSON.stringify(j.data))}catch(e){}}}).catch(()=>{});
 
-            <div class="form-group">
-                <label class="form-label">Negara</label>
-                <div class="custom-select" id="selCountry" onclick="toggleSelect('Country', event)">
-                    <div class="select-trigger">
-                        <div class="selected-content" id="valCountry">
-                            <span class="selected-text" style="color:var(--text-dim);">Memuat Negara...</span>
-                        </div>
-                        <i class="fas fa-chevron-down select-arrow"></i>
-                    </div>
-                    <div class="select-dropdown" onclick="event.stopPropagation()">
-                        <div class="select-search"><i class="fas fa-search"></i><input type="text" placeholder="Cari negara..." onkeyup="filterSelect('Country', this.value)"></div>
-                        <div class="select-options" id="optCountry">
-                            <div class="empty-option"><i class="fas fa-spinner fa-spin"></i></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+/* AUTH & API (backend lama dipertahankan) */
+const token=localStorage.getItem('wn_token');
+if(!token)location.href='/login';
+const H={Authorization:'Bearer '+token},
+api=async u=>(await fetch(u,{headers:H})).json(),
+post=async(u,b)=>(await fetch(u,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(b)})).json(),
+logout=()=>{localStorage.removeItem('wn_token');localStorage.removeItem('wn_username');sessionStorage.removeItem('wn_seen_inbox');location.href='/login'};
 
-            <div class="form-group">
-                <label class="form-label">Pilih Harga</label>
-                <div class="custom-select disabled" id="selProduct" onclick="toggleSelect('Product', event)">
-                    <div class="select-trigger">
-                        <div class="selected-content" id="valProduct">
-                            <span class="selected-text" style="color:var(--text-dim);">Pilih Aplikasi & Negara Dahulu</span>
-                        </div>
-                        <i class="fas fa-chevron-down select-arrow"></i>
-                    </div>
-                    <div class="select-dropdown" onclick="event.stopPropagation()">
-                        <div class="select-search"><i class="fas fa-search"></i><input type="text" placeholder="Cari harga..." onkeyup="filterSelect('Product', this.value)"></div>
-                        <div class="select-options" id="optProduct"></div>
-                    </div>
-                </div>
-            </div>
+let bal=0,qty=1,maxQ=2,tm,SO='init',prun=0,prq=0,hN=0,AO=[],PC={},mt={on:0,end:0};
+const L={App:'load',Cty:'load',Prd:'idle'},F={App:null,Cty:null,Prd:null},D={App:[],Cty:[],Prd:[]},Q={App:'',Cty:'',Prd:''};
 
-            <div class="qty-wrapper">
-                <div class="qty-label"><i class="fas fa-layer-group"></i> Jumlah Beli</div>
-                <div class="qty-controls">
-                    <button class="btn-qty" onclick="changeQty(-1)"><i class="fas fa-minus"></i></button>
-                    <span class="qty-val" id="qtyDisplay">1</span>
-                    <button class="btn-qty" onclick="changeQty(1)"><i class="fas fa-plus"></i></button>
-                </div>
-            </div>
+function toast(m,t){const p=$('pop');p.innerHTML=`<i class="chip"><svg class="ic"><use href="#i-${t==='error'?'no':t==='info'?'info':'ok'}"/></svg></i><div><b>${t==='error'?'Gagal':t==='info'?'Info':'Berhasil'}</b><p>${esc(m)}</p></div>`;p.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>p.classList.remove('show'),3200)}
+async function copy(t,m){
+  if(!t||t==='Memproses...')return;
+  try{await navigator.clipboard.writeText(t)}
+  catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  toast(m||'Disalin ke clipboard!');
+}
 
-            <button class="btn-buy" id="btnBuyOrder" onclick="processOrder()" disabled>
-                <i class="fas fa-shopping-cart"></i> <span>Selesaikan Pilihan</span>
-            </button>
-        </div>
+async function loadProfile(first){
+  try{
+    const r=await api('/api/user/profile');
+    if(!r.success)return first&&logout();
+    const u=r.data;bal=+u.balance||0;
+    $('balT').textContent=rp(bal);$('uname').textContent=u.username;$('umail').textContent=u.email;
+    $('av').textContent=String(u.username||'U').charAt(0).toUpperCase();
+  }catch(e){}
+}
+/* badge pesanan aktif: terbesar antara riwayat transaksi dan pesanan pending di halaman ini */
+const setAct=()=>{const n=Math.max(hN,AO.filter(o=>o.status==='waiting').length);$('actN').textContent=n;$('act').classList.toggle('on',n>0)};
+async function loadAct(){
+  try{
+    const r=await api('/api/transactions/history');
+    if(!r.success)throw 0;
+    hN=r.data.filter(x=>TY.includes(String(x.type).toLowerCase())&&ACT.includes(String(x.status).toLowerCase())).length;
+    setAct();
+  }catch(e){}
+}
 
-        <div class="section-divider" id="sectionDivider" style="display:none;">
-            <div class="line"></div><span>Order Berlangsung</span><div class="line"></div>
-        </div>
+/* DROPDOWN AKUN */
+const dd=$('dd'),av=$('av'),tog=o=>{dd.hidden=!o;av.setAttribute('aria-expanded',o)};
+av.onclick=e=>{e.stopPropagation();closeSel();tog(dd.hidden)};
+document.addEventListener('click',e=>{if(!dd.contains(e.target))tog(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'){tog(false);closeSel()}});
 
-        <!-- ACTIVE ORDER LIST -->
-        <div id="activeOrderSection">
-            <div class="section-heading anim-card">
-                <h2><i class="fas fa-list-ul"></i> Riwayat Order Aktif</h2>
-                <span class="count-pill" id="orderCountPill">0</span>
-            </div>
-            <div class="active-orders-wrapper" id="activeOrdersContainer"></div>
-        </div>
+/* ===== MAINTENANCE KHUSUS ORDEROTP2 (GET /api/maintenance/status -> data.orderotp2) ===== */
+const mtOn=()=>mt.on&&(!mt.end||mt.end>Date.now());
+function applyMt(){
+  const on=mtOn();
+  $('boot').hidden=true;$('ord').hidden=on;$('mtw').hidden=!on;
+  if(on){closeSel();$('mtCd').hidden=!mt.end;showCd()}
+}
+function showCd(){if(mt.end)$('mtT').textContent=hms(mt.end-Date.now())}
+async function checkMt(){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+  try{
+    const r=await(await fetch('/api/maintenance/status',{cache:'no-store',signal:c.signal})).json(),o=(r&&r.success&&r.data&&r.data.orderotp2)||{};
+    let e=+o.endTime||0;if(e&&e<1e12)e*=1000;
+    mt={on:!!o.active,end:e};
+  }catch(e){}
+  clearTimeout(t);applyMt();
+}
 
-    </main>
+/* ===== SELECT KUSTOM: layanan, negara (urut + filter), server ===== */
+const SEL=[['App','Layanan aplikasi','Memuat layanan…','Cari aplikasi…'],['Cty','Negara','Memuat negara…','Cari negara…'],['Prd','Server &amp; harga','Pilih layanan &amp; negara dulu','Cari server atau harga…']],
+SRT=[['init','Pilihan awal'],['low','Harga termurah'],['high','Harga termahal'],['az','Nama A-Z'],['za','Nama Z-A']],
+EM={App:'Data aplikasi kosong',Cty:'Data negara kosong',Prd:'Layanan ini kosong di negara pilihan.'};
+$('flds').innerHTML=SEL.map(([k,l,p,s])=>`<div class="fl"><span>${l}</span>${k==='Prd'?'':`<b class="tot" id="n${k}">0</b>`}</div><div class="sel${k==='Prd'?' off':''}" id="s${k}"><button type="button" class="tg" data-t="${k}"><span class="v ph" id="v${k}">${p}</span><svg class="ic"><use href="#i-down"/></svg></button><div class="dp" hidden><div class="ds"><input type="text" data-q="${k}" placeholder="${s}" autocomplete="off" spellcheck="false" aria-label="${s}"></div>${k==='Cty'?`<div class="so">${SRT.map(([v,t])=>`<button type="button" data-s="${v}"${v==='init'?' class="on"':''}>${t}</button>`).join('')}</div><p class="sm" id="mCty"></p>`:''}<div class="ol" id="o${k}"></div></div></div>`).join('');
 
-    <script>
-        const FALLBACK_LOGO = 'https://uploader.june.biz.id/d69ed7.jpg';
-        const UI_CACHE_KEY = 'wn_ui_settings_cache_v1';
-        const PING_DEFAULT_IMG = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='; // Transparent blank
+const setTg=(k,h,ph)=>{const v=$('v'+k);v.className='v'+(ph?' ph':'');v.innerHTML=h},
+pmap=()=>{const c=F.App&&PC[F.App.id];return c&&c.done?c.map:null},
+qopts=r=>r&&r.success&&r.data&&Array.isArray(r.data.options)?r.data.options:[],
+oos=o=>typeof o.stock_count==='number'&&o.stock_count<=0,
+lab=(k,x)=>`<span class="nm">${k==='Cty'?flag(x.img):logo(x.img,x.name)}<span class="cap">${esc(x.name)}</span></span>`;
 
-        function applyUISettings(data) {
-            if (!data) return;
-            const { main_logo, favicon } = data;
-            if (favicon) document.querySelectorAll('.dynamic-favicon').forEach(link => { link.href = favicon; });
-            if (main_logo) document.querySelectorAll('.dynamic-logo').forEach(img => { img.src = main_logo; });
-        }
-        function loadCachedUISettings() {
-            try { const cached = localStorage.getItem(UI_CACHE_KEY); if (cached) applyUISettings(JSON.parse(cached)); } catch (e) {}
-        }
-        async function fetchDynamicUISettings() {
-            try { const res = await fetch('/api/admin/ui-settings'); if (res.ok) { const json = await res.json(); if (json.success) applyUISettings(json.data); } } catch (err) {}
-        }
-        loadCachedUISettings();
+function sortC(){
+  const a=D.Cty.slice(),m=pmap();
+  if(SO==='az')a.sort((x,y)=>x.name.localeCompare(y.name,'id'));
+  else if(SO==='za')a.sort((x,y)=>y.name.localeCompare(x.name,'id'));
+  else if((SO==='low'||SO==='high')&&m){
+    const v=x=>m[x.id]&&m[x.id].min||null;
+    a.sort((x,y)=>{const p=v(x),q=v(y);if(p===null||q===null)return p===q?x.i-y.i:p===null?1:-1;return(SO==='low'?p-q:q-p)||x.i-y.i});
+  }
+  return a;
+}
+function rw(k,x){
+  const c='type="button" class="op'+(F[k]&&String(F[k].id)===String(x.id)?' on':''),d=`data-k="${k}" data-id="${esc(x.id)}"`;
+  if(k==='Prd')return `<button ${c}${x.out?' out':''}" ${d}><span>${esc(x.name)}<small>Stok: ${esc(x.stk)}</small></span><b class="pr">${rp(x.price)}</b></button>`;
+  const m=k==='Cty'?pmap():null,p=m&&m[x.id];
+  return `<button ${c}" ${d}>${lab(k,x)}${p?`<b class="pr">${p.min?rp(p.min):p.e?'—':'Habis'}</b>`:''}</button>`;
+}
+function opts(k){
+  const q=Q[k].trim().toLowerCase();
+  let a=k==='Cty'?sortC():D[k].slice();
+  if(q)a=a.filter(x=>x.s.includes(q));
+  if(k!=='Prd')$('n'+k).textContent=q?a.length+'/'+D[k].length:D[k].length;
+  put($('o'+k),a.length?a.map(x=>rw(k,x)).join(''):`<p class="eo">${L[k]==='load'?'Memuat…':L[k]==='err'?'Gagal memuat data.':D[k].length?'Tidak ditemukan':EM[k]}</p>`);
+}
+function closeSel(){$$('.sel.open').forEach(e=>{e.classList.remove('open');e.querySelector('.dp').hidden=true})}
+function toggleSel(k){
+  const el=$('s'+k);if(el.classList.contains('off'))return;
+  const was=el.classList.contains('open');closeSel();
+  if(was)return;
+  el.classList.add('open');el.querySelector('.dp').hidden=false;
+  const i=el.querySelector('input');i.value='';Q[k]='';opts(k);i.focus();
+}
 
-        // SESSION
-        const token = localStorage.getItem('wn_token');
-        if (!token) window.location.href = '/login';
+/* urut negara: awal / termurah / termahal / A-Z / Z-A */
+const isP=()=>SO==='low'||SO==='high';
+function setSort(v){
+  if((v==='low'||v==='high')&&!F.App)return toast('Pilih layanan dulu untuk mengurutkan berdasarkan harga.','info');
+  SO=v;$$('.so button').forEach(b=>b.classList.toggle('on',b.dataset.s===v));
+  if(isP())loadPrices();else $('mCty').textContent='';
+  opts('Cty');
+}
+async function loadPrices(){
+  const app=F.App;if(!app)return;
+  let c=PC[app.id];
+  if(c&&c.done&&Date.now()-c.t<3e5)return opts('Cty');
+  if(c&&!c.done&&c.run===prun)return;
+  const run=++prun,list=D.Cty,map={};let i=0,n=0;
+  c=PC[app.id]={t:Date.now(),map,done:false,run};
+  $('mCty').textContent=`Memuat harga 0/${list.length}…`;
+  const w=async()=>{
+    while(i<list.length&&run===prun){
+      const x=list[i++];
+      try{
+        const r=await api(`/api/server2/quotes?serviceId=${encodeURIComponent(app.id)}&countryId=${encodeURIComponent(x.id)}`),p=qopts(r),a=p.filter(y=>y.price_idr>0&&!oos(y)).map(y=>+y.price_idr);
+        map[x.id]={min:a.length?Math.min(...a):0,n:p.length};
+      }catch(e){map[x.id]={min:0,n:0,e:1}}
+      n++;if(run===prun&&isP())$('mCty').textContent=`Memuat harga ${n}/${list.length}…`;
+    }
+  };
+  await Promise.all([1,2,3,4,5,6].map(w));
+  if(run!==prun)return;
+  c.done=true;c.t=Date.now();$('mCty').textContent='';opts('Cty');
+}
 
-        let myBalance = 0;
-        let formState = { app: null, country: null, product: null };
-        let currentQty = 1, maxQty = 1;
-        let activeOrders = [];
-        let globalPollingInterval = null;
+function pick(k,x){
+  F[k]=x;closeSel();
+  if(k==='Prd'){
+    maxQ=2;qty=1;$('qv').textContent=1;
+    setTg('Prd',`<span>${esc(x.name)}</span><b class="pr">${rp(x.price)}</b>`);
+  }else{
+    setTg(k,lab(k,x));
+    if(k==='App'){prun++;$('mCty').textContent='';if(isP())loadPrices()}
+    prod();
+  }
+  buyBtn();
+}
+function prod(){
+  F.Prd=null;D.Prd=[];buyBtn();
+  const s=$('sPrd');
+  if(!(F.App&&F.Cty)){s.classList.add('off');L.Prd='idle';setTg('Prd','Pilih layanan &amp; negara dulu',1);return}
+  s.classList.remove('off');L.Prd='load';setTg('Prd','Memuat server…',1);opts('Prd');
+  const t=++prq;
+  api(`/api/server2/quotes?serviceId=${encodeURIComponent(F.App.id)}&countryId=${encodeURIComponent(F.Cty.id)}`).then(r=>{
+    if(t!==prq)return;
+    D.Prd=qopts(r).map((o,i)=>{
+      const n=o.stock_count,hn=n!==null&&n!==undefined;
+      return{id:o.id,name:'Server '+(i+1),price:o.price_idr||0,modal:o.modal_price,stk:hn?n:(o.qualitative_stock==='available'?'Banyak':'Sedikit'),out:oos(o),s:`server ${i+1} ${o.price_idr||0}`};
+    });
+    L.Prd='ok';setTg('Prd',D.Prd.length?'Pilih server &amp; harga':'Stok kosong',1);opts('Prd');
+  }).catch(()=>{if(t!==prq)return;L.Prd='err';setTg('Prd','Gagal memuat',1);opts('Prd')});
+}
 
-        // PERSISTENSI DISMISS (Sama seperti server 1)
-        const DISMISSED_KEY = 'wn_otp2_pingotp_dismissed';
-        function loadDismissedMap() {
-            try { const raw = localStorage.getItem(DISMISSED_KEY); return raw ? JSON.parse(raw) : {}; } catch (e) { return {}; }
-        }
-        function markDismissedPermanently(trxId) {
-            const map = loadDismissedMap(); map[trxId] = Date.now();
-            try { localStorage.setItem(DISMISSED_KEY, JSON.stringify(map)); } catch (e) {}
-        }
-        function isDismissedPermanently(trxId) { return !!loadDismissedMap()[trxId]; }
+document.addEventListener('click',e=>{
+  const t=e.target,tg=t.closest('.tg'),op=t.closest('.op'),so=t.closest('[data-s]');
+  if(!t.closest('.sel'))closeSel();
+  if(tg)toggleSel(tg.dataset.t);
+  else if(op){const k=op.dataset.k,x=D[k].find(i=>String(i.id)===op.dataset.id);if(x)pick(k,x)}
+  else if(so)setSort(so.dataset.s);
+});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.q;if(k){Q[k]=e.target.value;opts(k)}});
 
-        document.addEventListener('DOMContentLoaded', async () => {
-            fetchDynamicUISettings();
-            fetchProfileAndBalance();
-            initTheme();
-            fetchPingApps();
-            fetchPingCountries();
-            await refreshActiveOrdersFromServer(true);
-        });
+async function loadApps(){
+  try{
+    const r=await api('/api/server2/services');
+    if(!(r.success&&Array.isArray(r.data)))throw 0;
+    D.App=r.data.map(x=>({id:x.id,name:x.name||'Unknown',img:x.logo_url||'',s:(x.name||'Unknown').toLowerCase()}));
+    L.App='ok';setTg('App','Pilih layanan…',1);opts('App');
+  }catch(e){L.App='err';setTg('App','Gagal memuat layanan',1);opts('App')}
+}
+async function loadCty(){
+  try{
+    const r=await api('/api/server2/countries');
+    if(!(r.success&&Array.isArray(r.data)))throw 0;
+    D.Cty=r.data.map((x,i)=>({id:x.id,name:x.name||'Unknown',img:x.flag_url||'',s:(x.name||'Unknown').toLowerCase(),i}));
+    L.Cty='ok';setTg('Cty','Pilih negara…',1);opts('Cty');
+  }catch(e){L.Cty='err';setTg('Cty','Gagal memuat negara',1);opts('Cty')}
+}
 
-        /* --- UI UTILS --- */
-        function toggleLeftSidebar() { closeProfileDropdown(); document.getElementById('sidebarLeft').classList.toggle('active'); document.getElementById('overlay').classList.toggle('active'); }
-        function toggleProfileDropdown(e) { e.stopPropagation(); const dd = document.getElementById('profileDropdown'); const btn = document.getElementById('btnProfile'); document.getElementById('sidebarLeft').classList.remove('active'); if (dd.classList.contains('active')) { closeProfileDropdown(); } else { dd.classList.add('active'); btn.classList.add('active'); document.getElementById('overlay').classList.add('active'); } }
-        function closeProfileDropdown() { document.getElementById('profileDropdown').classList.remove('active'); document.getElementById('btnProfile').classList.remove('active'); if (!document.getElementById('sidebarLeft').classList.contains('active')) document.getElementById('overlay').classList.remove('active'); }
-        function closeAllPanels() { document.getElementById('sidebarLeft').classList.remove('active'); closeProfileDropdown(); document.getElementById('overlay').classList.remove('active'); }
-        document.addEventListener('click', (e) => { const dd = document.getElementById('profileDropdown'); if (dd.classList.contains('active') && !dd.contains(e.target) && e.target.id !== 'btnProfile') closeProfileDropdown(); });
+/* ===== JUMLAH & BELI ===== */
+function buyBtn(){
+  const b=$('buy'),ok=F.App&&F.Cty&&F.Prd;
+  b.disabled=!ok;
+  b.innerHTML=`<svg class="ic"><use href="#i-cart"/></svg>${ok?'Beli nomor ('+rp(F.Prd.price*qty)+')':'Selesaikan pilihan'}`;
+}
+function chg(d){
+  const n=qty+d;
+  if(n>maxQ)return toast(`Batas sekali beli di Server Kedua adalah ${maxQ} nomor.`,'error');
+  if(n<1)return;
+  qty=n;$('qv').textContent=n;buyBtn();
+}
+$('qm').onclick=()=>chg(-1);$('qp').onclick=()=>chg(1);
+$('buy').onclick=async()=>{
+  const A=F.App,C=F.Cty,P=F.Prd;
+  if(!(A&&C&&P))return toast('Lengkapi form dahulu!','error');
+  const n=qty,tot=P.price*n;
+  if(bal<tot)return toast(`Saldo tidak cukup untuk membeli ${n} nomor. (Butuh ${rp(tot)})`,'error');
+  const b=$('buy');let ok=0;
+  b.disabled=true;b.innerHTML=`<i class="sp"></i>Memproses ${n} pesanan…`;
+  for(let i=0;i<n;i++){
+    try{
+      const r=await post('/api/server2/order',{serviceId:A.id,countryId:C.id,priceOptionId:P.id,modal_price:P.modal,service_name:`${A.name} (${C.name})`,app_logo:A.img||''});
+      if(r.success)ok++;else toast(`Gagal order ke-${i+1}: ${r.message}`,'error');
+    }catch(e){toast(`Koneksi error di pesanan ke-${i+1}`,'error')}
+    await new Promise(r=>setTimeout(r,600));
+  }
+  if(ok){toast(`${ok} OTP Server Kedua dibeli!`);await loadOrders();loadProfile();loadAct()}
+  qty=1;$('qv').textContent=1;buyBtn();
+};
 
-        function toggleTheme() { const body = document.body; body.classList.toggle('dark-mode'); const isDark = body.classList.contains('dark-mode'); localStorage.setItem('wn_theme', isDark ? 'dark' : 'light'); updateThemeUI(isDark); }
-        function initTheme() { const isDark = localStorage.getItem('wn_theme') === 'dark'; if (isDark) document.body.classList.add('dark-mode'); updateThemeUI(isDark); }
-        function updateThemeUI(isDark) { document.getElementById('themeText').innerText = isDark ? "Mode Pekat" : "Mode Standar"; document.getElementById('themeIcon').className = isDark ? 'fas fa-moon' : 'fas fa-circle-half-stroke'; }
-        function logout() { localStorage.clear(); window.location.href = '/login'; }
+/* ===== PESANAN AKTIF (persisten di server, dismiss disimpan lokal) ===== */
+const sv=m=>{try{localStorage.setItem(DK,JSON.stringify(m))}catch(e){}},
+dm=()=>{try{const m=JSON.parse(localStorage.getItem(DK)||'{}')||{},n=Date.now();let c=0;for(const k in m)if(!m[k]||n-m[k]>6048e5){delete m[k];c=1}if(c)sv(m);return m}catch(e){return{}}},
+dis=id=>{const m=dm();m[id]=Date.now();sv(m)},isDis=id=>!!dm()[id],
+norm=s=>s==='success'||s==='completed'?'completed':s==='canceled'||s==='cancel'||s==='expired'?'canceled':'waiting',
+bld=(o,st)=>({trxId:o.trxId,serviceName:o.serviceName||'-',appName:(o.serviceName||'').split(' (')[0],logo:o.appLogo||'',phone:o.phoneNumber||'Memproses...',price:o.amount||0,createdAt:o.createdAt||new Date().toISOString(),status:st,otp:o.otp_code||'',successAt:null,busy:'',req:0,last:0,resent:0}),
+age=o=>Date.now()-new Date(o.createdAt);
 
-        let toastTimeoutShow, toastTimeoutHide;
-        function showToast(message, type) {
-            const toast = document.getElementById('toastNotification');
-            clearTimeout(toastTimeoutShow); clearTimeout(toastTimeoutHide);
-            toast.className = 'toast-container';
-            if (type === 'success') { toast.classList.add('toast-success'); document.getElementById('toastIcon').innerHTML = '<i class="fas fa-check-circle"></i>'; }
-            else if (type === 'error') { toast.classList.add('toast-error'); document.getElementById('toastIcon').innerHTML = '<i class="fas fa-exclamation-circle"></i>'; }
-            else { toast.classList.add('toast-info'); document.getElementById('toastIcon').innerHTML = '<i class="fas fa-info-circle"></i>'; }
-            document.getElementById('toastMessage').innerText = message;
-            toast.classList.remove('show');
-            toastTimeoutShow = setTimeout(() => { toast.classList.add('show'); }, 50);
-            toastTimeoutHide = setTimeout(() => { toast.classList.remove('show'); }, 3200);
-        }
+async function loadOrders(){
+  try{
+    const r=await api('/api/server2/active-orders');
+    if(!r.success)return;
+    const sv_=(r.data||[]).map(o=>({o,st:norm(o.status)})).filter(x=>(x.st==='waiting'||x.st==='completed')&&!isDis(x.o.trxId));
+    sv_.forEach(({o,st})=>{
+      const e=AO.find(x=>x.trxId===o.trxId);
+      if(st==='waiting'){
+        if(e)e.phone=o.phoneNumber||e.phone||'Memproses...';else AO.push(bld(o,'waiting'));
+      }else if(e){
+        if(e.status!=='success'&&!e.resent){e.status='success';e.otp=o.otp_code||e.otp||'';e.successAt=new Date().toISOString()}
+      }else{
+        const n=bld(o,'success');n.otp=o.otp_code||'';n.successAt=o.createdAt||new Date().toISOString();
+        if(Date.now()-new Date(n.successAt)>=12e4)dis(o.trxId);else AO.push(n);
+      }
+    });
+    const ids=new Set(sv_.map(x=>x.o.trxId));
+    AO=AO.filter(o=>(o.status==='success'||ids.has(o.trxId))&&!isDis(o.trxId));
+    drawOrders();
+  }catch(e){}
+}
 
-        async function fetchProfileAndBalance() {
-            try {
-                const res = await fetch('/api/user/profile', { headers: { 'Authorization': `Bearer ${token}` } });
-                const data = await res.json();
-                if (data.success) {
-                    myBalance = data.data.balance;
-                    document.querySelector('#userBalance span').innerText = `Rp ${myBalance.toLocaleString('id-ID')}`;
-                    document.getElementById('profileName').innerText = data.data.username;
-                    document.getElementById('profileEmail').innerText = data.data.email;
-                    const avatarUrl = `https://api.dicebear.com/7.x/notionists/svg?seed=${data.data.username}&backgroundColor=18181e`;
-                    document.getElementById('sidebarAvatar').src = avatarUrl;
-                    document.getElementById('btnProfile').innerHTML = `<img src="${avatarUrl}">`;
-                }
-            } catch (err) {}
-        }
-        function fetchBalance() { fetchProfileAndBalance(); }
-        function copyText(text, msg) { if (text && text !== 'Memproses...') navigator.clipboard.writeText(text).then(() => showToast(msg || 'Tersalin!', 'success')); }
+function card(o){
+  const d=new Date(o.createdAt),ok=o.status==='success',id=esc(o.trxId),b=o.busy,
+  w=isNaN(d)?'-':`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`,
+  ex=1200000-age(o),lk=LOCK-age(o),sl=120000-(Date.now()-new Date(o.successAt)),ph=esc(o.phone),
+  last=ok?`<div><dt>Hilang dalam</dt><dd class="m" id="st_${id}">${mmss(sl)}</dd></div>`:`<div><dt>Sisa waktu</dt><dd class="m${ex<=120000?' low':''}" id="ex_${id}">${mmss(ex)}</dd></div>`,
+  bt=(a,ic,t,c,sp)=>`<button type="button" class="bt${c||''}" data-a="${a}" data-id="${id}"${b?' disabled':''}>${b===a?'<i class="sp"></i>'+sp:`<svg class="ic"><use href="#i-${ic}"/></svg>${t}`}</button>`;
+  return `<div class="tr${o.gone?' gone':''}" id="c_${id}"><div class="th"><div><small>${w}</small><span class="id"><b>#${esc(String(o.trxId).replace(/^WN/i,''))}</b><button type="button" class="cp" data-a="cp" data-c="${id}" data-m="ID transaksi disalin" aria-label="Salin ID transaksi"><svg class="ic"><use href="#i-copy"/></svg></button></span></div><span class="tag ${ok?'success':'pending'}">${ok?'Success':'Pending'}</span></div>`
+  +`<dl class="dl"><div><dt>Nomor</dt><dd><button type="button" class="nb" data-a="cp" data-c="${ph}" data-m="Nomor HP disalin!" aria-label="Salin nomor">${ph}<svg class="ic"><use href="#i-copy"/></svg></button></dd></div><div><dt>Layanan</dt><dd class="sv">${logo(o.logo,o.appName)}<span>${esc(o.serviceName)}</span></dd></div><div><dt>Harga</dt><dd class="pr">${rp(+o.price||0)}</dd></div>${last}</dl>`
+  +(ok?`<button type="button" class="otp" data-a="cp" data-c="${esc(o.otp)}" data-m="Kode OTP disalin!"><span>Kode OTP</span><b>${esc(o.otp||'------')}</b><svg class="ic"><use href="#i-copy"/></svg></button><p class="ht">Kode diterima. Tekan Selesai untuk menyembunyikan pesanan ini.</p>`:`<p class="ht">Memantau SMS masuk secara otomatis.</p>`)
+  +`<div class="ac">`+(ok?bt('rsd','redo','Resend','','Mengirim…')+bt('done','check','Selesai',' dark',''):bt('chk','sync','Cek status','','Mengecek…')
+  +`<button type="button" class="bt" data-a="cnl" data-id="${id}" id="cn_${id}"${lk>0||b?' disabled':''}>${b==='cnl'?'<i class="sp"></i>Membatalkan…':'<svg class="ic"><use href="#i-x"/></svg>Batal<span id="lk_'+id+'">'+(lk>0?' ('+mmss(lk)+')':'')+'</span>'}</button>`)+`</div></div>`;
+}
+function drawOrders(){
+  AO.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  $('aCnt').textContent=AO.length+' pesanan';$('act2').hidden=!AO.length;
+  put($('aList'),AO.map(card).join(''));setAct();
+}
 
-        /* --- SELECT DROPDOWN LOGIC --- */
-        function toggleSelect(id, event) {
-            event.stopPropagation(); const el = document.getElementById(`sel${id}`);
-            if (el.classList.contains('disabled')) return;
-            const isOpen = el.classList.contains('open'); closeAllDropdowns();
-            if (!isOpen) { el.classList.add('open'); const input = el.querySelector('.select-search input'); if (input) { input.value = ''; input.focus(); filterSelect(id, ''); } }
-        }
-        function closeAllDropdowns() { document.querySelectorAll('.custom-select').forEach(el => el.classList.remove('open')); }
-        function filterSelect(id, query) {
-            query = query.toLowerCase(); document.querySelectorAll(`#opt${id} .option-item`).forEach(item => {
-                item.style.display = item.getAttribute('data-search').toLowerCase().includes(query) ? 'flex' : 'none';
-            });
-        }
-        function updateTrigger(id, html) {
-            document.getElementById(`val${id}`).innerHTML = html;
-            document.getElementById(`sel${id}`).classList.remove('open');
-            checkBuyButton();
-        }
-        function resetSelect(id, text) {
-            document.getElementById(`sel${id}`).classList.add('disabled');
-            document.getElementById(`val${id}`).innerHTML = `<span class="selected-text" style="color:var(--text-dim); font-weight:500;">${text}</span>`;
-            document.getElementById(`opt${id}`).innerHTML = '';
-        }
+/* hapus dari list + tandai dismiss permanen (tidak muncul lagi walau refresh) */
+function drop(id,fade){
+  dis(id);
+  const o=AO.find(x=>x.trxId===id),c=$('c_'+id),go=()=>{AO=AO.filter(x=>x.trxId!==id);drawOrders()};
+  if(fade&&o&&c){o.gone=1;c.classList.add('gone');setTimeout(go,230)}else go();
+}
 
-        /* --- PINGOTP FETCH API --- */
-        async function fetchPingApps() {
-            updateTrigger('App', `<span class="selected-text" style="color:var(--text-dim);">Pilih Aplikasi...</span>`);
-            const optBox = document.getElementById('optApp');
-            try {
-                const res = await fetch('/api/server2/services', { headers: { 'Authorization': `Bearer ${token}` } });
-                const json = await res.json();
-                if (json.success && json.data.length > 0) {
-                    let html = '';
-                    json.data.forEach(app => {
-                        const safeName = (app.name || 'Unknown').replace(/'/g, "\\'");
-                        const logoUrl = app.logo_url || PING_DEFAULT_IMG;
-                        html += `
-                            <div class="option-item" data-search="${safeName}" onclick="selectApp('${app.id}', '${safeName}', '${logoUrl}')">
-                                <div class="opt-left">
-                                    <img src="${logoUrl}" class="opt-img" onerror="this.src='${PING_DEFAULT_IMG}'">
-                                    <span class="opt-title">${safeName}</span>
-                                </div>
-                            </div>
-                        `;
-                    });
-                    optBox.innerHTML = html;
-                } else { optBox.innerHTML = `<div class="empty-option error">Data aplikasi kosong</div>`; }
-            } catch (err) { optBox.innerHTML = `<div class="empty-option error">Gagal memuat aplikasi</div>`; }
-        }
+/* cek status: hanya order pending; sukses tetap tampil + OTP, tidak dipoll lagi */
+async function check(id,manual=true){
+  const o=AO.find(x=>x.trxId===id&&x.status==='waiting');
+  if(!o||o.req)return;
+  o.req=1;if(manual){o.busy='chk';drawOrders()}
+  let ch=manual;
+  try{
+    const r=await api('/api/server2/status/'+encodeURIComponent(id));
+    o.req=0;o.busy='';
+    if(r.success){
+      const s=r.status;
+      if(s==='completed'||s==='success'){
+        o.status='success';o.otp=r.otp_code||o.otp||'';o.successAt=new Date().toISOString();o.resent=0;ch=1;
+        loadProfile();loadAct();toast('OTP Diterima!');
+        if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}
+      }else if(s==='canceled'||s==='cancel'||s==='expired'){
+        loadProfile();loadAct();if(manual)toast('Pesanan dibatalkan/expired. Saldo dikembalikan.','error');
+        return drop(id,1);
+      }else if(manual)toast('Belum ada SMS masuk.','info');
+    }else if(manual)toast(r.message||'Gagal cek status.','error');
+  }catch(e){o.req=0;o.busy='';if(manual)toast('Terjadi gangguan koneksi internet','error')}
+  if(ch)drawOrders();
+}
 
-        function selectApp(id, name, logo) {
-            formState.app = { id, name, logo };
-            const html = `
-                <img src="${logo}" class="selected-icon-img" onerror="this.src='${PING_DEFAULT_IMG}'">
-                <span class="selected-text" style="color:var(--text-main); font-weight:700;">${name}</span>
-            `;
-            updateTrigger('App', html);
-            checkReadyToFetchProducts();
-        }
+/* batal manual atau otomatis saat 20 menit habis */
+async function cancel(id,auto){
+  const o=AO.find(x=>x.trxId===id);
+  if(!o||o.busy==='cnl')return;
+  o.busy='cnl';drawOrders();
+  try{
+    const r=await post('/api/server2/cancel',{trxId:id});
+    if(r.success||String(r.message||'').toLowerCase().includes('batal')){
+      o.busy='';toast(auto?'Waktu order 20 menit habis, pesanan dibatalkan otomatis.':'Dibatalkan. Saldo dikembalikan.',auto?'info':'error');
+      drop(id,1);loadProfile();loadAct();
+    }else{o.busy='';if(!auto)toast(r.message||'Gagal membatalkan pesanan.','error');drawOrders()}
+  }catch(e){o.busy='';if(!auto)toast('Terjadi gangguan koneksi internet','error');drawOrders()}
+}
 
-        async function fetchPingCountries() {
-            updateTrigger('Country', `<span class="selected-text" style="color:var(--text-dim);">Pilih Negara...</span>`);
-            const optBox = document.getElementById('optCountry');
-            try {
-                const res = await fetch('/api/server2/countries', { headers: { 'Authorization': `Bearer ${token}` } });
-                const json = await res.json();
-                if (json.success && json.data.length > 0) {
-                    let html = '';
-                    json.data.forEach(cty => {
-                        const safeName = (cty.name || 'Unknown').replace(/'/g, "\\'");
-                        const flagUrl = cty.flag_url || PING_DEFAULT_IMG;
-                        html += `
-                            <div class="option-item" data-search="${safeName}" onclick="selectCountry('${cty.id}', '${safeName}', '${flagUrl}')">
-                                <div class="opt-left">
-                                    <img src="${flagUrl}" class="opt-img" style="width:24px; height:18px; border-radius:3px;" onerror="this.src='${PING_DEFAULT_IMG}'">
-                                    <span class="opt-title">${safeName}</span>
-                                </div>
-                            </div>
-                        `;
-                    });
-                    optBox.innerHTML = html;
-                } else { optBox.innerHTML = `<div class="empty-option error">Data negara kosong</div>`; }
-            } catch (err) { optBox.innerHTML = `<div class="empty-option error">Gagal memuat negara</div>`; }
-        }
+/* resend SMS: order kembali pending, timer 20 menit & polling jalan lagi */
+async function resend(id){
+  const o=AO.find(x=>x.trxId===id);
+  if(!o||o.busy)return;
+  o.busy='rsd';drawOrders();
+  try{
+    const r=await post('/api/server2/resend',{trxId:id});
+    o.busy='';
+    if(r.success){toast('Permintaan Resend SMS Berhasil!');Object.assign(o,{status:'waiting',createdAt:new Date().toISOString(),otp:'',successAt:null,resent:1,last:Date.now()})}
+    else toast(r.message||'Gagal resend','error');
+  }catch(e){o.busy='';toast('Gagal koneksi resend','error')}
+  drawOrders();
+}
 
-        function selectCountry(id, name, flag) {
-            formState.country = { id, name, flag };
-            const html = `
-                <img src="${flag}" class="selected-icon-img" style="width:24px; height:18px; border-radius:3px;" onerror="this.src='${PING_DEFAULT_IMG}'">
-                <span class="selected-text" style="color:var(--text-main); font-weight:700;">${name}</span>
-            `;
-            updateTrigger('Country', html);
-            checkReadyToFetchProducts();
-        }
+/* selesai: sinkron ke backend lalu hilang permanen */
+async function done(id){
+  const o=AO.find(x=>x.trxId===id);
+  if(!o||o.busy)return;
+  o.busy='done';drawOrders();
+  try{await post('/api/server2/mark-done',{trxId:id})}catch(e){}
+  o.busy='';drop(id,1);toast('Riwayat OTP ditandai selesai.');
+}
 
-        function checkReadyToFetchProducts() {
-            formState.product = null;
-            document.getElementById('btnBuyOrder').disabled = true;
-            if (formState.app && formState.country) {
-                fetchPingQuotes(formState.app.id, formState.country.id);
-            } else { resetSelect('Product', 'Pilih Aplikasi & Negara Dahulu'); }
-        }
+$('aList').onclick=e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='cp')copy(b.dataset.c,b.dataset.m);
+  else if(a==='chk')check(id);
+  else if(a==='cnl')cancel(id);
+  else if(a==='rsd')resend(id);
+  else if(a==='done')done(id);
+};
 
-        async function fetchPingQuotes(serviceId, countryId) {
-            const selBox = document.getElementById('selProduct');
-            const optBox = document.getElementById('optProduct');
-            selBox.classList.remove('disabled');
-            optBox.innerHTML = `<div class="empty-option"><div class="spinner spinner-dim" style="border-top-color:var(--blue-2); width:22px; height:22px;"></div></div>`;
-            
-            try {
-                const res = await fetch(`/api/server2/quotes?serviceId=${serviceId}&countryId=${countryId}`, { headers: { 'Authorization': `Bearer ${token}` } });
-                const json = await res.json();
-                
-                if (json.success && json.data && json.data.options && json.data.options.length > 0) {
-                    let html = '';
-                                        json.data.options.forEach((opt, index) => {
-                        const finalPrice = opt.price_idr;
-                        const modalPrice = opt.modal_price;
-                        
-                        // 1. Ubah penamaan menjadi Server 1, Server 2, dst.
-                        const serverName = `Server ${index + 1}`;
-                        
-                        // 2. Coba tampilkan angka stok jika API memberikannya. 
-                        // Jika API mengembalikan null, kita gunakan fallback teks.
-                        let stockDisplay = '';
-                        if (opt.stock_count !== null && opt.stock_count !== undefined) {
-                            stockDisplay = opt.stock_count; // Tampilkan angka stok
-                        } else {
-                            stockDisplay = opt.qualitative_stock === 'available' ? 'Banyak' : 'Sedikit';
-                        }
+/* satu timer 1 detik: hitung mundur order, polling pending tiap ~5 dtk, hitung mundur maintenance */
+function tick(){
+  const n=Date.now();let re=0;
+  AO.slice().forEach(o=>{
+    if(o.gone)return;
+    if(o.status==='success'){
+      const r=120000-(n-new Date(o.successAt));
+      if(r<=0&&!o.busy){dis(o.trxId);AO=AO.filter(x=>x!==o);re=1}
+      else{const t=$('st_'+o.trxId);if(t)t.textContent=mmss(r)}
+      return;
+    }
+    if(o.status!=='waiting')return;
+    const el=n-new Date(o.createdAt),r=1200000-el;
+    if(r<=0){if(!o.busy&&!o.req&&n-o.last>=5000){o.last=n;cancel(o.trxId,true)}return}
+    const t=$('ex_'+o.trxId);if(t){t.textContent=mmss(r);t.classList.toggle('low',r<=120000)}
+    const k=LOCK-el,b=$('cn_'+o.trxId),l=$('lk_'+o.trxId);
+    if(b&&!o.busy)b.disabled=k>0;
+    if(l&&!o.busy)l.textContent=k>0?' ('+mmss(k)+')':'';
+    if(!o.busy&&!o.req&&n-o.last>=5000){o.last=n;check(o.trxId,false)}
+  });
+  if(re)drawOrders();
+  if(!$('mtw').hidden){if(mtOn())showCd();else{applyMt();checkMt()}}
+}
 
-                        // Menentukan warna peringatan jika stok menipis
-                        const isStockLow = opt.qualitative_stock !== 'available' || (opt.stock_count !== null && opt.stock_count < 10);
-
-                        html += `
-                            <div class="option-item" data-search="${serverName} ${finalPrice}" onclick="selectProduct('${opt.id}', '${serverName}', ${finalPrice}, ${modalPrice})">
-                                <div class="opt-left">
-                                    <div>
-                                        <div class="opt-title">${serverName}</div>
-                                        <div class="opt-stock" style="color: ${isStockLow ? 'var(--amber)' : 'var(--text-dim)'};">Stok: ${stockDisplay}</div>
-                                    </div>
-                                </div>
-                                <div class="opt-price">Rp${finalPrice.toLocaleString('id-ID')}</div>
-                            </div>
-                        `;
-                    });
-
-                    optBox.innerHTML = html;
-                    updateTrigger('Product', `<span class="selected-text" style="color:var(--text-dim);">Pilih Harga...</span>`);
-                } else {
-                    optBox.innerHTML = `<div class="empty-option">Layanan ini kosong di negara pilihan.</div>`;
-                    updateTrigger('Product', `<span class="selected-text" style="color:var(--text-dim);">Kosong</span>`);
-                }
-            } catch (e) {
-                optBox.innerHTML = `<div class="empty-option error">Gagal memuat harga.</div>`;
-                updateTrigger('Product', `<span class="selected-text" style="color:var(--red-2);">Gagal</span>`);
-            }
-        }
-
-        function selectProduct(id, name, finalPrice, modalPrice) {
-            formState.product = { id, name, price: finalPrice, modal: modalPrice };
-            currentQty = 1; document.getElementById('qtyDisplay').innerText = 1; maxQty = 2; // Default batas server2
-
-            const html = `
-                <div style="display:flex; flex-direction:column; align-items:flex-start;">
-                    <span class="selected-text" style="color:var(--text-main); font-weight:700; line-height:1;">Harga Terpilih</span>
-                    <span style="font-size:0.78rem; color:var(--blue-2); font-weight:800; margin-top:4px; font-family:var(--font-mono);">Rp ${finalPrice.toLocaleString('id-ID')}</span>
-                </div>
-            `;
-            updateTrigger('Product', html);
-        }
-
-        function changeQty(delta) {
-            let newQty = currentQty + delta;
-            if (newQty > maxQty) { showToast("Batas bulk order sekali beli 20 nomor.", "error"); return; }
-            if (newQty < 1) return;
-            currentQty = newQty; document.getElementById('qtyDisplay').innerText = currentQty;
-            checkBuyButton();
-        }
-
-        function checkBuyButton() {
-            const btn = document.getElementById('btnBuyOrder');
-            if (formState.app && formState.country && formState.product) {
-                btn.disabled = false;
-                const totalPrice = formState.product.price * currentQty;
-                btn.innerHTML = `<i class="fas fa-shopping-cart"></i> <span>Beli Nomor (Rp ${totalPrice.toLocaleString('id-ID')})</span>`;
-            } else {
-                btn.disabled = true;
-                btn.innerHTML = `<i class="fas fa-shopping-cart"></i> <span>Selesaikan Pilihan</span>`;
-            }
-        }
-
-        /* --- PROSES ORDER --- */
-        async function processOrder() {
-            if (!formState.app || !formState.country || !formState.product) return showToast("Lengkapi form dahulu!", "error");
-            const totalPrice = formState.product.price * currentQty;
-            if (myBalance < totalPrice) return showToast("Saldo tidak cukup!", "error");
-
-            const btn = document.getElementById('btnBuyOrder');
-            btn.disabled = true; btn.innerHTML = `<div class="spinner"></div> <span>Memproses ${currentQty} Pesanan...</span>`;
-            let successCount = 0;
-
-            for (let i = 0; i < currentQty; i++) {
-                try {
-                    const res = await fetch('/api/server2/order', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                        body: JSON.stringify({
-                            serviceId: formState.app.id,
-                            countryId: formState.country.id,
-                            priceOptionId: formState.product.id,
-                            modal_price: formState.product.modal,
-                            service_name: `${formState.app.name} (${formState.country.name})`,
-                            app_logo: formState.app.logo
-                        })
-                    });
-                    const result = await res.json();
-                    if (result.success) successCount++;
-                    else showToast(`Gagal order ke-${i+1}: ${result.message}`, "error");
-                } catch (err) { showToast(`Koneksi error di pesanan ke-${i+1}`, "error"); }
-                await new Promise(r => setTimeout(r, 600));
-            }
-
-            if (successCount > 0) {
-                showToast(`${successCount} OTP Server2 Dibeli!`, "success");
-                await refreshActiveOrdersFromServer();
-                fetchBalance();
-            }
-            currentQty = 1; document.getElementById('qtyDisplay').innerText = 1;
-            btn.disabled = false; checkBuyButton();
-        }
-
-        /* --- ACTIVE ORDERS LIST (SAMA DENGAN SERVER 1 + FITUR RESEND) --- */
-        async function refreshActiveOrdersFromServer() {
-            try {
-                const res = await fetch('/api/server2/active-orders', { headers: { 'Authorization': `Bearer ${token}` } });
-                const json = await res.json();
-                if (json.success) {
-                    const serverOrders = (json.data || [])
-                        .map(o => ({ raw: o, status: o.status === 'success' || o.status === 'completed' ? 'completed' : 'waiting' }))
-                        .filter(o => !isDismissedPermanently(o.raw.trxId));
-
-                    serverOrders.forEach(({ raw: o, status }) => {
-                        const existing = activeOrders.find(x => x.trxId === o.trxId);
-                        if (status === 'waiting') {
-                            if (existing) { existing.phoneNumber = o.phoneNumber; existing.status = 'waiting'; }
-                            else activeOrders.push(buildLocalOrder(o, 'waiting'));
-                        } else if (status === 'completed') {
-                            if (existing) {
-                                if (existing.status !== 'success') {
-                                    existing.status = 'success'; existing.otpCode = o.otp_code; existing.successAt = new Date().toISOString();
-                                }
-                            } else {
-                                const newOrder = buildLocalOrder(o, 'success');
-                                newOrder.otpCode = o.otp_code; newOrder.successAt = o.createdAt;
-                                if ((Date.now() - new Date(newOrder.successAt).getTime()) >= 120000) markDismissedPermanently(o.trxId);
-                                else activeOrders.push(newOrder);
-                            }
-                        }
-                    });
-
-                    const serverTrxIds = new Set(serverOrders.map(x => x.raw.trxId));
-                    activeOrders = activeOrders.filter(o => o.status === 'success' || serverTrxIds.has(o.trxId));
-                    activeOrders = activeOrders.filter(o => !isDismissedPermanently(o.trxId));
-
-                    renderActiveOrders(); updateSectionVisibility();
-                }
-            } catch (err) {}
-        }
-
-        function buildLocalOrder(o, status) {
-            return {
-                trxId: o.trxId, appName: (o.serviceName || '').split(' (')[0], countryName: (o.serviceName || '').match(/\(([^)]+)\)/)?.[1] || '',
-                phoneNumber: o.phoneNumber, price: o.amount, createdAt: o.createdAt, status: status,
-                otpCode: o.otp_code || '', successAt: null, appLogo: o.appLogo || ''
-            };
-        }
-
-        function updateSectionVisibility() {
-            const section = document.getElementById('activeOrderSection'); const divider = document.getElementById('sectionDivider');
-            if (activeOrders.length > 0) { section.style.display = 'block'; divider.style.display = 'flex'; startGlobalPolling(); } 
-            else { section.style.display = 'none'; divider.style.display = 'none'; if(globalPollingInterval) clearInterval(globalPollingInterval); }
-        }
-
-        function renderActiveOrders() {
-            const container = document.getElementById('activeOrdersContainer');
-            document.getElementById('orderCountPill').innerText = activeOrders.length;
-            if (activeOrders.length === 0) { container.innerHTML = ''; return; }
-
-            container.innerHTML = activeOrders.map(data => {
-                const isSuccess = data.status === 'success';
-                const timeStr = new Date(data.createdAt).toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
-                const iconHtml = `<img class="oi-app-icon" src="${data.appLogo || PING_DEFAULT_IMG}" onerror="this.outerHTML='<div class=&quot;oi-app-letters&quot;>${data.appName.substring(0,2).toUpperCase()}</div>';">`;
-                const phoneStr = (data.phoneNumber || '').replace(/'/g, "\\'");
-
-                const badgeHtml = isSuccess ? `<div class="oi-status-badge badge-success"><div class="dot"></div> OTP Diterima</div>` : `<div class="oi-status-badge badge-wait"><div class="dot"></div> Menunggu SMS</div>`;
-                
-                const numberBoxHtml = `
-                    <div class="oi-number-box" onclick="copyText('${phoneStr}', 'Nomor HP disalin!')">
-                        <div class="oi-num-text"><span class="oi-num-label">Nomor Virtual</span><span class="oi-num-value">${data.phoneNumber}</span></div>
-                        <i class="far fa-copy oi-copy-icon"></i>
-                    </div>
-                `;
-
-                let bodyHtml, actionsHtml;
-                if (isSuccess) {
-                    const otpStr = (data.otpCode || '').replace(/'/g, "\\'");
-                    bodyHtml = `
-                        ${numberBoxHtml}
-                        <div class="oi-otp-box" onclick="copyText('${otpStr}', 'Kode disalin!')">
-                            <div class="oi-otp-text"><span class="oi-otp-label">Kode OTP</span><span class="oi-otp-value">${data.otpCode || '------'}</span></div>
-                            <i class="far fa-copy oi-copy-icon-success"></i>
-                        </div>
-                        <div class="oi-success-timer-row">
-                            <div class="oi-success-timer-label"><i class="fas fa-hourglass-half"></i> Hilang otomatis dalam</div>
-                            <span class="oi-success-timer-value" id="successTimer_${data.trxId}">2:00</span>
-                        </div>
-                    `;
-                    actionsHtml = `
-                        <div class="oi-actions">
-                            <button class="btn-oi btn-oi-resend" id="btnResend_${data.trxId}" onclick="resendOrder('${data.trxId}')"><i class="fas fa-redo"></i> Resend</button>
-                            <button class="btn-oi btn-oi-done" id="btnDone_${data.trxId}" onclick="markOrderDone('${data.trxId}')"><i class="fas fa-check"></i> Done</button>
-                        </div>
-                    `;
-                } else {
-                    bodyHtml = `
-                        ${numberBoxHtml}
-                        <div class="oi-expiry-row">
-                            <div>
-                                <div class="oi-expiry-label"><i class="fas fa-clock"></i> Sisa Waktu Order</div>
-                                <div class="oi-progress-track"><div class="oi-progress-fill" id="expiryBar_${data.trxId}"></div></div>
-                            </div>
-                            <span class="oi-expiry-value" id="expiryTimer_${data.trxId}">20:00</span>
-                        </div>
-                        <div class="oi-otp-msg">Memantau pesan otomatis dari server...</div>
-                    `;
-                    actionsHtml = `
-                        <div class="oi-actions">
-                            <button class="btn-oi btn-oi-refresh" id="btnRefresh_${data.trxId}" onclick="manualCheckSpecific('${data.trxId}')"><i class="fas fa-sync-alt"></i> Cek Status</button>
-                            <button class="btn-oi btn-oi-cancel" id="btnCancel_${data.trxId}" onclick="cancelSpecificOrder('${data.trxId}')"><i class="fas fa-times"></i> Batal <span id="lockTxt_${data.trxId}"></span></button>
-                        </div>
-                    `;
-                }
-                
-                return `
-                <div class="order-item-card anim-card${isSuccess ? ' is-success' : ''}" id="card_${data.trxId}">
-                    <div class="oi-head">
-                        <div class="oi-app-info">${iconHtml}<div class="oi-app-text"><div class="oi-app-name">${data.appName}</div><div class="oi-app-sub">${data.countryName} • ${data.trxId}</div></div></div>
-                        <div class="oi-right"><span class="oi-price">Rp${data.price.toLocaleString('id-ID')}</span><span class="oi-time">${timeStr}</span></div>
-                    </div>
-                    ${badgeHtml}${bodyHtml}${actionsHtml}
-                </div>`;
-            }).join('');
-        }
-
-        function startGlobalPolling() {
-            if (globalPollingInterval) clearInterval(globalPollingInterval);
-            globalPollingInterval = setInterval(() => {
-                if (activeOrders.length === 0) { clearInterval(globalPollingInterval); return; }
-                const now = Date.now(); let needRerender = false;
-
-                activeOrders.slice().forEach(order => {
-                    if (order.status === 'success') {
-                        const remaining = 120000 - (now - new Date(order.successAt).getTime());
-                        if (remaining <= 0) { markDismissedPermanently(order.trxId); activeOrders = activeOrders.filter(o => o.trxId !== order.trxId); needRerender = true; }
-                        else {
-                            const t = document.getElementById(`successTimer_${order.trxId}`);
-                            if (t) { const s = Math.ceil(remaining/1000); t.innerText = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`; }
-                        }
-                    } else {
-                        const elapsed = now - new Date(order.createdAt).getTime();
-                        const remaining = (20*60*1000) - elapsed;
-                        if (remaining <= 0) { cancelSpecificOrder(order.trxId, true); }
-                        else {
-                            const elT = document.getElementById(`expiryTimer_${order.trxId}`); const elB = document.getElementById(`expiryBar_${order.trxId}`);
-                            if (elT) {
-                                const s = Math.ceil(remaining/1000); elT.innerText = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-                                if (elB) elB.style.width = `${Math.max(0, (remaining/(20*60*1000))*100)}%`;
-                            }
-                            const btnC = document.getElementById(`btnCancel_${order.trxId}`); const lTxt = document.getElementById(`lockTxt_${order.trxId}`);
-                            if (btnC && lTxt) {
-                                const lock = 310000 - elapsed;
-
-                                if (lock > 0) { btnC.disabled = true; const ls = Math.ceil(lock/1000); lTxt.innerText = `(${Math.floor(ls/60)}:${String(ls%60).padStart(2,'0')})`; }
-                                else { btnC.disabled = false; lTxt.innerText = ""; }
-                            }
-                            if (Math.floor(elapsed/1000) % 5 === 0) manualCheckSpecific(order.trxId, false);
-                        }
-                    }
-                });
-                if (needRerender) { renderActiveOrders(); updateSectionVisibility(); }
-            }, 1000);
-        }
-
-        function dismissOrderWithAnimation(trxId, callback) {
-            const card = document.getElementById(`card_${trxId}`);
-            if (card) { card.classList.add('is-removing'); setTimeout(() => { callback(); renderActiveOrders(); updateSectionVisibility(); }, 260); }
-            else { callback(); renderActiveOrders(); updateSectionVisibility(); }
-        }
-
-        // PINGOTP MARK DONE (Sync dengan backend)
-        async function markOrderDone(trxId) {
-            const btn = document.getElementById(`btnDone_${trxId}`);
-            if(btn) btn.innerHTML = '<div class="spinner"></div>';
-            try {
-                await fetch('/api/server2/mark-done', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ trxId }) });
-            } catch(e) {}
-            dismissOrderWithAnimation(trxId, () => { markDismissedPermanently(trxId); activeOrders = activeOrders.filter(o => o.trxId !== trxId); });
-        }
-
-        // PINGOTP RESEND OTP
-        async function resendOrder(trxId) {
-            const btn = document.getElementById(`btnResend_${trxId}`);
-            if(btn) { btn.disabled = true; btn.innerHTML = '<div class="spinner"></div>'; }
-            try {
-                const res = await fetch('/api/server2/resend', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ trxId }) });
-                const result = await res.json();
-                if(result.success) {
-                    showToast("Permintaan Resend SMS Berhasil!", "success");
-                    // Kembalikan ke mode waiting lokal agar timer & polling jalan lagi
-                    const order = activeOrders.find(o => o.trxId === trxId);
-                    if(order) { order.status = 'waiting'; order.createdAt = new Date().toISOString(); }
-                    renderActiveOrders(); updateSectionVisibility();
-                } else { showToast(result.message || "Gagal resend", "error"); if(btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-redo"></i> Resend'; } }
-            } catch(e) { showToast("Gagal koneksi resend", "error"); if(btn) { btn.disabled = false; btn.innerHTML = '<i class="fas fa-redo"></i> Resend'; } }
-        }
-
-        async function manualCheckSpecific(trxId, showToastUser = true) {
-            const orderIndex = activeOrders.findIndex(o => o.trxId === trxId && o.status === 'waiting');
-            if (orderIndex === -1) return;
-            const btn = document.getElementById(`btnRefresh_${trxId}`);
-            if (showToastUser && btn) btn.innerHTML = `<div class="spinner"></div>`;
-
-            try {
-                const res = await fetch(`/api/server2/status/${trxId}`, { headers: { 'Authorization': `Bearer ${token}` } });
-                const result = await res.json();
-                if (result.success) {
-                    if (result.status === 'completed') {
-                        const order = activeOrders[orderIndex]; order.status = 'success'; order.otpCode = result.otp_code; order.successAt = new Date().toISOString();
-                        renderActiveOrders(); updateSectionVisibility(); fetchBalance();
-                        if (showToastUser) showToast("OTP Diterima!", "success"); if (navigator.vibrate) try{navigator.vibrate([200,100,200]);}catch(e){}
-                    } else if (result.status === 'canceled') {
-                        dismissOrderWithAnimation(trxId, () => { markDismissedPermanently(trxId); activeOrders = activeOrders.filter(o => o.trxId !== trxId); });
-                        fetchBalance(); if (showToastUser) showToast("Pesanan dibatalkan/expired.", "error");
-                    } else { if (showToastUser) showToast("Belum ada SMS masuk.", "info"); }
-                } else { if (showToastUser) showToast(result.message, "error"); }
-            } catch (err) {}
-            if (showToastUser && btn) setTimeout(() => { const b = document.getElementById(`btnRefresh_${trxId}`); if(b) b.innerHTML = `<i class="fas fa-sync-alt"></i> Cek Status`; }, 400);
-        }
-
-        async function cancelSpecificOrder(trxId, isAuto = false) {
-            const btn = document.getElementById(`btnCancel_${trxId}`);
-            if (btn) { btn.disabled = true; btn.innerHTML = `<div class="spinner"></div>`; }
-            try {
-                const res = await fetch('/api/server2/cancel', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` }, body: JSON.stringify({ trxId }) });
-                const result = await res.json();
-                if (result.success || result.message.toLowerCase().includes('batal')) {
-                    if (!isAuto) showToast("Dibatalkan. Saldo dikembalikan.", "error");
-                    dismissOrderWithAnimation(trxId, () => { markDismissedPermanently(trxId); activeOrders = activeOrders.filter(o => o.trxId !== trxId); });
-                    fetchBalance();
-                } else { if (!isAuto) showToast(result.message, "error"); if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fas fa-times"></i> Batal`; } }
-            } catch (err) { if (btn) { btn.disabled = false; btn.innerHTML = `<i class="fas fa-times"></i> Batal`; } }
-        }
-    </script>
+/* INIT */
+loadProfile(1);loadAct();checkMt();loadApps();loadCty();loadOrders();
+setInterval(tick,1000);setInterval(checkMt,3e4);setInterval(loadAct,3e4);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkMt();loadAct();loadOrders()}});
+</script>
 </body>
 </html>
