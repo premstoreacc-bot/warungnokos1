@@ -5002,7 +5002,9 @@ app.post('/api/server2/order', protect, async (req, res) => {
 
         // 3. Request Pemesanan ke PingOTP
         // Generate UUID v4 (Jika Node.js versi lama, gunakan crypto.randomBytes)
-        const clientRequestId = crypto.randomBytes(16).toString('hex'); 
+        // Generate UUID v4 sesuai standar API PingOTP
+const clientRequestId = crypto.randomUUID(); 
+ 
         
         const orderRes = await axios.post(`${PINGOTP_BASE_URL}/orders`, {
             serviceId: serviceId,
@@ -5208,7 +5210,8 @@ app.post('/api/server2/resend', protect, async (req, res) => {
         const trx = await Transaction.findOne({ trxId: req.body.trxId, userId: req.user._id, provider: 'pingotp' });
         if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
 
-        const requestId = crypto.randomBytes(16).toString('hex'); // Kunci permintaan berulang
+        const requestId = crypto.randomUUID(); // Kunci permintaan berulang (wajib format UUID)
+
 
         try {
             const response = await axios.post(`${PINGOTP_BASE_URL}/orders/${trx.rumahOtpId}/resend`, {
