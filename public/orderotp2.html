@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Order Jasa OTP 2 (PingOTP) - WarungNokos</title>
+    <title>Order Jasa OTP 2 - WarungNokos</title>
 
     <link rel="icon" id="dynamicFavicon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
     <link rel="shortcut icon" href="https://uploader.june.biz.id/d69ed7.jpg" class="dynamic-favicon">
@@ -16,7 +16,7 @@
            PALET IDENTIK WARUNGNOKOS: hitam / merah / biru saja.
         ========================================================== */
         :root {
-            --black: #0a0a0c; --bg: #121216; --panel: #18181e; --panel-2: #1e1e26; --panel-3: #24242c;
+            --black: #0a0a0c; --bg: #121216; --panel: #18181e1e1e26; --panel-3: #24242c;
             --text-main: #f5f5f7; --text-muted: #a8a8b3; --text-dim: #77777f;
             --red: #e1272e; --red-2: #ff4b52; --red-dim: #7a1519;
             --blue: #2054e8; --blue-2: #4d79ff; --blue-dim: #12308c;
@@ -346,7 +346,7 @@
             <div class="card-title-row">
                 <div>
                     <div class="card-title"><i class="fas fa-bolt" style="color:var(--blue-2);"></i> Server OTP Kedua</div>
-                    <div class="card-subtitle" style="margin-bottom:0;">Pilih layanan dan negara dari PingOTP.</div>
+                    <div class="card-subtitle" style="margin-bottom:0;">Pilih layanan dan negara dari Server2.</div>
                 </div>
             </div>
 
@@ -639,24 +639,38 @@
                 
                 if (json.success && json.data && json.data.options && json.data.options.length > 0) {
                     let html = '';
-                    json.data.options.forEach((opt, index) => {
+                                        json.data.options.forEach((opt, index) => {
                         const finalPrice = opt.price_idr;
                         const modalPrice = opt.modal_price;
-                        const stockText = opt.qualitative_stock === 'available' ? 'Tersedia' : 'Terbatas';
-                        const isStockLow = opt.qualitative_stock !== 'available';
+                        
+                        // 1. Ubah penamaan menjadi Server 1, Server 2, dst.
+                        const serverName = `Server ${index + 1}`;
+                        
+                        // 2. Coba tampilkan angka stok jika API memberikannya. 
+                        // Jika API mengembalikan null, kita gunakan fallback teks.
+                        let stockDisplay = '';
+                        if (opt.stock_count !== null && opt.stock_count !== undefined) {
+                            stockDisplay = opt.stock_count; // Tampilkan angka stok
+                        } else {
+                            stockDisplay = opt.qualitative_stock === 'available' ? 'Banyak' : 'Sedikit';
+                        }
+
+                        // Menentukan warna peringatan jika stok menipis
+                        const isStockLow = opt.qualitative_stock !== 'available' || (opt.stock_count !== null && opt.stock_count < 10);
 
                         html += `
-                            <div class="option-item" data-search="Harga ${index + 1} ${finalPrice}" onclick="selectProduct('${opt.id}', 'Opsi Harga ${index+1}', ${finalPrice}, ${modalPrice})">
+                            <div class="option-item" data-search="${serverName} ${finalPrice}" onclick="selectProduct('${opt.id}', '${serverName}', ${finalPrice}, ${modalPrice})">
                                 <div class="opt-left">
                                     <div>
-                                        <div class="opt-title">Opsi Harga ${index + 1}</div>
-                                        <div class="opt-stock" style="color: ${isStockLow ? 'var(--amber)' : 'var(--text-dim)'};">${stockText}</div>
+                                        <div class="opt-title">${serverName}</div>
+                                        <div class="opt-stock" style="color: ${isStockLow ? 'var(--amber)' : 'var(--text-dim)'};">Stok: ${stockDisplay}</div>
                                     </div>
                                 </div>
                                 <div class="opt-price">Rp${finalPrice.toLocaleString('id-ID')}</div>
                             </div>
                         `;
                     });
+
                     optBox.innerHTML = html;
                     updateTrigger('Product', `<span class="selected-text" style="color:var(--text-dim);">Pilih Harga...</span>`);
                 } else {
@@ -671,7 +685,7 @@
 
         function selectProduct(id, name, finalPrice, modalPrice) {
             formState.product = { id, name, price: finalPrice, modal: modalPrice };
-            currentQty = 1; document.getElementById('qtyDisplay').innerText = 1; maxQty = 20; // Default batas PingOTP
+            currentQty = 1; document.getElementById('qtyDisplay').innerText = 1; maxQty = 20; // Default batas server2
 
             const html = `
                 <div style="display:flex; flex-direction:column; align-items:flex-start;">
@@ -734,7 +748,7 @@
             }
 
             if (successCount > 0) {
-                showToast(`${successCount} OTP PingOTP Dibeli!`, "success");
+                showToast(`${successCount} OTP Server2 Dibeli!`, "success");
                 await refreshActiveOrdersFromServer();
                 fetchBalance();
             }
