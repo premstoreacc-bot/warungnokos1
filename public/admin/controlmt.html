@@ -22,13 +22,13 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
         body { background: var(--bg); color: var(--text); padding: 40px 20px; line-height: 1.5; }
 
-        .container { max-width: 900px; margin: 0 auto; }
+        .container { max-width: 1200px; margin: 0 auto; } /* Diperlebar sedikit agar muat 3 kartu */
         .header { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; background: var(--card-bg); padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--border); }
         .header i { font-size: 2.2rem; color: var(--primary); }
         .header h1 { font-weight: 900; font-size: 1.8rem; letter-spacing: -0.5px; }
 
-        /* GRID MONITOR KARTU */
-        .monitor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        /* GRID MONITOR KARTU - Diperbarui menjadi dinamis untuk 3 kartu */
+        .monitor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
 
         .mt-card { background: var(--card-bg); border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid var(--border); position: relative; overflow: hidden; }
         
@@ -74,7 +74,6 @@
         @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0,0,0,0.5); } 70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(0,0,0,0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0,0,0,0); } }
 
         @media(max-width:768px) { 
-            .monitor-grid { grid-template-columns: 1fr; } 
             .action-row { flex-wrap: wrap; }
             .btn-outline { flex: 1; }
         }
@@ -95,6 +94,7 @@
 
         <div class="monitor-grid">
             
+            <!-- KARTU 1: DEPOSIT -->
             <div class="mt-card" id="card-deposit">
                 <div class="status-badge status-off" id="status-deposit"><div class="pulse-dot"></div> <span id="txt-status-deposit">Normal</span></div>
                 
@@ -129,6 +129,7 @@
                 </div>
             </div>
 
+            <!-- KARTU 2: ORDER OTP 1 -->
             <div class="mt-card" id="card-otp">
                 <div class="status-badge status-off" id="status-otp"><div class="pulse-dot"></div> <span id="txt-status-otp">Normal</span></div>
                 
@@ -163,16 +164,51 @@
                 </div>
             </div>
 
+            <!-- KARTU 3: ORDER OTP 2 (KARTU BARU) -->
+            <div class="mt-card" id="card-orderotp2">
+                <div class="status-badge status-off" id="status-orderotp2"><div class="pulse-dot"></div> <span id="txt-status-orderotp2">Normal</span></div>
+                
+                <div class="card-title">
+                    <i class="fas fa-bolt"></i>
+                    <h2>MT Order OTP 2</h2>
+                </div>
+
+                <div class="live-timer" id="timerBox-orderotp2">
+                    <h3>Sisa Waktu MT:</h3>
+                    <div class="time" id="time-orderotp2">--:--:--</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Set Selesai (Pilih Tgl & Jam WIB)</label>
+                    <input type="datetime-local" id="date-orderotp2" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label>Banner URL (Opsional)</label>
+                    <input type="text" id="img-orderotp2" class="form-control" value="https://upload-image-ten.vercel.app/1c0cce.jpg">
+                </div>
+
+                <div class="action-row">
+                    <button class="btn btn-primary" onclick="setMT('orderotp2', true)" id="btnOn-orderotp2"><i class="fas fa-play"></i> Mulai MT</button>
+                    <button class="btn btn-danger" onclick="setMT('orderotp2', false)" id="btnOff-orderotp2" style="display:none;"><i class="fas fa-stop"></i> Matikan</button>
+                </div>
+                
+                <div class="action-row" id="quickAction-orderotp2" style="display:none;">
+                    <button class="btn btn-outline" onclick="addTime('orderotp2', 30)"><i class="fas fa-plus"></i> 30 Min</button>
+                    <button class="btn btn-outline" onclick="addTime('orderotp2', 60)"><i class="fas fa-plus"></i> 1 Jam</button>
+                </div>
+            </div>
+
         </div>
     </div>
 
     <script>
-        const token = localStorage.getItem('admin_wn_token'); // Pastikan ini token Admin Anda
+        const token = localStorage.getItem('admin_wn_token');
         if (!token) { window.location.href = '/admin/login.html'; }
 
-        // Interval untuk Hitung Mundur Lokal Admin
-        let intervals = { deposit: null, otp: null };
-        let endTimes = { deposit: 0, otp: 0 };
+        // Interval untuk Hitung Mundur Lokal Admin (Ditambah orderotp2)
+        let intervals = { deposit: null, otp: null, orderotp2: null };
+        let endTimes = { deposit: 0, otp: 0, orderotp2: 0 };
 
         function showToast(msg, isError = false) { 
             const t = document.getElementById('toast');
@@ -190,7 +226,7 @@
             setTimeout(() => t.classList.remove('show'), 3500); 
         }
 
-        // 1. FUNGSI SINKRONISASI DATA DARI SERVER (Saat Halaman Dibuka)
+        // 1. FUNGSI SINKRONISASI DATA DARI SERVER
         async function fetchStatusData() {
             try {
                 const res = await fetch('/api/maintenance/status');
@@ -198,6 +234,11 @@
                 if (json.success && json.data) {
                     updateMonitorUI('deposit', json.data.deposit);
                     updateMonitorUI('otp', json.data.otp);
+                    
+                    // Pastikan orderotp2 dimuat (Menghindari error jika data baru dibuat di server)
+                    if (json.data.orderotp2) {
+                        updateMonitorUI('orderotp2', json.data.orderotp2);
+                    }
                 }
             } catch(e) { console.log("Gagal sinkron data"); }
         }
