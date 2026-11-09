@@ -263,7 +263,7 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 </nav>
 
 <script>
-const UI_KEY='wn_ui_settings_cache_v1',DK='wn_otp2_pingotp_dismissed',PK='wn_o2_px_',LK=310000,EXP=1200000,
+const UI_KEY='wn_ui_settings_cache_v1',DK='wn_otp2_pingotp_dismissed',PK='wn_o2_px_',LK=310000,EXP=1200000,MAXA=100,RATE=10,TK='wn_o2_tries',
 $=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s),
 z=n=>String(n).padStart(2,'0'),rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID'),
 esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
@@ -271,7 +271,9 @@ put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}},
 mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+z(s%60)},
 hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return z(Math.floor(s/3600))+':'+z(Math.floor(s%3600/60))+':'+z(s%60)},
 ACT=['pending','waiting','processing','diproses','menunggu'],isOtp=t=>/otp|server2/i.test(String(t)),
-inStock=o=>o.stock_count!=null?o.stock_count>0:true,spn='<i class="sp"></i>';
+inStock=o=>o.stock_count!=null?o.stock_count>0:true,spn='<i class="sp"></i>',
+tries=()=>{try{const n=Date.now();return(JSON.parse(localStorage.getItem(TK))||[]).filter(t=>n-t<6e4)}catch(e){return[]}},
+addTry=()=>{const a=tries();a.push(Date.now());try{localStorage.setItem(TK,JSON.stringify(a))}catch(e){}};
 
 /* LOGO & FAVICON DINAMIS */
 function applyUI(d){if(!d)return;if(d.favicon)$$('.dynamic-favicon').forEach(l=>l.href=d.favicon);if(d.main_logo)$$('.dynamic-logo').forEach(i=>i.src=d.main_logo)}
@@ -286,7 +288,7 @@ api=async u=>(await fetch(u,{headers:H})).json(),
 post=async(u,b)=>(await fetch(u,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify(b)})).json(),
 logout=()=>{localStorage.removeItem('wn_token');localStorage.removeItem('wn_username');sessionStorage.removeItem('wn_seen_inbox');location.href='/login'};
 
-let bal=0,qty=1,maxQ=2,tm,SO='init',prun=0,prq=0,AO=[],PC={},mt={on:0,end:0,img:''};
+let bal=0,qty=1,maxQ=RATE,tm,SO='init',prun=0,prq=0,AO=[],PC={},mt={on:0,end:0,img:''};
 const L={App:'load',Cty:'load',Prd:'idle'},F={App:null,Cty:null,Prd:null},D={App:[],Cty:[],Prd:[]},Q={App:'',Cty:'',Prd:''};
 
 function toast(m,t){const p=$('pop');p.innerHTML=`<i class="chip"><svg class="ic"><use href="#i-${t==='error'?'no':t==='info'?'info':'ok'}"/></svg></i><div><b>${t==='error'?'Gagal':t==='info'?'Info':'Berhasil'}</b><p>${esc(m)}</p></div>`;p.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>p.classList.remove('show'),3200)}
@@ -382,13 +384,14 @@ function toggleSel(k){
   const i=el.querySelector('input');i.value='';Q[k]='';opts(k);i.focus();
 }
 
-/* urut negara: data harga dimuat di latar begitu layanan dipilih, jadi klik urutan langsung tampil */
+/* urut negara: hanya berjalan saat diklik; harga dimuat hanya saat memilih termurah/termahal */
 function setSort(v){
   if((v==='low'||v==='high')&&!F.App)return toast('Pilih layanan dulu untuk mengurutkan berdasarkan harga.','info');
   SO=v;$$('.so button').forEach(b=>b.classList.toggle('on',b.dataset.s===v));
-  if(v==='low'||v==='high')warm();
+  if(v==='low'||v==='high')warm();else $('mCty').textContent='';
   opts('Cty');
 }
+function isP(){return SO==='low'||SO==='high'}
 async function warm(){
   const app=F.App;if(!app||!D.Cty.length)return;
   let c=PC[app.id];
@@ -397,7 +400,7 @@ async function warm(){
   if(c&&!c.done&&c.run===prun)return;
   const run=++prun,list=D.Cty,map={};let i=0,n=0,last=0;
   c=PC[app.id]={t:Date.now(),map,done:false,run};
-  const upd=f=>{if(run!==prun)return;const now=Date.now();if(f||now-last>300){last=now;$('mCty').textContent=n<list.length?`Memuat harga ${n}/${list.length}…`:'';opts('Cty')}};
+  const upd=f=>{if(run!==prun)return;const now=Date.now();if(f||now-last>300){last=now;$('mCty').textContent=isP()&&n<list.length?`Memuat harga ${n}/${list.length}…`:'';opts('Cty')}};
   upd(1);
   const w=async()=>{
     while(i<list.length&&run===prun){
@@ -418,11 +421,11 @@ async function warm(){
 function pick(k,x){
   F[k]=x;closeSel();
   if(k==='Prd'){
-    maxQ=Math.max(1,Math.min(x.stock,2));qty=1;$('qv').textContent=1;
+    maxQ=Math.max(1,Math.min(x.stock,RATE));qty=1;$('qv').textContent=1;
     setTg('Prd',`<span>${esc(x.name)}</span><b class="pr">${rp(x.price)}</b>`);
   }else{
     setTg(k,vl(k,x));
-    if(k==='App'){$('mCty').textContent='';warm()}
+    if(k==='App'){prun++;$('mCty').textContent='';if(isP())warm()}
     prod();
   }
   buyBtn();
@@ -438,7 +441,7 @@ function prod(){
     const o=(r.data&&r.data.options)||[];
     D.Prd=o.slice().sort((p,q)=>p.price_idr-q.price_idr).map((p,i)=>{
       const has=p.stock_count!=null;
-      return{id:p.id,name:'Server '+(i+1),price:p.price_idr||0,modal:p.modal_price,stock:has?p.stock_count:1,sl:has?p.stock_count:(p.qualitative_stock==='available'?'Banyak':'Sedikit'),s:`server ${i+1} ${p.price_idr||0}`};
+      return{id:p.id,name:'Server '+(i+1),price:p.price_idr||0,modal:p.modal_price,stock:has?p.stock_count:RATE,sl:has?p.stock_count:(p.qualitative_stock==='available'?'Banyak':'Sedikit'),s:`server ${i+1} ${p.price_idr||0}`};
     });
     L.Prd='ok';setTg('Prd',D.Prd.length?'Pilih server &amp; harga':'Stok kosong',1);opts('Prd');
   }).catch(()=>{if(t!==prq)return;L.Prd='err';setTg('Prd','Gagal memuat',1);opts('Prd')});
@@ -471,7 +474,7 @@ async function loadCty(){
     const r=await api('/api/server2/countries'),a=(r.data||[]).filter(x=>x.active!==false);
     D.Cty=a.map((x,i)=>({id:x.id,name:x.name||'Unknown',logo:x.flag_url||'',s:(x.name||'').toLowerCase(),i}));
     L.Cty='ok';setTg('Cty','Pilih negara…',1);opts('Cty');
-    if(F.App)warm();
+    if(F.App&&isP())warm();
   }catch(e){L.Cty='err';setTg('Cty','Gagal memuat negara',1);opts('Cty')}
 }
 
@@ -483,7 +486,7 @@ function buyBtn(){
 }
 function chg(d){
   const n=qty+d;
-  if(n>maxQ)return toast(maxQ>=2?'Batas sekali beli di Server Kedua adalah 2 nomor.':`Sisa stok server saat ini hanya ${maxQ} nomor!`,'error');
+  if(n>maxQ)return toast(maxQ>=RATE?`Batas sekali beli ${RATE} nomor, sesuai batas ${RATE} pembelian per menit.`:`Sisa stok server saat ini hanya ${maxQ} nomor!`,'error');
   if(n<1)return;
   qty=n;$('qv').textContent=n;buyBtn();
 }
@@ -493,11 +496,15 @@ $('buy').onclick=async()=>{
   if(!(A&&C&&P))return toast('Lengkapi data dahulu!','error');
   const n=qty,tot=P.price*n;
   if(bal<tot)return toast(`Saldo tidak cukup untuk membeli ${n} nomor. (Butuh ${rp(tot)})`,'error');
+  const act=AO.filter(o=>o.status==='waiting').length;
+  if(act+n>MAXA)return toast(`Batas ${MAXA} pesanan aktif per akun. Sisa slot: ${Math.max(0,MAXA-act)}.`,'error');
+  const tr=tries(),left=RATE-tr.length;
+  if(n>left)return toast(`Batas ${RATE} pembelian per menit (sisa ${Math.max(0,left)}). Coba lagi dalam ${Math.ceil((tr[n-left-1]+6e4-Date.now())/1000)} detik.`,'error');
   const b=$('buy');let ok=0;
   b.disabled=true;b.innerHTML=`${spn}Memproses ${n} pesanan…`;
   for(let i=0;i<n;i++){
     try{
-      const r=await post('/api/server2/order',{serviceId:A.id,countryId:C.id,priceOptionId:P.id,modal_price:P.modal,service_name:`${A.name} (${C.name})`,app_logo:A.logo});
+      addTry();const r=await post('/api/server2/order',{serviceId:A.id,countryId:C.id,priceOptionId:P.id,modal_price:P.modal,service_name:`${A.name} (${C.name})`,app_logo:A.logo});
       if(r.success)ok++;else toast(`Gagal pesanan ke-${i+1}: ${r.message}`,'error');
     }catch(e){toast(`Koneksi terputus di pesanan ke-${i+1}`,'error')}
     await new Promise(r=>setTimeout(r,600));
@@ -630,7 +637,7 @@ $('aList').onclick=e=>{
 
 /* satu timer 1 detik: hitung mundur order, polling pending tiap ~5 dtk, hitung mundur maintenance */
 function tick(){
-  const n=Date.now();let re=0;
+  const n=Date.now();let re=0,bud=5;
   AO.slice().forEach(o=>{
     if(o.gone)return;
     if(o.status==='success'){
@@ -646,7 +653,7 @@ function tick(){
     const k=LK-el,b=$('cn_'+o.trxId),l=$('lk_'+o.trxId);
     if(b&&!o.busy)b.disabled=k>0;
     if(l&&!o.busy)l.textContent=k>0?' ('+mmss(k)+')':'';
-    if(!o.busy&&!o.req&&n-o.last>=5000){o.last=n;check(o.trxId,false)}
+    if(bud>0&&!o.busy&&!o.req&&n-o.last>=5000){bud--;o.last=n;check(o.trxId,false)}
   });
   if(re)drawOrders();
   if(!$('mtw').hidden){if(mtOn())showCd();else{applyMt();checkMt()}}
