@@ -5435,7 +5435,7 @@ if (!process.env.VERCEL) {
     setInterval(() => reconcile({}, 20).catch(e => console.error('Server2 reconcile:', e.message)), 60000).unref();
 }
 
-})();
+
 
 
 //===================\\
