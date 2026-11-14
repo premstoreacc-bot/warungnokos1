@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -218,7 +219,6 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5.6 10.6 4.5v6.7H3zM11.6 4.35 21 3v8.2h-9.4zM3 12.8h7.6v6.7L3 18.4zM11.6 12.8H21V21l-9.4-1.35z"/></symbol>
 <symbol id="i-andr" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6 9.2a6 6 0 0 1 12 0zM9.6 5.8a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6zM14.4 5.8a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z"/><path fill="currentColor" stroke="none" d="M6 10.2h12v7.3a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 17.5zM2.6 10.6a1.15 1.15 0 0 1 2.3 0v5.2a1.15 1.15 0 0 1-2.3 0zM19.1 10.6a1.15 1.15 0 0 1 2.3 0v5.2a1.15 1.15 0 0 1-2.3 0zM8.6 18.6h2.2v3.1a1.1 1.1 0 0 1-2.2 0zM13.2 18.6h2.2v3.1a1.1 1.1 0 0 1-2.2 0z"/><path stroke-width="1.3" d="M8.2 2.2 9.5 4M15.8 2.2 14.5 4"/></symbol>
 <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path stroke-width="1.6" d="M10 2c1 .5 2 2 2 5"/></symbol>
-<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
 </svg>
 
 <header class="top">
@@ -270,11 +270,6 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
     </section>
 
     <section class="box lst">
-    <button type="button" class="mr" id="btnInstallApp" hidden>
-  <i class="chip"><svg class="ic"><use href="#i-down"/></svg></i>
-  <span><b>Install Aplikasi WarungNokos</b><small>Akses lebih cepat langsung dari layar utama</small></span>
-  <svg class="ic"><use href="#i-chev"/></svg>
-</button>
       <button type="button" class="mr" id="rst"><i class="chip"><svg class="ic"><use href="#i-lock"/></svg></i><span><b>Keamanan sandi</b><small>Ubah sandi lewat kode OTP email</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
       <button type="button" class="mr" id="lo"><i class="chip"><svg class="ic"><use href="#i-out"/></svg></i><span><b>Keluar dari perangkat ini</b><small>Akhiri sesi login di perangkat ini</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
     </section>
@@ -561,31 +556,6 @@ loadProfile();loadActive();loadSessions();
 setInterval(()=>{if(!document.hidden)loadActive()},3e4);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadActive()});
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;tog(false);if($('cm').classList.contains('show'))shut(false);else if($('rm').classList.contains('show'))closeReset()});
-
-/* INSTALL PWA */
-let deferredPrompt;
-const installBtn = $('btnInstallApp');
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  installBtn.hidden = false;
-});
-
-installBtn.onclick = async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
-  if (outcome === 'accepted') {
-    installBtn.hidden = true;
-  }
-  deferredPrompt = null;
-};
-
-window.addEventListener('appinstalled', () => {
-  installBtn.hidden = true;
-  toast('Aplikasi WarungNokos berhasil diinstal');
-});
 </script>
 </body>
 </html>
