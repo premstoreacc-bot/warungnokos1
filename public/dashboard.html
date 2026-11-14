@@ -198,16 +198,98 @@ main{max-width:480px;margin:0 auto;padding:6px 16px 124px}
 .pop span{font-weight:700;color:var(--ink)}
 
 @media(max-width:400px){.brand span{display:none}.brand{padding:0 5px}}
+
+/* TOMBOL INSTALL PWA PREMIUM */
+.pwa-bar {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 6px;
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid var(--b3);
+  border-radius: 999px;
+  box-shadow: var(--sh-lg);
+  transform: translate(-50%, -20px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--t), transform 0.35s var(--t), border-color var(--t);
+}
+.pwa-bar.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0) scale(1);
+}
+.pwa-bar:hover {
+  border-color: var(--b);
+}
+.pwa-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.pwa-btn .chip {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  transition: transform var(--t), background-color var(--t);
+}
+.pwa-btn:hover .chip {
+  background: var(--bd);
+  transform: translateY(-1px);
+}
+.pwa-close {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--mut);
+  font-size: 0.85rem;
+}
+.pwa-close:hover {
+  background: var(--b1);
+  color: var(--ink);
+}
+
+
 </style>
 </head>
 <body>
 
 <!-- ============================================== -->
-<!-- TOMBOL INSTALL PWA COSTUM -->
+<!-- TOMBOL INSTALL PWA CUSTOM                      -->
 <!-- ============================================== -->
-<button id="btnInstallApp" style="display: none; position: fixed; top: 80px; left: 50%; transform: translateX(-50%); z-index: 9999; background: #FFDE59; color: #1B2B48; padding: 12px 20px; border-radius: 99px; font-weight: 800; border: 2px solid #1B2B48; box-shadow: 4px 4px 0 #1B2B48; cursor: pointer; font-size: 0.9rem;">
-  📲 Install Aplikasi WarungNokos
-</button>
+<div class="pwa-bar" id="pwaWrap" role="region" aria-label="Install Aplikasi">
+  <button type="button" class="pwa-btn" id="btnInstallApp">
+    <i class="chip">
+      <svg class="ic" viewBox="0 0 24 24">
+        <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+        <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+      </svg>
+    </i>
+    <span>Install Aplikasi WarungNokos</span>
+  </button>
+  <button type="button" class="pwa-close" id="btnClosePwa" aria-label="Tutup">
+    <svg class="ic" viewBox="0 0 24 24">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </svg>
+  </button>
+</div>
+
 
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -439,45 +521,41 @@ paint([]);loadProfile();sync();
 setInterval(()=>{if(!document.hidden)sync()},10000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 
-<!-- ============================================== -->
-<!-- SCRIPT UNTUK MEMUNCULKAN TOMBOL INSTALL PWA -->
-<!-- ============================================== -->
-  let deferredPrompt;
-  const installBtn = document.getElementById('btnInstallApp');
+/* ============================================== */
+/* SCRIPT UNTUK MEMUNCULKAN TOMBOL INSTALL PWA    */
+/* ============================================== */
+let deferredPrompt;
+const pwaWrap = document.getElementById('pwaWrap');
+const installBtn = document.getElementById('btnInstallApp');
+const closePwaBtn = document.getElementById('btnClosePwa');
 
-  // 1. Menangkap event dari browser saat PWA siap diinstal
-  window.addEventListener('beforeinstallprompt', (e) => {
-    // Mencegah Chrome memunculkan pop-up mini bawaannya di bawah layar
-    e.preventDefault();
-    
-    // Simpan event-nya ke dalam variabel untuk kita panggil nanti
-    deferredPrompt = e;
-    
-    // Munculkan tombol custom yang kita buat di HTML tadi
-    installBtn.style.display = 'block';
-  });
+// 1. Menangkap event dari browser saat PWA siap diinstal
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  pwaWrap.classList.add('show');
+});
 
-  // 2. Memberikan perintah saat tombol kita diklik
-  installBtn.addEventListener('click', async () => {
-    // Sembunyikan tombol kita setelah diklik
-    installBtn.style.display = 'none';
-    
-    // Panggil pop-up instalasi asli bawaan sistem Android/Chrome
-    deferredPrompt.prompt();
-    
-    // Tunggu respons pengguna (apakah mereka klik "Install" atau "Batal")
-    const { outcome } = await deferredPrompt.userChoice;
-    console.log(`Pilihan user: ${outcome}`);
-    
-    // Kosongkan variabel karena hanya bisa dipakai satu kali
-    deferredPrompt = null;
-  });
+// 2. Memberikan perintah saat tombol install diklik
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  pwaWrap.classList.remove('show');
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  console.log(`Pilihan user: ${outcome}`);
+  deferredPrompt = null;
+});
 
-  // 3. (Opsional) Menyembunyikan tombol jika aplikasi sudah berhasil terinstal
-  window.addEventListener('appinstalled', () => {
-    installBtn.style.display = 'none';
-    console.log('Aplikasi WarungNokos berhasil diinstal!');
-  });
+// 3. Tombol tutup jika user ingin menyembunyikan sementara
+closePwaBtn.addEventListener('click', () => {
+  pwaWrap.classList.remove('show');
+});
+
+// 4. Menyembunyikan otomatis jika aplikasi sudah berhasil terinstal
+window.addEventListener('appinstalled', () => {
+  pwaWrap.classList.remove('show');
+  console.log('Aplikasi WarungNokos berhasil diinstal!');
+});
 </script>
 </body>
 </html>
