@@ -11,6 +11,7 @@ const path = require('path');
 const nodemailer = require('nodemailer');
 require('dotenv').config();
 
+
 const settings = require('./settings');
 
 const app = express();
@@ -19,6 +20,7 @@ app.use(cors());
 
 app.use(express.static(path.join(__dirname, 'public'))); 
 
+require('./translate-route')(app, express);
 
 // MIDDLEWARE EFEK DDOS UNTUK IP TERBLOKIR
 app.use(async (req, res, next) => {
