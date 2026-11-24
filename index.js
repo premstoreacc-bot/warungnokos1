@@ -13,15 +13,11 @@ require('dotenv').config();
 
 const settings = require('./settings');
 
-
-
-
 const app = express();
 app.use(express.json());
 app.use(cors());
 
 app.use(express.static(path.join(__dirname, 'public'))); 
-
 
 
 // MIDDLEWARE EFEK DDOS UNTUK IP TERBLOKIR
@@ -169,31 +165,6 @@ const notifSchema = new mongoose.Schema({
 });
 const Notification = mongoose.models.Notification || mongoose.model('Notification', notifSchema);
 
-// ==============================================================================
-// 🚀 SCHEMA DATABASE: DAGET (DANA KAGET) WARUNGNOKOS
-// ==============================================================================
-const dagetSchema = new mongoose.Schema({
-    code: { type: String, required: true, unique: true }, // Kode unik: wn1008929
-    totalAmount: { type: Number, required: true }, // Total saldo yang dibagikan admin
-    maxUsers: { type: Number, required: true }, // Kuota user
-    type: { type: String, enum: ['rata', 'random'], required: true }, // Tipe pembagian
-    remainingAmount: { type: Number, required: true }, // Sisa saldo
-    remainingUsers: { type: Number, required: true }, // Sisa kuota user
-    status: { type: String, enum: ['active', 'finished'], default: 'active' },
-    createdAt: { type: Date, default: Date.now }
-});
-const Daget = mongoose.models.Daget || mongoose.model('Daget', dagetSchema);
-
-const dagetClaimSchema = new mongoose.Schema({
-    dagetId: { type: mongoose.Schema.Types.ObjectId, ref: 'Daget', required: true },
-    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
-    amount: { type: Number, required: true },
-    note: { type: String, default: 'Berhasil klaim' },
-    claimedAt: { type: Date, default: Date.now }
-});
-const DagetClaim = mongoose.models.DagetClaim || mongoose.model('DagetClaim', dagetClaimSchema);
-
-
 
 // ==========================================
 // SCHEMA: ADMIN KEDUA (SUB-ADMIN)
@@ -249,6 +220,29 @@ const sessionSchema = new mongoose.Schema({
 });
 const Session = mongoose.models.Session || mongoose.model('Session', sessionSchema);
 
+// ==============================================================================
+// 🚀 SCHEMA DATABASE: DAGET (DANA KAGET) WARUNGNOKOS
+// ==============================================================================
+const dagetSchema = new mongoose.Schema({
+    code: { type: String, required: true, unique: true }, // Kode unik: wn1008929
+    totalAmount: { type: Number, required: true }, // Total saldo yang dibagikan admin
+    maxUsers: { type: Number, required: true }, // Kuota user
+    type: { type: String, enum: ['rata', 'random'], required: true }, // Tipe pembagian
+    remainingAmount: { type: Number, required: true }, // Sisa saldo
+    remainingUsers: { type: Number, required: true }, // Sisa kuota user
+    status: { type: String, enum: ['active', 'finished'], default: 'active' },
+    createdAt: { type: Date, default: Date.now }
+});
+const Daget = mongoose.models.Daget || mongoose.model('Daget', dagetSchema);
+
+const dagetClaimSchema = new mongoose.Schema({
+    dagetId: { type: mongoose.Schema.Types.ObjectId, ref: 'Daget', required: true },
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    amount: { type: Number, required: true },
+    note: { type: String, default: 'Berhasil klaim' },
+    claimedAt: { type: Date, default: Date.now }
+});
+const DagetClaim = mongoose.models.DagetClaim || mongoose.model('DagetClaim', dagetClaimSchema);
 
 // Fungsi Helper untuk Membuat Session & Token Baru
 async function createSessionAndToken(userId, req) {
@@ -305,202 +299,9 @@ async function getNextTrxId() {
 }
 
 
-
-// ---- Rate limit atomik per menit (aman untuk serverless / multi-instance) ----------------
-async function hit(key, limit) {
-    const win = Math.floor(Date.now() / 60000), k = `${key}:${win}`;
-    const q = { key: k }, u = { $inc: { count: 1 }, $setOnInsert: { exp: new Date((win + 2) * 60000) } };
-    let doc;
-    try { doc = await RateBucket.findOneAndUpdate(q, u, { upsert: true, new: true }); }
-    catch (e) { if (e.code !== 11000) throw e; doc = await RateBucket.findOneAndUpdate(q, u, { new: true }); }
-    return { ok: doc.count <= limit, key: k, wait: Math.max(1, Math.ceil(((win + 1) * 60000 - Date.now()) / 1000)) };
-}
-const release = key => RateBucket.updateOne({ key, count: { $gt: 0 } }, { $inc: { count: -1 } }).catch(() => {});
-
-// Batas per akun: pesanan aktif, order per menit, percobaan per menit
-async function guard(userId) {
-    const [trxs, held] = await Promise.all([
-        Transaction.countDocuments({ userId, provider: 'pingotp', type: 'order_otp', status: 'waiting' }),
-        OrderIntent.countDocuments({ userId, state: { $in: OPEN } })
-    ]);
-    if (trxs + held >= O2.MAX_ACTIVE) return { err: { code: 'ACTIVE_ORDER_LIMIT', wait: 0 } };
-    const a = await hit(`a:${userId}`, O2.ATTEMPTS_PER_MIN);
-    if (!a.ok) return { err: { code: 'ORDER_RATE_LIMIT', wait: a.wait } };
-    const o = await hit(`o:${userId}`, O2.ORDERS_PER_MIN);
-    if (!o.ok) { await release(o.key); return { err: { code: 'ORDER_RATE_LIMIT', wait: o.wait } }; }
-    return { release: () => release(o.key) };
-}
-
-function refuse(res, code, { wait = 0, message, stop = true } = {}) {
-    if (wait) res.set('Retry-After', String(wait));
-    const tail = RATE.includes(code) ? (wait ? ` Coba lagi dalam ${wait} detik.` : ' Coba lagi sebentar lagi.') : '';
-    return res.status(HTTP[code] || 400).json({ success: false, code, message: (message || MSG[code]) + tail, stop, retryAfter: wait });
-}
-
-// 'rejected' = pasti gagal (aman refund) | 'unknown' = hasil belum pasti (JANGAN refund, JANGAN buat UUID baru)
-function verdict(err) {
-    const r = err.response, code = r?.data?.error?.code;
-    if (REJECT.has(code)) return 'rejected';
-    if (!r) return ['ECONNREFUSED', 'ENOTFOUND', 'EAI_AGAIN'].includes(err.code) ? 'rejected' : 'unknown';   // timeout / koneksi putus = belum pasti
-    if (code === 'PURCHASE_UNRESOLVED' || code === 'PROVIDER_ERROR' || r.status >= 500 || r.status < 400) return 'unknown';
-    return 'rejected';
-}
-
-async function sendOrder(payload, timeout) {
-    try {
-        const { data: d } = await axios.post(`${PINGOTP_BASE_URL}/orders`, payload, { headers: getPingHeader(), timeout });
-        if (d?.ok && d.data?.id) return { order: d.data };
-        return { err: Object.assign(new Error(d?.error?.message || 'Respons PingOTP tidak valid'), { response: { status: 200, data: d } }) };
-    } catch (err) { return { err }; }
-}
-
-// ---- Penyelesaian niat pembelian: atomik & hanya satu proses yang boleh menang ----------
-async function settleOk(intent, order) {
-    const claimed = await OrderIntent.findOneAndUpdate(
-        { _id: intent._id, state: { $in: OPEN } },
-        { $set: { state: 'done', orderId: order.id, expireAt: new Date(Date.now() + 7 * DAY) } });
-    if (!claimed) return null;
-    try {
-        const trx = await Transaction.create({
-            userId: intent.userId,
-            trxId: await getNextTrxId(),
-            rumahOtpId: order.id,                          // ID order PingOTP
-            provider: 'pingotp',
-            type: 'order_otp',
-            serviceName: intent.meta.service_name || order.service?.name || 'PingOTP Service',
-            phoneNumber: order.phone || 'Menyiapkan...',   // isPreparing / belum ada nomor -> disinkron lewat /status
-            amount: intent.amount,
-            total: intent.amount,
-            fee: intent.meta.fee > 0 ? intent.meta.fee : 0,
-            status: 'waiting',
-            appLogo: intent.meta.app_logo || order.service?.logo_url || ''
-        });
-        await OrderIntent.updateOne({ _id: intent._id }, { $set: { trxId: trx.trxId } });
-        return trx;
-    } catch (e) {
-        // order sudah ada di PingOTP tapi Transaction gagal dibuat -> buka lagi, direkonsiliasi dengan UUID yang sama
-        await OrderIntent.updateOne({ _id: intent._id }, { $set: { state: 'unresolved', nextCheckAt: new Date(Date.now() + 15000) }, $unset: { expireAt: 1 } });
-        console.error('Server2: gagal simpan Transaction', intent.clientRequestId, e.message);
-        return null;
-    }
-}
-
-async function settleReject(intent) {
-    const claimed = await OrderIntent.findOneAndUpdate(
-        { _id: intent._id, state: { $in: OPEN } },
-        { $set: { state: 'refunded', expireAt: new Date(Date.now() + 7 * DAY) } });
-    if (!claimed) return false;
-    try { await User.findByIdAndUpdate(intent.userId, { $inc: { balance: intent.amount } }); }
-    catch (e) {
-        await OrderIntent.updateOne({ _id: intent._id }, { $set: { state: 'unresolved', nextCheckAt: new Date(Date.now() + RECON.EVERY) }, $unset: { expireAt: 1 } });
-        throw e;
-    }
-    return true;
-}
-
-// Rekonsiliasi: kirim ulang request yang SAMA (UUID & parameter sama) untuk mengambil hasil order yang belum pasti
-async function reconcile(filter = {}, max = 3) {
-    const due = await OrderIntent.find({ ...filter, state: { $in: OPEN }, nextCheckAt: { $lte: new Date() } }).limit(max);
-    for (const it of due) {
-        const lock = await OrderIntent.findOneAndUpdate(
-            { _id: it._id, state: { $in: OPEN }, nextCheckAt: { $lte: new Date() } },
-            { $set: { nextCheckAt: new Date(Date.now() + RECON.EVERY) }, $inc: { attempts: 1 } }, { new: true });
-        if (!lock) continue;
-        const { order, err } = await sendOrder(lock.payload, 10000);
-        if (order) { if (BAD.includes(order.status)) await settleReject(lock); else await settleOk(lock, order); }
-        else if (verdict(err) === 'rejected' || Date.now() - lock.createdAt.getTime() > RECON.MAX_AGE) await settleReject(lock);
-    }
-}
-
-// ---- Sinkron status order PingOTP -> Transaction lokal ---------------------------------
-const current = async trx => { const c = await Transaction.findById(trx._id); return { status: c.status, otp_code: c.otp_code }; };
-
-async function cancelLocal(trx) {
-    const t = await Transaction.findOneAndUpdate({ _id: trx._id, status: { $nin: ['canceled', 'completed'] } }, { $set: { status: 'canceled' } }, { new: true });
-    if (t) await User.findByIdAndUpdate(t.userId, { $inc: { balance: t.amount } });
-    return t;
-}
-
-async function applyState(trx, d) {
-    if (trx.phoneNumber === 'Menyiapkan...' && d.phone) { trx.phoneNumber = d.phone; await trx.save(); }
-
-    // OTP diterima / selesai
-    if (d.status === 'completed' || (d.status === 'waiting' && d.code)) {
-        const t = await Transaction.findOneAndUpdate(
-            { _id: trx._id, status: { $nin: ['completed', 'canceled'] } },
-            { $set: { status: 'completed', otp_code: d.code } }, { new: true });
-        if (!t) return current(trx);
-        try {
-            if (t.fee > 0) await distributeFeeToSubAdmin(t.fee);
-            const user = await User.findById(t.userId);
-            sendTelegramNotif('otp', {
-                trxId: t.trxId, username: user?.username, serviceName: t.serviceName,
-                phoneNumber: d.phone || t.phoneNumber, otpCode: d.code, price: t.amount,
-                fullSms: d.smsText || `[WarungNokos] Kode: ${d.code}`
-            });
-        } catch (e) { console.error('Server2 post-OTP:', e.message); }   // OTP tetap dikirim ke user
-        // selesaikan order di sisi provider secara asinkron
-        if (d.canComplete) axios.post(`${PINGOTP_BASE_URL}/orders/${encodeURIComponent(t.rumahOtpId)}/complete`, {}, { headers: getPingHeader(), timeout: 15000 }).catch(() => {});
-        return { status: 'completed', otp_code: d.code };
-    }
-    // dibatalkan, kedaluwarsa, atau gagal -> refund
-    if (BAD.includes(d.status)) {
-        const t = await cancelLocal(trx);
-        return t ? { status: 'canceled' } : current(trx);
-    }
-    return { status: 'waiting', otp_code: d.code || null, canResend: !!d.canResend };
-}
-
-
-
-// ---------------------------------------------------------
-// 4. ORDER NOMOR OTP
-//    Urutan aman: guard limit -> potong saldo -> simpan niat + clientRequestId -> kirim ke PingOTP
-//    Gagal PASTI  -> refund.  Hasil BELUM PASTI (timeout/5xx/PURCHASE_UNRESOLVED) -> saldo ditahan, direkonsiliasi
-//    dengan UUID yang sama. Tidak ada retry otomatis & tidak ada UUID baru.
-// ---------------------------------------------------------
-async function okOrder(res, intent, order, g) {
-    if (BAD.includes(order.status)) {                      // HTTP 200 tapi order sudah mati
-        await g.release();
-        if (await settleReject(intent)) {
-            return refuse(res, 'ORDER_FAILED', { message: order.message || 'Nomor tidak tersedia. Saldo dikembalikan.', stop: false });
-        }
-    } else {
-        const trx = await settleOk(intent, order);
-        if (trx) {
-            return res.json({
-                success: true,
-                data: {
-                    trxId: trx.trxId, serviceName: trx.serviceName, phoneNumber: trx.phoneNumber,
-                    amount: trx.amount, status: trx.status, createdAt: trx.createdAt,
-                    isPreparing: !!order.isPreparing, message: order.message || null
-                }
-            });
-        }
-    }
-    return refuse(res, 'PURCHASE_UNRESOLVED');             // diselesaikan proses lain / gagal simpan -> muncul lewat rekonsiliasi
-}
-
-async function failOrder(res, intent, err, g) {
-    const code = err.response?.data?.error?.code, v = verdict(err);
-    console.error('PingOTP Order Error:', code || err.code || err.message, `(${v})`);
-    if (v === 'unknown') {
-        await OrderIntent.updateOne({ _id: intent._id, state: 'sending' }, { $set: { state: 'unresolved', nextCheckAt: new Date(Date.now() + RECON.EVERY) } });
-        return refuse(res, 'PURCHASE_UNRESOLVED');
-    }
-    await g.release();
-    await settleReject(intent);                            // order pasti tidak ada -> refund atomik
-    const wait = parseInt(err.response?.headers?.['retry-after'], 10) || 0;
-    return MSG[code]
-        ? refuse(res, code, { wait })
-        : refuse(res, 'ORDER_FAILED', { message: pingErr(err, 'Gagal melakukan pemesanan.'), stop: false });
-}
-
-
-
-
+// 1. Buat Skema Database Khusus MT (Agar Vercel tidak pelupa)
 const mtSchema = new mongoose.Schema({
-    target: String, // 'otp', 'deposit', atau 'orderotp2'
+    target: String, // 'otp' atau 'deposit'
     active: { type: Boolean, default: false },
     endTime: { type: Number, default: 0 },
     image: { type: String, default: 'https://upload-image-ten.vercel.app/1c0cce.jpg' }
@@ -519,25 +320,6 @@ const appSettingSchema = new mongoose.Schema({
     favicon: { type: String, default: 'https://files.catbox.moe/281krs.jpg' }
 });
 const AppSetting = mongoose.models.AppSetting || mongoose.model('AppSetting', appSettingSchema);
-
-
-const intentSchema = new mongoose.Schema({
-    clientRequestId: { type: String, unique: true },      // UUID satu niat pembelian (disimpan SEBELUM request dikirim)
-    userId: { type: mongoose.Schema.Types.ObjectId, index: true },
-    state: { type: String, default: 'sending' },          // sending | unresolved | done | refunded
-    amount: Number,                                       // saldo user yang ditahan
-    payload: Object,                                      // body POST /orders, dipakai ulang persis saat recovery
-    meta: Object,                                         // service_name, app_logo, fee
-    trxId: String,
-    orderId: String,
-    attempts: { type: Number, default: 0 },
-    nextCheckAt: Date,
-    createdAt: { type: Date, default: Date.now },
-    expireAt: Date                                        // diisi saat final -> dihapus otomatis (TTL)
-});
-intentSchema.index({ expireAt: 1 }, { expireAfterSeconds: 0 });
-intentSchema.index({ state: 1, nextCheckAt: 1 });
-const OrderIntent = mongoose.models.OrderIntent || mongoose.model('OrderIntent', intentSchema);
 
 
 
@@ -612,9 +394,6 @@ const protect = async (req, res, next) => {
     }
 };
 
-// ========================================================
-// MEMORY STORE UNTUK RESET PASSWORD (TOKEN)
-// ========================================================
 const pendingResets = {};
 
 const otpStore = {};
@@ -635,6 +414,17 @@ function cleanupExpiredOtp() {
     }
 }
 
+// Cache statistik provider 10 menit (hemat hit ke SMSCode)
+let statsCache = { data: null, at: 0, tried: 0 };
+const STATS_TTL_MS = 10 * 60 * 1000;
+
+// Hitung jumlah item dari respons SMSCode (pakai total dari API jika ada)
+const countList = (body) => {
+    const total = body?.meta?.total ?? body?.pagination?.total ?? body?.total;
+    if (Number.isFinite(Number(total)) && Number(total) > 0) return Number(total);
+    const d = body?.data;
+    return Array.isArray(d) ? d.length : 0;
+};
 
 const KIRIMKODE_BASE_URL = 'https://api.kirimkode.com/v1';
 
@@ -647,58 +437,25 @@ const getKirimKodeHeader = () => {
 };
 
 
-// ---- Limit per akun (samakan dengan pengaturan operator PingOTP) ----------------------
-const O2 = { MAX_ACTIVE: 100, ORDERS_PER_MIN: 10, ATTEMPTS_PER_MIN: 10 };
-const RECON = { EVERY: 30000, MAX_AGE: 10 * 60000 };   // rekonsiliasi tiap 30 dtk; menyerah (refund) setelah 10 menit
-const OPEN = ['sending', 'unresolved'];                 // niat pembelian yang belum final
-const BAD = ['cancelled', 'expired', 'failed'];         // status akhir gagal dari PingOTP
-const RATE = ['ORDER_RATE_LIMIT', 'RATE_LIMITED'];
-const DAY = 864e5;
-
-// Kode error dokumentasi PingOTP -> pesan untuk pengguna
-const MSG = {
-    VALIDATION_ERROR: 'Data pesanan tidak valid. Muat ulang halaman lalu coba lagi.',
-    ORDERING_PAUSED: 'Pemesanan di server ini sedang dijeda sementara. Coba lagi beberapa menit lagi.',
-    INSUFFICIENT_BALANCE: 'Server sedang tidak dapat memproses pesanan. Coba lagi beberapa saat.',
-    PRICE_CHANGED: 'Harga berubah. Pilih ulang server & harga untuk konfirmasi.',
-    PRICE_OPTION_UNAVAILABLE: 'Pilihan harga sudah tidak tersedia. Pilih ulang server & harga.',
-    PRICE_UNAVAILABLE: 'Harga untuk layanan dan negara ini belum tersedia. Coba pasangan lain.',
-    SERVICE_UNAVAILABLE: 'Layanan ini sedang tidak tersedia. Pilih layanan lain.',
-    COUNTRY_UNAVAILABLE: 'Negara ini sedang tidak tersedia. Pilih negara lain.',
-    ACTIVE_ORDER_LIMIT: `Batas ${O2.MAX_ACTIVE} pesanan aktif tercapai. Selesaikan atau batalkan pesanan yang ada.`,
-    ORDER_RATE_LIMIT: 'Batas pembelian per menit tercapai.',
-    RATE_LIMITED: 'Terlalu banyak permintaan.',
-    PURCHASE_UNRESOLVED: 'Hasil pesanan belum pasti. Saldo ditahan sementara dan dicek otomatis; bila nomor tidak terbit, saldo dikembalikan.'
-};
-const HTTP = { ORDERING_PAUSED: 503, ACTIVE_ORDER_LIMIT: 429, ORDER_RATE_LIMIT: 429, RATE_LIMITED: 429, PURCHASE_UNRESOLVED: 409 };
-// Penolakan PASTI dari PingOTP (order tidak dibuat) -> aman refund
-const REJECT = new Set(['VALIDATION_ERROR', 'ORDERING_PAUSED', 'INSUFFICIENT_BALANCE', 'PRICE_CHANGED', 'PRICE_OPTION_UNAVAILABLE',
-    'PRICE_UNAVAILABLE', 'SERVICE_UNAVAILABLE', 'COUNTRY_UNAVAILABLE', 'ACTIVE_ORDER_LIMIT', 'ORDER_RATE_LIMIT', 'RATE_LIMITED']);
-
-// ---- Model pendukung ----------------------------------------------------------------
-const RateBucket = mongoose.models.RateBucket || mongoose.model('RateBucket', new mongoose.Schema({
-    key: { type: String, unique: true },
-    count: { type: Number, default: 0 },
-    exp: { type: Date, expires: 0 }                       // TTL: dihapus otomatis
-}));
-
-
 // ==============================================================================
-// 🚀 ALL ENDPOINTS: PROVIDER PINGOTP (PUBLIC API V1)
-// ENV yang dibutuhkan: PING_API_KEY
+// 🚀 ALL ENDPOINTS: PROVIDER NUSAOTP
+// ENV yang dibutuhkan:
+//   NUSAOTP_API_KEY         = API key dari nusaotp.site
+//   NUSAOTP_WEBHOOK_SECRET  = string acak panjang (untuk mengamankan webhook)
 // ==============================================================================
+const NUSAOTP_BASE_URL = 'https://nusaotp.site/api';
 
-const PINGOTP_BASE_URL = 'https://pingotp.com/api/v1';
-
-const getPingHeader = () => ({
-    'Authorization': `Bearer ${process.env.PING_API_KEY}`,
+const getNusaHeader = () => ({
+    'Authorization': `Bearer ${process.env.NUSAOTP_API_KEY}`,
+    'Accept': 'application/json',
     'Content-Type': 'application/json'
 });
 
-// Helper untuk membaca pesan error PingOTP
-const pingErr = (err, fallback = 'Gangguan koneksi ke server provider PingOTP') => {
-    return err.response?.data?.error?.message || fallback;
-};
+const nusaErr = (err, fallback = 'Gangguan koneksi ke server provider') =>
+    err.response?.data?.error?.message || err.response?.data?.message || fallback;
+
+// Helper margin: modal -> harga jual (sesuai otp_markup_percent di AppSetting)
+const applyNusaMarkup = (modal, persen) => Math.ceil(modal + (modal * (persen / 100)));
 
 // ==========================================
 // 🚀 AUTO-CHECK SALDO PROVIDER (SMSCODE SERVER 2)
@@ -769,6 +526,77 @@ setInterval(async () => {
         }
     }
 }, 20 * 60 * 1000); // 20 Menit = 20 * 60 * 1000 milidetik
+
+
+// ==========================================
+// 🚀 AUTO-CHECK SALDO PROVIDER (KIRIMKODE SERVER Utama)
+// Berjalan otomatis setiap 20 Menit
+// ==========================================
+setInterval(async () => {
+    try {
+        const botToken = settings.telegram.bot_token;
+        const ownerId = "8439294209"; // ID Telegram Owner
+
+        // Pastikan token bot dan API KirimKode sudah terpasang
+        if (!botToken || !process.env.KIRIMKODE_API_KEY) return;
+
+        // 1. Cek Saldo ke KirimKode menggunakan Axios
+        const response = await axios.get('https://api.kirimkode.com/v1/balance', {
+            headers: { 'X-API-Key': process.env.KIRIMKODE_API_KEY },
+            timeout: 10000
+        });
+
+        const data = response.data;
+        
+        // Pastikan response sukses dan data balance tersedia
+        if (data.success && data.data && data.data.balance !== undefined) {
+            // Ambil saldo langsung dari JSON KirimKode
+            const balanceIDR = data.data.balance;
+
+            // 2. Jika Saldo <= 5000, kirim notifikasi ke Owner
+            if (balanceIDR <= 5000) {
+                // Pengaturan Waktu WIB (UTC+7)
+                const now = new Date();
+                const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+                const wibDate = new Date(utc + (3600000 * 7));
+                
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+                const dateStr = `${String(wibDate.getDate()).padStart(2, '0')} ${months[wibDate.getMonth()]} ${wibDate.getFullYear()} • ${String(wibDate.getHours()).padStart(2, '0')}:${String(wibDate.getMinutes()).padStart(2, '0')} WIB`;
+
+                // 3. Format Pesan HTML Telegram
+                const textMessage = `⚠️ <b>LOW BALANCE ALERT</b> ⚠️\n\n` +
+                    `<pre>PROVIDER : KirimKode (Utama)\n` +
+                    `STATUS   : Kritis / Perlu Topup\n` +
+                    `SISA     : Rp ${balanceIDR.toLocaleString('id-ID')}\n` +
+                    `WAKTU    : ${dateStr}</pre>\n\n` +
+                    `<i>Segera lakukan pengisian ulang saldo KirimKode agar transaksi user tidak terhambat.</i>`;
+
+                // 4. Tombol Interaktif ke Halaman Deposit KirimKode
+                const replyMarkup = {
+                    inline_keyboard: [
+                        [
+                            { text: "💳 ISI SALDO KIRIMKODE", url: "https://kirimkode.com/deposit" }
+                        ]
+                    ]
+                };
+
+                // 5. Eksekusi Pengiriman Telegram
+                await axios.post(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+                    chat_id: ownerId,
+                    text: textMessage,
+                    parse_mode: 'HTML',
+                    reply_markup: replyMarkup
+                });
+                
+                console.log(`[Auto-Check] Notifikasi Saldo Rendah KirimKode (Rp ${balanceIDR}) berhasil dikirim ke Owner.`);
+            }
+        }
+    } catch (error) {
+        // Tangkap error secara diam-diam agar server utama tidak crash jika API KirimKode sedang down
+        console.error("[Auto-Check] Gagal mengecek saldo KirimKode:", error.message);
+    }
+}, 20 * 60 * 1000); // 20 Menit = 20 * 60 * 1000 milidetik
+
 
 
 // Tambahkan import ini di baris paling atas index.js bersama import lainnya
@@ -1240,14 +1068,6 @@ app.post('/api/auth/register', async (req, res) => {
         await connectDB();
         const { username, email, password, referral_code, clientIp } = req.body; 
 
-        // Validasi Domain Email: Blokir pendaftaran selain @gmail.com
-        if (!email || !email.toLowerCase().endsWith('@gmail.com')) {
-            return res.status(400).json({ 
-                success: false, 
-                message: 'Pendaftaran ditolak. Hanya email berakhiran @gmail.com yang diizinkan.' 
-            });
-        }
-
         // 1. Cek apakah Email atau Username sudah dipakai di DB
         const existingUser = await User.findOne({ $or: [{ email }, { username }] });
         if (existingUser) {
@@ -1320,6 +1140,7 @@ app.post('/api/auth/register', async (req, res) => {
             from: `"WarungNokos Security" <${process.env.SMTP_USER}>`,
             to: email,
             subject: 'Konfirmasi Pendaftaran Akun - WarungNokos',
+            // Teks fallback polos sangat ampuh untuk masuk INBOX utama (Menghindari SPAM)
             text: `Halo ${username},\n\nTerima kasih telah mendaftar. Silakan klik link ini untuk verifikasi: ${verifyLink}\n\nLink berlaku 5 menit.\n\nTim WarungNokos`, 
             html: htmlTemplate
         };
@@ -1333,27 +1154,6 @@ app.post('/api/auth/register', async (req, res) => {
     }
 });
 
-
-
-// ==============================================================================
-// 🚀 ALL ENDPOINTS: PROVIDER NUSAOTP
-// ENV yang dibutuhkan:
-//   NUSAOTP_API_KEY         = API key dari nusaotp.site
-//   NUSAOTP_WEBHOOK_SECRET  = string acak panjang (untuk mengamankan webhook)
-// ==============================================================================
-const NUSAOTP_BASE_URL = 'https://nusaotp.site/api';
-
-const getNusaHeader = () => ({
-    'Authorization': `Bearer ${process.env.NUSAOTP_API_KEY}`,
-    'Accept': 'application/json',
-    'Content-Type': 'application/json'
-});
-
-const nusaErr = (err, fallback = 'Gangguan koneksi ke server provider') =>
-    err.response?.data?.error?.message || err.response?.data?.message || fallback;
-
-// Helper margin: modal -> harga jual (sesuai otp_markup_percent di AppSetting)
-const applyNusaMarkup = (modal, persen) => Math.ceil(modal + (modal * (persen / 100)));
 
 // ========================================================
 // 2. ROUTE VERIFIKASI KLIK EMAIL (REDIRECT KE REGISTER)
@@ -1474,7 +1274,139 @@ app.post('/api/auth/login', async (req, res) => {
     }
 });
 
+app.post('/api/auth/forgot-password-member', async (req, res) => {
+    const { email } = req.body;
 
+    if (!email || typeof email !== 'string') {
+        return res.status(400).json({ success: false, message: 'Email tidak valid' });
+    }
+
+    try {
+        await connectDB();
+        const user = await User.findOne({ email });
+
+        // Jangan bocorkan apakah email terdaftar atau tidak (anti user-enumeration).
+        // Selalu balas sukses secara generik, tapi hanya benar-benar kirim email jika user ada.
+        if (!user) {
+            return res.json({ success: true, message: 'Jika email terdaftar, OTP telah dikirim.' });
+        }
+
+        cleanupExpiredOtp();
+
+        // Cegah spam kirim ulang terlalu cepat
+        const existing = otpStore[email];
+        if (existing && existing.lastSentAt && (Date.now() - existing.lastSentAt) < OTP_RESEND_COOLDOWN_MS) {
+            const waitSec = Math.ceil((OTP_RESEND_COOLDOWN_MS - (Date.now() - existing.lastSentAt)) / 1000);
+            return res.status(429).json({ success: false, message: `Mohon tunggu ${waitSec} detik sebelum meminta OTP baru.` });
+        }
+
+        // Buat OTP 6 digit acak (crypto-safe)
+        const otpCode = crypto.randomInt(100000, 1000000).toString();
+
+        // Simpan HASH-nya saja — bukan OTP asli — di memori/DB
+        otpStore[email] = {
+            hash: hashOtp(otpCode, email),
+            expiredAt: Date.now() + OTP_TTL_MS,
+            attempts: 0,
+            lastSentAt: Date.now()
+        };
+
+        const transporter = nodemailer.createTransport({
+            host: process.env.SMTP_HOST || 'smtp.gmail.com',
+            port: process.env.SMTP_PORT || 465,
+            secure: true,
+            auth: {
+                user: process.env.SMTP_USER,
+                pass: process.env.SMTP_PASS
+            }
+        });
+
+        const mailOptions = {
+            from: `"WarungNokos Security" <${process.env.SMTP_USER}>`,
+            to: email,
+            subject: 'Kode OTP Reset Password WarungNokos',
+            html: `<h3>Permintaan Reset Password</h3>
+                   <p>Halo ${user.username},</p>
+                   <p>Kode OTP Anda adalah: <b><span style="font-size:24px; color:#3b82f6;">${otpCode}</span></b></p>
+                   <p>Kode ini hanya berlaku selama 5 menit dan hanya bisa dicoba maksimal ${OTP_MAX_ATTEMPTS} kali. Jika Anda tidak meminta reset password, abaikan email ini.</p>`
+        };
+
+        await transporter.sendMail(mailOptions);
+
+        res.json({
+            success: true,
+            message: 'OTP dikirim ke email',
+            expires_in_seconds: OTP_TTL_MS / 1000
+        });
+
+    } catch (err) {
+        console.error("Nodemailer Error:", err);
+        res.status(500).json({ success: false, message: 'Gagal mengirim email. Periksa konfigurasi SMTP.' });
+    }
+});
+
+app.post('/api/auth/reset-password-member', async (req, res) => {
+    const { email, otp, newPassword } = req.body;
+
+    if (!email || !otp || !newPassword) {
+        return res.status(400).json({ success: false, message: 'Data tidak lengkap' });
+    }
+    if (newPassword.length < 6) {
+        return res.status(400).json({ success: false, message: 'Password minimal 6 karakter' });
+    }
+
+    try {
+        cleanupExpiredOtp();
+        const storedOtp = otpStore[email];
+
+        // Tidak ada request OTP sebelumnya / sudah dibersihkan
+        if (!storedOtp) {
+            return res.status(400).json({ success: false, message: 'Silakan minta OTP terlebih dahulu' });
+        }
+
+        // Kedaluwarsa
+        if (Date.now() > storedOtp.expiredAt) {
+            delete otpStore[email];
+            return res.status(400).json({ success: false, message: 'OTP kedaluwarsa, silakan minta kode baru' });
+        }
+
+        // Batas percobaan salah — mencegah brute-force 6 digit (000000-999999)
+        if (storedOtp.attempts >= OTP_MAX_ATTEMPTS) {
+            delete otpStore[email];
+            return res.status(429).json({ success: false, message: 'Terlalu banyak percobaan salah. Silakan minta OTP baru.' });
+        }
+
+        // Cocokkan HASH, bukan plaintext — dan hanya OTP milik email ini yang bisa lolos
+        const inputHash = hashOtp(String(otp).trim(), email);
+        if (storedOtp.hash !== inputHash) {
+            storedOtp.attempts += 1;
+            const remaining = OTP_MAX_ATTEMPTS - storedOtp.attempts;
+            return res.status(400).json({
+                success: false,
+                message: remaining > 0 ? `Kode OTP salah. Sisa percobaan: ${remaining}` : 'Kode OTP salah. Silakan minta OTP baru.'
+            });
+        }
+
+        await connectDB();
+        const user = await User.findOne({ email });
+        if (!user) {
+            delete otpStore[email];
+            return res.status(404).json({ success: false, message: 'Akun tidak ditemukan' });
+        }
+
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+        user.password = hashedPassword;
+        await user.save();
+
+        // OTP sekali pakai — hapus segera setelah berhasil dipakai
+        delete otpStore[email];
+
+        res.json({ success: true, message: 'Password berhasil diubah' });
+    } catch (err) {
+        console.error("Reset Password Error:", err);
+        res.status(500).json({ success: false, message: 'Terjadi kesalahan server' });
+    }
+});
 
 // ========================================================
 // 1. MINTA LINK RESET PASSWORD (KIRIM EMAIL MAGIC LINK)
@@ -1636,7 +1568,6 @@ app.post('/api/auth/reset-password', async (req, res) => {
         res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem.' });
     }
 });
-
 
 
 // ==========================================
@@ -2285,35 +2216,47 @@ app.post('/api/otp/set_status', protect, async (req, res) => {
 
 
 
-// ==========================================
-// 7. ENDPOINTS: STATS & HISTORY
-// ==========================================
 app.get('/api/stats', async (req, res) => {
     try {
         await connectDB();
 
-        // 1. Ambil jumlah user real dari MongoDB
-        const totalUsers = await User.countDocuments();
-        const totalTrx = await Transaction.countDocuments({ status: 'success' });
+        // 1. Total user & transaksi: langsung dari database (realtime)
+        const [totalUsers, totalTrx] = await Promise.all([
+            User.countDocuments(),
+            Transaction.countDocuments({ status: 'success' })
+        ]);
 
-        // 2. Ambil jumlah layanan real dari RumahOTP
-        const resServices = await axios.get(`${settings.provider.rumahotp_url}/v2/services`, { headers: { 'x-apikey': process.env.RUMAHOTP_API_KEY } });
-        const realTotalLayanan = resServices.data.success ? resServices.data.data.length : 850;
+        // 2. Total layanan & negara: dari SMSCode (di-cache, retry maksimal 1x/menit)
+        const now = Date.now();
+        const stale = !statsCache.data || (now - statsCache.at) > STATS_TTL_MS;
+        if (stale && (now - statsCache.tried) > 60 * 1000) {
+            statsCache.tried = now;
+            try {
+                const [svc, cty] = await Promise.all([
+                    axios.get('https://api.smscode.gg/v1/catalog/services', { headers: getSmscodeHeader(), timeout: 10000 }),
+                    axios.get('https://api.smscode.gg/v1/catalog/countries', { headers: getSmscodeHeader(), timeout: 10000 })
+                ]);
+                const layanan = countList(svc.data);
+                const negara = countList(cty.data);
+                if (layanan > 0 && negara > 0) {
+                    statsCache.data = { layanan, negara };
+                    statsCache.at = now;
+                }
+            } catch (e) {
+                console.error('[Stats] Gagal ambil data SMSCode:', e.message);
+            }
+        }
+        const prov = statsCache.data || { layanan: 0, negara: 0 };
 
-        // 3. Ambil jumlah negara real dari RumahOTP (menggunakan service_id WhatsApp=14 sebagai sampel)
-        const resCountries = await axios.get(`${settings.provider.rumahotp_url}/v2/countries?service_id=14`, { headers: { 'x-apikey': process.env.RUMAHOTP_API_KEY } });
-        const realTotalNegara = resCountries.data.success ? resCountries.data.data.length : 185;
-
-        // Kirim data gabungan ke frontend index.html
-        res.json({ 
-            success: true, 
-            total_layanan: realTotalLayanan, 
-            total_user: totalUsers, // Anda bisa menambahkan +15000 jika ingin menaikkan pamor
-            total_negara: realTotalNegara, 
-            trx_berhasil: totalTrx 
+        res.json({
+            success: true,
+            total_layanan: prov.layanan,   // dari SMSCode
+            total_negara: prov.negara,     // dari SMSCode
+            total_user: totalUsers,        // dari database
+            trx_berhasil: totalTrx
         });
-    } catch (err) { 
-        res.status(500).json({ success: false, message: "Gagal memuat statistik realtime" }); 
+    } catch (err) {
+        res.status(500).json({ success: false, message: "Gagal memuat statistik realtime" });
     }
 });
 
@@ -3099,33 +3042,18 @@ app.get('/api/maintenance/status', async (req, res) => {
         await connectDB();
         let otpMt = await Maintenance.findOne({ target: 'otp' });
         let depMt = await Maintenance.findOne({ target: 'deposit' });
-        // --- TAMBAHAN BARU: Cek data orderotp2 ---
-        let otp2Mt = await Maintenance.findOne({ target: 'orderotp2' }); 
         
         // Jika database masih kosong, buatkan format dasarnya otomatis
         if (!otpMt) otpMt = await Maintenance.create({ target: 'otp' });
         if (!depMt) depMt = await Maintenance.create({ target: 'deposit' });
-        // --- TAMBAHAN BARU: Buat format otomatis jika orderotp2 kosong ---
-        if (!otp2Mt) otp2Mt = await Maintenance.create({ target: 'orderotp2' }); 
 
         res.json({ 
             success: true, 
-            data: { 
-                otp: otpMt, 
-                deposit: depMt,
-                orderotp2: otp2Mt // --- TAMBAHAN BARU: Kirim data ke frontend ---
-            } 
+            data: { otp: otpMt, deposit: depMt } 
         });
     } catch (err) {
         // Jika DB gagal konek, kembalikan false agar web user tidak error
-        res.json({ 
-            success: false, 
-            data: { 
-                otp: { active: false }, 
-                deposit: { active: false },
-                orderotp2: { active: false } // --- TAMBAHAN BARU: Nilai aman saat error ---
-            } 
-        });
+        res.json({ success: false, data: { otp: { active: false }, deposit: { active: false } } });
     }
 });
 
@@ -5074,10 +5002,10 @@ app.post('/api/warkosv3/mark-done', protect, async (req, res) => {
 app.get('/api/admin/database/stats', protectAdmin, async (req, res) => {
     try {
         await connectDB();
-        
+
         // Memanggil fungsi native MongoDB untuk mengambil statistik
         const stats = await mongoose.connection.db.stats();
-        
+
         // Fungsi pembantu untuk mengubah ukuran Byte menjadi Megabyte (MB)
         const formatMB = (bytes) => (bytes / (1024 * 1024)).toFixed(2) + ' MB';
 
@@ -5102,12 +5030,12 @@ app.get('/api/admin/database/stats', protectAdmin, async (req, res) => {
 app.delete('/api/admin/database/transactions/clear', protectAdmin, async (req, res) => {
     try {
         await connectDB();
-        
+
         // Menghapus semua data di collection Transaction
         // Opsional: Jika ingin menyisakan transaksi yang masih 'pending' atau 'waiting',
         // ubah {} menjadi { status: { $in: ['success', 'completed', 'canceled'] } }
         const result = await Transaction.deleteMany({});
-        
+
         res.json({ 
             success: true, 
             message: `Pembersihan berhasil! ${result.deletedCount} riwayat transaksi telah dihapus permanen.` 
@@ -5121,7 +5049,7 @@ app.delete('/api/admin/database/transactions/clear', protectAdmin, async (req, r
 app.delete('/api/admin/database/users/inactive', protectAdmin, async (req, res) => {
     try {
         await connectDB();
-        
+
         // Menentukan tanggal batas: 30 hari yang lalu dari waktu sekarang
         const thirtyDaysAgo = new Date();
         thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
@@ -5141,7 +5069,7 @@ app.delete('/api/admin/database/users/inactive', protectAdmin, async (req, res) 
 
         // Eksekusi Penghapusan (User, Transaksi, dan Sesi Login mereka)
         const result = await User.deleteMany({ _id: { $in: userIds } });
-        
+
         // Bersihkan data terkait agar tidak menjadi "sampah" (orphan data) di database
         await Transaction.deleteMany({ userId: { $in: userIds } });
         await Session.deleteMany({ userId: { $in: userIds } });
@@ -5155,288 +5083,54 @@ app.delete('/api/admin/database/users/inactive', protectAdmin, async (req, res) 
     }
 });
 
-
-
-
-// ---------------------------------------------------------
-// 1. Ambil Daftar Negara (Gabungan)
-// ---------------------------------------------------------
-app.get('/api/server2/countries', protect, async (req, res) => {
-    try {
-        const response = await axios.get(`${PINGOTP_BASE_URL}/catalog/countries?provider=all`, {
-            headers: getPingHeader(), timeout: 15000
-        });
-        res.json({ success: true, data: response.data.data || [] });
-    } catch (err) {
-        res.status(500).json({ success: false, message: 'Gagal memuat daftar negara PingOTP.', data: [] });
-    }
-});
-
-// ---------------------------------------------------------
-// 2. Ambil Daftar Layanan (Gabungan)
-// ---------------------------------------------------------
-app.get('/api/server2/services', protect, async (req, res) => {
-    try {
-        const response = await axios.get(`${PINGOTP_BASE_URL}/catalog/services?provider=all`, {
-            headers: getPingHeader(), timeout: 15000
-        });
-        res.json({ success: true, data: response.data.data || [] });
-    } catch (err) {
-        res.status(500).json({ success: false, message: 'Gagal memuat daftar layanan PingOTP.', data: [] });
-    }
-});
-
-// ---------------------------------------------------------
-// 3. Ambil Quotes (Pricelist) + MARKUP HARGA
-// ---------------------------------------------------------
-app.get('/api/server2/quotes', protect, async (req, res) => {
-    try {
-        const { serviceId, countryId } = req.query;
-        if (!serviceId || !countryId) {
-            return res.status(400).json({ success: false, message: 'serviceId dan countryId wajib dikirim!' });
-        }
-
-        const response = await axios.get(`${PINGOTP_BASE_URL}/catalog/quotes`, {
-            params: { provider: 'all', serviceId: String(serviceId), countryId: String(countryId) },
-            headers: getPingHeader(), timeout: 15000
-        });
-        if (!response.data.ok || !response.data.data) {
-            return res.status(400).json({ success: false, message: 'Quote tidak tersedia.', data: null });
-        }
-
-        const persen = (await getAppSettings()).otp_markup_percent || 0;
-        const quoteData = response.data.data;
-        if (Array.isArray(quoteData.options)) {
-            // opsi (termasuk field provider v1-v5 bila ada) diteruskan apa adanya, hanya harga yang diberi markup
-            quoteData.options = quoteData.options.map(opt => {
-                const modal = parseInt(opt.price_idr, 10) || 0;
-                const finalPrice = Math.ceil(modal + (modal * (persen / 100)));
-                return { ...opt, price_idr: finalPrice, modal_price: modal, price_format: `Rp${finalPrice.toLocaleString('id-ID')}` };
-            });
-        }
-
-        res.set('Cache-Control', 'no-store');
-        res.json({ success: true, data: quoteData });
-    } catch (err) {
-        res.status(500).json({ success: false, message: pingErr(err, 'Gagal memuat quote harga.'), data: null });
-    }
-});
-
-app.post('/api/server2/order', protect, async (req, res) => {
-    const b = req.body || {};
-    const serviceId = String(b.serviceId || '').slice(0, 200);
-    const countryId = String(b.countryId || '').slice(0, 200);
-    const priceOptionId = String(b.priceOptionId || '').slice(0, 200);
-    const modal = parseInt(b.modal_price, 10);             // expectedPriceIdr dari quote; divalidasi ulang oleh PingOTP (PRICE_CHANGED)
-    const server = /^v[1-5]$/.test(b.provider) ? b.provider : undefined;   // server publik dari quote
-    if (!serviceId || !countryId || !priceOptionId || !(modal > 0)) return refuse(res, 'VALIDATION_ERROR');
-
-    let g, intent, finalPrice = 0, charged = false;
-    try {
-        g = await guard(req.user._id);
-        if (g.err) return refuse(res, g.err.code, { wait: g.err.wait });
-
-        const persen = (await getAppSettings()).otp_markup_percent || 0;
-        finalPrice = Math.ceil(modal + (modal * (persen / 100)));
-
-        // potong saldo ATOMIK (anti race-condition)
-        const deducted = await User.findOneAndUpdate(
-            { _id: req.user._id, balance: { $gte: finalPrice } },
-            { $inc: { balance: -finalPrice } }, { new: true });
-        if (!deducted) {
-            await g.release();
-            return res.status(400).json({ success: false, message: `Saldo tidak cukup. Harga: Rp ${finalPrice.toLocaleString('id-ID')}` });
-        }
-        charged = true;
-
-        // simpan niat pembelian + clientRequestId SEBELUM request dikirim
-        const clientRequestId = crypto.randomUUID();
-        const payload = { serviceId, countryId, clientRequestId, priceOptionId, expectedPriceIdr: modal, ...(server && { provider: server }) };
-        intent = await OrderIntent.create({
-            clientRequestId, userId: req.user._id, amount: finalPrice, payload, state: 'sending',
-            nextCheckAt: new Date(Date.now() + 60000),
-            meta: {
-                service_name: String(b.service_name || '').slice(0, 120),
-                app_logo: /^https?:\/\//i.test(b.app_logo) ? String(b.app_logo).slice(0, 500) : '',
-                fee: finalPrice - modal
-            }
-        });
-
-        const { order, err } = await sendOrder(payload, 30000);
-        return err ? await failOrder(res, intent, err, g) : await okOrder(res, intent, order, g);
-    } catch (e) {
-        console.error('Server2 order error:', e.message);
-        if (charged && !intent) {                          // niat belum tersimpan & belum ada request ke PingOTP -> aman refund
-            await User.findByIdAndUpdate(req.user._id, { $inc: { balance: finalPrice } }).catch(() => {});
-            await g?.release();
-        }
-        if (!res.headersSent) res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem internal.' });
-    }
-});
-
-// ---------------------------------------------------------
-// 5. CEK STATUS OTP
-// ---------------------------------------------------------
-app.get('/api/server2/status/:orderId', protect, async (req, res) => {
-    try {
-        const trx = await Transaction.findOne({ trxId: req.params.orderId, userId: req.user._id, provider: 'pingotp' });
-        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
-        res.set('Cache-Control', 'no-store');
-
-        if (trx.status === 'completed' || trx.status === 'canceled') {
-            return res.json({ success: true, status: trx.status, otp_code: trx.otp_code });
-        }
-
-        try {
-            const response = await axios.get(`${PINGOTP_BASE_URL}/orders/${encodeURIComponent(trx.rumahOtpId)}`, {
-                headers: getPingHeader(), timeout: 15000
-            });
-            const d = response.data?.data;
-            if (!d) return res.status(400).json({ success: false, message: 'Status pesanan belum tersedia.' });
-            return res.json({ success: true, ...(await applyState(trx, d)) });
-        } catch (providerErr) {
-            return res.status(400).json({ success: false, message: pingErr(providerErr) });
-        }
-    } catch (err) {
-        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem internal.' });
-    }
-});
-
-// ---------------------------------------------------------
-// 6. BATALKAN OTP SECARA MANUAL
-// ---------------------------------------------------------
-app.post('/api/server2/cancel', protect, async (req, res) => {
-    try {
-        const trx = await Transaction.findOne({ trxId: req.body.trxId, userId: req.user._id, provider: 'pingotp' });
-        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
-
-        if (trx.status === 'canceled' || trx.status === 'completed') {
-            return res.status(400).json({ success: false, already: true, message: 'Transaksi sudah selesai atau batal' });
-        }
-
-        const id = encodeURIComponent(trx.rumahOtpId);
-        try {
-            const r = await axios.post(`${PINGOTP_BASE_URL}/orders/${id}/cancel`, {}, { headers: getPingHeader(), timeout: 15000 });
-            if (!r.data?.ok) return res.status(400).json({ success: false, message: r.data?.error?.message || 'Pembatalan gagal.' });
-            await cancelLocal(trx);
-            return res.json({ success: true, message: 'Berhasil dibatalkan dan saldo dikembalikan.' });
-        } catch (providerErr) {
-            const code = providerErr.response?.data?.error?.code;
-            const msg = pingErr(providerErr).toLowerCase();
-
-            if (code === 'EARLY_CANCEL_DENIED') {
-                return res.status(400).json({ success: false, code, message: 'Pembatalan ditolak sementara. Harap tunggu beberapa saat.' });
-            }
-            // Provider bilang order sudah final: baca status aslinya dulu, jangan langsung refund (bisa saja OTP sudah masuk)
-            if (code === 'ORDER_ALREADY_TERMINAL' || msg.includes('cancelled') || msg.includes('terminal')) {
-                try {
-                    const s = await axios.get(`${PINGOTP_BASE_URL}/orders/${id}`, { headers: getPingHeader(), timeout: 15000 });
-                    const out = s.data?.data ? await applyState(trx, s.data.data) : { status: 'waiting' };
-                    if (out.status === 'canceled') return res.json({ success: true, message: 'Disinkronkan: Order telah batal di pusat.' });
-                    if (out.status === 'completed') return res.status(400).json({ success: false, already: true, message: 'OTP sudah masuk, pesanan tidak bisa dibatalkan.' });
-                } catch (_) { /* jatuh ke respons di bawah */ }
-                return res.status(400).json({ success: false, message: 'Status pesanan belum bisa dipastikan. Coba lagi sebentar.' });
-            }
-            return res.status(400).json({ success: false, message: pingErr(providerErr) });
-        }
-    } catch (err) {
-        res.status(500).json({ success: false, message: 'Terjadi kesalahan sistem internal.' });
-    }
-});
-
-// ---------------------------------------------------------
-// 7. RESEND OTP (Khusus Provider v1 dan v2 PingOTP)
-// ---------------------------------------------------------
-app.post('/api/server2/resend', protect, async (req, res) => {
-    try {
-        const trx = await Transaction.findOne({ trxId: req.body.trxId, userId: req.user._id, provider: 'pingotp' });
-        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
-
-        try {
-            // requestId: kunci permintaan berulang (wajib UUID)
-            const r = await axios.post(`${PINGOTP_BASE_URL}/orders/${encodeURIComponent(trx.rumahOtpId)}/resend`,
-                { requestId: crypto.randomUUID() }, { headers: getPingHeader(), timeout: 15000 });
-            if (r.data?.ok) return res.json({ success: true, message: 'Permintaan resend SMS berhasil dikirim.' });
-            return res.status(400).json({ success: false, message: r.data?.error?.message || 'Resend gagal.' });
-        } catch (providerErr) {
-            if (providerErr.response?.data?.error?.code === 'PROVIDER_MISMATCH') {
-                return res.status(400).json({ success: false, message: 'Fitur resend tidak tersedia untuk server asal ini.' });
-            }
-            return res.status(400).json({ success: false, message: pingErr(providerErr) });
-        }
-    } catch (err) {
-        res.status(500).json({ success: false, message: 'Terjadi kesalahan saat melakukan resend.' });
-    }
-});
-
-// ---------------------------------------------------------
-// 8. TANDAI ORDER SELESAI DILIHAT (Hide From Active List)
-// ---------------------------------------------------------
-app.post('/api/server2/mark-done', protect, async (req, res) => {
-    try {
-        const { trxId } = req.body;
-        if (!trxId) return res.status(400).json({ success: false, message: 'trxId wajib diisi' });
-
-        const trx = await Transaction.findOne({ trxId, userId: req.user._id, provider: 'pingotp' });
-        if (!trx) return res.status(404).json({ success: false, message: 'Transaksi tidak ditemukan' });
-
-        if (trx.status === 'waiting') {
-            return res.status(400).json({ success: false, message: 'Order masih aktif, tidak bisa disembunyikan.' });
-        }
-
-        trx.hideFromList = true;
-        await trx.save();
-
-        res.json({ success: true, message: 'Order disembunyikan dari daftar aktif.' });
-    } catch (err) {
-        res.status(500).json({ success: false, message: 'Gagal memproses permintaan.' });
-    }
-});
-
-// ---------------------------------------------------------
-// 9. DAFTAR ORDER AKTIF (Persistent UI List)
-//    Hanya yang menunggu + yang baru selesai (30 mnt) supaya ringan walau ada 100 order aktif.
-//    Niat pembelian yang belum pasti direkonsiliasi di sini.
-// ---------------------------------------------------------
-app.get('/api/server2/active-orders', protect, async (req, res) => {
+// 1. Route untuk Mengunduh Semua Data (Backup)
+app.get('/api/migrate/backup', async (req, res) => {
+    if (req.query.key !== MIGRATE_KEY) return res.status(401).send("Akses ditolak");
     try {
         await connectDB();
-        autoSweepPending(req.user._id).catch(() => {});
-        await reconcile({ userId: req.user._id }, 3).catch(e => console.error('Server2 reconcile:', e.message));
-
-        const orders = await Transaction.find({
-            userId: req.user._id,
-            provider: 'pingotp',
-            type: 'order_otp',
-            hideFromList: { $ne: true },
-            $or: [{ status: 'waiting' }, { status: 'completed', createdAt: { $gte: new Date(Date.now() - 30 * 60000) } }]
-        }).sort({ createdAt: -1 }).limit(200);
-
-        const data = orders.map(trx => ({
-            trxId: trx.trxId,
-            serviceName: trx.serviceName,
-            phoneNumber: trx.phoneNumber,
-            amount: trx.amount,
-            status: trx.status,
-            otp_code: trx.otp_code,
-            appLogo: trx.appLogo || '',
-            createdAt: trx.createdAt
-        }));
-
-        res.set('Cache-Control', 'no-store');
-        res.json({ success: true, data });
-    } catch (err) {
-        res.status(500).json({ success: false, message: 'Gagal memuat daftar order aktif.' });
+        const data = {
+            users: await User.find({}),
+            transactions: await Transaction.find({}),
+            notifications: await Notification.find({}),
+            subAdmins: await SubAdmin.find({}),
+            dagets: await Daget.find({}),
+            dagetClaims: await DagetClaim.find({}),
+            counters: await Counter.find({}),
+            appSettings: await AppSetting.find({}),
+            maintenances: await Maintenance.find({})
+        };
+        
+        res.setHeader('Content-disposition', 'attachment; filename=backup_warungnokos.json');
+        res.setHeader('Content-type', 'application/json');
+        res.send(JSON.stringify(data, null, 2));
+    } catch (error) {
+        res.status(500).send("Gagal backup: " + error.message);
     }
 });
 
-// Server berjalan terus (bukan serverless): rekonsiliasi juga jalan di latar belakang
-if (!process.env.VERCEL) {
-    setInterval(() => reconcile({}, 20).catch(e => console.error('Server2 reconcile:', e.message)), 60000).unref();
-}
+// 2. Route untuk Memasukkan Data ke DB Baru (Restore)
+app.post('/api/migrate/restore', async (req, res) => {
+    if (req.query.key !== MIGRATE_KEY) return res.status(401).json({ message: "Akses ditolak" });
+    try {
+        await connectDB();
+        const data = req.body;
 
+        // Masukkan data secara massal jika tersedia
+        if (data.users && data.users.length > 0) await User.insertMany(data.users);
+        if (data.transactions && data.transactions.length > 0) await Transaction.insertMany(data.transactions);
+        if (data.notifications && data.notifications.length > 0) await Notification.insertMany(data.notifications);
+        if (data.subAdmins && data.subAdmins.length > 0) await SubAdmin.insertMany(data.subAdmins);
+        if (data.dagets && data.dagets.length > 0) await Daget.insertMany(data.dagets);
+        if (data.dagetClaims && data.dagetClaims.length > 0) await DagetClaim.insertMany(data.dagetClaims);
+        if (data.counters && data.counters.length > 0) await Counter.insertMany(data.counters);
+        if (data.appSettings && data.appSettings.length > 0) await AppSetting.insertMany(data.appSettings);
+        if (data.maintenances && data.maintenances.length > 0) await Maintenance.insertMany(data.maintenances);
 
-
+        res.json({ success: true, message: "Restorasi data berhasil!" });
+    } catch (error) {
+        res.status(500).json({ success: false, message: "Gagal restore: " + error.message });
+    }
+});
 
 //===================\\
 
@@ -5476,6 +5170,7 @@ app.get('/daget/:code', (req, res) => {
 });
 app.get('/lainnya', (req, res) => res.sendFile(path.join(__dirname, 'public', 'lainnya.html')));
 
+
 //===================\\
 
 app.get('/admin/login', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'login.html')));
@@ -5492,11 +5187,6 @@ app.get('/admin/settings', (req, res) => res.sendFile(path.join(__dirname, 'publ
 app.get('/admin/daget', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'admin_daget.html')));
 app.get('/admin/admin_delete', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin', 'admin_delete.html')));
 
-
-
-
-
-
 //====================\\
 
 app.get('/api/settings', (req, res) => { res.json({ success: true, data: settings.web }); });
@@ -5504,24 +5194,6 @@ app.get('/api/settings', (req, res) => { res.json({ success: true, data: setting
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`🚀 Server menyala di port ${PORT}`));
 module.exports = app;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
